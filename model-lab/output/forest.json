@@ -1,0 +1,6281 @@
+{
+  "model": "forest",
+  "steps": 20,
+  "selected": {
+    "analyze": [
+      "trees"
+    ],
+    "naive": [
+      "step",
+      "tree",
+      "trees"
+    ]
+  },
+  "summary": [
+    {
+      "dataset": "256",
+      "train_rows": 192,
+      "median_ms": {
+        "original": 10.97779450356029,
+        "analyze": 91.23955051472876,
+        "naive": 88.00220349803567
+      },
+      "mean_bytes": {
+        "analyze": 13513.45,
+        "naive": 13517.45
+      },
+      "paired_time_ratio_median": 0.9787282056394366,
+      "paired_time_ratio_quartiles": [
+        0.9023645047606823,
+        1.131041422653523
+      ]
+    },
+    {
+      "dataset": "2048",
+      "train_rows": 1536,
+      "median_ms": {
+        "original": 31.358395513962023,
+        "analyze": 93.67413399741054,
+        "naive": 99.3655609927373
+      },
+      "mean_bytes": {
+        "analyze": 23854.783333333333,
+        "naive": 23858.783333333333
+      },
+      "paired_time_ratio_median": 0.9701304616050552,
+      "paired_time_ratio_quartiles": [
+        0.916054065701274,
+        1.0211334201267241
+      ]
+    },
+    {
+      "dataset": "8192",
+      "train_rows": 6144,
+      "median_ms": {
+        "original": 110.51198850327637,
+        "analyze": 193.92105750739574,
+        "naive": 185.4921885096701
+      },
+      "mean_bytes": {
+        "analyze": 29062.783333333333,
+        "naive": 29066.783333333333
+      },
+      "paired_time_ratio_median": 1.0455578669991092,
+      "paired_time_ratio_quartiles": [
+        0.9910580575707603,
+        1.0751871735429859
+      ]
+    },
+    {
+      "dataset": "real",
+      "train_rows": 426,
+      "median_ms": {
+        "original": 18.17987600225024,
+        "analyze": 92.4143979937071,
+        "naive": 93.00586498284247
+      },
+      "mean_bytes": {
+        "analyze": 12453.45,
+        "naive": 12457.45
+      },
+      "paired_time_ratio_median": 0.9885841461946855,
+      "paired_time_ratio_quartiles": [
+        0.8961128491649586,
+        1.0707400533297062
+      ]
+    }
+  ],
+  "quality": [
+    {
+      "dataset": "256",
+      "seed": 11,
+      "heldout_accuracy": 0.953125,
+      "heldout_log_loss": 0.23046914594411128
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "heldout_accuracy": 0.921875,
+      "heldout_log_loss": 0.2816312347701219
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "heldout_accuracy": 0.828125,
+      "heldout_log_loss": 0.4327912361743439
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "heldout_accuracy": 0.916015625,
+      "heldout_log_loss": 0.29450464398015563
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "heldout_accuracy": 0.92578125,
+      "heldout_log_loss": 0.25453998885472184
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "heldout_accuracy": 0.94140625,
+      "heldout_log_loss": 0.22488934061111915
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "heldout_accuracy": 0.923828125,
+      "heldout_log_loss": 0.2808098326714622
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "heldout_accuracy": 0.9248046875,
+      "heldout_log_loss": 0.2190384447058255
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "heldout_accuracy": 0.92578125,
+      "heldout_log_loss": 0.2397413865598927
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "heldout_accuracy": 0.9370629370629371,
+      "heldout_log_loss": 0.17016865869538977
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "heldout_accuracy": 0.986013986013986,
+      "heldout_log_loss": 0.09174777987708754
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "heldout_accuracy": 0.9370629370629371,
+      "heldout_log_loss": 0.1731237013314767
+    }
+  ],
+  "recovery": [
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 1.8858774839900434
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 1.0626839789911173
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.9635566259967163
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9533666360075586
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 1.155414976994507
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9399773250042927
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.9891129539755639
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 1.0289378619927447
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9038080690079369
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.8726900920155458
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9872805710183457
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.9180444579978939
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9658218559925444
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9765077340125572
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9058129710028879
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.8433267349901143
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.9028978120186366
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9720199200091884
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.981268604984507
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 1.1226027719967533
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 1.076513269013958
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9655681929725688
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 1.008033179998165
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 1.0288586300157476
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.9064252570096869
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.9340305090008769
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9326402469887398
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.8909905059845187
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.992281039012596
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 1.016365671006497
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 1.0266636869928334
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.8978664529859088
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8816026860149577
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.9271692119946238
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.8793153130100109
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.987608638999518
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.8450336859968957
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9840800740057603
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.881082334992243
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 1.055986652005231
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9448707079864107
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8655306839791592
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.8139863300020806
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.8823867170140147
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9076807870005723
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 1.0251461040170398
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.976280239992775
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.9071902909781784
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9272280310105998
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9116919510124717
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8629261789901648
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.86881384201115
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 1.000936824013479
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8751023299992085
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.8131154380098451
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9621510650031269
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.9657512660196517
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9013619319885038
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9301529270014726
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8609163030050695
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.8587340570229571
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.9015566360030789
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8988181469903793
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.8283676230057608
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.888679891009815
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.9013814110076055
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9092674179992173
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.8948714080033824
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9230420239910018
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.8644379529869184
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.888589009991847
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9303407219995279
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.8613387059886009
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9309468879946508
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.9502117999945767
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8584820310061332
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.8744669529842213
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8693345299980137
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.8511401380237658
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.9658250799984671
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9186846030061133
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.8404487200023141
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9327537229983136
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.8841117440024391
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9241911790159065
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.8936518599803094
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9674227390205488
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.8290460529970005
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.8772217810037546
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.88467531799688
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.9215702179935761
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 1.385551763989497
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.986895605979953
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9887150909926277
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 1.1269601570093073
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 1.0067773289920297
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.9769465140125249
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.9466022090055048
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9858687320083845
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.9121105929953046
+        },
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 1.0105221749981865
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 10,
+          "restored": false,
+          "seconds": 0.8689343100122642
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.9252470920037013
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        19
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 19,
+          "restored": false,
+          "seconds": 0.9614495980204083
+        },
+        {
+          "first": 19,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8890531490033027
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        10
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.838824790000217
+        },
+        {
+          "first": 2,
+          "last": 10,
+          "restored": true,
+          "seconds": 0.8886440500209574
+        },
+        {
+          "first": 10,
+          "last": 19,
+          "restored": true,
+          "seconds": 0.8823484859894961
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.07387058599852026,
+      "bytes": [
+        1992,
+        2940,
+        3967,
+        5154,
+        6581,
+        7768,
+        9115,
+        10062,
+        11729,
+        13156,
+        14103,
+        15130,
+        15917,
+        17344,
+        19411,
+        21158,
+        22185,
+        23692,
+        25199,
+        27106
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.011709816986694932,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.08853563602315262,
+      "bytes": [
+        1996,
+        2944,
+        3971,
+        5158,
+        6585,
+        7772,
+        9119,
+        10066,
+        11733,
+        13160,
+        14107,
+        15134,
+        15921,
+        17348,
+        19415,
+        21162,
+        22189,
+        23696,
+        25203,
+        27110
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.010301630012691021,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.10150527997757308,
+      "bytes": [
+        1992,
+        2940,
+        3967,
+        5154,
+        6581,
+        7768,
+        9115,
+        10062,
+        11729,
+        13156,
+        14103,
+        15130,
+        15917,
+        17344,
+        19411,
+        21158,
+        22185,
+        23692,
+        25199,
+        27106
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.09003392502199858,
+      "bytes": [
+        1996,
+        2944,
+        3971,
+        5158,
+        6585,
+        7772,
+        9119,
+        10066,
+        11733,
+        13160,
+        14107,
+        15134,
+        15921,
+        17348,
+        19415,
+        21162,
+        22189,
+        23696,
+        25203,
+        27110
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.010888157994486392,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.09869789402000606,
+      "bytes": [
+        1996,
+        2944,
+        3971,
+        5158,
+        6585,
+        7772,
+        9119,
+        10066,
+        11733,
+        13160,
+        14107,
+        15134,
+        15921,
+        17348,
+        19415,
+        21162,
+        22189,
+        23696,
+        25203,
+        27110
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.08127055599470623,
+      "bytes": [
+        1992,
+        2940,
+        3967,
+        5154,
+        6581,
+        7768,
+        9115,
+        10062,
+        11729,
+        13156,
+        14103,
+        15130,
+        15917,
+        17344,
+        19411,
+        21158,
+        22185,
+        23692,
+        25199,
+        27106
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.08698596799513325,
+      "bytes": [
+        1996,
+        2944,
+        3971,
+        5158,
+        6585,
+        7772,
+        9119,
+        10066,
+        11733,
+        13160,
+        14107,
+        15134,
+        15921,
+        17348,
+        19415,
+        21162,
+        22189,
+        23696,
+        25203,
+        27110
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.08205380401341245,
+      "bytes": [
+        1992,
+        2940,
+        3967,
+        5154,
+        6581,
+        7768,
+        9115,
+        10062,
+        11729,
+        13156,
+        14103,
+        15130,
+        15917,
+        17344,
+        19411,
+        21158,
+        22185,
+        23692,
+        25199,
+        27106
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.011610963003477082,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.08771217399043962,
+      "bytes": [
+        1996,
+        2944,
+        3971,
+        5158,
+        6585,
+        7772,
+        9119,
+        10066,
+        11733,
+        13160,
+        14107,
+        15134,
+        15921,
+        17348,
+        19415,
+        21162,
+        22189,
+        23696,
+        25203,
+        27110
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.013108142011333257,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.09507754098740406,
+      "bytes": [
+        1992,
+        2940,
+        3967,
+        5154,
+        6581,
+        7768,
+        9115,
+        10062,
+        11729,
+        13156,
+        14103,
+        15130,
+        15917,
+        17344,
+        19411,
+        21158,
+        22185,
+        23692,
+        25199,
+        27106
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.10657549198367633,
+      "bytes": [
+        1992,
+        2940,
+        3967,
+        5154,
+        6581,
+        7768,
+        9115,
+        10062,
+        11729,
+        13156,
+        14103,
+        15130,
+        15917,
+        17344,
+        19411,
+        21158,
+        22185,
+        23692,
+        25199,
+        27106
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.12623064999934286,
+      "bytes": [
+        1996,
+        2944,
+        3971,
+        5158,
+        6585,
+        7772,
+        9119,
+        10066,
+        11733,
+        13160,
+        14107,
+        15134,
+        15921,
+        17348,
+        19415,
+        21162,
+        22189,
+        23696,
+        25203,
+        27110
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.010939316998701543,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.11658509098924696,
+      "bytes": [
+        1836,
+        2944,
+        4051,
+        5638,
+        6265,
+        7292,
+        8639,
+        10466,
+        11653,
+        12520,
+        13387,
+        14654,
+        16001,
+        17108,
+        18135,
+        19402,
+        20429,
+        21616,
+        22723,
+        23590
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.09943126500002109,
+      "bytes": [
+        1832,
+        2940,
+        4047,
+        5634,
+        6261,
+        7288,
+        8635,
+        10462,
+        11649,
+        12516,
+        13383,
+        14650,
+        15997,
+        17104,
+        18131,
+        19398,
+        20425,
+        21612,
+        22719,
+        23586
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.011369961983291432,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.009977781010093167,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.09827154499362223,
+      "bytes": [
+        1836,
+        2944,
+        4051,
+        5638,
+        6265,
+        7292,
+        8639,
+        10466,
+        11653,
+        12520,
+        13387,
+        14654,
+        16001,
+        17108,
+        18135,
+        19402,
+        20429,
+        21616,
+        22723,
+        23590
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.08733584501896985,
+      "bytes": [
+        1832,
+        2940,
+        4047,
+        5634,
+        6261,
+        7288,
+        8635,
+        10462,
+        11649,
+        12516,
+        13383,
+        14650,
+        15997,
+        17104,
+        18131,
+        19398,
+        20425,
+        21612,
+        22719,
+        23586
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.08415166099439375,
+      "bytes": [
+        1832,
+        2940,
+        4047,
+        5634,
+        6261,
+        7288,
+        8635,
+        10462,
+        11649,
+        12516,
+        13383,
+        14650,
+        15997,
+        17104,
+        18131,
+        19398,
+        20425,
+        21612,
+        22719,
+        23586
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.08744552900316194,
+      "bytes": [
+        1836,
+        2944,
+        4051,
+        5638,
+        6265,
+        7292,
+        8639,
+        10466,
+        11653,
+        12520,
+        13387,
+        14654,
+        16001,
+        17108,
+        18135,
+        19402,
+        20429,
+        21616,
+        22723,
+        23590
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.010686510999221355,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.0988437519990839,
+      "bytes": [
+        1832,
+        2940,
+        4047,
+        5634,
+        6261,
+        7288,
+        8635,
+        10462,
+        11649,
+        12516,
+        13383,
+        14650,
+        15997,
+        17104,
+        18131,
+        19398,
+        20425,
+        21612,
+        22719,
+        23586
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.010942900989903137,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.08729841400054283,
+      "bytes": [
+        1836,
+        2944,
+        4051,
+        5638,
+        6265,
+        7292,
+        8639,
+        10466,
+        11653,
+        12520,
+        13387,
+        14654,
+        16001,
+        17108,
+        18135,
+        19402,
+        20429,
+        21616,
+        22723,
+        23590
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.011012688017217442,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.09033068802091293,
+      "bytes": [
+        1832,
+        2940,
+        4047,
+        5634,
+        6261,
+        7288,
+        8635,
+        10462,
+        11649,
+        12516,
+        13383,
+        14650,
+        15997,
+        17104,
+        18131,
+        19398,
+        20425,
+        21612,
+        22719,
+        23586
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.07858153799315915,
+      "bytes": [
+        1836,
+        2944,
+        4051,
+        5638,
+        6265,
+        7292,
+        8639,
+        10466,
+        11653,
+        12520,
+        13387,
+        14654,
+        16001,
+        17108,
+        18135,
+        19402,
+        20429,
+        21616,
+        22723,
+        23590
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.09523788598016836,
+      "bytes": [
+        1836,
+        2944,
+        4051,
+        5638,
+        6265,
+        7292,
+        8639,
+        10466,
+        11653,
+        12520,
+        13387,
+        14654,
+        16001,
+        17108,
+        18135,
+        19402,
+        20429,
+        21616,
+        22723,
+        23590
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.010304070019628853,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.09583933599060401,
+      "bytes": [
+        1832,
+        2940,
+        4047,
+        5634,
+        6261,
+        7288,
+        8635,
+        10462,
+        11649,
+        12516,
+        13383,
+        14650,
+        15997,
+        17104,
+        18131,
+        19398,
+        20425,
+        21612,
+        22719,
+        23586
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.07415103100356646,
+      "bytes": [
+        1276,
+        2784,
+        3811,
+        4758,
+        6265,
+        7292,
+        8959,
+        10706,
+        12213,
+        13400,
+        14747,
+        16574,
+        17521,
+        18228,
+        19895,
+        21162,
+        22749,
+        24176,
+        25523,
+        26870
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.012281097995582968,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.09075085900258273,
+      "bytes": [
+        1272,
+        2780,
+        3807,
+        4754,
+        6261,
+        7288,
+        8955,
+        10702,
+        12209,
+        13396,
+        14743,
+        16570,
+        17517,
+        18224,
+        19891,
+        21158,
+        22745,
+        24172,
+        25519,
+        26866
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.015186350996373221,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.09526654399815015,
+      "bytes": [
+        1276,
+        2784,
+        3811,
+        4758,
+        6265,
+        7292,
+        8959,
+        10706,
+        12213,
+        13400,
+        14747,
+        16574,
+        17521,
+        18228,
+        19895,
+        21162,
+        22749,
+        24176,
+        25523,
+        26870
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.0933419429929927,
+      "bytes": [
+        1272,
+        2780,
+        3807,
+        4754,
+        6261,
+        7288,
+        8955,
+        10702,
+        12209,
+        13396,
+        14743,
+        16570,
+        17517,
+        18224,
+        19891,
+        21158,
+        22745,
+        24172,
+        25519,
+        26866
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.08629958500387147,
+      "bytes": [
+        1276,
+        2784,
+        3811,
+        4758,
+        6265,
+        7292,
+        8959,
+        10706,
+        12213,
+        13400,
+        14747,
+        16574,
+        17521,
+        18228,
+        19895,
+        21162,
+        22749,
+        24176,
+        25523,
+        26870
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.08437153897830285,
+      "bytes": [
+        1272,
+        2780,
+        3807,
+        4754,
+        6261,
+        7288,
+        8955,
+        10702,
+        12209,
+        13396,
+        14743,
+        16570,
+        17517,
+        18224,
+        19891,
+        21158,
+        22745,
+        24172,
+        25519,
+        26866
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.011917533993255347,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.09456443000817671,
+      "bytes": [
+        1272,
+        2780,
+        3807,
+        4754,
+        6261,
+        7288,
+        8955,
+        10702,
+        12209,
+        13396,
+        14743,
+        16570,
+        17517,
+        18224,
+        19891,
+        21158,
+        22745,
+        24172,
+        25519,
+        26866
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.08347834800952114,
+      "bytes": [
+        1276,
+        2784,
+        3811,
+        4758,
+        6265,
+        7292,
+        8959,
+        10706,
+        12213,
+        13400,
+        14747,
+        16574,
+        17521,
+        18228,
+        19895,
+        21162,
+        22749,
+        24176,
+        25523,
+        26870
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.011770113982493058,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.010575534019153565,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.08486217999598011,
+      "bytes": [
+        1272,
+        2780,
+        3807,
+        4754,
+        6261,
+        7288,
+        8955,
+        10702,
+        12209,
+        13396,
+        14743,
+        16570,
+        17517,
+        18224,
+        19891,
+        21158,
+        22745,
+        24172,
+        25519,
+        26866
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.08829223300563172,
+      "bytes": [
+        1276,
+        2784,
+        3811,
+        4758,
+        6265,
+        7292,
+        8959,
+        10706,
+        12213,
+        13400,
+        14747,
+        16574,
+        17521,
+        18228,
+        19895,
+        21162,
+        22749,
+        24176,
+        25523,
+        26870
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 192,
+      "seconds": 0.0917282420268748,
+      "bytes": [
+        1272,
+        2780,
+        3807,
+        4754,
+        6261,
+        7288,
+        8955,
+        10702,
+        12209,
+        13396,
+        14743,
+        16570,
+        17517,
+        18224,
+        19891,
+        21158,
+        22745,
+        24172,
+        25519,
+        26866
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 192,
+      "seconds": 0.010844677977729589,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 192,
+      "seconds": 0.0782050899870228,
+      "bytes": [
+        1276,
+        2784,
+        3811,
+        4758,
+        6265,
+        7292,
+        8959,
+        10706,
+        12213,
+        13400,
+        14747,
+        16574,
+        17521,
+        18228,
+        19895,
+        21162,
+        22749,
+        24176,
+        25523,
+        26870
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09322549699572846,
+      "bytes": [
+        2072,
+        4380,
+        6447,
+        9474,
+        12261,
+        14968,
+        18075,
+        19422,
+        22689,
+        25076,
+        27943,
+        29450,
+        32157,
+        33584,
+        36611,
+        37958,
+        40025,
+        41932,
+        44799,
+        46386
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.032138898997800425,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.0903796729980968,
+      "bytes": [
+        2076,
+        4384,
+        6451,
+        9478,
+        12265,
+        14972,
+        18079,
+        19426,
+        22693,
+        25080,
+        27947,
+        29454,
+        32161,
+        33588,
+        36615,
+        37962,
+        40029,
+        41936,
+        44803,
+        46390
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.030117539019556716,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09656300701317377,
+      "bytes": [
+        2072,
+        4380,
+        6447,
+        9474,
+        12261,
+        14968,
+        18075,
+        19422,
+        22689,
+        25076,
+        27943,
+        29450,
+        32157,
+        33584,
+        36611,
+        37958,
+        40025,
+        41932,
+        44799,
+        46386
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.10010835499269888,
+      "bytes": [
+        2076,
+        4384,
+        6451,
+        9478,
+        12265,
+        14972,
+        18079,
+        19426,
+        22693,
+        25080,
+        27947,
+        29454,
+        32161,
+        33588,
+        36615,
+        37962,
+        40029,
+        41936,
+        44803,
+        46390
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03141011201660149,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.10223171598045155,
+      "bytes": [
+        2076,
+        4384,
+        6451,
+        9478,
+        12265,
+        14972,
+        18079,
+        19426,
+        22693,
+        25080,
+        27947,
+        29454,
+        32161,
+        33588,
+        36615,
+        37962,
+        40029,
+        41936,
+        44803,
+        46390
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.08516243298072368,
+      "bytes": [
+        2072,
+        4380,
+        6447,
+        9474,
+        12261,
+        14968,
+        18075,
+        19422,
+        22689,
+        25076,
+        27943,
+        29450,
+        32157,
+        33584,
+        36611,
+        37958,
+        40025,
+        41932,
+        44799,
+        46386
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.09379114297917113,
+      "bytes": [
+        2076,
+        4384,
+        6451,
+        9478,
+        12265,
+        14972,
+        18079,
+        19426,
+        22693,
+        25080,
+        27947,
+        29454,
+        32161,
+        33588,
+        36615,
+        37962,
+        40029,
+        41936,
+        44803,
+        46390
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09272409498225898,
+      "bytes": [
+        2072,
+        4380,
+        6447,
+        9474,
+        12261,
+        14968,
+        18075,
+        19422,
+        22689,
+        25076,
+        27943,
+        29450,
+        32157,
+        33584,
+        36611,
+        37958,
+        40025,
+        41932,
+        44799,
+        46386
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.029561869014287367,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.09928015500190668,
+      "bytes": [
+        2076,
+        4384,
+        6451,
+        9478,
+        12265,
+        14972,
+        18079,
+        19426,
+        22693,
+        25080,
+        27947,
+        29454,
+        32161,
+        33588,
+        36615,
+        37962,
+        40029,
+        41936,
+        44803,
+        46390
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.029990272974828258,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09686335001606494,
+      "bytes": [
+        2072,
+        4380,
+        6447,
+        9474,
+        12261,
+        14968,
+        18075,
+        19422,
+        22689,
+        25076,
+        27943,
+        29450,
+        32157,
+        33584,
+        36611,
+        37958,
+        40025,
+        41932,
+        44799,
+        46386
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09069990899297409,
+      "bytes": [
+        2072,
+        4380,
+        6447,
+        9474,
+        12261,
+        14968,
+        18075,
+        19422,
+        22689,
+        25076,
+        27943,
+        29450,
+        32157,
+        33584,
+        36611,
+        37958,
+        40025,
+        41932,
+        44799,
+        46386
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.1081618279858958,
+      "bytes": [
+        2076,
+        4384,
+        6451,
+        9478,
+        12265,
+        14972,
+        18079,
+        19426,
+        22693,
+        25080,
+        27947,
+        29454,
+        32161,
+        33588,
+        36615,
+        37962,
+        40029,
+        41936,
+        44803,
+        46390
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03381164200254716,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.11450920198694803,
+      "bytes": [
+        2396,
+        5664,
+        8291,
+        10758,
+        12505,
+        14892,
+        17679,
+        18946,
+        21653,
+        24360,
+        27307,
+        29614,
+        31441,
+        33828,
+        35175,
+        37242,
+        39309,
+        41616,
+        42883,
+        44790
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09412277099909261,
+      "bytes": [
+        2392,
+        5660,
+        8287,
+        10754,
+        12501,
+        14888,
+        17675,
+        18942,
+        21649,
+        24356,
+        27303,
+        29610,
+        31437,
+        33824,
+        35171,
+        37238,
+        39305,
+        41612,
+        42879,
+        44786
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03003628199803643,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03175997702055611,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.09195069700945169,
+      "bytes": [
+        2396,
+        5664,
+        8291,
+        10758,
+        12505,
+        14892,
+        17679,
+        18946,
+        21653,
+        24360,
+        27307,
+        29614,
+        31441,
+        33828,
+        35175,
+        37242,
+        39309,
+        41616,
+        42883,
+        44790
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.0865763199981302,
+      "bytes": [
+        2392,
+        5660,
+        8287,
+        10754,
+        12501,
+        14888,
+        17675,
+        18942,
+        21649,
+        24356,
+        27303,
+        29610,
+        31437,
+        33824,
+        35171,
+        37238,
+        39305,
+        41612,
+        42879,
+        44786
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09004164399811998,
+      "bytes": [
+        2392,
+        5660,
+        8287,
+        10754,
+        12501,
+        14888,
+        17675,
+        18942,
+        21649,
+        24356,
+        27303,
+        29610,
+        31437,
+        33824,
+        35171,
+        37238,
+        39305,
+        41612,
+        42879,
+        44786
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.09283954699640162,
+      "bytes": [
+        2396,
+        5664,
+        8291,
+        10758,
+        12505,
+        14892,
+        17679,
+        18946,
+        21653,
+        24360,
+        27307,
+        29614,
+        31441,
+        33828,
+        35175,
+        37242,
+        39309,
+        41616,
+        42883,
+        44790
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.029867321019992232,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.12674252697615884,
+      "bytes": [
+        2392,
+        5660,
+        8287,
+        10754,
+        12501,
+        14888,
+        17675,
+        18942,
+        21649,
+        24356,
+        27303,
+        29610,
+        31437,
+        33824,
+        35171,
+        37238,
+        39305,
+        41612,
+        42879,
+        44786
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03250953700626269,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.09849658902385272,
+      "bytes": [
+        2396,
+        5664,
+        8291,
+        10758,
+        12505,
+        14892,
+        17679,
+        18946,
+        21653,
+        24360,
+        27307,
+        29614,
+        31441,
+        33828,
+        35175,
+        37242,
+        39309,
+        41616,
+        42883,
+        44790
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03177143301581964,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.10777870198944584,
+      "bytes": [
+        2392,
+        5660,
+        8287,
+        10754,
+        12501,
+        14888,
+        17675,
+        18942,
+        21649,
+        24356,
+        27303,
+        29610,
+        31437,
+        33824,
+        35171,
+        37238,
+        39305,
+        41612,
+        42879,
+        44786
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.08922189997974783,
+      "bytes": [
+        2396,
+        5664,
+        8291,
+        10758,
+        12505,
+        14892,
+        17679,
+        18946,
+        21653,
+        24360,
+        27307,
+        29614,
+        31441,
+        33828,
+        35175,
+        37242,
+        39309,
+        41616,
+        42883,
+        44790
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.10244339500786737,
+      "bytes": [
+        2396,
+        5664,
+        8291,
+        10758,
+        12505,
+        14892,
+        17679,
+        18946,
+        21653,
+        24360,
+        27307,
+        29614,
+        31441,
+        33828,
+        35175,
+        37242,
+        39309,
+        41616,
+        42883,
+        44790
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03130667901132256,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.10627565701724961,
+      "bytes": [
+        2392,
+        5660,
+        8287,
+        10754,
+        12501,
+        14888,
+        17675,
+        18942,
+        21649,
+        24356,
+        27303,
+        29610,
+        31437,
+        33824,
+        35171,
+        37238,
+        39305,
+        41612,
+        42879,
+        44786
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.09374406799906865,
+      "bytes": [
+        1676,
+        3744,
+        5731,
+        8038,
+        10505,
+        12972,
+        14959,
+        17026,
+        19013,
+        20600,
+        22427,
+        24094,
+        25921,
+        28228,
+        30295,
+        31882,
+        33549,
+        36736,
+        38083,
+        39910
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03313839100883342,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.0884047540021129,
+      "bytes": [
+        1672,
+        3740,
+        5727,
+        8034,
+        10501,
+        12968,
+        14955,
+        17022,
+        19009,
+        20596,
+        22423,
+        24090,
+        25917,
+        28224,
+        30291,
+        31878,
+        33545,
+        36732,
+        38079,
+        39906
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.030198863008990884,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.09326239398797043,
+      "bytes": [
+        1676,
+        3744,
+        5731,
+        8038,
+        10505,
+        12972,
+        14959,
+        17026,
+        19013,
+        20600,
+        22427,
+        24094,
+        25921,
+        28228,
+        30295,
+        31882,
+        33549,
+        36736,
+        38083,
+        39910
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09050163099891506,
+      "bytes": [
+        1672,
+        3740,
+        5727,
+        8034,
+        10501,
+        12968,
+        14955,
+        17022,
+        19009,
+        20596,
+        22423,
+        24090,
+        25917,
+        28224,
+        30291,
+        31878,
+        33545,
+        36732,
+        38079,
+        39906
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.09945096698356792,
+      "bytes": [
+        1676,
+        3744,
+        5731,
+        8038,
+        10505,
+        12972,
+        14959,
+        17026,
+        19013,
+        20600,
+        22427,
+        24094,
+        25921,
+        28228,
+        30295,
+        31882,
+        33549,
+        36736,
+        38083,
+        39910
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.08615728898439556,
+      "bytes": [
+        1672,
+        3740,
+        5727,
+        8034,
+        10501,
+        12968,
+        14955,
+        17022,
+        19009,
+        20596,
+        22423,
+        24090,
+        25917,
+        28224,
+        30291,
+        31878,
+        33545,
+        36732,
+        38079,
+        39906
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03151689301012084,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.09456226899055764,
+      "bytes": [
+        1672,
+        3740,
+        5727,
+        8034,
+        10501,
+        12968,
+        14955,
+        17022,
+        19009,
+        20596,
+        22423,
+        24090,
+        25917,
+        28224,
+        30291,
+        31878,
+        33545,
+        36732,
+        38079,
+        39906
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.10419454300426878,
+      "bytes": [
+        1676,
+        3744,
+        5731,
+        8038,
+        10505,
+        12972,
+        14959,
+        17026,
+        19013,
+        20600,
+        22427,
+        24094,
+        25921,
+        28228,
+        30295,
+        31882,
+        33549,
+        36736,
+        38083,
+        39910
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03078839200315997,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.03319534700131044,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.10523613699479029,
+      "bytes": [
+        1672,
+        3740,
+        5727,
+        8034,
+        10501,
+        12968,
+        14955,
+        17022,
+        19009,
+        20596,
+        22423,
+        24090,
+        25917,
+        28224,
+        30291,
+        31878,
+        33545,
+        36732,
+        38079,
+        39906
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.1020596949965693,
+      "bytes": [
+        1676,
+        3744,
+        5731,
+        8038,
+        10505,
+        12972,
+        14959,
+        17026,
+        19013,
+        20600,
+        22427,
+        24094,
+        25921,
+        28228,
+        30295,
+        31882,
+        33549,
+        36736,
+        38083,
+        39910
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 1536,
+      "seconds": 0.10885061000590213,
+      "bytes": [
+        1672,
+        3740,
+        5727,
+        8034,
+        10501,
+        12968,
+        14955,
+        17022,
+        19009,
+        20596,
+        22423,
+        24090,
+        25917,
+        28224,
+        30291,
+        31878,
+        33545,
+        36732,
+        38079,
+        39906
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 1536,
+      "seconds": 0.030655529000796378,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 1536,
+      "seconds": 0.10982103698188439,
+      "bytes": [
+        1676,
+        3744,
+        5731,
+        8038,
+        10505,
+        12972,
+        14959,
+        17026,
+        19013,
+        20600,
+        22427,
+        24094,
+        25921,
+        28228,
+        30295,
+        31882,
+        33549,
+        36736,
+        38083,
+        39910
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.1912926550139673,
+      "bytes": [
+        3192,
+        5980,
+        8687,
+        10514,
+        13621,
+        16648,
+        18795,
+        22462,
+        24689,
+        27236,
+        30423,
+        33050,
+        35437,
+        37664,
+        39251,
+        42758,
+        46105,
+        48412,
+        51359,
+        53826
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11120834297616966,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.17736750398762524,
+      "bytes": [
+        3196,
+        5984,
+        8691,
+        10518,
+        13625,
+        16652,
+        18799,
+        22466,
+        24693,
+        27240,
+        30427,
+        33054,
+        35441,
+        37668,
+        39255,
+        42762,
+        46109,
+        48416,
+        51363,
+        53830
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11107162397820503,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.18584039801498875,
+      "bytes": [
+        3192,
+        5980,
+        8687,
+        10514,
+        13621,
+        16648,
+        18795,
+        22462,
+        24689,
+        27236,
+        30423,
+        33050,
+        35437,
+        37664,
+        39251,
+        42758,
+        46105,
+        48412,
+        51359,
+        53826
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.24845419899793342,
+      "bytes": [
+        3196,
+        5984,
+        8691,
+        10518,
+        13625,
+        16652,
+        18799,
+        22466,
+        24693,
+        27240,
+        30427,
+        33054,
+        35441,
+        37668,
+        39255,
+        42762,
+        46109,
+        48416,
+        51363,
+        53830
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.12288952100789174,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.19362451598863117,
+      "bytes": [
+        3196,
+        5984,
+        8691,
+        10518,
+        13625,
+        16652,
+        18799,
+        22466,
+        24693,
+        27240,
+        30427,
+        33054,
+        35441,
+        37668,
+        39255,
+        42762,
+        46109,
+        48416,
+        51363,
+        53830
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.1865951549843885,
+      "bytes": [
+        3192,
+        5980,
+        8687,
+        10514,
+        13621,
+        16648,
+        18795,
+        22462,
+        24689,
+        27236,
+        30423,
+        33050,
+        35437,
+        37664,
+        39251,
+        42758,
+        46105,
+        48412,
+        51359,
+        53826
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.1827142820111476,
+      "bytes": [
+        3196,
+        5984,
+        8691,
+        10518,
+        13625,
+        16652,
+        18799,
+        22466,
+        24693,
+        27240,
+        30427,
+        33054,
+        35441,
+        37668,
+        39255,
+        42762,
+        46109,
+        48416,
+        51363,
+        53830
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.19238167701405473,
+      "bytes": [
+        3192,
+        5980,
+        8687,
+        10514,
+        13621,
+        16648,
+        18795,
+        22462,
+        24689,
+        27236,
+        30423,
+        33050,
+        35437,
+        37664,
+        39251,
+        42758,
+        46105,
+        48412,
+        51359,
+        53826
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11265321500832215,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.17246917099691927,
+      "bytes": [
+        3196,
+        5984,
+        8691,
+        10518,
+        13625,
+        16652,
+        18799,
+        22466,
+        24693,
+        27240,
+        30427,
+        33054,
+        35441,
+        37668,
+        39255,
+        42762,
+        46109,
+        48416,
+        51363,
+        53830
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11081289700814523,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.17883851600345224,
+      "bytes": [
+        3192,
+        5980,
+        8687,
+        10514,
+        13621,
+        16648,
+        18795,
+        22462,
+        24689,
+        27236,
+        30423,
+        33050,
+        35437,
+        37664,
+        39251,
+        42758,
+        46105,
+        48412,
+        51359,
+        53826
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.17394358199089766,
+      "bytes": [
+        3192,
+        5980,
+        8687,
+        10514,
+        13621,
+        16648,
+        18795,
+        22462,
+        24689,
+        27236,
+        30423,
+        33050,
+        35437,
+        37664,
+        39251,
+        42758,
+        46105,
+        48412,
+        51359,
+        53826
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.1769095650233794,
+      "bytes": [
+        3196,
+        5984,
+        8691,
+        10518,
+        13625,
+        16652,
+        18799,
+        22466,
+        24693,
+        27240,
+        30427,
+        33054,
+        35441,
+        37668,
+        39255,
+        42762,
+        46109,
+        48416,
+        51363,
+        53830
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11603662400739267,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.17798382599721663,
+      "bytes": [
+        3276,
+        6544,
+        8611,
+        11958,
+        14505,
+        17132,
+        19119,
+        21346,
+        24053,
+        27080,
+        29467,
+        32414,
+        35281,
+        38788,
+        41655,
+        43482,
+        46109,
+        48336,
+        52563,
+        54710
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.18955310501041822,
+      "bytes": [
+        3272,
+        6540,
+        8607,
+        11954,
+        14501,
+        17128,
+        19115,
+        21342,
+        24049,
+        27076,
+        29463,
+        32410,
+        35277,
+        38784,
+        41651,
+        43478,
+        46105,
+        48332,
+        52559,
+        54706
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.10823733001598157,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.10798127698944882,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.18371423601638526,
+      "bytes": [
+        3276,
+        6544,
+        8611,
+        11958,
+        14505,
+        17132,
+        19119,
+        21346,
+        24053,
+        27080,
+        29467,
+        32414,
+        35281,
+        38788,
+        41655,
+        43482,
+        46109,
+        48336,
+        52563,
+        54710
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.1907331910042558,
+      "bytes": [
+        3272,
+        6540,
+        8607,
+        11954,
+        14501,
+        17128,
+        19115,
+        21342,
+        24049,
+        27076,
+        29463,
+        32410,
+        35277,
+        38784,
+        41651,
+        43478,
+        46105,
+        48332,
+        52559,
+        54706
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.20349134199204855,
+      "bytes": [
+        3272,
+        6540,
+        8607,
+        11954,
+        14501,
+        17128,
+        19115,
+        21342,
+        24049,
+        27076,
+        29463,
+        32410,
+        35277,
+        38784,
+        41651,
+        43478,
+        46105,
+        48332,
+        52559,
+        54706
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.18888727700687014,
+      "bytes": [
+        3276,
+        6544,
+        8611,
+        11958,
+        14505,
+        17132,
+        19119,
+        21346,
+        24053,
+        27080,
+        29467,
+        32414,
+        35281,
+        38788,
+        41655,
+        43482,
+        46109,
+        48336,
+        52563,
+        54710
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.10715788399102166,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.20827261699014343,
+      "bytes": [
+        3272,
+        6540,
+        8607,
+        11954,
+        14501,
+        17128,
+        19115,
+        21342,
+        24049,
+        27076,
+        29463,
+        32410,
+        35277,
+        38784,
+        41651,
+        43478,
+        46105,
+        48332,
+        52559,
+        54706
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.10986662001232617,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.18021333302021958,
+      "bytes": [
+        3276,
+        6544,
+        8611,
+        11958,
+        14505,
+        17132,
+        19119,
+        21346,
+        24053,
+        27080,
+        29467,
+        32414,
+        35281,
+        38788,
+        41655,
+        43482,
+        46109,
+        48336,
+        52563,
+        54710
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.1114713010028936,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.1977251329808496,
+      "bytes": [
+        3272,
+        6540,
+        8607,
+        11954,
+        14501,
+        17128,
+        19115,
+        21342,
+        24049,
+        27076,
+        29463,
+        32410,
+        35277,
+        38784,
+        41651,
+        43478,
+        46105,
+        48332,
+        52559,
+        54706
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.18727014100295492,
+      "bytes": [
+        3276,
+        6544,
+        8611,
+        11958,
+        14505,
+        17132,
+        19119,
+        21346,
+        24053,
+        27080,
+        29467,
+        32414,
+        35281,
+        38788,
+        41655,
+        43482,
+        46109,
+        48336,
+        52563,
+        54710
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.17524963698815554,
+      "bytes": [
+        3276,
+        6544,
+        8611,
+        11958,
+        14505,
+        17132,
+        19119,
+        21346,
+        24053,
+        27080,
+        29467,
+        32414,
+        35281,
+        38788,
+        41655,
+        43482,
+        46109,
+        48336,
+        52563,
+        54710
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.10559082400868647,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.19286986099905334,
+      "bytes": [
+        3272,
+        6540,
+        8607,
+        11954,
+        14501,
+        17128,
+        19115,
+        21342,
+        24049,
+        27076,
+        29463,
+        32410,
+        35277,
+        38784,
+        41651,
+        43478,
+        46105,
+        48332,
+        52559,
+        54706
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.193975533999037,
+      "bytes": [
+        2796,
+        5104,
+        7971,
+        11478,
+        13865,
+        16972,
+        19679,
+        21826,
+        24853,
+        27640,
+        31307,
+        34254,
+        37441,
+        40868,
+        42695,
+        45962,
+        48749,
+        52016,
+        54243,
+        57670
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.10978513301233761,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.20732101201429032,
+      "bytes": [
+        2792,
+        5100,
+        7967,
+        11474,
+        13861,
+        16968,
+        19675,
+        21822,
+        24849,
+        27636,
+        31303,
+        34250,
+        37437,
+        40864,
+        42691,
+        45958,
+        48745,
+        52012,
+        54239,
+        57666
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11023593798745424,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.2059767750033643,
+      "bytes": [
+        2796,
+        5104,
+        7971,
+        11478,
+        13865,
+        16972,
+        19679,
+        21826,
+        24853,
+        27640,
+        31307,
+        34254,
+        37441,
+        40868,
+        42695,
+        45962,
+        48749,
+        52016,
+        54243,
+        57670
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.20896937599172816,
+      "bytes": [
+        2792,
+        5100,
+        7967,
+        11474,
+        13861,
+        16968,
+        19675,
+        21822,
+        24849,
+        27636,
+        31303,
+        34250,
+        37437,
+        40864,
+        42691,
+        45958,
+        48745,
+        52012,
+        54239,
+        57666
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.1822499239933677,
+      "bytes": [
+        2796,
+        5104,
+        7971,
+        11478,
+        13865,
+        16972,
+        19679,
+        21826,
+        24853,
+        27640,
+        31307,
+        34254,
+        37441,
+        40868,
+        42695,
+        45962,
+        48749,
+        52016,
+        54243,
+        57670
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.2024667329969816,
+      "bytes": [
+        2792,
+        5100,
+        7967,
+        11474,
+        13861,
+        16968,
+        19675,
+        21822,
+        24849,
+        27636,
+        31303,
+        34250,
+        37437,
+        40864,
+        42691,
+        45958,
+        48745,
+        52012,
+        54239,
+        57666
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11022141599096358,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.19497225401573814,
+      "bytes": [
+        2792,
+        5100,
+        7967,
+        11474,
+        13861,
+        16968,
+        19675,
+        21822,
+        24849,
+        27636,
+        31303,
+        34250,
+        37437,
+        40864,
+        42691,
+        45958,
+        48745,
+        52012,
+        54239,
+        57666
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.22671168801025487,
+      "bytes": [
+        2796,
+        5104,
+        7971,
+        11478,
+        13865,
+        16972,
+        19679,
+        21826,
+        24853,
+        27640,
+        31307,
+        34254,
+        37441,
+        40868,
+        42695,
+        45962,
+        48749,
+        52016,
+        54243,
+        57670
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11075119700399227,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.11027278000256047,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.22421558099449612,
+      "bytes": [
+        2792,
+        5100,
+        7967,
+        11474,
+        13861,
+        16968,
+        19675,
+        21822,
+        24849,
+        27636,
+        31303,
+        34250,
+        37437,
+        40864,
+        42691,
+        45958,
+        48745,
+        52012,
+        54239,
+        57666
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.2567507360072341,
+      "bytes": [
+        2796,
+        5104,
+        7971,
+        11478,
+        13865,
+        16972,
+        19679,
+        21826,
+        24853,
+        27640,
+        31307,
+        34254,
+        37441,
+        40868,
+        42695,
+        45962,
+        48749,
+        52016,
+        54243,
+        57670
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 6144,
+      "seconds": 0.22724870601086877,
+      "bytes": [
+        2792,
+        5100,
+        7967,
+        11474,
+        13861,
+        16968,
+        19675,
+        21822,
+        24849,
+        27636,
+        31303,
+        34250,
+        37437,
+        40864,
+        42691,
+        45958,
+        48745,
+        52012,
+        54239,
+        57666
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 6144,
+      "seconds": 0.12243019600282423,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 6144,
+      "seconds": 0.2199513680243399,
+      "bytes": [
+        2796,
+        5104,
+        7971,
+        11478,
+        13865,
+        16972,
+        19679,
+        21826,
+        24853,
+        27640,
+        31307,
+        34254,
+        37441,
+        40868,
+        42695,
+        45962,
+        48749,
+        52016,
+        54243,
+        57670
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.12979967100545764,
+      "bytes": [
+        1112,
+        2140,
+        3007,
+        4434,
+        5541,
+        6648,
+        7675,
+        9102,
+        10369,
+        11556,
+        12503,
+        13610,
+        14637,
+        15744,
+        17011,
+        18118,
+        19065,
+        19932,
+        21119,
+        22066
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.016731392010115087,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.09563772397814319,
+      "bytes": [
+        1116,
+        2144,
+        3011,
+        4438,
+        5545,
+        6652,
+        7679,
+        9106,
+        10373,
+        11560,
+        12507,
+        13614,
+        14641,
+        15748,
+        17015,
+        18122,
+        19069,
+        19936,
+        21123,
+        22070
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.01725097800954245,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.10581474000355229,
+      "bytes": [
+        1112,
+        2140,
+        3007,
+        4434,
+        5541,
+        6648,
+        7675,
+        9102,
+        10369,
+        11556,
+        12503,
+        13610,
+        14637,
+        15744,
+        17011,
+        18118,
+        19065,
+        19932,
+        21119,
+        22066
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.07958442499511875,
+      "bytes": [
+        1116,
+        2144,
+        3011,
+        4438,
+        5545,
+        6652,
+        7679,
+        9106,
+        10373,
+        11560,
+        12507,
+        13614,
+        14641,
+        15748,
+        17015,
+        18122,
+        19069,
+        19936,
+        21123,
+        22070
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.016212126007303596,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.09147711397963576,
+      "bytes": [
+        1116,
+        2144,
+        3011,
+        4438,
+        5545,
+        6652,
+        7679,
+        9106,
+        10373,
+        11560,
+        12507,
+        13614,
+        14641,
+        15748,
+        17015,
+        18122,
+        19069,
+        19936,
+        21123,
+        22070
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.09799189600744285,
+      "bytes": [
+        1112,
+        2140,
+        3007,
+        4434,
+        5541,
+        6648,
+        7675,
+        9102,
+        10369,
+        11556,
+        12503,
+        13610,
+        14637,
+        15744,
+        17011,
+        18118,
+        19065,
+        19932,
+        21119,
+        22066
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.14348186101415195,
+      "bytes": [
+        1116,
+        2144,
+        3011,
+        4438,
+        5545,
+        6652,
+        7679,
+        9106,
+        10373,
+        11560,
+        12507,
+        13614,
+        14641,
+        15748,
+        17015,
+        18122,
+        19069,
+        19936,
+        21123,
+        22070
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.12195175400120206,
+      "bytes": [
+        1112,
+        2140,
+        3007,
+        4434,
+        5541,
+        6648,
+        7675,
+        9102,
+        10369,
+        11556,
+        12503,
+        13610,
+        14637,
+        15744,
+        17011,
+        18118,
+        19065,
+        19932,
+        21119,
+        22066
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.015946188010275364,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.09661456398316659,
+      "bytes": [
+        1116,
+        2144,
+        3011,
+        4438,
+        5545,
+        6652,
+        7679,
+        9106,
+        10373,
+        11560,
+        12507,
+        13614,
+        14641,
+        15748,
+        17015,
+        18122,
+        19069,
+        19936,
+        21123,
+        22070
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.017115986003773287,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.09522826300235465,
+      "bytes": [
+        1112,
+        2140,
+        3007,
+        4434,
+        5541,
+        6648,
+        7675,
+        9102,
+        10369,
+        11556,
+        12503,
+        13610,
+        14637,
+        15744,
+        17011,
+        18118,
+        19065,
+        19932,
+        21119,
+        22066
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.1164798479876481,
+      "bytes": [
+        1112,
+        2140,
+        3007,
+        4434,
+        5541,
+        6648,
+        7675,
+        9102,
+        10369,
+        11556,
+        12503,
+        13610,
+        14637,
+        15744,
+        17011,
+        18118,
+        19065,
+        19932,
+        21119,
+        22066
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.08565679599996656,
+      "bytes": [
+        1116,
+        2144,
+        3011,
+        4438,
+        5545,
+        6652,
+        7679,
+        9106,
+        10373,
+        11560,
+        12507,
+        13614,
+        14641,
+        15748,
+        17015,
+        18122,
+        19069,
+        19936,
+        21123,
+        22070
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.016404919006163254,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.0915419629891403,
+      "bytes": [
+        1276,
+        2624,
+        3731,
+        4758,
+        6025,
+        7292,
+        8639,
+        9986,
+        11093,
+        12600,
+        14107,
+        15214,
+        16561,
+        17748,
+        19015,
+        20282,
+        21549,
+        22816,
+        23923,
+        25030
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.09076541900867596,
+      "bytes": [
+        1272,
+        2620,
+        3727,
+        4754,
+        6021,
+        7288,
+        8635,
+        9982,
+        11089,
+        12596,
+        14103,
+        15210,
+        16557,
+        17744,
+        19011,
+        20278,
+        21545,
+        22812,
+        23919,
+        25026
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.01758613300626166,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.018944504001410678,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.09344604899524711,
+      "bytes": [
+        1276,
+        2624,
+        3731,
+        4758,
+        6025,
+        7292,
+        8639,
+        9986,
+        11093,
+        12600,
+        14107,
+        15214,
+        16561,
+        17748,
+        19015,
+        20282,
+        21549,
+        22816,
+        23923,
+        25030
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.08689914498245344,
+      "bytes": [
+        1272,
+        2620,
+        3727,
+        4754,
+        6021,
+        7288,
+        8635,
+        9982,
+        11089,
+        12596,
+        14103,
+        15210,
+        16557,
+        17744,
+        19011,
+        20278,
+        21545,
+        22812,
+        23919,
+        25026
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.10096792399417609,
+      "bytes": [
+        1272,
+        2620,
+        3727,
+        4754,
+        6021,
+        7288,
+        8635,
+        9982,
+        11089,
+        12596,
+        14103,
+        15210,
+        16557,
+        17744,
+        19011,
+        20278,
+        21545,
+        22812,
+        23919,
+        25026
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.09274021399323829,
+      "bytes": [
+        1276,
+        2624,
+        3731,
+        4758,
+        6025,
+        7292,
+        8639,
+        9986,
+        11093,
+        12600,
+        14107,
+        15214,
+        16561,
+        17748,
+        19015,
+        20282,
+        21549,
+        22816,
+        23923,
+        25030
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.01835804301663302,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.09406337697873823,
+      "bytes": [
+        1272,
+        2620,
+        3727,
+        4754,
+        6021,
+        7288,
+        8635,
+        9982,
+        11089,
+        12596,
+        14103,
+        15210,
+        16557,
+        17744,
+        19011,
+        20278,
+        21545,
+        22812,
+        23919,
+        25026
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.01800170898786746,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.08796664100373164,
+      "bytes": [
+        1276,
+        2624,
+        3731,
+        4758,
+        6025,
+        7292,
+        8639,
+        9986,
+        11093,
+        12600,
+        14107,
+        15214,
+        16561,
+        17748,
+        19015,
+        20282,
+        21549,
+        22816,
+        23923,
+        25030
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.01890120899770409,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.09024543399573304,
+      "bytes": [
+        1272,
+        2620,
+        3727,
+        4754,
+        6021,
+        7288,
+        8635,
+        9982,
+        11089,
+        12596,
+        14103,
+        15210,
+        16557,
+        17744,
+        19011,
+        20278,
+        21545,
+        22812,
+        23919,
+        25026
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.10199098099838011,
+      "bytes": [
+        1276,
+        2624,
+        3731,
+        4758,
+        6025,
+        7292,
+        8639,
+        9986,
+        11093,
+        12600,
+        14107,
+        15214,
+        16561,
+        17748,
+        19015,
+        20282,
+        21549,
+        22816,
+        23923,
+        25030
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.11302772999624722,
+      "bytes": [
+        1276,
+        2624,
+        3731,
+        4758,
+        6025,
+        7292,
+        8639,
+        9986,
+        11093,
+        12600,
+        14107,
+        15214,
+        16561,
+        17748,
+        19015,
+        20282,
+        21549,
+        22816,
+        23923,
+        25030
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.018858069990528747,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.08714627398876473,
+      "bytes": [
+        1272,
+        2620,
+        3727,
+        4754,
+        6021,
+        7288,
+        8635,
+        9982,
+        11089,
+        12596,
+        14103,
+        15210,
+        16557,
+        17744,
+        19011,
+        20278,
+        21545,
+        22812,
+        23919,
+        25026
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.1415965569904074,
+      "bytes": [
+        1596,
+        3024,
+        3971,
+        4998,
+        6025,
+        7132,
+        8559,
+        9666,
+        10693,
+        11800,
+        12827,
+        13774,
+        15281,
+        16388,
+        17335,
+        18282,
+        19789,
+        20976,
+        22243,
+        23350
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.017372989997966215,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.08405859800404869,
+      "bytes": [
+        1592,
+        3020,
+        3967,
+        4994,
+        6021,
+        7128,
+        8555,
+        9662,
+        10689,
+        11796,
+        12823,
+        13770,
+        15277,
+        16384,
+        17331,
+        18278,
+        19785,
+        20972,
+        22239,
+        23346
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.019726805010577664,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.08452982298331335,
+      "bytes": [
+        1596,
+        3024,
+        3971,
+        4998,
+        6025,
+        7132,
+        8559,
+        9666,
+        10693,
+        11800,
+        12827,
+        13774,
+        15281,
+        16388,
+        17335,
+        18282,
+        19789,
+        20976,
+        22243,
+        23350
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.07886463598697446,
+      "bytes": [
+        1592,
+        3020,
+        3967,
+        4994,
+        6021,
+        7128,
+        8555,
+        9662,
+        10689,
+        11796,
+        12823,
+        13770,
+        15277,
+        16384,
+        17331,
+        18278,
+        19785,
+        20972,
+        22239,
+        23346
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.10461405501700938,
+      "bytes": [
+        1596,
+        3024,
+        3971,
+        4998,
+        6025,
+        7132,
+        8559,
+        9666,
+        10693,
+        11800,
+        12827,
+        13774,
+        15281,
+        16388,
+        17335,
+        18282,
+        19789,
+        20976,
+        22243,
+        23350
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.08223708102013916,
+      "bytes": [
+        1592,
+        3020,
+        3967,
+        4994,
+        6021,
+        7128,
+        8555,
+        9662,
+        10689,
+        11796,
+        12823,
+        13770,
+        15277,
+        16384,
+        17331,
+        18278,
+        19785,
+        20972,
+        22239,
+        23346
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.01878308501909487,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.0977450069913175,
+      "bytes": [
+        1592,
+        3020,
+        3967,
+        4994,
+        6021,
+        7128,
+        8555,
+        9662,
+        10689,
+        11796,
+        12823,
+        13770,
+        15277,
+        16384,
+        17331,
+        18278,
+        19785,
+        20972,
+        22239,
+        23346
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.09327151597244665,
+      "bytes": [
+        1596,
+        3024,
+        3971,
+        4998,
+        6025,
+        7132,
+        8559,
+        9666,
+        10693,
+        11800,
+        12827,
+        13774,
+        15281,
+        16388,
+        17335,
+        18282,
+        19789,
+        20976,
+        22243,
+        23350
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.01889710099203512,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.020195327000692487,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.08362466201651841,
+      "bytes": [
+        1592,
+        3020,
+        3967,
+        4994,
+        6021,
+        7128,
+        8555,
+        9662,
+        10689,
+        11796,
+        12823,
+        13770,
+        15277,
+        16384,
+        17331,
+        18278,
+        19785,
+        20972,
+        22239,
+        23346
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.08033628700650297,
+      "bytes": [
+        1596,
+        3024,
+        3971,
+        4998,
+        6025,
+        7132,
+        8559,
+        9666,
+        10693,
+        11800,
+        12827,
+        13774,
+        15281,
+        16388,
+        17335,
+        18282,
+        19789,
+        20976,
+        22243,
+        23350
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 426,
+      "seconds": 0.07931314199231565,
+      "bytes": [
+        1592,
+        3020,
+        3967,
+        4994,
+        6021,
+        7128,
+        8555,
+        9662,
+        10689,
+        11796,
+        12823,
+        13770,
+        15277,
+        16384,
+        17331,
+        18278,
+        19785,
+        20972,
+        22239,
+        23346
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 426,
+      "seconds": 0.019788926001638174,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 426,
+      "seconds": 0.08253493599477224,
+      "bytes": [
+        1596,
+        3024,
+        3971,
+        4998,
+        6025,
+        7132,
+        8559,
+        9666,
+        10693,
+        11800,
+        12827,
+        13774,
+        15281,
+        16388,
+        17335,
+        18282,
+        19789,
+        20976,
+        22243,
+        23350
+      ]
+    }
+  ],
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.5.0"
+  },
+  "pythia": "7105170f6c35fb14ce2ec9806160c1ecb4b1c102"
+}

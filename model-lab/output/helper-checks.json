@@ -1,0 +1,20 @@
+{
+  "data": [
+    "256",
+    "real"
+  ],
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "functions": [
+    "fit_tree",
+    "responsibilities",
+    "diagonal_variances",
+    "tanh",
+    "sigmoid",
+    "column_sums"
+  ],
+  "passed": true
+}

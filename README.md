@@ -1,6 +1,10 @@
 # Checkpoint research
 
-This repository extends the evaluation of [Pythia](https://github.com/elazarg/pythia) to standalone linear regression. We test which variables its static analysis selects for recovery, whether interrupted training reaches the same coefficients as uninterrupted training, and how checkpoint size changes with the dataset.
+This repository extends the evaluation of [Pythia](https://github.com/elazarg/pythia) to standalone linear regression, random forests, Gaussian mixtures, and a small neural network. We test which variables its static analysis selects, whether interrupted training reconstructs the same model, and how checkpoint size and training time change with the dataset.
+
+## Random forest, GMM, and small MLP
+
+[Benchmark design, results, and reproduction](model-lab/README.md). Run `./model-lab/run.ps1` in PowerShell with Docker Desktop running Linux containers.
 
 ## Linear regression
 
