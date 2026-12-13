@@ -1,19 +1,31 @@
-# Checkpoint research
+# Selective checkpointing for Python training loops
 
-This repository extends the evaluation of [Pythia](https://github.com/elazarg/pythia) to standalone linear regression, random forests, Gaussian mixtures, and a small neural network. We test which variables its static analysis selects, whether interrupted training reconstructs the same model, and how checkpoint size and training time change with the dataset.
+How much training state does a program need to save to resume after a crash? This repository evaluates [Pythia](https://github.com/elazarg/pythia), a static analyzer that selects which variables to checkpoint at a marked loop. The experiments cover linear regression, random forests, Gaussian mixture models, and a small neural network.
 
-## Random forest, GMM, and small MLP
+**Pythia can remove unnecessary data from a checkpoint.** In a linear regression loop, the residual and gradient are useful for updating the weights. Once the update finishes, the next iteration can recalculate both. The Locals baseline saves variables assigned in the training function, while Pythia selects only the weights and the runtime records loop progress.
 
-[Benchmark design, results, and reproduction](model-lab/README.md). Run `./model-lab/run.ps1` in PowerShell with Docker Desktop running Linux containers.
+| Linear regression on 8,192 examples | Locals (bytes per checkpoint) | Pythia (bytes per checkpoint) |
+|---|---:|---:|
+| Residual and gradient stored in named variables | 65,930 | 259 |
+| Same calculation written inline | 261 | 259 |
 
-## Linear regression
+Both loops produced identical weights. The savings depend on what the existing checkpoint includes. A reduction in checkpoint size does not by itself establish faster training.
 
-The experiment compares full-batch gradient descent with a momentum variant. At eight features, Pythia selected the weights for ordinary descent (259 bytes per checkpoint) and both the weights and velocity for momentum (356 bytes). Those sizes held across 128, 1,024, and 8,192 training examples. At 8,192 examples, the naïve baseline used 65,930 and 66,027 bytes respectively.
+## Results and methods
 
-The experiment uses the original Pythia analyzer at revision `7105170`. To reproduce it with PowerShell and Docker Desktop running Linux containers, run this from the repository root:
+- [Source-layout comparison](model-lab/STYLE-AUDIT.md) covers 13 implementations, including two that the analyzer rejected. For the 11 it supported, Pythia selected the same state as the manual checkpoint. The report includes raw timings, checkpoint sizes, and fresh-process recovery checks.
+- [Linear regression](linear-regression-lab/README.md) compares gradient descent with and without momentum and documents the analyzer’s library limitations.
+- [Forest, Gaussian mixture and neural network](model-lab/README.md) describes the datasets, model validation, and restart experiments.
+- [Meeting presentation](model-lab/report/Pythia%20checkpointing%20-%20paper%20comparison.pptx) compares the original loops using the paper’s checkpoint-size averaging rule and shows the inline regression example.
+
+## Reproduce the experiments
+
+From the repository root, use PowerShell and Docker Desktop configured for Linux containers. The first build downloads and verifies the pinned Pythia source archive and installs the image dependencies. The benchmark containers then run offline. Each command writes its measurements to the corresponding lab’s `output/` directory.
 
 ```powershell
 ./linear-regression-lab/run.ps1
+./model-lab/run.ps1
+./model-lab/run-style-audit.ps1
 ```
 
-[Experiment design and setup](linear-regression-lab/README.md) · [Training loop](linear-regression-lab/gradient.py) · [Recovery checks](linear-regression-lab/verify.py) · [Recorded measurements](linear-regression-lab/output/results.json)
+The experiments use [Pythia revision 7105170](https://github.com/elazarg/pythia/tree/7105170f6c35fb14ce2ec9806160c1ecb4b1c102). The trainers, measurement scripts and recorded results in this repository are the evaluation extension.

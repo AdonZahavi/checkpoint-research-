@@ -1,3 +1,8 @@
 .deps/
 __pycache__/
 *.py[cod]
+
+# Local slide drafts and authoring tools
+/model-lab/report/Pythia checkpointing results*.pptx
+/model-lab/report/build-audit.mjs
+~$*.pptx

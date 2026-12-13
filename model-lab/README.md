@@ -2,7 +2,9 @@
 
 Can selective checkpointing reduce storage or training time while reproducing the complete trained model after process interruption? All three benchmarks generate selective and naïve Python using the same unchanged Pythia revision, `7105170`. Original, selective, and naïve runs share the same mathematical implementation and inputs.
 
-## Results
+## Results for the original named training loops
+
+The [source-layout audit](STYLE-AUDIT.md) reruns these workloads with alternative implementations, adds a manual checkpoint baseline, and reports failures of selective instrumentation. The large MLP time saving below applies to the named loop. The packed MLP and GMM each saved just two bytes against Locals. Moving bootstrap counts into the forest loop increased the forest saving to about 49 KB.
 
 All 150 restart scenarios reproduced the complete uninterrupted model and its held-out predictions exactly. These included 144 scheduled interruption scenarios and six forced process kills across the two checkpoint modes. We timed 648 uninterrupted fits across the three modes, three synthetic dataset sizes, one real dataset per model, and three seeds.
 
