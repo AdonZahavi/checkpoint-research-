@@ -1,0 +1,242 @@
+{
+  "forest row-major": {
+    "calls": {
+      "fit_tree": 20
+    },
+    "problems": []
+  },
+  "forest column-major": {
+    "calls": {
+      "fit_tree": 20
+    },
+    "problems": []
+  },
+  "gmm row-major": {
+    "calls": {
+      "responsibilities": 15,
+      "diagonal_variances": 15
+    },
+    "problems": []
+  },
+  "gmm column-major": {
+    "calls": {
+      "responsibilities": 15,
+      "diagonal_variances": 15
+    },
+    "problems": []
+  },
+  "mlp row-major": {
+    "calls": {
+      "tanh": 35,
+      "sigmoid": 35,
+      "column_sums": 70
+    },
+    "problems": []
+  },
+  "mlp column-major": {
+    "calls": {
+      "tanh": 35,
+      "sigmoid": 35,
+      "column_sums": 70
+    },
+    "problems": []
+  },
+  "tree row-major": {
+    "calls": {
+      "node_split": 21,
+      "splitter_state": 21,
+      "side": 20,
+      "empty_table": 1,
+      "all_rows": 1
+    },
+    "problems": []
+  },
+  "tree column-major": {
+    "calls": {
+      "node_split": 21,
+      "splitter_state": 21,
+      "side": 20,
+      "empty_table": 1,
+      "all_rows": 1
+    },
+    "problems": []
+  },
+  "tree_routed row-major": {
+    "calls": {
+      "node_split": 21,
+      "splitter_state": 21,
+      "node_rows": 21,
+      "empty_table": 1
+    },
+    "problems": []
+  },
+  "tree_routed column-major": {
+    "calls": {
+      "node_split": 21,
+      "splitter_state": 21,
+      "node_rows": 21,
+      "empty_table": 1
+    },
+    "problems": []
+  },
+  "bayes row-major": {
+    "calls": {
+      "batch_rows": 32,
+      "batch_targets": 32,
+      "word_totals": 32,
+      "class_totals": 32
+    },
+    "problems": []
+  },
+  "bayes column-major": {
+    "calls": {
+      "batch_rows": 32,
+      "batch_targets": 32,
+      "word_totals": 32,
+      "class_totals": 32
+    },
+    "problems": []
+  },
+  "logistic row-major": {
+    "calls": {
+      "sigmoid": 35,
+      "column_sums": 35
+    },
+    "problems": []
+  },
+  "logistic column-major": {
+    "calls": {
+      "sigmoid": 35,
+      "column_sums": 35
+    },
+    "problems": []
+  },
+  "poly row-major": {
+    "calls": {
+      "expand": 1,
+      "column_sums": 35
+    },
+    "problems": []
+  },
+  "poly column-major": {
+    "calls": {
+      "expand": 1,
+      "column_sums": 35
+    },
+    "problems": []
+  },
+  "als row-major": {
+    "calls": {
+      "solve_rows": 30,
+      "columns": 2,
+      "no_users": 1
+    },
+    "problems": []
+  },
+  "als column-major": {
+    "calls": {
+      "solve_rows": 30,
+      "columns": 2,
+      "no_users": 1
+    },
+    "problems": []
+  },
+  "hmm row-major": {
+    "calls": {
+      "forward": 15,
+      "backward": 15,
+      "state_posteriors": 15,
+      "transition_counts": 15,
+      "start_estimate": 15,
+      "row_normalized": 15,
+      "emission_estimate": 15
+    },
+    "problems": []
+  },
+  "hmm column-major": {
+    "calls": {
+      "forward": 15,
+      "backward": 15,
+      "state_posteriors": 15,
+      "transition_counts": 15,
+      "start_estimate": 15,
+      "row_normalized": 15,
+      "emission_estimate": 15
+    },
+    "problems": []
+  },
+  "lora row-major": {
+    "calls": {
+      "adapted_projection": 70,
+      "frozen_projection": 35,
+      "attention": 35,
+      "pooled": 35,
+      "sigmoid": 35,
+      "values_gradient": 35,
+      "queries_gradient": 35,
+      "weight_gradient": 70,
+      "no_adapter": 2
+    },
+    "problems": []
+  },
+  "lora column-major": {
+    "calls": {
+      "adapted_projection": 70,
+      "frozen_projection": 35,
+      "attention": 35,
+      "pooled": 35,
+      "sigmoid": 35,
+      "values_gradient": 35,
+      "queries_gradient": 35,
+      "weight_gradient": 70,
+      "no_adapter": 2
+    },
+    "problems": []
+  },
+  "dqn row-major": {
+    "calls": {
+      "draws": 300,
+      "first_situation": 1,
+      "empty_memory": 1,
+      "q_values": 0,
+      "move": 300,
+      "following": 300,
+      "minibatch": 300,
+      "observations": 300,
+      "hidden_layer": 300,
+      "targets": 300,
+      "output_error": 300,
+      "active": 300,
+      "column_sums": 600,
+      "synced": 1200
+    },
+    "problems": []
+  },
+  "dqn column-major": {
+    "calls": {
+      "draws": 300,
+      "first_situation": 1,
+      "empty_memory": 1,
+      "q_values": 0,
+      "move": 300,
+      "following": 300,
+      "minibatch": 300,
+      "observations": 300,
+      "hidden_layer": 300,
+      "targets": 300,
+      "output_error": 300,
+      "active": 300,
+      "column_sums": 600,
+      "synced": 1200
+    },
+    "problems": []
+  },
+  "summary": "no argument changed and no result overlapped an argument or the previous result in 11,088 observed calls of 55 of 56 helpers",
+  "helpers": 56,
+  "helpers_called": 55,
+  "never_called": [
+    "dqn.q_values"
+  ],
+  "observed_calls": 11088,
+  "as_expected": true
+}

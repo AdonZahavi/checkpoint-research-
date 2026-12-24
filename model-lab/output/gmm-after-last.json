@@ -1,0 +1,38 @@
+{
+  "model": "gmm",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "means",
+        "variances",
+        "weights"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "counts",
+        "means",
+        "posterior",
+        "step",
+        "variances",
+        "weights"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}

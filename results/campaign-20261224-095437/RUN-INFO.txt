@@ -1,0 +1,6 @@
+image pythia-regression-lab:7105170-v2 sha256:63e3e9579fa093ff03a1c255f43156cdf685e6358ff283d55ea2a75044e6bf06
+source 34c3182e48714a048510735bb2e3916c563abd4c
+command ./run_campaign.sh 
+mode full
+start 2026-12-24T09:54:38+02:00
+end 2026-12-24T10:15:05+02:00

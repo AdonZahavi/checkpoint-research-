@@ -1,0 +1,11 @@
+{
+  "pairs": 35,
+  "identical": 33,
+  "different": [
+    "als/analyze.py",
+    "upstream/k_means/analyze.py"
+  ],
+  "only_in_one": [],
+  "missing_or_unexpected": [],
+  "as_expected": true
+}

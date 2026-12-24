@@ -1,0 +1,62 @@
+[
+  {
+    "dataset": "real",
+    "seed": 11,
+    "mode": "analyze",
+    "durable_updates_at_interrupt": [
+      63
+    ],
+    "attempts": [
+      {
+        "killed_before": 63,
+        "saved_bytes": 23486
+      },
+      {
+        "first": 63,
+        "last": 126,
+        "restored": true,
+        "seconds": 1.0892618399993808
+      }
+    ]
+  },
+  {
+    "dataset": "real",
+    "seed": 11,
+    "mode": "naive",
+    "durable_updates_at_interrupt": [
+      63
+    ],
+    "attempts": [
+      {
+        "killed_before": 63,
+        "saved_bytes": 24042
+      },
+      {
+        "first": 63,
+        "last": 126,
+        "restored": true,
+        "seconds": 1.0216083489976882
+      }
+    ]
+  },
+  {
+    "dataset": "real",
+    "seed": 11,
+    "mode": "ideal",
+    "durable_updates_at_interrupt": [
+      63
+    ],
+    "attempts": [
+      {
+        "killed_before": 63,
+        "saved_bytes": 1787
+      },
+      {
+        "first": 63,
+        "last": 126,
+        "restored": true,
+        "seconds": 1.0505981810019875
+      }
+    ]
+  }
+]

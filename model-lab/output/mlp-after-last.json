@@ -1,0 +1,44 @@
+{
+  "model": "mlp",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "hidden_bias",
+        "hidden_weights",
+        "output_bias",
+        "output_weights"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "error",
+        "hidden",
+        "hidden_bias",
+        "hidden_error",
+        "hidden_weights",
+        "output_bias",
+        "output_weights",
+        "probability",
+        "step"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}

@@ -1,0 +1,608 @@
+{
+  "forest": {
+    "analyze": {
+      "saves": [
+        "trees"
+      ],
+      "first_statements": [
+        "'Train a bootstrap forest with random candidate features at every split.'",
+        "trees = list[np.ndarray]()",
+        "with persist.Loader(__file__, locals()) as transaction:\n    if transaction:\n    "
+      ]
+    },
+    "naive": {
+      "saves": [
+        "step",
+        "tree",
+        "trees"
+      ],
+      "first_statements": [
+        "'Train a bootstrap forest with random candidate features at every split.'",
+        "[step, tree, trees] = (None,) * 3",
+        "trees = list[np.ndarray]()"
+      ]
+    }
+  },
+  "gmm": {
+    "analyze": {
+      "saves": [
+        "means",
+        "variances",
+        "weights"
+      ],
+      "first_statements": [
+        "'Alternate expectation and maximization for a fixed number of EM updates.'",
+        "weights = initial_weights",
+        "means = initial_means"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "counts",
+        "means",
+        "posterior",
+        "step",
+        "variances",
+        "weights"
+      ],
+      "first_statements": [
+        "'Alternate expectation and maximization for a fixed number of EM updates.'",
+        "[counts, means, posterior, step, variances, weights] = (None,) * 6",
+        "weights = initial_weights"
+      ]
+    }
+  },
+  "mlp": {
+    "analyze": {
+      "saves": [
+        "hidden_bias",
+        "hidden_weights",
+        "output_bias",
+        "output_weights"
+      ],
+      "first_statements": [
+        "'One hidden layer, binary cross-entropy, full-batch gradient descent.'",
+        "hidden_weights = initial_hidden",
+        "output_weights = initial_output"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "error",
+        "hidden",
+        "hidden_bias",
+        "hidden_error",
+        "hidden_weights",
+        "output_bias",
+        "output_weights",
+        "probability",
+        "step"
+      ],
+      "first_statements": [
+        "'One hidden layer, binary cross-entropy, full-batch gradient descent.'",
+        "[error, hidden, hidden_bias, hidden_error, hidden_weights, output_bias, output_w",
+        "hidden_weights = initial_hidden"
+      ]
+    }
+  },
+  "tree": {
+    "analyze": {
+      "saves": [
+        "count",
+        "known",
+        "levels",
+        "members",
+        "parents",
+        "pending",
+        "sides",
+        "splitter",
+        "stack",
+        "table",
+        "top"
+      ],
+      "first_statements": [
+        "'Grow one tree depth-first, one node per update. A tree of this depth has at mos",
+        "table = empty_table(slots)",
+        "members = list[np.ndarray]()"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "count",
+        "entry",
+        "known",
+        "left",
+        "levels",
+        "members",
+        "node",
+        "packed",
+        "parents",
+        "pending",
+        "result",
+        "sides",
+        "slot",
+        "splitter",
+        "stack",
+        "step",
+        "table",
+        "top"
+      ],
+      "first_statements": [
+        "'Grow one tree depth-first, one node per update. A tree of this depth has at mos",
+        "[count, entry, known, left, levels, members, node, packed, parents, pending, res",
+        "table = empty_table(slots)"
+      ]
+    }
+  },
+  "tree_routed": {
+    "analyze": {
+      "saves": [
+        "count",
+        "known",
+        "levels",
+        "parents",
+        "pending",
+        "sides",
+        "splitter",
+        "stack",
+        "table",
+        "top"
+      ],
+      "first_statements": [
+        "'Grow one tree depth-first, one node per update. A tree of this depth has at mos",
+        "table = empty_table(slots)",
+        "levels = list[int]()"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "count",
+        "entry",
+        "known",
+        "left",
+        "levels",
+        "node",
+        "packed",
+        "parents",
+        "pending",
+        "result",
+        "rows",
+        "sides",
+        "slot",
+        "splitter",
+        "stack",
+        "step",
+        "table",
+        "top"
+      ],
+      "first_statements": [
+        "'Grow one tree depth-first, one node per update. A tree of this depth has at mos",
+        "[count, entry, known, left, levels, node, packed, parents, pending, result, rows",
+        "table = empty_table(slots)"
+      ]
+    }
+  },
+  "bayes": {
+    "analyze": {
+      "saves": [
+        "class_count",
+        "feature_count"
+      ],
+      "first_statements": [
+        "'One pass over the training rows in `steps` batches of `size` rows.'",
+        "feature_count = initial_feature_count",
+        "class_count = initial_class_count"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "class_count",
+        "feature_count",
+        "result",
+        "rows",
+        "step",
+        "targets"
+      ],
+      "first_statements": [
+        "'One pass over the training rows in `steps` batches of `size` rows.'",
+        "[class_count, feature_count, result, rows, step, targets] = (None,) * 6",
+        "feature_count = initial_feature_count"
+      ]
+    }
+  },
+  "logistic": {
+    "analyze": {
+      "saves": [
+        "bias",
+        "weights"
+      ],
+      "first_statements": [
+        "'Binary cross-entropy, full-batch gradient descent.'",
+        "weights = initial_weights",
+        "bias = np.zeros(1)"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "bias",
+        "error",
+        "probability",
+        "step",
+        "weights"
+      ],
+      "first_statements": [
+        "'Binary cross-entropy, full-batch gradient descent.'",
+        "[bias, error, probability, step, weights] = (None,) * 5",
+        "weights = initial_weights"
+      ]
+    }
+  },
+  "poly": {
+    "analyze": {
+      "saves": [
+        "bias",
+        "weights"
+      ],
+      "first_statements": [
+        "'Half mean squared error, full-batch gradient descent on the expanded features.'",
+        "features = expand(x)",
+        "weights = initial_weights"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "bias",
+        "error",
+        "features",
+        "prediction",
+        "step",
+        "weights"
+      ],
+      "first_statements": [
+        "'Half mean squared error, full-batch gradient descent on the expanded features.'",
+        "[bias, error, features, prediction, step, weights] = (None,) * 6",
+        "features = expand(x)"
+      ]
+    }
+  },
+  "als": {
+    "analyze": {
+      "saves": [
+        "items",
+        "users"
+      ],
+      "first_statements": [
+        "'`steps` alternating sweeps: all users, then all items.'",
+        "items = initial_items",
+        "users = no_users(ratings, initial_items)"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "item_mask",
+        "item_ratings",
+        "items",
+        "step",
+        "users"
+      ],
+      "first_statements": [
+        "'`steps` alternating sweeps: all users, then all items.'",
+        "[item_mask, item_ratings, items, step, users] = (None,) * 5",
+        "items = initial_items"
+      ]
+    }
+  },
+  "hmm": {
+    "analyze": {
+      "saves": [
+        "emit",
+        "start",
+        "trans"
+      ],
+      "first_statements": [
+        "'`steps` Baum-Welch updates on all sequences.'",
+        "start = initial_start",
+        "trans = initial_trans"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "alphas",
+        "betas",
+        "counts",
+        "emit",
+        "gamma",
+        "start",
+        "step",
+        "trans"
+      ],
+      "first_statements": [
+        "'`steps` Baum-Welch updates on all sequences.'",
+        "[alphas, betas, counts, emit, gamma, start, step, trans] = (None,) * 8",
+        "start = initial_start"
+      ]
+    }
+  },
+  "lora": {
+    "analyze": {
+      "saves": [
+        "query_down",
+        "query_up",
+        "value_down",
+        "value_up"
+      ],
+      "first_statements": [
+        "'Binary cross-entropy, full-batch gradient descent on the adapters only.'",
+        "query_down = initial_query_down",
+        "value_down = initial_value_down"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "error",
+        "keys",
+        "probability",
+        "queries",
+        "query_down",
+        "query_gradient",
+        "query_step",
+        "query_up",
+        "step",
+        "value_down",
+        "value_gradient",
+        "value_step",
+        "value_up",
+        "values",
+        "weights"
+      ],
+      "first_statements": [
+        "'Binary cross-entropy, full-batch gradient descent on the adapters only.'",
+        "[error, keys, probability, queries, query_down, query_gradient, query_step, quer",
+        "query_down = initial_query_down"
+      ]
+    }
+  },
+  "dqn": {
+    "analyze": {
+      "saves": [
+        "b1",
+        "b2",
+        "memory",
+        "situation",
+        "target_b1",
+        "target_b2",
+        "target_w1",
+        "target_w2",
+        "w1",
+        "w2"
+      ],
+      "first_statements": [
+        "'`steps` moves, each followed by one gradient step on a batch from the replay me",
+        "w1 = initial_w1",
+        "w2 = initial_w2"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "b1",
+        "b2",
+        "batch",
+        "error",
+        "goal",
+        "hidden",
+        "hidden_error",
+        "memory",
+        "noise",
+        "record",
+        "situation",
+        "slot",
+        "step",
+        "target_b1",
+        "target_b2",
+        "target_w1",
+        "target_w2",
+        "w1",
+        "w2"
+      ],
+      "first_statements": [
+        "'`steps` moves, each followed by one gradient step on a batch from the replay me",
+        "[b1, b2, batch, error, goal, hidden, hidden_error, memory, noise, record, situat",
+        "w1 = initial_w1"
+      ]
+    }
+  },
+  "upstream/k_means": {
+    "analyze": {
+      "saves": [
+        "centroids",
+        "clusters"
+      ],
+      "first_statements": [
+        "'A simple clustering method that forms k clusters by iteratively reassigning\\n  ",
+        "centroids = X[np.random.choice(X.shape[0], k)]",
+        "clusters = list[list[int]]()"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "_",
+        "centroids",
+        "cluster",
+        "cluster_i",
+        "clusters",
+        "i",
+        "new_centroids",
+        "r",
+        "sample_i",
+        "y_pred"
+      ],
+      "first_statements": [
+        "'A simple clustering method that forms k clusters by iteratively reassigning\\n  ",
+        "[_, centroids, cluster, cluster_i, clusters, i, new_centroids, r, sample_i, y_pr",
+        "centroids = X[np.random.choice(X.shape[0], k)]"
+      ]
+    }
+  },
+  "upstream/omp": {
+    "analyze": {
+      "saves": [
+        "S",
+        "target"
+      ],
+      "first_statements": [
+        "'select k features from features using target as the target variable'",
+        "S = np.array([], 'int')",
+        "with persist.Loader(__file__, locals()) as transaction:\n    if transaction:\n    "
+      ]
+    },
+    "naive": {
+      "saves": [
+        "S",
+        "X",
+        "_",
+        "a",
+        "dims",
+        "error",
+        "grad",
+        "i",
+        "idx",
+        "j",
+        "m",
+        "n",
+        "p",
+        "points",
+        "prediction",
+        "t",
+        "theta",
+        "total",
+        "x",
+        "xj",
+        "y"
+      ],
+      "first_statements": [
+        "'select k features from features using target as the target variable'",
+        "[S, X, _, a, dims, error, grad, i, idx, j, m, n, p, points, prediction, t, theta",
+        "S = np.array([], 'int')"
+      ]
+    }
+  },
+  "upstream/omp_claud": {
+    "analyze": {
+      "error": "AssertionError: Expected Overloaded type, got BOT"
+    },
+    "naive": {
+      "saves": [
+        "S",
+        "X",
+        "X_allocated",
+        "X_data",
+        "X_mean",
+        "X_standardized",
+        "X_std",
+        "_",
+        "available_grad_values",
+        "available_indices",
+        "available_mask",
+        "best_feature_idx",
+        "best_grad_value",
+        "best_relative_idx",
+        "error",
+        "grad",
+        "gradient",
+        "i",
+        "idx",
+        "j",
+        "learning_rate",
+        "max_X_cols",
+        "n_cols",
+        "n_features",
+        "n_samples",
+        "prediction",
+        "predictions",
+        "residual",
+        "selected_count",
+        "selected_features",
+        "theta",
+        "theta_view",
+        "total",
+        "y"
+      ],
+      "first_statements": [
+        "'Select k features from features using target as the target variable with predic",
+        "[S, X, X_allocated, X_data, X_mean, X_standardized, X_std, _, available_grad_val",
+        "n_samples, n_features = features.shape"
+      ]
+    }
+  },
+  "upstream/pivoter": {
+    "analyze": {
+      "saves": [
+        "counter",
+        "root_to_leaf_path"
+      ],
+      "first_statements": [
+        "'extracts maximal cliques from a graph'",
+        "root_to_leaf_path = [root]",
+        "counter = Counter[int]()"
+      ]
+    },
+    "naive": {
+      "saves": [
+        "counter",
+        "curr",
+        "neighbour",
+        "parent",
+        "r",
+        "root_to_leaf_path",
+        "world"
+      ],
+      "first_statements": [
+        "'extracts maximal cliques from a graph'",
+        "[counter, curr, neighbour, parent, r, root_to_leaf_path, world] = (None,) * 7",
+        "root_to_leaf_path = [root]"
+      ]
+    }
+  },
+  "upstream/trivial": {
+    "analyze": {
+      "saves": [],
+      "first_statements": [
+        "'Trivial baseline'",
+        "with persist.Loader(__file__, locals()) as transaction:\n    if transaction:\n    "
+      ]
+    },
+    "naive": {
+      "saves": [
+        "i"
+      ],
+      "first_statements": [
+        "'Trivial baseline'",
+        "[i] = (None,) * 1",
+        "with persist.Loader(__file__, locals()) as transaction:\n    if transaction:\n    "
+      ]
+    }
+  },
+  "upstream/worst": {
+    "analyze": {
+      "saves": [
+        "X"
+      ],
+      "first_statements": [
+        "'Worst-case example'",
+        "X = np.zeros((k,))",
+        "with persist.Loader(__file__, locals()) as transaction:\n    if transaction:\n    "
+      ]
+    },
+    "naive": {
+      "saves": [
+        "X",
+        "i"
+      ],
+      "first_statements": [
+        "'Worst-case example'",
+        "[X, i] = (None,) * 2",
+        "X = np.zeros((k,))"
+      ]
+    }
+  }
+}

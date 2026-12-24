@@ -1,0 +1,33 @@
+{
+  "model": "als",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "items"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        false,
+        true
+      ],
+      "exact": false
+    },
+    "naive": {
+      "saved": [
+        "item_mask",
+        "item_ratings",
+        "items",
+        "step",
+        "users"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}

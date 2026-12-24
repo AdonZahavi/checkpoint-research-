@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "real",
+    "seed": 11,
+    "mode": "analyze",
+    "durable_updates_at_interrupt": [
+      150
+    ],
+    "attempts": [
+      {
+        "killed_before": 150,
+        "saved_bytes": 182794
+      },
+      {
+        "first": 150,
+        "last": 299,
+        "restored": true,
+        "seconds": 2.1593229430000065
+      }
+    ]
+  },
+  {
+    "dataset": "real",
+    "seed": 11,
+    "mode": "naive",
+    "durable_updates_at_interrupt": [
+      150
+    ],
+    "attempts": [
+      {
+        "killed_before": 150,
+        "saved_bytes": 195407
+      },
+      {
+        "first": 150,
+        "last": 299,
+        "restored": true,
+        "seconds": 2.3372535149999294
+      }
+    ]
+  }
+]
