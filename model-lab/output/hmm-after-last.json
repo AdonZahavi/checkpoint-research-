@@ -1,0 +1,40 @@
+{
+  "model": "hmm",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "emit",
+        "start",
+        "trans"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "alphas",
+        "betas",
+        "counts",
+        "emit",
+        "gamma",
+        "start",
+        "step",
+        "trans"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}

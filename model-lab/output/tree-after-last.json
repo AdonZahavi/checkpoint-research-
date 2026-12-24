@@ -1,0 +1,54 @@
+{
+  "model": "tree",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "count",
+        "known",
+        "levels",
+        "members",
+        "parents",
+        "pending",
+        "sides",
+        "splitter",
+        "stack",
+        "table",
+        "top"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "count",
+        "entry",
+        "known",
+        "left",
+        "levels",
+        "members",
+        "node",
+        "packed",
+        "parents",
+        "pending",
+        "result",
+        "sides",
+        "slot",
+        "splitter",
+        "stack",
+        "step",
+        "table",
+        "top"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true
+      ],
+      "exact": true
+    }
+  }
+}
