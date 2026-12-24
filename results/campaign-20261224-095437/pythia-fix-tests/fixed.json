@@ -1,0 +1,1794 @@
+{
+  "label": "fixed",
+  "pythia": "/tmp/pythia-fixed/pythia",
+  "normal_run": [
+    {
+      "model": "exit_value",
+      "mode": "analyze",
+      "saved_names": [
+        "last",
+        "total"
+      ],
+      "result": "same",
+      "saves": 4,
+      "updates": 4,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "exit_value",
+      "mode": "naive",
+      "saved_names": [
+        "last",
+        "step",
+        "total"
+      ],
+      "result": "same",
+      "saves": 4,
+      "updates": 4,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "upstream k_means",
+      "mode": "analyze",
+      "saved_names": [
+        "centroids",
+        "clusters"
+      ],
+      "result": "same",
+      "saves": 1,
+      "updates": 1,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "upstream k_means",
+      "mode": "naive",
+      "saved_names": [
+        "_",
+        "centroids",
+        "cluster",
+        "cluster_i",
+        "clusters",
+        "i",
+        "new_centroids",
+        "r",
+        "sample_i",
+        "y_pred"
+      ],
+      "result": "same",
+      "saves": 1,
+      "updates": 1,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "shared_array",
+      "mode": "analyze",
+      "saved_names": [
+        "a",
+        "b"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "shared_array",
+      "mode": "naive",
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "shared_list",
+      "mode": "analyze",
+      "saved_names": [
+        "a",
+        "b"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "shared_list",
+      "mode": "naive",
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "branch_write",
+      "mode": "analyze",
+      "saved_names": [
+        "last"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "branch_write",
+      "mode": "naive",
+      "saved_names": [
+        "i",
+        "last",
+        "t"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "view_write",
+      "mode": "analyze",
+      "saved_names": [
+        "b"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "view_write",
+      "mode": "naive",
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "view_in_loop",
+      "mode": "analyze",
+      "saved_names": [],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "view_in_loop",
+      "mode": "naive",
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "rebind_view",
+      "mode": "analyze",
+      "saved_names": [
+        "b"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "rebind_view",
+      "mode": "naive",
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "param_alias",
+      "mode": "analyze",
+      "saved_names": [
+        "b"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "param_alias",
+      "mode": "naive",
+      "saved_names": [
+        "b",
+        "i",
+        "result"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "param_write",
+      "mode": "analyze",
+      "saved_names": [],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "param_write",
+      "mode": "naive",
+      "saved_names": [
+        "i",
+        "result"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "unbound_else",
+      "mode": "analyze",
+      "saved_names": [
+        "a"
+      ],
+      "result": "crashed: UnboundLocalError",
+      "message": "UnboundLocalError: cannot access local variable 'a' where it is not associated with a value",
+      "exit_code": 1
+    },
+    {
+      "model": "unbound_else",
+      "mode": "naive",
+      "saved_names": [
+        "a",
+        "i",
+        "t"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    },
+    {
+      "model": "unbound_if",
+      "mode": "analyze",
+      "saved_names": [
+        "a"
+      ],
+      "result": "crashed: UnboundLocalError",
+      "message": "UnboundLocalError: cannot access local variable 'a' where it is not associated with a value",
+      "exit_code": 1
+    },
+    {
+      "model": "unbound_if",
+      "mode": "naive",
+      "saved_names": [
+        "a",
+        "i",
+        "t"
+      ],
+      "result": "same",
+      "saves": 3,
+      "updates": 3,
+      "loaded": [],
+      "exit_code": 0
+    }
+  ],
+  "restart": [
+    {
+      "model": "exit_value",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 260,
+      "size_log_entries": 1,
+      "size_log_last": 260,
+      "total_bytes_written": 260,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2,
+        3
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true,
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "last",
+        "total"
+      ]
+    },
+    {
+      "model": "exit_value",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 3,
+      "iterator_exhausted": true,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 260,
+      "size_log_entries": 4,
+      "size_log_last": 260,
+      "total_bytes_written": 1040,
+      "loaded": [
+        3
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true,
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "last",
+        "total"
+      ]
+    },
+    {
+      "model": "exit_value",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 262,
+      "size_log_entries": 1,
+      "size_log_last": 262,
+      "total_bytes_written": 262,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2,
+        3
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true,
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "last",
+        "step",
+        "total"
+      ]
+    },
+    {
+      "model": "exit_value",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 3,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 262,
+      "size_log_entries": 4,
+      "size_log_last": 262,
+      "total_bytes_written": 1048,
+      "loaded": [
+        3
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true,
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "last",
+        "step",
+        "total"
+      ]
+    },
+    {
+      "model": "upstream k_means",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": true,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 225,
+      "size_log_entries": 1,
+      "size_log_last": 225,
+      "total_bytes_written": 225,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "centroids",
+        "clusters"
+      ]
+    },
+    {
+      "model": "upstream k_means",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": true,
+      "saved_parts": 10,
+      "final_snapshot_bytes": 322,
+      "size_log_entries": 1,
+      "size_log_last": 322,
+      "total_bytes_written": 322,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "_",
+        "centroids",
+        "cluster",
+        "cluster_i",
+        "clusters",
+        "i",
+        "new_centroids",
+        "r",
+        "sample_i",
+        "y_pred"
+      ]
+    },
+    {
+      "model": "shared_array",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 213,
+      "size_log_entries": 1,
+      "size_log_last": 213,
+      "total_bytes_written": 213,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "model": "shared_array",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 213,
+      "size_log_entries": 3,
+      "size_log_last": 213,
+      "total_bytes_written": 639,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "model": "shared_array",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 215,
+      "size_log_entries": 1,
+      "size_log_last": 215,
+      "total_bytes_written": 215,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "shared_array",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 215,
+      "size_log_entries": 3,
+      "size_log_last": 215,
+      "total_bytes_written": 645,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "shared_list",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 80,
+      "size_log_entries": 1,
+      "size_log_last": 80,
+      "total_bytes_written": 80,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "model": "shared_list",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 80,
+      "size_log_entries": 3,
+      "size_log_last": 80,
+      "total_bytes_written": 240,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "model": "shared_list",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 82,
+      "size_log_entries": 1,
+      "size_log_last": 82,
+      "total_bytes_written": 82,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "shared_list",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 82,
+      "size_log_entries": 3,
+      "size_log_last": 82,
+      "total_bytes_written": 246,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "branch_write",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 1,
+      "final_snapshot_bytes": 75,
+      "size_log_entries": 1,
+      "size_log_last": 75,
+      "total_bytes_written": 75,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "last"
+      ]
+    },
+    {
+      "model": "branch_write",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 1,
+      "final_snapshot_bytes": 75,
+      "size_log_entries": 3,
+      "size_log_last": 75,
+      "total_bytes_written": 225,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "last"
+      ]
+    },
+    {
+      "model": "branch_write",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 78,
+      "size_log_entries": 1,
+      "size_log_last": 78,
+      "total_bytes_written": 78,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "i",
+        "last",
+        "t"
+      ]
+    },
+    {
+      "model": "branch_write",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 79,
+      "size_log_entries": 3,
+      "size_log_last": 79,
+      "total_bytes_written": 236,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "i",
+        "last",
+        "t"
+      ]
+    },
+    {
+      "model": "view_write",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 1,
+      "final_snapshot_bytes": 211,
+      "size_log_entries": 1,
+      "size_log_last": 211,
+      "total_bytes_written": 211,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "b"
+      ]
+    },
+    {
+      "model": "view_write",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 1,
+      "final_snapshot_bytes": 211,
+      "size_log_entries": 3,
+      "size_log_last": 211,
+      "total_bytes_written": 633,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "b"
+      ]
+    },
+    {
+      "model": "view_write",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 262,
+      "size_log_entries": 1,
+      "size_log_last": 262,
+      "total_bytes_written": 262,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "view_write",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 262,
+      "size_log_entries": 3,
+      "size_log_last": 262,
+      "total_bytes_written": 786,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "view_in_loop",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 0,
+      "final_snapshot_bytes": 72,
+      "size_log_entries": 1,
+      "size_log_last": 72,
+      "total_bytes_written": 72,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": []
+    },
+    {
+      "model": "view_in_loop",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 0,
+      "final_snapshot_bytes": 72,
+      "size_log_entries": 3,
+      "size_log_last": 72,
+      "total_bytes_written": 216,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": []
+    },
+    {
+      "model": "view_in_loop",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 262,
+      "size_log_entries": 1,
+      "size_log_last": 262,
+      "total_bytes_written": 262,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "view_in_loop",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 262,
+      "size_log_entries": 3,
+      "size_log_last": 262,
+      "total_bytes_written": 786,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "rebind_view",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 1,
+      "final_snapshot_bytes": 211,
+      "size_log_entries": 1,
+      "size_log_last": 211,
+      "total_bytes_written": 211,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "b"
+      ]
+    },
+    {
+      "model": "rebind_view",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 1,
+      "final_snapshot_bytes": 211,
+      "size_log_entries": 3,
+      "size_log_last": 211,
+      "total_bytes_written": 633,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "b"
+      ]
+    },
+    {
+      "model": "rebind_view",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 262,
+      "size_log_entries": 1,
+      "size_log_last": 262,
+      "total_bytes_written": 262,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "rebind_view",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 262,
+      "size_log_entries": 3,
+      "size_log_last": 262,
+      "total_bytes_written": 786,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "a",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "model": "param_alias",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 1,
+      "final_snapshot_bytes": 211,
+      "size_log_entries": 1,
+      "size_log_last": 211,
+      "total_bytes_written": 211,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "b"
+      ]
+    },
+    {
+      "model": "param_alias",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 1,
+      "final_snapshot_bytes": 211,
+      "size_log_entries": 3,
+      "size_log_last": 211,
+      "total_bytes_written": 633,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "b"
+      ]
+    },
+    {
+      "model": "param_alias",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 214,
+      "size_log_entries": 1,
+      "size_log_last": 214,
+      "total_bytes_written": 214,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "b",
+        "i",
+        "result"
+      ]
+    },
+    {
+      "model": "param_alias",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 214,
+      "size_log_entries": 3,
+      "size_log_last": 214,
+      "total_bytes_written": 642,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "b",
+        "i",
+        "result"
+      ]
+    },
+    {
+      "model": "param_write",
+      "mode": "analyze",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 0,
+      "final_snapshot_bytes": 72,
+      "size_log_entries": 1,
+      "size_log_last": 72,
+      "total_bytes_written": 72,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": []
+    },
+    {
+      "model": "param_write",
+      "mode": "analyze",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 0,
+      "final_snapshot_bytes": 72,
+      "size_log_entries": 3,
+      "size_log_last": 72,
+      "total_bytes_written": 216,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": []
+    },
+    {
+      "model": "param_write",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 76,
+      "size_log_entries": 1,
+      "size_log_last": 76,
+      "total_bytes_written": 76,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "i",
+        "result"
+      ]
+    },
+    {
+      "model": "param_write",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 2,
+      "final_snapshot_bytes": 76,
+      "size_log_entries": 3,
+      "size_log_last": 76,
+      "total_bytes_written": 228,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        false
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": false,
+      "passed": false,
+      "saved_names": [
+        "i",
+        "result"
+      ]
+    },
+    {
+      "model": "unbound_else",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 78,
+      "size_log_entries": 1,
+      "size_log_last": 78,
+      "total_bytes_written": 78,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "i",
+        "t"
+      ]
+    },
+    {
+      "model": "unbound_else",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 79,
+      "size_log_entries": 3,
+      "size_log_last": 79,
+      "total_bytes_written": 236,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "i",
+        "t"
+      ]
+    },
+    {
+      "model": "unbound_if",
+      "mode": "naive",
+      "kill": "after the first save",
+      "stop_exit_code": -9,
+      "saved_index": 0,
+      "iterator_exhausted": false,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 78,
+      "size_log_entries": 1,
+      "size_log_last": 78,
+      "total_bytes_written": 78,
+      "loaded": [
+        0
+      ],
+      "updates_after_restart": [
+        1,
+        2
+      ],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "i",
+        "t"
+      ]
+    },
+    {
+      "model": "unbound_if",
+      "mode": "naive",
+      "kill": "after the last save",
+      "stop_exit_code": -9,
+      "saved_index": 2,
+      "iterator_exhausted": true,
+      "saved_parts": 3,
+      "final_snapshot_bytes": 79,
+      "size_log_entries": 3,
+      "size_log_last": 79,
+      "total_bytes_written": 236,
+      "loaded": [
+        2
+      ],
+      "updates_after_restart": [],
+      "recovered_message": true,
+      "container_same": true,
+      "parts_same_length": true,
+      "parts_equal": [
+        true
+      ],
+      "restart_as_planned": true,
+      "predictions_equal": null,
+      "result_same": true,
+      "passed": true,
+      "saved_names": [
+        "a",
+        "i",
+        "t"
+      ]
+    }
+  ],
+  "locals_init": [
+    {
+      "program": "no_docstring",
+      "first_statements": [
+        "[step, total] = (None,) * 2",
+        "total = x * 0.0",
+        "with persist.Loader(__file__, locals()) as transaction:"
+      ],
+      "result": "same"
+    },
+    {
+      "program": "with_docstring",
+      "first_statements": [
+        "'Same as no_docstring.py, with a docstring.'",
+        "[step, total] = (None,) * 2",
+        "total = x * 0.0"
+      ],
+      "result": "same"
+    },
+    {
+      "program": "overwritten_first",
+      "first_statements": [
+        "[step, total] = (None,) * 2",
+        "total = x * 1.0",
+        "total = x * 0.0"
+      ],
+      "result": "same"
+    }
+  ],
+  "as_expected": true,
+  "expected_result_differs": [
+    [
+      "rebind_view",
+      "analyze",
+      "after the last save"
+    ],
+    [
+      "param_alias",
+      "analyze",
+      "after the last save"
+    ],
+    [
+      "view_write",
+      "analyze",
+      "after the first save"
+    ],
+    [
+      "view_write",
+      "analyze",
+      "after the last save"
+    ],
+    [
+      "view_write",
+      "naive",
+      "after the first save"
+    ],
+    [
+      "view_in_loop",
+      "analyze",
+      "after the last save"
+    ],
+    [
+      "rebind_view",
+      "naive",
+      "after the last save"
+    ],
+    [
+      "param_alias",
+      "naive",
+      "after the last save"
+    ],
+    [
+      "param_write",
+      "analyze",
+      "after the first save"
+    ],
+    [
+      "param_write",
+      "analyze",
+      "after the last save"
+    ],
+    [
+      "param_write",
+      "naive",
+      "after the first save"
+    ],
+    [
+      "param_write",
+      "naive",
+      "after the last save"
+    ]
+  ],
+  "expected_normal_run_not_same": {
+    "unbound_else|analyze": "crashed: UnboundLocalError",
+    "unbound_if|analyze": "crashed: UnboundLocalError"
+  }
+}
