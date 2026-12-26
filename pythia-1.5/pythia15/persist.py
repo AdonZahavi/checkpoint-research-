@@ -15,6 +15,7 @@ What is different:
 """
 import collections
 import hashlib
+import importlib
 import io
 import itertools
 import os
@@ -404,6 +405,8 @@ class Pickler(pickle.Pickler):
     def persistent_id(self, item):
         if self.compare and isinstance(item, (str, bytes)):     # the same bytes for one string and for two equal ones
             return digest(item if isinstance(item, bytes) else item.encode("utf-8", "surrogatepass"))
+        if isinstance(item, types.ModuleType):
+            return "module", item.__name__
         if isinstance(item, ATOMS):
             return None
         if isinstance(item, Whole):
@@ -454,6 +457,8 @@ class Unpickler(pickle.Unpickler):
     def persistent_load(self, key):
         if isinstance(key, int):
             return self.objects[key]
+        if key[0] == "module":
+            return importlib.import_module(key[1])
         kind, number, *place = key
         return self.existing.functions[number] if kind == "function" else view_of(self.objects[number], *place)
 

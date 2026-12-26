@@ -314,6 +314,14 @@ def run(node, n):
         node.sum += node.first(i) + node.second(1)
     return node.sum
 """,
+    "import inside the function": """
+def run(x, n):
+    import math
+    for i in range(n):  # type: int
+        x = x + math.sqrt(i)
+        m = math
+    return x, m is math
+""",
     "argument without contents yet": """
 def run(out, x, n):
     out[:] = x
