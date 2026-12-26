@@ -30,6 +30,7 @@ A restart says whether it is exact or approximate, how many weights are old, and
 | `pythia2/persist.py` | Saving and restarting |
 | `pythia2/transform.py` | Calls the original Pythia and connects its output to the 2.0 runtime |
 | `experiment/` | The comparison, crash and timing experiments |
+| `convergence/` | Two larger networks: training after a crash, and the cost of a checkpoint |
 
 ## Run it
 
@@ -49,7 +50,8 @@ Settings are read from the `PYTHIA2` variable, for example `PYTHIA2='{"every": 5
 
 ## Limits
 
-- The tested models have between 9 and 513 weights. A large network is untested.
-- None of the seven programs uses Adam. A momentum can be saved together with its weight.
+- The seven programs have between 9 and 513 weights. Two networks with Adam have 235,146 and 298,081, see
+  [CONVERGENCE.md](CONVERGENCE.md). Nothing larger is tested.
+- On those two networks a 2.0 checkpoint is smaller but slower than the original's on a fast local disk.
 - The rule keeps a second copy of the weights and one probability per weight in memory.
 - Times come from one cloud machine and are not comparable with the laptop times in the repository's other results.

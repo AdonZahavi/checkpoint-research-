@@ -26,18 +26,19 @@ class Settings:
     low: float = 0.1
     high: float = 0.9
     seed: int = 0
+    gap: int = 1             # updates between checkpoints; movement is measured across this gap
 
     def __post_init__(self):
         if self.rule not in RULES or self.signal not in ("latest", "window"):
             raise ValueError(f"unknown rule or signal: {self.rule}, {self.signal}")
-        if self.every < 1 or self.scale <= 0 or not 0 <= self.low <= self.high <= 1:
-            raise ValueError("need every >= 1, scale > 0 and 0 <= low <= high <= 1")
+        if self.every < 1 or self.gap < 1 or self.scale <= 0 or not 0 <= self.low <= self.high <= 1:
+            raise ValueError("need every >= 1, gap >= 1, scale > 0 and 0 <= low <= high <= 1")
 
 
 def largest(values, count):
     mask = np.zeros(values.size, dtype=bool)
     if count:
-        mask[np.argsort(-values, kind="stable")[:count]] = True
+        mask[np.argpartition(-values, min(count, values.size) - 1)[:count]] = True
     return mask
 
 

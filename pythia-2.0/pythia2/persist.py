@@ -122,15 +122,19 @@ class Loader:
 
     def commit(self, *args):
         self.index += 1
+        # The last checkpoint is exact: no training is left to repair an old weight. If the
+        # end of the loop cannot be seen coming, every checkpoint is exact.
+        last = operator.length_hint(self.iterator, -1) <= 0
+        if self.index % self.config.gap and not last:
+            self.written.append(0)
+            return
         values = dict(zip(self.names, args, strict=True))
         arrays = self._check(values)
         flat = self._flat(arrays)
         if self.chooser is None:
             self._begin(arrays)
         choice = self.chooser.choose(self.index, flat)
-        # The last checkpoint is exact: no training is left to repair an old weight. If the
-        # end of the loop cannot be seen coming, every checkpoint is exact.
-        if operator.length_hint(self.iterator, -1) <= 0:
+        if last:
             choice = None
         if choice is SKIP:
             self.written.append(0)

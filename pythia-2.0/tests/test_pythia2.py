@@ -214,3 +214,13 @@ def test_exact_rival_returns_the_identical_model(model, tmp_path):
     with np.load(tmp_path / "out.npz") as got:
         for a, b in zip([got[k] for k in got.files], expected if isinstance(expected, tuple) else (expected,), strict=True):
             np.testing.assert_array_equal(a, b, strict=True)
+
+
+def test_gap_saves_only_every_so_many_updates_and_the_last(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHIA2_DIR", str(tmp_path))
+    monkeypatch.setenv("PYTHIA2", '{"rule": "all", "gap": 4}')
+    loader = Loader(__file__, {}, names=["w"], weights={"w": []})
+    for i in loader.iterate(range(11)):
+        loader.commit(np.full(3, float(i)))
+    assert [k for k, size in enumerate(loader.written) if size] == [0, 4, 8, 10]
+    np.testing.assert_array_equal(replay(loader.store.load())[4], np.full((1, 3), 10.0))
