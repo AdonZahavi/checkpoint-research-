@@ -42,10 +42,11 @@ STOPS = {"RETURN_VALUE", "RETURN_CONST", "RAISE_VARARGS", "RERAISE", "JUMP_FORWA
          "JUMP_BACKWARD_NO_INTERRUPT"}
 
 
-def needed_at_head(code, loop, overwritten=NOTHING):
+def needed_at_head(code, loop, overwritten=NOTHING, body_only=False):
     """Local names whose value at the loop head may be read later, on any path.
 
-    `overwritten` holds source positions where a name is only used to replace all its contents."""
+    `overwritten` holds source positions where a name is only used to replace all its contents.
+    With `body_only`, the way out of the loop when no updates are left is ignored."""
     listing = dis.Bytecode(code)
     instructions = list(listing)
     position = {instruction.offset: k for k, instruction in enumerate(instructions)}
@@ -76,7 +77,7 @@ def needed_at_head(code, loop, overwritten=NOTHING):
              and (i.positions.lineno, i.positions.col_offset) == (loop.lineno, loop.col_offset)]
     if len(heads) != 1:
         raise Unsupported(f"found {len(heads)} loop heads in the bytecode")
-    return live[heads[0]]
+    return live[heads[0] + body_only]
 
 
 # ---------------------------------------------------------------- which objects may be changed
@@ -379,6 +380,8 @@ class Function:
         spread = any(isinstance(a, ast.Starred) for a in e.args) or any(k.arg is None for k in e.keywords)
         constants = {k.arg: getattr(k.value, "value", True) for k in e.keywords if k.arg}
         function = e.func
+        if isinstance(function, ast.Subscript) and isinstance(self.look_up(function.value), type):
+            function = function.value          # `list[int]()` makes a list
         owner = None
         if isinstance(function, ast.Name) and function.id in self.calls:
             candidates = self.calls[function.id]
@@ -446,6 +449,9 @@ class Function:
             self.change(owner)
             self.put_inside(owner, self.reach(arguments) - owner)
             return set()
+        if name in effects.REMOVING_METHODS:
+            self.change(owner)
+            return self.reach(owner)
         self.unknown.add("." + name)
         everything = self.reach(owner | arguments)
         self.change(everything)
@@ -482,6 +488,8 @@ def summary(function, active):
     """Read a Python function and describe it as an Effect, or None if it can't be read."""
     try:
         node = ast.parse(textwrap.dedent(inspect.getsource(function))).body[0]
+        if any(isinstance(d, ast.Name) and d.id == "new" for d in getattr(node, "decorator_list", ())):
+            return effects.FRESH               # Pythia's own declaration, trusted as in Pythia
         read = Function(node, function.__globals__, active=active)
     except (OSError, SyntaxError, TypeError, Unsupported):
         return None
@@ -501,9 +509,73 @@ def summary(function, active):
 @dataclass
 class Choice:
     save: list          # what Pythia 1.5 saves
+    last: list          # the part of `save` that is needed only when no updates are left
     locals: list        # what the paper's Locals baseline saves: every assigned local, no arguments
+    changed: list       # arguments whose contents the loop may change
     needed: list
     unknown_calls: list
+
+
+def only_in_comprehensions(node):
+    """Names such as `r` in `[f(r) for r in rows]`: no value of theirs exists outside the brackets."""
+    def names(part):
+        return [n.id for n in ast.walk(part) if isinstance(n, ast.Name)]
+
+    inside, kinds = [], (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
+
+    def visit(part):
+        if isinstance(part, kinds):
+            own = {n.id for g in part.generators for n in ast.walk(g.target) if isinstance(n, ast.Name)}
+            first = names(part.generators[0].iter)          # this part is evaluated outside
+            inside.extend(n for n in names(part) if n in own and n not in first)
+            visit(part.generators[0].iter)
+        else:
+            for child in ast.iter_child_nodes(part):
+                visit(child)
+
+    visit(node)
+    every, parameters = names(node), {a.arg for a in ast.walk(node.args) if isinstance(a, ast.arg)}
+    return {n for n in inside if inside.count(n) == every.count(n)} - parameters
+
+
+def names_to_save(code, loop, node, read, body_only):
+    """The names to save, and those of them that are needed at all."""
+    every_name = (set(code.co_varnames) | set(code.co_cellvars)) - only_in_comprehensions(node)
+    # A nested function may read a name of this function at any time.
+    captured = set(code.co_cellvars)
+
+    def live(overwritten=NOTHING):
+        return needed_at_head(code, loop, overwritten, body_only) & every_name | captured
+
+    needed = every_name if read.sees_locals else live()
+
+    # `x *= 2` on an array changes the array and leaves the name on the same object.
+    in_place = {id(n.target) for n in ast.walk(loop) if isinstance(n, ast.AugAssign)}
+    rebound = {n.id for part in [loop.target, *loop.body] for n in ast.walk(part)
+               if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del))
+               and not (id(n) in in_place and read.points[n.id] <= read.arrays)}
+    objects = {name: read.reach(read.points.get(name, ())) for name in every_name}
+    if not read.sees_locals:
+        # A name whose contents are replaced before they are read is not needed, if the loop does
+        # not give it another object and no other needed name can reach the same object.
+        for name in sorted(needed - live(read.overwritten) - rebound):
+            others = set().union(*[objects[other] for other in needed - {name}])
+            if not objects[name] & others:
+                needed = needed - {name}
+    in_loop = in_loop_changes(read)
+    # A nested function is made again before the loop and reads the restored names. It can't be saved.
+    fixed = {name for name in needed - rebound if read.points.get(name) and read.points[name] <= read.closures}
+    needed = needed - fixed
+    save = {name for name in needed if name in rebound or objects[name] & in_loop}
+    # Restoring gives a saved name a new object. If an object is changed after the loop, every
+    # needed name for it must be saved with it, or the change would be seen through one name only.
+    grown = True
+    while grown:
+        shared = set().union(*[objects[name] for name in save]) & set(read.changed)
+        more = {name for name in needed - save if objects[name] & shared}
+        save |= more
+        grown = bool(more)
+    return save, needed
 
 
 def choose(source, names, function, line):
@@ -517,37 +589,13 @@ def choose(source, names, function, line):
     code = next(c for c in compile(source, "<source>", "exec", dont_inherit=True).co_consts
                 if isinstance(c, types.CodeType) and c.co_name == function)
     read = Function(node, names, loop)
-    every_name = set(code.co_varnames) | set(code.co_cellvars)
-    # A nested function may read a name of this function at any time.
-    captured = set(code.co_cellvars)
-    needed = every_name if read.sees_locals else needed_at_head(code, loop) & every_name | captured
-
-    # `x *= 2` on an array changes the array and leaves the name on the same object.
-    in_place = {id(n.target) for n in ast.walk(loop) if isinstance(n, ast.AugAssign)}
-    rebound = {n.id for part in [loop.target, *loop.body] for n in ast.walk(part)
-               if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del))
-               and not (id(n) in in_place and read.points[n.id] <= read.arrays)}
-    objects = {name: read.reach(read.points.get(name, ())) for name in every_name}
-    if not read.sees_locals:
-        # A name whose contents are replaced before they are read is not needed, if the loop does
-        # not give it another object and no other needed name can reach the same object.
-        without = needed_at_head(code, loop, read.overwritten) & every_name | captured
-        for name in sorted(needed - without - rebound):
-            others = set().union(*[objects[other] for other in needed - {name}])
-            if not objects[name] & others:
-                needed = needed - {name}
-    in_loop = {o for o, regions in read.changed.items() if "loop" in regions}
-    # A nested function is made again before the loop and reads the restored names. It can't be saved.
-    fixed = {name for name in needed - rebound if read.points.get(name) and read.points[name] <= read.closures}
-    needed = needed - fixed
-    save = {name for name in needed if name in rebound or objects[name] & in_loop}
-    # Restoring gives a saved name a new object. If an object is changed after the loop, every
-    # needed name for it must be saved with it, or the change would be seen through one name only.
-    grown = True
-    while grown:
-        shared = set().union(*[objects[name] for name in save]) & set(read.changed)
-        more = {name for name in needed - save if objects[name] & shared}
-        save |= more
-        grown = bool(more)
+    save, needed = names_to_save(code, loop, node, read, body_only=False)
+    always, _ = names_to_save(code, loop, node, read, body_only=True)
     assigned = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
-    return Choice(sorted(save), sorted(assigned - set(read.parameters)), sorted(needed), sorted(read.unknown))
+    return Choice(sorted(save | always), sorted(save - always), sorted(assigned - set(read.parameters)),
+                  [p for p in read.parameters if "argument " + p in in_loop_changes(read)],
+                  sorted(needed), sorted(read.unknown))
+
+
+def in_loop_changes(read):
+    return {o for o, regions in read.changed.items() if "loop" in regions}

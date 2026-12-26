@@ -1,0 +1,47 @@
+forest/main.py: SAME
+    original             ['trees']
+    1.5, every update    ['trees']
+gmm/main.py: SAME
+    original             ['means', 'variances', 'weights']
+    1.5, every update    ['means', 'variances', 'weights']
+gradient/main.py: SAME
+    original             ['theta']
+    1.5, every update    ['theta']
+k_means/main.py: SAME
+    original             ['centroids']
+    1.5, every update    ['centroids']
+    1.5, last update     also ['clusters']
+mlp/main.py: SAME
+    original             ['hidden_bias', 'hidden_weights', 'output_bias', 'output_weights']
+    1.5, every update    ['hidden_bias', 'hidden_weights', 'output_bias', 'output_weights']
+momentum/main.py: SAME
+    original             ['theta', 'velocity']
+    1.5, every update    ['theta', 'velocity']
+nmf_coordinate_descent/main.py: not comparable
+    original             rejected: AssertionError Expected overloaded type, got BOT
+    1.5, every update    ['Ht', 'W', 'violation_init']
+    1.5, last update     also ['n_iter']
+nmf_multiplicative/main.py: SAME
+    original             ['H', 'HHt', 'H_sum', 'W', 'XHt', 'previous_error']
+    1.5, every update    ['H', 'HHt', 'H_sum', 'W', 'XHt', 'previous_error']
+    1.5, last update     also ['n_iter']
+omp/main.py: SAME
+    original             ['S', 'target']
+    1.5, every update    ['S', 'target']
+ortho_rotation/main.py: SAME
+    original             ['rotation_matrix', 'tmp', 'var']
+    1.5, every update    ['rotation_matrix', 'tmp', 'var']
+pivoter/main.py: SAME
+    original             ['counter', 'root_to_leaf_path']
+    1.5, every update    ['counter', 'root_to_leaf_path']
+range_finder/main.py: SAME
+    original             ['Q']
+    1.5, every update    ['Q']
+spatial_median/main.py: SAME
+    original             ['spatial_median_old']
+    1.5, every update    ['spatial_median_old']
+    1.5, last update     also ['n_iter', 'spatial_median']
+trivial/main.py: SAME
+    original             []
+    1.5, every update    []
+0 programs with different names

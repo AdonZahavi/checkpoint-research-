@@ -3,8 +3,8 @@
 Every program is stopped right after each of its saves, started again with new arguments in a
 newly loaded module, and compared with the original program.
 """
-import copy
 import os
+import pickle
 from pathlib import Path
 import sys
 import tempfile
@@ -169,17 +169,72 @@ def run(x, n):
         add(i)
     return s[0]
 """,
+    # Problems found on the unseen libraries.
+    "argument filled by an unknown function": """
+def run(fill, x, n, out):
+    for i in range(n):  # type: int
+        fill(out, x * i)
+    return i
+""",
+    "lambda as an argument": """
+def run(f, x, n):
+    for i in range(n):  # type: int
+        x = f(x)
+    return x
+""",
+    "one array inside another argument": """
+def run(x, holder, n):
+    for i in range(n):  # type: int
+        x += 1
+        holder.append(i)
+    return holder[0]
+""",
+    "argument changed and then renamed": """
+def run(x, n):
+    for i in range(n):  # type: int
+        x[0] += 1
+        x = x * 2
+    return x
+""",
 }
 ARGUMENTS = {
     "try, with and f-string": lambda: (np.array([1.0, 2.0, 3.0]),),
     "random generator and start time": lambda: (np.ones(3), 4, np.random.RandomState(3)),
 }
+def counting():
+    seen = []
+
+    def f(v):
+        seen.append(1)
+        return v + len(seen)
+
+    return f, np.ones(3), 4
+
+
+ARGUMENTS["function with its own state"] = counting
+
+
+def held():
+    x = np.array([1.0, 2.0])
+    return x, [x], 4
+
+
+ARGUMENTS["argument filled by an unknown function"] = lambda: (np.copyto, np.ones(3), 4, np.zeros(3))
+ARGUMENTS["lambda as an argument"] = lambda: (lambda v: v * 2 + 1, np.ones(3), 4)
+ARGUMENTS["one array inside another argument"] = held
 SAVES = {   # exactly these names
     "work array that is filled again": ["s"],
     "changed through a view": ["s"],
     "random generator and start time": ["rng", "s"],
     "argument changed in place": ["x"],
 }
+# A function that keeps its own count can't be saved. This is refused, not ignored.
+COUNTING = """
+def run(f, x, n):
+    for i in range(n):  # type: int
+        x = f(x)
+    return x
+"""
 # Two saved names that are different views of one array: refused at the first save.
 REFUSED = """
 def run(x, n):
@@ -204,6 +259,10 @@ def module(code, path):
     return loaded
 
 
+def contents(arguments):
+    return [pickle.dumps(a) for a in arguments if not callable(a)]
+
+
 def same(a, b):
     a, b = (r if isinstance(r, tuple) else (r,) for r in (a, b))
     return len(a) == len(b) and all(np.asarray(x).tobytes() == np.asarray(y).tobytes() for x, y in zip(a, b))
@@ -213,12 +272,17 @@ def try_program(name, body, folder):
     source = HEADER + body.strip("\n") + "\n"
     arguments = ARGUMENTS.get(name, VECTOR)
     original = module(source, folder / "original.py")
-    expected = original.run(*arguments())
+    own = arguments()                       # the caller's objects, which run() may change
+    expected = original.run(*own)
+    expected_own = contents(own)
     line = marked_line(source, "run")
-    save = choose(source, vars(original), "run", line).save
-    code = instrument(source, "run", line, save)
+    choice = choose(source, vars(original), "run", line)
+    save = choice.save
+    code = instrument(source, "run", line, save, choice.changed, choice.last)
     commit = persist.Loader.commit
-    assert same(module(code, folder / "saved.py").run(*arguments()), expected), "normal run differs"
+    own = arguments()
+    assert same(module(code, folder / "saved.py").run(*own), expected), "normal run differs"
+    assert contents(own) == expected_own, "normal run leaves different arguments"
     stop_after = 0
     while True:
         stop_after += 1
@@ -237,7 +301,9 @@ def try_program(name, body, folder):
         finally:
             persist.Loader.commit = commit
         assert list(folder.glob("*.pickle")), "no checkpoint"
-        result = module(code, folder / "saved.py").run(*arguments())
+        own = arguments()
+        result = module(code, folder / "saved.py").run(*own)
+        assert contents(own) == expected_own, f"the caller's arguments differ after save {stop_after}"
         assert same(result, expected), f"different after save {stop_after}, saved {save}"
         assert not list(folder.glob("*.pickle")), "the checkpoint was not used"
 
@@ -255,14 +321,15 @@ def main():
             except Exception as error:
                 failed += 1
                 print("FAILED ", name, type(error).__name__, error)
-    with tempfile.TemporaryDirectory() as folder:
-        os.environ["PYTHIA_CHECKPOINTS"] = folder
-        try:
-            try_program("views", REFUSED, Path(folder))
-            failed += 1
-            print("FAILED  overlapping views were not refused")
-        except ValueError as error:
-            print("ok      overlapping views are refused:", error)
+    for name, body in {"overlapping views": REFUSED, "function with its own state": COUNTING}.items():
+        with tempfile.TemporaryDirectory() as folder:
+            os.environ["PYTHIA_CHECKPOINTS"] = folder
+            try:
+                try_program(name, body, Path(folder))
+                failed += 1
+                print("FAILED ", name, "was not refused")
+            except ValueError as error:
+                print("ok      refused:", name, "-", error)
     sys.exit(f"{failed} failed" if failed else 0)
 
 

@@ -1,7 +1,8 @@
 # Does Pythia work on training loops it was not written for?
 
 1. **The current Pythia accepts 0 of 16 scikit-learn loops as published** (`check.py`, first part below).
-2. **Pythia 1.5 accepts all 16 unchanged, and all 128 crash tests recovered correctly** (`crash_test.py`, [last part](#crash-tests-with-pythia-15)).
+2. **Pythia 1.5 accepts all 16 unchanged, and all 128 crash tests recovered correctly** (`crash_test.py`, [second part](#crash-tests-with-pythia-15)).
+3. **On 16 loops from three libraries it had not seen, Pythia 1.5 was right for 14.** After two general repairs it is right for all 16 ([last part](#crash-tests-on-three-libraries-pythia-15-had-not-seen)).
 
 ## The current Pythia
 
@@ -74,33 +75,33 @@ A process is killed with SIGKILL right after a save. A new process runs the same
 
 | # | Method | Pythia 1.5 | Without the scikit-learn table | Locals | Locals and arguments | Manual |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | Affinity propagation | 378,475 | 378,475 | 565,155 | 747,968 | 378,475 |
-| 2 | Bistochastic scaling | 19,390 | 19,390 | 19,790 | 39,029 | – |
-| 3 | K-means, Elkan | 122,200 | 230,265 | 122,427 | 230,518 | 121,482 |
-| 4 | K-means, Lloyd | 13,509 | 121,574 | 13,709 | 121,800 | – |
-| 5 | Graphical lasso | 6,938 | 8,785 | 7,447 | 9,329 | 5,206 |
-| 6 | PLS, power method | 1,187 | 1,187 | 2,222 | 16,693 | – |
-| 7 | Dictionary learning | 17,156 | 17,156 | 6,675 | 17,158 | – |
-| 8 | Factor rotation | 5,868 | 5,868 | 12,463 | 17,311 | 1,041 |
-| 9 | FastICA, parallel | 528 | 528 | 576 | 29,465 | – |
-| 10 | NMF, coordinate descent | 10,641 | 10,641 | **wrong recovery** | 51,078 | 7,909 |
-| 11 | NMF, multiplicative update | 7,955 | 7,955 | **wrong recovery** | 46,506 | 7,952 |
-| 12 | Bagging | 33,916 | 33,916 | 31,820 | 47,005 | – |
-| 13 | Spatial median | 232 | 232 | 232 | 20,273 | 232 |
-| 14 | SMACOF | 73,203 | 73,203 | 130,913 | 133,665 | – |
-| 15 | t-SNE | 29,345 | 29,345 | 2,596 | 30,791 | – |
-| 16 | Randomized range finder | 12,989 | 141,200 | 16,443 | 147,220 | 12,989 |
+| 1 | Affinity propagation | 378,328 | 378,328 | 565,186 | 747,999 | 378,506 |
+| 2 | Bistochastic scaling | 19,412 | 19,412 | 19,812 | 39,051 | – |
+| 3 | K-means, Elkan | 122,240 | 122,446 | 122,458 | 230,549 | 121,513 |
+| 4 | K-means, Lloyd | 13,540 | 13,746 | 13,731 | 121,831 | – |
+| 5 | Graphical lasso | 6,991 | 7,035 | 7,469 | 9,351 | 5,228 |
+| 6 | PLS, power method | 1,169 | 1,169 | 2,244 | 16,715 | – |
+| 7 | Dictionary learning | 6,777 | 6,777 | 6,697 | 17,180 | – |
+| 8 | Factor rotation | 5,890 | 5,890 | 12,485 | 17,333 | 1,063 |
+| 9 | FastICA, parallel | 567 | 567 | 598 | 29,487 | – |
+| 10 | NMF, coordinate descent | 10,824 | 10,824 | **wrong recovery** | 51,100 | 7,931 |
+| 11 | NMF, multiplicative update | 8,219 | 8,219 | **wrong recovery** | 46,528 | 7,974 |
+| 12 | Bagging | 18,821 | 18,821 | 31,842 | 47,027 | – |
+| 13 | Spatial median | 285 | 285 | 251 | 20,295 | 251 |
+| 14 | SMACOF | 44,435 | 44,435 | 130,944 | 133,696 | – |
+| 15 | t-SNE | 1,943 | 1,943 | 2,618 | 30,813 | – |
+| 16 | Randomized range finder | 13,011 | 13,204 | 16,465 | 147,251 | 13,011 |
 
 - **Correctness:** Pythia 1.5 recovered in 128 of 128 crashes and Locals in 112 of 128. In both NMF loops Locals silently gives a wrong model, because the matrix W is an argument. Locals and arguments recovered in all 128.
-- **The scikit-learn table is not needed for correctness.** Without it Pythia 1.5 still recovered in 128 of 128 crashes. The checkpoints of 12 loops stay the same, and those of loops 3, 4, 5 and 16 get larger.
-- **Size:** compared with Locals where Locals is correct, Pythia 1.5 is smaller for 10 of 14 loops (from under 1% to 53% smaller), equal for one, and larger for three (7, 12 and 15). It saves arguments there that it can't prove unchanged. For t-SNE that is 11 times as much.
-- **Against the manual list:** equal for loops 1, 13 and 16, under 1% larger for 3 and 11, and 1.3 to 5.6 times as large for 5, 8 and 10.
+- **The scikit-learn table is not needed for correctness.** Without it Pythia 1.5 still recovered in 128 of 128 crashes, and no checkpoint grew by more than 2%. An argument that an unknown function might change is compared with its old value and written only if it did change.
+- **Size:** compared with Locals where Locals is correct, Pythia 1.5 is smaller for 12 of 14 loops (from under 1% to 66% smaller) and slightly larger for two: loop 7 by 80 bytes and loop 13 by 34 bytes.
+- **Against the manual list:** about equal for loops 1, 3, 11, 13 and 16 (at most 3% or 34 bytes larger), and 1.3 to 5.5 times as large for 5, 8 and 10.
 
 The test can fail. Leaving one name out of a manual list was noticed for 28 of the 32 names. The other four had no visible effect in these runs: three K-means arrays, and `d_gap` in graphical lasso, which is used only in a warning.
 
 What this does not show:
 
-- The rules for NumPy, SciPy and method names were written while looking at these 16 loops, so this is not yet a test on unseen code.
+- The rules for NumPy, SciPy and method names were written while looking at these 16 loops, so this is not a test on unseen code. The next section is.
 - Data sets are small, and everything ran on one thread. With several threads K-means itself is not repeatable to the last bit.
 - Time was not studied. The manual list has had only one reader.
 
@@ -110,3 +111,43 @@ python crash_test.py
 ```
 
 This needs Linux and takes about a minute. All records are in [results/crash-test.json](results/crash-test.json).
+
+## Crash tests on three libraries Pythia 1.5 had not seen
+
+Pythia 1.5 was frozen (commit 1ab78dd). The same written rule then found 59 loops in POT, scikit-image and
+statsmodels. A fixed random order chose 16, listed in `cases_unseen.py` before Pythia 1.5 read any of them.
+
+**The frozen version was right for 14 of 16.** The two failures were general gaps, not library-specific ones:
+
+- **Loop 10, silently wrong:** the function writes into an array of its caller. The restored values went into a
+  new array, so the caller's array was not updated. The paper's Locals has the same problem.
+- **Loop 14, stopped at the first save:** one argument is a `lambda`, which Python cannot write to a file.
+
+**After repairing both, Pythia 1.5 recovered in 124 of 124 crashes on all 16.** That second result is not on unseen
+code any more. A new draw is needed to confirm it. The first result is kept in `results/crash-test-unseen-first.json`.
+
+Bytes per save, averaged over three seeds, for training that stops by itself:
+
+| # | Function | Frozen version | Pythia 1.5 now | Locals | Locals and arguments |
+|---:|---|---:|---:|---:|---:|
+| 1 | `barycenter_unbalanced_sinkhorn` (POT) | 10,653 | 9,737 | 14,232 | 22,535 |
+| 2 | `sampled_gromov_wasserstein` (POT) | 12,849 | 6,249 | 16,094 | 22,790 |
+| 3 | `_barycenter_sinkhorn_log` (POT) | 11,640 | 3,243 | 3,770 | 12,065 |
+| 4 | `semirelaxed_fgw_barycenters` (POT) | 8,765 | 4,100 | 8,504 | 9,384 |
+| 5 | `_LR_Dysktra` (POT) | 3,142 | 1,290 | 1,407 | 3,423 |
+| 6 | `_convolutional_barycenter2d_log` (POT) | 31,117 | 22,942 | 37,606 | 43,861 |
+| 7 | `_fit_tau_iterative` (statsmodels) | 178 | 197 | 688 | 1,071 |
+| 8 | `_convolutional_barycenter2d_debiased_log` (POT) | 33,193 | 25,017 | 39,684 | 45,939 |
+| 9 | `gls` (statsmodels) | 18,932 | 16,430 | 33,604 | 33,660 |
+| 10 | `_iterate_gray_func` (scikit-image) | **wrong** | 13,299 | **wrong** | **wrong** |
+| 11 | `nearest_matrix_margins` (statsmodels) | 461 | 452 | 634 | 912 |
+| 12 | `averaged_sgd_entropic_transport` (POT) | 5,613 | 3,226 | 3,361 | 6,183 |
+| 13 | `unmix` (POT) | 4,548 | 3,729 | 4,269 | 8,602 |
+| 14 | `_spg_optim` (statsmodels) | **cannot save** | 2,980 | 3,881 | **cannot save** |
+| 15 | `_convolutional_barycenter2d` (POT) | 24,944 | 12,671 | 35,525 | 41,780 |
+| 16 | `sgd_entropic_regularization` (POT) | 5,658 | 3,271 | 3,783 | 6,564 |
+
+```
+pip install POT==0.9.5 scikit-image==0.24.0 statsmodels==0.14.6
+python crash_test.py --unseen
+```

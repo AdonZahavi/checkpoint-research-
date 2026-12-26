@@ -9,7 +9,7 @@ runs the same call again. It must continue from that save and give the original 
 Modes: `pythia15`; `no table`, the same without its table of scikit-learn functions; `locals` (every
 assigned local, as in the paper's baseline); `locals and arguments`; and for the 8 drawn loops `manual` (manual_state.py) and `without NAME`: the manual list with one name left out. The
 last kind checks the test itself: a missing name should be noticed.
-All modes use the run-time part of Pythia 1.5, so only the saved names differ.
+The baselines write a full copy of their names. Pythia 1.5 writes an argument only if it changed.
 
 To save the import time of scikit-learn, every run is a copy (fork) of a Python process that has
 only imported it. The crashed run and the recovering run come from two different such processes.
@@ -36,6 +36,18 @@ SEEDS = (11, 29, 47)
 UNSEEN = "--unseen" in sys.argv          # the loops of cases_unseen.py instead of scikit-learn's
 
 
+def plain_loader(loader):
+    """For the baselines: write a full copy of every saved name, as the paper's run-time does."""
+    class Plain(loader):
+        encode = staticmethod(lambda state: pickle.dumps(state, protocol=5))
+        decode = staticmethod(pickle.loads)
+
+        def _refuse_overlap(self, state, contents):
+            pass
+
+    return Plain
+
+
 def worker(number, mode, seed, full, kill, folder):
     """Run one call. mode "original" is untouched scikit-learn. kill=0: no crash."""
     import numpy as np
@@ -49,6 +61,7 @@ def worker(number, mode, seed, full, kill, folder):
         if mode == "no table":
             effects.SCIKIT_LEARN.clear()
         elif mode != "pythia15":
+            persist.Loader = plain_loader(persist.Loader)
             import inspect
             from pythia15.analysis import choose
             library = importlib.import_module(module)
@@ -56,7 +69,6 @@ def worker(number, mode, seed, full, kill, folder):
                 save = choose(inspect.getsource(library), vars(library), function, line).locals
                 if mode == "locals and arguments":
                     save = sorted({*save, *inspect.signature(inspect.unwrap(getattr(library, function))).parameters})
-                persist.Loader._refuse_overlap = lambda self, state: None   # the paper's run-time has no such check
             else:
                 left_out = mode.removeprefix("without ")
                 save = [n for part in MANUAL[name].values() for n in part if n != left_out]
@@ -201,6 +213,8 @@ def main():
     tasks = []
     for number in map(int, args.loops.split(",")):
         modes = ["pythia15", "no table", "locals", "locals and arguments"]
+        if UNSEEN:
+            modes.remove("no table")          # these loops do not call scikit-learn
         if number in DRAWN:
             names = [n for part in MANUAL[CASES[number][0]].values() for n in part]
             modes += ["manual", *(f"without {n}" for n in names)]

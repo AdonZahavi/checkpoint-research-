@@ -67,6 +67,8 @@ PURE_METHODS = {
                     "items tocsr tocsc tocoo".split(), (SHARES, None)),
 }
 ADDING_METHODS = {"append", "extend", "insert", "add", "update"}   # change the object, keep the arguments
+# These change the object, leave the arguments alone, and may return something the object held.
+REMOVING_METHODS = {"pop", "popitem", "remove", "discard", "clear", "intersection_update", "difference_update"}
 PLAIN_ATTRIBUTES = {"shape", "size", "ndim", "dtype", "nnz", "itemsize", "nbytes"}
 
 # scikit-learn 1.5.0 functions, read by hand. All but the last two are compiled (.pyx files).
@@ -108,6 +110,8 @@ def known_effect(function, keywords):
         # With update_centers=False these functions leave the center arrays as they are.
         return replace(effect, overwrites=frozenset()) if "update_centers" in keywords else effect
     if isinstance(function, type) and issubclass(function, BaseException):
+        return HOLDS
+    if module == "collections" and name in ("Counter", "deque", "OrderedDict", "defaultdict"):
         return HOLDS
     if module == "functools" and name == "partial":
         return HOLDS

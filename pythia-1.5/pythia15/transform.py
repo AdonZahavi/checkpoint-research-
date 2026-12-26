@@ -21,8 +21,8 @@ def marked_line(source, function):
     return lines[0]
 
 
-def instrument(source, function, line, names):
-    """The source with the loop at `line` saving `names` after every update."""
+def instrument(source, function, line, names, changed=(), last=()):
+    """The source with the loop at `line` saving `names`, and the contents of the `changed` arguments."""
     tree = ast.parse(source)
     node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == function)
     arguments = node.args
@@ -34,7 +34,7 @@ def instrument(source, function, line, names):
             if loop.lineno != line:
                 return self.generic_visit(loop)
             lines = [f"with {PREFIX}persist.Loader(__file__, locals(), {tuple(parameters)!r}, "
-                     f"{tuple(names)!r}) as {PREFIX}saver:"]
+                     f"{tuple(names)!r}, {tuple(changed)!r}, {tuple(last)!r}) as {PREFIX}saver:"]
             if names:
                 lines += [f"    if {PREFIX}saver:", f"        ({', '.join(names)},) = {PREFIX}saver.move()"]
                 for name in names:
@@ -75,10 +75,12 @@ def checkpoint(module_name, function, line=None, folder=".", save=None):
     module = importlib.import_module(module_name)
     source = inspect.getsource(module)
     line = line or marked_line(source, function)
+    changed = last = ()
     if save is None:
-        save = choose(source, vars(module), function, line).save
+        choice = choose(source, vars(module), function, line)
+        save, changed, last = choice.save, choice.changed, choice.last
     path = Path(folder) / f"{module_name}.{function}.py"
-    path.write_text(instrument(source, function, line, save), encoding="utf-8")
+    path.write_text(instrument(source, function, line, save, changed, last), encoding="utf-8")
     replacement = getattr(load(path, module), function)
     setattr(module, function, replacement)
     return replacement, save
