@@ -6,8 +6,8 @@ scikit-learn 1.5.0 is used as installed: no line of its files is changed. For ev
 setting and mode, a process is killed (SIGKILL) right after a chosen save. A new process then
 runs the same call again. It must continue from that save and give the original result, byte for byte.
 
-Modes: `pythia15`, `locals` (every assigned local, as in the paper's baseline), and for the 8 drawn
-loops `manual` (manual_state.py) and `without NAME`: the manual list with one name left out. The
+Modes: `pythia15`; `no table`, the same without its table of scikit-learn functions; `locals` (every
+assigned local, as in the paper's baseline); `locals and arguments`; and for the 8 drawn loops `manual` (manual_state.py) and `without NAME`: the manual list with one name left out. The
 last kind checks the test itself: a missing name should be noticed.
 All modes use the run-time part of Pythia 1.5, so only the saved names differ.
 
@@ -42,14 +42,18 @@ def worker(number, mode, seed, full, kill, folder):
     name, module, function, line, run = CASES[number]
     report = {"sizes": [], "resumed": 0}
     if mode != "original":
-        from pythia15 import persist, transform
+        from pythia15 import effects, persist, transform
         save = None
-        if mode != "pythia15":
+        if mode == "no table":
+            effects.SCIKIT_LEARN.clear()
+        elif mode != "pythia15":
             import importlib, inspect
             from pythia15.analysis import choose
             library = importlib.import_module(module)
-            if mode == "locals":
+            if mode in ("locals", "locals and arguments"):
                 save = choose(inspect.getsource(library), vars(library), function, line).locals
+                if mode == "locals and arguments":
+                    save = sorted({*save, *inspect.signature(inspect.unwrap(getattr(library, function))).parameters})
                 persist.Loader._refuse_overlap = lambda self, state: None   # the paper's run-time has no such check
             else:
                 left_out = mode.removeprefix("without ")
@@ -190,7 +194,7 @@ def main():
     args = parser.parse_args()
     tasks = []
     for number in map(int, args.loops.split(",")):
-        modes = ["pythia15", "locals"]
+        modes = ["pythia15", "no table", "locals", "locals and arguments"]
         if number in DRAWN:
             names = [n for part in MANUAL[CASES[number][0]].values() for n in part]
             modes += ["manual", *(f"without {n}" for n in names)]

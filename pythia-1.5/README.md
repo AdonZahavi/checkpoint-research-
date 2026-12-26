@@ -51,7 +51,8 @@ and restarts that were not recognised because of a start time or a random genera
 ## Limits
 
 - **The table was written by hand** while looking at these 16 loops. A wrong entry could cause a wrong
-  recovery. A missing one only makes checkpoints larger.
+  recovery. A missing one only makes checkpoints larger. Without its scikit-learn part all 16 loops still
+  recover correctly, and 4 of them save more.
 - Code before the loop must give the same values when it runs again.
 - Two arguments of the function must not share memory. Arrays must not hold Python objects.
 - The global NumPy random generator and other global variables are not saved.

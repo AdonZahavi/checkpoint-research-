@@ -70,28 +70,29 @@ Use Python 3.12, a checkout of Pythia 7105170 without line-ending conversion, an
 
 A process is killed with SIGKILL right after a save. A new process runs the same script again. It passes only if it continued from that save and gives the original result byte for byte. Each loop is killed after the first save, halfway, before the last save and after the last save. This is done in two settings: training that stops by itself, and training that runs every planned update. For bagging and the range finder the two settings are the same.
 
-"Locals" is the paper's simple baseline: save every variable assigned in the function, but not its arguments. "Manual" is the list in `manual_state.py`, committed before Pythia 1.5 existed, for the 8 loops of the random draw. The numbers are bytes per save, averaged over three seeds, for training that stops by itself.
+"Locals" is the paper's simple baseline: save every variable assigned in the function, but not its arguments. The original rewriter (`naive` mode) leaves them out too: for the two NMF loops its list does not contain W or H. "Locals and arguments" saves both. "Without the scikit-learn table" is Pythia 1.5 with its handwritten list of scikit-learn functions emptied, so that it only knows NumPy, SciPy and Python itself. "Manual" is the list in `manual_state.py`, committed before Pythia 1.5 existed, for the 8 loops of the random draw. The numbers are bytes per save, averaged over three seeds, for training that stops by itself.
 
-| # | Method | Pythia 1.5 | Locals | Manual |
-|---:|---|---:|---:|---:|
-| 1 | Affinity propagation | 378,475 | 565,155 | 378,475 |
-| 2 | Bistochastic scaling | 19,390 | 19,790 | – |
-| 3 | K-means, Elkan | 122,200 | 122,427 | 121,482 |
-| 4 | K-means, Lloyd | 13,509 | 13,709 | – |
-| 5 | Graphical lasso | 6,938 | 7,447 | 5,206 |
-| 6 | PLS, power method | 1,187 | 2,222 | – |
-| 7 | Dictionary learning | 17,156 | 6,675 | – |
-| 8 | Factor rotation | 5,868 | 12,463 | 1,041 |
-| 9 | FastICA, parallel | 528 | 576 | – |
-| 10 | NMF, coordinate descent | 10,641 | **wrong recovery** | 7,909 |
-| 11 | NMF, multiplicative update | 7,955 | **wrong recovery** | 7,952 |
-| 12 | Bagging | 33,916 | 31,820 | – |
-| 13 | Spatial median | 232 | 232 | 232 |
-| 14 | SMACOF | 73,203 | 130,913 | – |
-| 15 | t-SNE | 29,345 | 2,596 | – |
-| 16 | Randomized range finder | 12,989 | 16,443 | 12,989 |
+| # | Method | Pythia 1.5 | Without the scikit-learn table | Locals | Locals and arguments | Manual |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Affinity propagation | 378,475 | 378,475 | 565,155 | 747,968 | 378,475 |
+| 2 | Bistochastic scaling | 19,390 | 19,390 | 19,790 | 39,029 | – |
+| 3 | K-means, Elkan | 122,200 | 230,265 | 122,427 | 230,518 | 121,482 |
+| 4 | K-means, Lloyd | 13,509 | 121,574 | 13,709 | 121,800 | – |
+| 5 | Graphical lasso | 6,938 | 8,785 | 7,447 | 9,329 | 5,206 |
+| 6 | PLS, power method | 1,187 | 1,187 | 2,222 | 16,693 | – |
+| 7 | Dictionary learning | 17,156 | 17,156 | 6,675 | 17,158 | – |
+| 8 | Factor rotation | 5,868 | 5,868 | 12,463 | 17,311 | 1,041 |
+| 9 | FastICA, parallel | 528 | 528 | 576 | 29,465 | – |
+| 10 | NMF, coordinate descent | 10,641 | 10,641 | **wrong recovery** | 51,078 | 7,909 |
+| 11 | NMF, multiplicative update | 7,955 | 7,955 | **wrong recovery** | 46,506 | 7,952 |
+| 12 | Bagging | 33,916 | 33,916 | 31,820 | 47,005 | – |
+| 13 | Spatial median | 232 | 232 | 232 | 20,273 | 232 |
+| 14 | SMACOF | 73,203 | 73,203 | 130,913 | 133,665 | – |
+| 15 | t-SNE | 29,345 | 29,345 | 2,596 | 30,791 | – |
+| 16 | Randomized range finder | 12,989 | 141,200 | 16,443 | 147,220 | 12,989 |
 
-- **Correctness:** Pythia 1.5 recovered in 128 of 128 crashes and Locals in 112 of 128. In both NMF loops Locals silently gives a wrong model, because the matrix W is an argument.
+- **Correctness:** Pythia 1.5 recovered in 128 of 128 crashes and Locals in 112 of 128. In both NMF loops Locals silently gives a wrong model, because the matrix W is an argument. Locals and arguments recovered in all 128.
+- **The scikit-learn table is not needed for correctness.** Without it Pythia 1.5 still recovered in 128 of 128 crashes. The checkpoints of 12 loops stay the same, and those of loops 3, 4, 5 and 16 get larger.
 - **Size:** compared with Locals where Locals is correct, Pythia 1.5 is smaller for 10 of 14 loops (from under 1% to 53% smaller), equal for one, and larger for three (7, 12 and 15). It saves arguments there that it can't prove unchanged. For t-SNE that is 11 times as much.
 - **Against the manual list:** equal for loops 1, 13 and 16, under 1% larger for 3 and 11, and 1.3 to 5.6 times as large for 5, 8 and 10.
 
@@ -99,7 +100,7 @@ The test can fail. Leaving one name out of a manual list was noticed for 28 of t
 
 What this does not show:
 
-- The effect table of Pythia 1.5 was written while looking at these 16 loops, so this is not yet a test on unseen code.
+- The rules for NumPy, SciPy and method names were written while looking at these 16 loops, so this is not yet a test on unseen code.
 - Data sets are small, and everything ran on one thread. With several threads K-means itself is not repeatable to the last bit.
 - Time was not studied. The manual list has had only one reader.
 
