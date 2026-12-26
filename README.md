@@ -25,6 +25,7 @@ A follow-up adds a decision tree (two layouts), Naive Bayes, logistic and polyno
 - [All results](RESULTS.md), generated from the result files.
 - [The nine programs and the extra tests](docs/NEW-MODELS.md).
 - [Problems found in Pythia, with proposals](docs/PROPOSED-PYTHIA-FIXES.md): a crash after the last save can return a wrong model (ALS, K-Means), a change made in one branch at the end of a loop body can be missed, the Locals mode can erase a statement, and three limits without a fix (NumPy views, arguments changed in place, a name saved before it has a value). An experimental patch is applied to a copy and tested; it repairs some programs and breaks three small ones, so it is not for merging. The pinned Pythia is unchanged.
+- [Targeted tests](targeted-tests/README.md): early stopping written in four ways (one of them gives wrong results after a crash) and NumPy's global random generator. Chosen after a quick check had shown the outcomes, so not part of any average or success rate.
 - [Outside reviews and our answers](docs/AUDIT-RESPONSE.md), and a [review guide](docs/REVIEW-GUIDE.md).
 
 ## Reproduce the experiments

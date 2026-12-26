@@ -1,0 +1,8605 @@
+{
+ "label": "baseline",
+ "pythia": "/opt/pythia/pythia",
+ "image_id": "sha256:63e3e9579fa093ff03a1c255f43156cdf685e6358ff283d55ea2a75044e6bf06",
+ "source_commit": "313d8fbe4cbf95a4309d76ff29ec0f75d2348882",
+ "saved_names": {
+  "early_stop_check_after|analyze": [
+   "best",
+   "best_loss",
+   "wait",
+   "weights"
+  ],
+  "early_stop_check_after|naive": [
+   "best",
+   "best_loss",
+   "loss",
+   "step",
+   "wait",
+   "weights"
+  ],
+  "early_stop_check_in_else|analyze": [
+   "wait",
+   "weights"
+  ],
+  "early_stop_check_in_else|naive": [
+   "best",
+   "best_loss",
+   "loss",
+   "step",
+   "wait",
+   "weights"
+  ],
+  "early_stop_no_else|analyze": [
+   "best",
+   "best_loss",
+   "wait",
+   "weights"
+  ],
+  "early_stop_no_else|naive": [
+   "best",
+   "best_loss",
+   "loss",
+   "step",
+   "wait",
+   "weights"
+  ],
+  "early_stop_branches_swapped|analyze": [
+   "best",
+   "best_loss",
+   "wait",
+   "weights"
+  ],
+  "early_stop_branches_swapped|naive": [
+   "best",
+   "best_loss",
+   "loss",
+   "step",
+   "wait",
+   "weights"
+  ],
+  "random_global|analyze": [
+   "weights"
+  ],
+  "random_global|naive": [
+   "step",
+   "weights"
+  ],
+  "random_from_step|analyze": [
+   "weights"
+  ],
+  "random_from_step|naive": [
+   "step",
+   "weights"
+  ]
+ },
+ "outcome": {
+  "early_stop_check_after|analyze": {
+   "crashes": 39,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  },
+  "early_stop_check_after|naive": {
+   "crashes": 39,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  },
+  "early_stop_check_in_else|analyze": {
+   "crashes": 39,
+   "wrong": 12,
+   "stopped_elsewhere": 12
+  },
+  "early_stop_check_in_else|naive": {
+   "crashes": 39,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  },
+  "early_stop_no_else|analyze": {
+   "crashes": 39,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  },
+  "early_stop_no_else|naive": {
+   "crashes": 39,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  },
+  "early_stop_branches_swapped|analyze": {
+   "crashes": 39,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  },
+  "early_stop_branches_swapped|naive": {
+   "crashes": 39,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  },
+  "random_global|analyze": {
+   "crashes": 36,
+   "wrong": 33,
+   "stopped_elsewhere": 0
+  },
+  "random_global|naive": {
+   "crashes": 36,
+   "wrong": 33,
+   "stopped_elsewhere": 0
+  },
+  "random_from_step|analyze": {
+   "crashes": 36,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  },
+  "random_from_step|naive": {
+   "crashes": 36,
+   "wrong": 0,
+   "stopped_elsewhere": 0
+  }
+ },
+ "predicted": {
+  "early_stop_check_after": "right",
+  "early_stop_check_in_else": "wrong",
+  "early_stop_no_else": "right",
+  "early_stop_branches_swapped": "right",
+  "random_global": "wrong",
+  "random_from_step": "right"
+ },
+ "prediction_right": {
+  "early_stop_check_after": true,
+  "early_stop_check_in_else": true,
+  "early_stop_no_else": true,
+  "early_stop_branches_swapped": true,
+  "random_global": true,
+  "random_from_step": true
+ },
+ "problems": [],
+ "cross_check": [
+  {
+   "program": "early_stop_check_after",
+   "mode": "analyze",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_check_after",
+   "mode": "analyze",
+   "after_save": 14,
+   "killed": -9,
+   "loaded": [
+    13
+   ],
+   "updates_after_restart": [
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_check_after",
+   "mode": "naive",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_check_after",
+   "mode": "naive",
+   "after_save": 14,
+   "killed": -9,
+   "loaded": [
+    13
+   ],
+   "updates_after_restart": [
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "analyze",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "analyze",
+   "after_save": 14,
+   "killed": -9,
+   "loaded": [
+    13
+   ],
+   "updates_after_restart": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "result_same": false,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "naive",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "naive",
+   "after_save": 14,
+   "killed": -9,
+   "loaded": [
+    13
+   ],
+   "updates_after_restart": [
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "analyze",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "analyze",
+   "after_save": 14,
+   "killed": -9,
+   "loaded": [
+    13
+   ],
+   "updates_after_restart": [
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "naive",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "naive",
+   "after_save": 14,
+   "killed": -9,
+   "loaded": [
+    13
+   ],
+   "updates_after_restart": [
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "analyze",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "analyze",
+   "after_save": 14,
+   "killed": -9,
+   "loaded": [
+    13
+   ],
+   "updates_after_restart": [
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "naive",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "naive",
+   "after_save": 14,
+   "killed": -9,
+   "loaded": [
+    13
+   ],
+   "updates_after_restart": [
+    14
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "random_global",
+   "mode": "analyze",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "result_same": false,
+   "agrees": true
+  },
+  {
+   "program": "random_global",
+   "mode": "analyze",
+   "after_save": 12,
+   "killed": -9,
+   "loaded": [
+    11
+   ],
+   "updates_after_restart": [],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "random_global",
+   "mode": "naive",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "result_same": false,
+   "agrees": true
+  },
+  {
+   "program": "random_global",
+   "mode": "naive",
+   "after_save": 12,
+   "killed": -9,
+   "loaded": [
+    11
+   ],
+   "updates_after_restart": [],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "random_from_step",
+   "mode": "analyze",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "random_from_step",
+   "mode": "analyze",
+   "after_save": 12,
+   "killed": -9,
+   "loaded": [
+    11
+   ],
+   "updates_after_restart": [],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "random_from_step",
+   "mode": "naive",
+   "after_save": 1,
+   "killed": -9,
+   "loaded": [
+    0
+   ],
+   "updates_after_restart": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "result_same": true,
+   "agrees": true
+  },
+  {
+   "program": "random_from_step",
+   "mode": "naive",
+   "after_save": 12,
+   "killed": -9,
+   "loaded": [
+    11
+   ],
+   "updates_after_restart": [],
+   "result_same": true,
+   "agrees": true
+  }
+ ],
+ "records": [
+  {
+   "program": "early_stop_check_after",
+   "mode": "analyze",
+   "seed": 11,
+   "updates": 15,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.4810502412083513,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 14
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 14,
+     "killed": -9,
+     "snapshot_index": 13,
+     "restart_exit": 0,
+     "loaded": [
+      13
+     ],
+     "first_update": 14,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_after",
+   "mode": "analyze",
+   "seed": 29,
+   "updates": 14,
+   "waits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.504873048051688,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 13
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_after",
+   "mode": "analyze",
+   "seed": 47,
+   "updates": 13,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.6003297749833474,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_after",
+   "mode": "naive",
+   "seed": 11,
+   "updates": 15,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.4810502412083513,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 14
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 14,
+     "killed": -9,
+     "snapshot_index": 13,
+     "restart_exit": 0,
+     "loaded": [
+      13
+     ],
+     "first_update": 14,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_after",
+   "mode": "naive",
+   "seed": 29,
+   "updates": 14,
+   "waits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.504873048051688,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 13
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_after",
+   "mode": "naive",
+   "seed": 47,
+   "updates": 13,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.6003297749833474,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "analyze",
+   "seed": 11,
+   "updates": 15,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.4810502412083513,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 14
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 20,
+     "result_same": false,
+     "best_loss": 0.46661639941979993,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 20,
+     "result_same": false,
+     "best_loss": 0.46661639941979993,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 20,
+     "result_same": false,
+     "best_loss": 0.46661639941979993,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 14,
+     "killed": -9,
+     "snapshot_index": 13,
+     "restart_exit": 0,
+     "loaded": [
+      13
+     ],
+     "first_update": 14,
+     "last_update": 20,
+     "result_same": false,
+     "best_loss": 0.46661639941979993,
+     "stopped_at_same_update": false,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "analyze",
+   "seed": 29,
+   "updates": 14,
+   "waits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.504873048051688,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 13
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 19,
+     "result_same": false,
+     "best_loss": 0.49827041433967956,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 19,
+     "result_same": false,
+     "best_loss": 0.49827041433967956,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 19,
+     "result_same": false,
+     "best_loss": 0.49827041433967956,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 19,
+     "result_same": false,
+     "best_loss": 0.49827041433967956,
+     "stopped_at_same_update": false,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "analyze",
+   "seed": 47,
+   "updates": 13,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.6003297749833474,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 15,
+     "result_same": false,
+     "best_loss": 0.6017385232591459,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 15,
+     "result_same": false,
+     "best_loss": 0.6017385232591459,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 15,
+     "result_same": false,
+     "best_loss": 0.6017385232591459,
+     "stopped_at_same_update": false,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 18,
+     "result_same": false,
+     "best_loss": 0.6035394284880005,
+     "stopped_at_same_update": false,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "naive",
+   "seed": 11,
+   "updates": 15,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.4810502412083513,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 14
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 14,
+     "killed": -9,
+     "snapshot_index": 13,
+     "restart_exit": 0,
+     "loaded": [
+      13
+     ],
+     "first_update": 14,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "naive",
+   "seed": 29,
+   "updates": 14,
+   "waits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.504873048051688,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 13
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_check_in_else",
+   "mode": "naive",
+   "seed": 47,
+   "updates": 13,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.6003297749833474,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "analyze",
+   "seed": 11,
+   "updates": 15,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.4810502412083513,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 14
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 14,
+     "killed": -9,
+     "snapshot_index": 13,
+     "restart_exit": 0,
+     "loaded": [
+      13
+     ],
+     "first_update": 14,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "analyze",
+   "seed": 29,
+   "updates": 14,
+   "waits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.504873048051688,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 13
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "analyze",
+   "seed": 47,
+   "updates": 13,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.6003297749833474,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "naive",
+   "seed": 11,
+   "updates": 15,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.4810502412083513,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 14
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 14,
+     "killed": -9,
+     "snapshot_index": 13,
+     "restart_exit": 0,
+     "loaded": [
+      13
+     ],
+     "first_update": 14,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "naive",
+   "seed": 29,
+   "updates": 14,
+   "waits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.504873048051688,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 13
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_no_else",
+   "mode": "naive",
+   "seed": 47,
+   "updates": 13,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.6003297749833474,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "analyze",
+   "seed": 11,
+   "updates": 15,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.4810502412083513,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 14
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 14,
+     "killed": -9,
+     "snapshot_index": 13,
+     "restart_exit": 0,
+     "loaded": [
+      13
+     ],
+     "first_update": 14,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "analyze",
+   "seed": 29,
+   "updates": 14,
+   "waits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.504873048051688,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 13
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "analyze",
+   "seed": 47,
+   "updates": 13,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.6003297749833474,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "naive",
+   "seed": 11,
+   "updates": 15,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.4810502412083513,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 14
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 14,
+     "killed": -9,
+     "snapshot_index": 13,
+     "restart_exit": 0,
+     "loaded": [
+      13
+     ],
+     "first_update": 14,
+     "last_update": 14,
+     "result_same": true,
+     "best_loss": 0.4810502412083513,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "naive",
+   "seed": 29,
+   "updates": 14,
+   "waits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.504873048051688,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 13
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 13,
+     "killed": -9,
+     "snapshot_index": 12,
+     "restart_exit": 0,
+     "loaded": [
+      12
+     ],
+     "first_update": 13,
+     "last_update": 13,
+     "result_same": true,
+     "best_loss": 0.504873048051688,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "early_stop_branches_swapped",
+   "mode": "naive",
+   "seed": 47,
+   "updates": 13,
+   "waits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    3
+   ],
+   "best_loss": 0.6003297749833474,
+   "max_updates": 60,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": 12,
+     "last_update": 12,
+     "result_same": true,
+     "best_loss": 0.6003297749833474,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_global",
+   "mode": "analyze",
+   "seed": 11,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_global",
+   "mode": "analyze",
+   "seed": 29,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_global",
+   "mode": "analyze",
+   "seed": 47,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_global",
+   "mode": "naive",
+   "seed": 11,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_global",
+   "mode": "naive",
+   "seed": 29,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_global",
+   "mode": "naive",
+   "seed": 47,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": false,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_from_step",
+   "mode": "analyze",
+   "seed": 11,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_from_step",
+   "mode": "analyze",
+   "seed": 29,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_from_step",
+   "mode": "analyze",
+   "seed": 47,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_from_step",
+   "mode": "naive",
+   "seed": 11,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_from_step",
+   "mode": "naive",
+   "seed": 29,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "program": "random_from_step",
+   "mode": "naive",
+   "seed": 47,
+   "updates": 12,
+   "waits": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "best_loss": null,
+   "max_updates": 12,
+   "normal_run": {
+    "exit": 0,
+    "result_same": true,
+    "same_updates": true,
+    "saves": 12
+   },
+   "crashes": [
+    {
+     "after_save": 1,
+     "killed": -9,
+     "snapshot_index": 0,
+     "restart_exit": 0,
+     "loaded": [
+      0
+     ],
+     "first_update": 1,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 2,
+     "killed": -9,
+     "snapshot_index": 1,
+     "restart_exit": 0,
+     "loaded": [
+      1
+     ],
+     "first_update": 2,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 3,
+     "killed": -9,
+     "snapshot_index": 2,
+     "restart_exit": 0,
+     "loaded": [
+      2
+     ],
+     "first_update": 3,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 4,
+     "killed": -9,
+     "snapshot_index": 3,
+     "restart_exit": 0,
+     "loaded": [
+      3
+     ],
+     "first_update": 4,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 5,
+     "killed": -9,
+     "snapshot_index": 4,
+     "restart_exit": 0,
+     "loaded": [
+      4
+     ],
+     "first_update": 5,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 6,
+     "killed": -9,
+     "snapshot_index": 5,
+     "restart_exit": 0,
+     "loaded": [
+      5
+     ],
+     "first_update": 6,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 7,
+     "killed": -9,
+     "snapshot_index": 6,
+     "restart_exit": 0,
+     "loaded": [
+      6
+     ],
+     "first_update": 7,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 8,
+     "killed": -9,
+     "snapshot_index": 7,
+     "restart_exit": 0,
+     "loaded": [
+      7
+     ],
+     "first_update": 8,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 9,
+     "killed": -9,
+     "snapshot_index": 8,
+     "restart_exit": 0,
+     "loaded": [
+      8
+     ],
+     "first_update": 9,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 10,
+     "killed": -9,
+     "snapshot_index": 9,
+     "restart_exit": 0,
+     "loaded": [
+      9
+     ],
+     "first_update": 10,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 11,
+     "killed": -9,
+     "snapshot_index": 10,
+     "restart_exit": 0,
+     "loaded": [
+      10
+     ],
+     "first_update": 11,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    },
+    {
+     "after_save": 12,
+     "killed": -9,
+     "snapshot_index": 11,
+     "restart_exit": 0,
+     "loaded": [
+      11
+     ],
+     "first_update": null,
+     "last_update": 11,
+     "result_same": true,
+     "best_loss": null,
+     "stopped_at_same_update": true,
+     "valid": true
+    }
+   ]
+  }
+ ]
+}
