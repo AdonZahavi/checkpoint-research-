@@ -1,0 +1,139 @@
+[
+ {
+  "case": "k_means, converges",
+  "mode": "selective",
+  "saves": 12,
+  "same result without a crash": true,
+  "mean bytes": 270,
+  "crashes": 10,
+  "wrong after save": []
+ },
+ {
+  "case": "k_means, converges",
+  "mode": "locals",
+  "saves": 12,
+  "same result without a crash": true,
+  "mean bytes": 1036,
+  "crashes": 10,
+  "wrong after save": []
+ },
+ {
+  "case": "k_means, converges",
+  "mode": "pythia 1.5",
+  "saves": 12,
+  "same result without a crash": true,
+  "mean bytes": 345,
+  "crashes": 10,
+  "wrong after save": []
+ },
+ {
+  "case": "k_means, reaches its maximum",
+  "mode": "selective",
+  "saves": 6,
+  "same result without a crash": true,
+  "mean bytes": 269,
+  "crashes": 6,
+  "wrong after save": [
+   6
+  ]
+ },
+ {
+  "case": "k_means, reaches its maximum",
+  "mode": "locals",
+  "saves": 6,
+  "same result without a crash": true,
+  "mean bytes": 1035,
+  "crashes": 6,
+  "wrong after save": []
+ },
+ {
+  "case": "k_means, reaches its maximum",
+  "mode": "pythia 1.5",
+  "saves": 6,
+  "same result without a crash": true,
+  "mean bytes": 450,
+  "crashes": 6,
+  "wrong after save": []
+ },
+ {
+  "case": "omp",
+  "mode": "selective",
+  "saves": 6,
+  "same result without a crash": true,
+  "mean bytes": 756,
+  "crashes": 6,
+  "wrong after save": []
+ },
+ {
+  "case": "omp",
+  "mode": "locals",
+  "saves": 6,
+  "same result without a crash": true,
+  "mean bytes": 3809,
+  "crashes": 6,
+  "wrong after save": []
+ },
+ {
+  "case": "omp",
+  "mode": "pythia 1.5",
+  "saves": 6,
+  "same result without a crash": true,
+  "mean bytes": 798,
+  "crashes": 6,
+  "wrong after save": []
+ },
+ {
+  "case": "pivoter",
+  "mode": "selective",
+  "saves": 77,
+  "same result without a crash": true,
+  "mean bytes": 173,
+  "crashes": 11,
+  "wrong after save": []
+ },
+ {
+  "case": "pivoter",
+  "mode": "locals",
+  "saves": 77,
+  "same result without a crash": true,
+  "mean bytes": 198,
+  "crashes": 11,
+  "wrong after save": []
+ },
+ {
+  "case": "pivoter",
+  "mode": "pythia 1.5",
+  "saves": 77,
+  "same result without a crash": true,
+  "mean bytes": 228,
+  "crashes": 11,
+  "wrong after save": []
+ },
+ {
+  "case": "trivial",
+  "mode": "selective",
+  "saves": 20,
+  "same result without a crash": true,
+  "mean bytes": 72,
+  "crashes": 11,
+  "wrong after save": []
+ },
+ {
+  "case": "trivial",
+  "mode": "locals",
+  "saves": 20,
+  "same result without a crash": true,
+  "mean bytes": 75,
+  "crashes": 11,
+  "wrong after save": []
+ },
+ {
+  "case": "trivial",
+  "mode": "pythia 1.5",
+  "saves": 20,
+  "same result without a crash": true,
+  "mean bytes": 111,
+  "crashes": 11,
+  "wrong after save": []
+ }
+]
