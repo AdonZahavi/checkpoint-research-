@@ -75,27 +75,27 @@ A process is killed with SIGKILL right after a save. A new process runs the same
 
 | # | Method | Pythia 1.5 | Without the scikit-learn table | Locals | Locals and arguments | Manual |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | Affinity propagation | 378,328 | 378,328 | 565,186 | 747,999 | 378,506 |
-| 2 | Bistochastic scaling | 19,412 | 19,412 | 19,812 | 39,051 | – |
-| 3 | K-means, Elkan | 122,240 | 122,446 | 122,458 | 230,549 | 121,513 |
-| 4 | K-means, Lloyd | 13,540 | 13,746 | 13,731 | 121,831 | – |
-| 5 | Graphical lasso | 6,991 | 7,035 | 7,469 | 9,351 | 5,228 |
-| 6 | PLS, power method | 1,169 | 1,169 | 2,244 | 16,715 | – |
-| 7 | Dictionary learning | 6,777 | 6,777 | 6,697 | 17,180 | – |
-| 8 | Factor rotation | 5,890 | 5,890 | 12,485 | 17,333 | 1,063 |
-| 9 | FastICA, parallel | 567 | 567 | 598 | 29,487 | – |
-| 10 | NMF, coordinate descent | 10,824 | 10,824 | **wrong recovery** | 51,100 | 7,931 |
-| 11 | NMF, multiplicative update | 8,219 | 8,219 | **wrong recovery** | 46,528 | 7,974 |
-| 12 | Bagging | 18,821 | 18,821 | 31,842 | 47,027 | – |
-| 13 | Spatial median | 285 | 285 | 251 | 20,295 | 251 |
-| 14 | SMACOF | 44,435 | 44,435 | 130,944 | 133,696 | – |
-| 15 | t-SNE | 1,943 | 1,943 | 2,618 | 30,813 | – |
-| 16 | Randomized range finder | 13,011 | 13,204 | 16,465 | 147,251 | 13,011 |
+| 1 | Affinity propagation | 378,371 | 378,371 | 565,206 | 748,019 | 378,526 |
+| 2 | Bistochastic scaling | 19,432 | 19,432 | 19,832 | 39,071 | – |
+| 3 | K-means, Elkan | 122,370 | 122,380 | 122,478 | 230,569 | 121,533 |
+| 4 | K-means, Lloyd | 13,648 | 13,658 | 13,751 | 121,851 | – |
+| 5 | Graphical lasso | 9,664 | 9,687 | 10,076 | 11,958 | 7,835 |
+| 6 | PLS, power method | 1,189 | 1,189 | 2,264 | 16,735 | – |
+| 7 | Dictionary learning | 9,410 | 9,410 | 9,304 | 19,753 | – |
+| 8 | Factor rotation | 5,910 | 5,910 | 12,505 | 17,353 | 1,083 |
+| 9 | FastICA, parallel | 602 | 602 | 618 | 29,507 | – |
+| 10 | NMF, coordinate descent | 8,019 | 8,019 | **wrong recovery** | 51,120 | 7,951 |
+| 11 | NMF, multiplicative update | 8,062 | 8,062 | **wrong recovery** | 46,548 | 7,994 |
+| 12 | Bagging | 18,813 | 18,813 | 31,862 | 47,047 | – |
+| 13 | Spatial median | 305 | 305 | 271 | 20,315 | 271 |
+| 14 | SMACOF | 44,332 | 44,332 | 130,964 | 133,716 | – |
+| 15 | t-SNE | 1,977 | 1,977 | 2,638 | 30,833 | – |
+| 16 | Randomized range finder | 13,031 | 13,211 | 16,487 | 147,273 | 13,031 |
 
 - **Correctness:** Pythia 1.5 recovered in 128 of 128 crashes and Locals in 112 of 128. In both NMF loops Locals silently gives a wrong model, because the matrix W is an argument. Locals and arguments recovered in all 128.
 - **The scikit-learn table is not needed for correctness.** Without it Pythia 1.5 still recovered in 128 of 128 crashes, and no checkpoint grew by more than 2%. An argument that an unknown function might change is compared with its old value and written only if it did change.
-- **Size:** compared with Locals where Locals is correct, Pythia 1.5 is smaller for 12 of 14 loops (from under 1% to 66% smaller) and slightly larger for two: loop 7 by 80 bytes and loop 13 by 34 bytes.
-- **Against the manual list:** about equal for loops 1, 3, 11, 13 and 16 (at most 3% or 34 bytes larger), and 1.3 to 5.5 times as large for 5, 8 and 10.
+- **Size:** compared with Locals where Locals is correct, Pythia 1.5 is smaller for 12 of 14 loops (from under 1% to 66% smaller) and slightly larger for two: loop 7 by 106 bytes and loop 13 by 34 bytes.
+- **Against the manual list:** about equal for loops 1, 3, 10, 11, 13 and 16 (at most 1% or 34 bytes larger), and 1.2 and 5.5 times as large for 5 and 8.
 
 The test can fail. Leaving one name out of a manual list was noticed for 28 of the 32 names. The other four had no visible effect in these runs: three K-means arrays, and `d_gap` in graphical lasso, which is used only in a warning.
 
@@ -124,28 +124,28 @@ statsmodels. A fixed random order chose 16, listed in `cases_unseen.py` before P
 - **Loop 14, stopped at the first save:** one argument is a `lambda`, which Python cannot write to a file.
 
 **After repairing both, Pythia 1.5 recovered in 124 of 124 crashes on all 16.** That second result is not on unseen
-code any more. A new draw is needed to confirm it. The first result is kept in `results/crash-test-unseen-first.json`.
+code any more. The [test across scikit-learn](../sklearn-wide/README.md) is a newer one on code that was kept aside. The first result is kept in `results/crash-test-unseen-first.json`.
 
 Bytes per save, averaged over three seeds, for training that stops by itself:
 
 | # | Function | Frozen version | Pythia 1.5 now | Locals | Locals and arguments |
 |---:|---|---:|---:|---:|---:|
-| 1 | `barycenter_unbalanced_sinkhorn` (POT) | 10,653 | 9,737 | 14,232 | 22,535 |
-| 2 | `sampled_gromov_wasserstein` (POT) | 12,849 | 6,249 | 16,094 | 22,790 |
-| 3 | `_barycenter_sinkhorn_log` (POT) | 11,640 | 3,243 | 3,770 | 12,065 |
-| 4 | `semirelaxed_fgw_barycenters` (POT) | 8,765 | 4,100 | 8,504 | 9,384 |
-| 5 | `_LR_Dysktra` (POT) | 3,142 | 1,290 | 1,407 | 3,423 |
-| 6 | `_convolutional_barycenter2d_log` (POT) | 31,117 | 22,942 | 37,606 | 43,861 |
-| 7 | `_fit_tau_iterative` (statsmodels) | 178 | 197 | 688 | 1,071 |
-| 8 | `_convolutional_barycenter2d_debiased_log` (POT) | 33,193 | 25,017 | 39,684 | 45,939 |
-| 9 | `gls` (statsmodels) | 18,932 | 16,430 | 33,604 | 33,660 |
-| 10 | `_iterate_gray_func` (scikit-image) | **wrong** | 13,299 | **wrong** | **wrong** |
-| 11 | `nearest_matrix_margins` (statsmodels) | 461 | 452 | 634 | 912 |
-| 12 | `averaged_sgd_entropic_transport` (POT) | 5,613 | 3,226 | 3,361 | 6,183 |
-| 13 | `unmix` (POT) | 4,548 | 3,729 | 4,269 | 8,602 |
-| 14 | `_spg_optim` (statsmodels) | **cannot save** | 2,980 | 3,881 | **cannot save** |
-| 15 | `_convolutional_barycenter2d` (POT) | 24,944 | 12,671 | 35,525 | 41,780 |
-| 16 | `sgd_entropic_regularization` (POT) | 5,658 | 3,271 | 3,783 | 6,564 |
+| 1 | `barycenter_unbalanced_sinkhorn` (POT) | 10,653 | 9,735 | 14,252 | 22,555 |
+| 2 | `sampled_gromov_wasserstein` (POT) | 12,849 | 6,090 | 16,114 | 22,810 |
+| 3 | `_barycenter_sinkhorn_log` (POT) | 11,640 | 3,246 | 3,790 | 12,085 |
+| 4 | `semirelaxed_fgw_barycenters` (POT) | 8,765 | 4,037 | 8,524 | 9,404 |
+| 5 | `_LR_Dysktra` (POT) | 3,142 | 1,262 | 1,427 | 3,443 |
+| 6 | `_convolutional_barycenter2d_log` (POT) | 31,117 | 22,975 | 37,626 | 43,881 |
+| 7 | `_fit_tau_iterative` (statsmodels) | 178 | 216 | 708 | 1,091 |
+| 8 | `_convolutional_barycenter2d_debiased_log` (POT) | 33,193 | 25,050 | 39,704 | 45,959 |
+| 9 | `gls` (statsmodels) | 18,932 | 15,951 | 33,624 | 33,680 |
+| 10 | `_iterate_gray_func` (scikit-image) | **wrong** | 13,249 | **wrong** | **wrong** |
+| 11 | `nearest_matrix_margins` (statsmodels) | 461 | 471 | 654 | 932 |
+| 12 | `averaged_sgd_entropic_transport` (POT) | 5,613 | 3,089 | 3,381 | 6,203 |
+| 13 | `unmix` (POT) | 4,548 | 3,691 | 4,289 | 8,622 |
+| 14 | `_spg_optim` (statsmodels) | **cannot save** | 3,056 | 3,901 | **cannot save** |
+| 15 | `_convolutional_barycenter2d` (POT) | 24,944 | 12,680 | 35,545 | 41,800 |
+| 16 | `sgd_entropic_regularization` (POT) | 5,658 | 3,183 | 3,803 | 6,584 |
 
 ```
 pip install POT==0.9.5 scikit-image==0.24.0 statsmodels==0.14.6
