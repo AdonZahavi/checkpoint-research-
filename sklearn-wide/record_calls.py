@@ -5,6 +5,7 @@
 Nobody chooses the inputs here. They are what scikit-learn's authors test their code with. The
 arguments are saved at the moment the function starts, at most once per test and `LIMIT` times per function.
 """
+from collections import Counter
 import importlib
 import inspect
 import os
@@ -21,7 +22,7 @@ LIMIT = 6
 BYTES = 3_000_000
 TOOL = 4
 FOLDER = Path(os.environ.get("CAPTURE_FOLDER", "calls"))
-functions, seen, busy = {}, {}, [False]
+functions, seen, failed, busy = {}, {}, Counter(), [False]
 
 
 def find(module, function):
@@ -40,7 +41,7 @@ def started(code, offset):
     test = os.environ.get("PYTEST_CURRENT_TEST", "").rsplit(" ", 1)[0]
     name = functions[code]
     tests = seen.setdefault(name, set())
-    if len(tests) >= LIMIT:
+    if len(tests) >= LIMIT or failed[name] >= LIMIT:
         return sys.monitoring.DISABLE
     if not test or test in tests:
         return None
@@ -51,7 +52,10 @@ def started(code, offset):
         if len(data) < BYTES:
             (FOLDER / f"{name}-{os.getpid()}-{len(tests)}.pickle").write_bytes(data)
             tests.add(test)
+        else:
+            failed[name] += 1
     except Exception:                      # for example a lambda among the arguments
+        failed[name] += 1
         with (FOLDER / "not-saved.txt").open("a") as f:
             f.write(name + "\n")
     finally:

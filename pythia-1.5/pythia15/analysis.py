@@ -42,11 +42,30 @@ STOPS = {"RETURN_VALUE", "RETURN_CONST", "RAISE_VARARGS", "RERAISE", "JUMP_FORWA
          "JUMP_BACKWARD_NO_INTERRUPT"}
 
 
-def needed_at_head(code, loop, overwritten=NOTHING, body_only=False):
-    """Local names whose value at the loop head may be read later, on any path.
+@dataclass(frozen=True)
+class Flow:
+    """The instructions of a function, which one can follow which, and the place of the loop head."""
+    instructions: list
+    following: list
+    head: int
 
-    `overwritten` holds source positions where a name is only used to replace all its contents.
-    With `body_only`, the way out of the loop when no updates are left is ignored."""
+    def stored_for_next_update(self):
+        """Names that get a value in the loop on some path that comes back to the loop head."""
+        reaches, before = {self.head}, 0
+        while before != len(reaches):
+            before = len(reaches)
+            reaches |= {k for k, after in enumerate(self.following) if after & reaches}
+        inside, todo = set(), [self.head + 1]
+        while todo:                           # what can run before the head is reached again
+            k = todo.pop()
+            if k not in inside and k != self.head and k in reaches:
+                inside.add(k)
+                todo.extend(self.following[k])
+        return {self.instructions[k].argval for k in inside
+                if self.instructions[k].opname in (*STORES, "STORE_DEREF", "DELETE_DEREF")}
+
+
+def flow(code, loop):
     listing = dis.Bytecode(code)
     instructions = list(listing)
     position = {instruction.offset: k for k, instruction in enumerate(instructions)}
@@ -59,6 +78,20 @@ def needed_at_head(code, loop, overwritten=NOTHING, body_only=False):
             if entry.start <= instruction.offset < entry.end:
                 after.add(position[entry.target])
         following.append(after)
+    heads = [k for k, i in enumerate(instructions) if i.opname == "FOR_ITER"
+             and (i.positions.lineno, i.positions.col_offset) == (loop.lineno, loop.col_offset)]
+    if len(heads) != 1:
+        raise Unsupported(f"found {len(heads)} loop heads in the bytecode")
+    return Flow(instructions, following, heads[0])
+
+
+def needed_at_head(code, loop, overwritten=NOTHING, body_only=False):
+    """Local names whose value at the loop head may be read later, on any path.
+
+    `overwritten` holds source positions where a name is only used to replace all its contents.
+    With `body_only`, the way out of the loop when no updates are left is ignored."""
+    found = flow(code, loop)
+    instructions, following = found.instructions, found.following
     live = [frozenset()] * (len(instructions) + 1)
     changed = True
     while changed:
@@ -73,11 +106,7 @@ def needed_at_head(code, loop, overwritten=NOTHING, body_only=False):
                 now |= {argument}
             if now != live[k]:
                 live[k], changed = now, True
-    heads = [k for k, i in enumerate(instructions) if i.opname == "FOR_ITER"
-             and (i.positions.lineno, i.positions.col_offset) == (loop.lineno, loop.col_offset)]
-    if len(heads) != 1:
-        raise Unsupported(f"found {len(heads)} loop heads in the bytecode")
-    return live[heads[0] + body_only]
+    return live[found.head + body_only]
 
 
 # ---------------------------------------------------------------- which objects may be changed
@@ -511,7 +540,7 @@ class Choice:
     save: list          # what Pythia 1.5 saves
     last: list          # the part of `save` that is needed only when no updates are left
     locals: list        # what the paper's Locals baseline saves: every assigned local, no arguments
-    changed: list       # arguments whose contents the loop may change
+    changed: list       # arguments, and names made before the loop, whose contents the loop may change
     needed: list
     unknown_calls: list
 
@@ -554,6 +583,7 @@ def names_to_save(code, loop, node, read, body_only):
     rebound = {n.id for part in [loop.target, *loop.body] for n in ast.walk(part)
                if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del))
                and not (id(n) in in_place and read.points[n.id] <= read.arrays)}
+    rebound &= flow(code, loop).stored_for_next_update()     # `done = True; break` changes nothing for a save
     objects = {name: read.reach(read.points.get(name, ())) for name in every_name}
     if not read.sees_locals:
         # A name whose contents are replaced before they are read is not needed, if the loop does
@@ -578,23 +608,44 @@ def names_to_save(code, loop, node, read, body_only):
     return save, needed
 
 
+def definition(tree, function):
+    """The node of "function" or "Class.method" in a parsed module, or None."""
+    for part in function.split("."):
+        found = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name == part]
+        if not found:
+            return None
+        tree = found[-1]
+    return tree if isinstance(tree, ast.FunctionDef) else None
+
+
+def compiled(module_code, function):
+    """The code object of "function" or "Class.method" in a compiled module."""
+    for part in function.split("."):
+        module_code = [c for c in module_code.co_consts if isinstance(c, types.CodeType) and c.co_name == part][-1]
+    return module_code
+
+
 def choose(source, names, function, line):
     """What to save for the loop at `line` of `function`. `names` are the module's globals."""
     tree = ast.parse(source)
-    node = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == function), None)
+    node = definition(tree, function)
     loops = [n for n in ast.walk(node) if isinstance(n, ast.For) and n.lineno == line] if node else []
     if len(loops) != 1:
         raise Unsupported(f"no `for` loop at line {line} of {function}")
     loop, = loops
-    code = next(c for c in compile(source, "<source>", "exec", dont_inherit=True).co_consts
-                if isinstance(c, types.CodeType) and c.co_name == function)
+    code = compiled(compile(source, "<source>", "exec", dont_inherit=True), function)
     read = Function(node, names, loop)
     save, needed = names_to_save(code, loop, node, read, body_only=False)
     always, _ = names_to_save(code, loop, node, read, body_only=True)
     assigned = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
-    return Choice(sorted(save | always), sorted(save - always), sorted(assigned - set(read.parameters)),
-                  [p for p in read.parameters if "argument " + p in in_loop_changes(read)],
-                  sorted(needed), sorted(read.unknown))
+    save |= always
+    # Names that the loop only changes in place are compared with their contents before the loop.
+    in_loop = {n.id for part in [loop.target, *loop.body] for n in ast.walk(part)
+               if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del))}
+    made_before = save - in_loop - set(read.parameters)
+    changed = [p for p in read.parameters if "argument " + p in in_loop_changes(read)]
+    return Choice(sorted(save), sorted(save - always), sorted(assigned - set(read.parameters)),
+                  changed + sorted(made_before), sorted(needed), sorted(read.unknown))
 
 
 def in_loop_changes(read):

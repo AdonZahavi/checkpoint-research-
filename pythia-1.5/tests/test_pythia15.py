@@ -182,6 +182,43 @@ def run(f, x, n):
         x = f(x)
     return x
 """,
+    # Problems found on the rebuilt scikit-learn loops and on the calls of its tests.
+    "wrongly declared as new": """
+def new(f):
+    return f
+@new
+def step(x):
+    x += 1
+    return x
+def run(x, n):
+    for i in range(n):  # type: int
+        x = step(x)
+    return x
+""",
+    "name set just before a break": """
+def run(x, n):
+    done = False
+    for i in range(n):  # type: int
+        x = x + 1
+        if x[0] > 99:
+            done = True
+            break
+    return x, done
+""",
+    "attribute and local name for one list": """
+def run(model, n):
+    model.parts = parts = []
+    for i in range(n):  # type: int
+        parts.append(i)
+    parts.append(-1)
+    return model.parts, len(parts)
+""",
+    "global random generator": """
+def run(x, n):
+    for i in range(n):  # type: int
+        x = x + np.random.random_sample()
+    return x
+""",
     "one array inside another argument": """
 def run(x, holder, n):
     for i in range(n):  # type: int
@@ -211,6 +248,8 @@ def counting():
     return f, np.ones(3), 4
 
 
+ARGUMENTS["global random generator"] = lambda: np.random.seed(5) or VECTOR()
+ARGUMENTS["attribute and local name for one list"] = lambda: (types.SimpleNamespace(), 4)
 ARGUMENTS["function with its own state"] = counting
 
 
@@ -227,6 +266,7 @@ SAVES = {   # exactly these names
     "changed through a view": ["s"],
     "random generator and start time": ["rng", "s"],
     "argument changed in place": ["x"],
+    "name set just before a break": ["x"],
 }
 # A function that keeps its own count can't be saved. This is refused, not ignored.
 COUNTING = """

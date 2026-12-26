@@ -19,18 +19,16 @@ from pathlib import Path
 import pickle
 import random
 import signal
-import subprocess
 import sys
 import tempfile
-import threading
-import traceback
 import types
 import warnings
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), os.environ.get("PYTHIA15", str(HERE.parent / "pythia-1.5"))]
+sys.path[:0] = [str(HERE), str(HERE.parent / "outside-loops"), os.environ.get("PYTHIA15", str(HERE.parent / "pythia-1.5"))]
+from forks import serve, servers                                           # noqa: E402
 from loops import all_loops                                                 # noqa: E402
 from record_calls import find                                         # noqa: E402
 
@@ -144,65 +142,16 @@ def worker(module, name, line, call, mode, kill, folder):
     recorded = pickle.loads(Path(call).read_bytes())
     np.random.set_state(recorded["random"])
     report["result"] = outcome(function, recorded["arguments"])
-    (Path(folder) / "report.pickle").write_bytes(pickle.dumps(report))
+    return report
 
 
-class Server:
-    """A Python process with scikit-learn imported. Every run is a fresh copy (fork) of it."""
-
-    def __init__(self):
-        environment = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
-        self.process = subprocess.Popen([sys.executable, __file__, "--server"], env=environment, text=True,
-                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-
-    def run(self, folder, *task):
-        """The report of one run, or "killed", or the last line of its error message."""
-        out = Path(folder) / "report.pickle"
-        out.unlink(missing_ok=True)
-        print(json.dumps([*task, str(folder)]), file=self.process.stdin, flush=True)
-        code = int(self.process.stdout.readline())
-        if code == -signal.SIGKILL:
-            return "killed"
-        if code == -signal.SIGALRM:
-            return f"longer than {SECONDS} seconds"
-        if code:
-            return ((Path(folder) / "errors.txt").read_text().strip().splitlines() or [f"exit code {code}"])[-1][:300]
-        return pickle.loads(out.read_bytes())
-
-
-def serve():
+def serve_calls():
     for loop in all_loops():
         try:
             importlib.import_module(loop.module)
         except ImportError:
             pass
-    for line in sys.stdin:
-        task = json.loads(line)
-        child = os.fork()
-        if child == 0:
-            errors = os.open(Path(task[-1]) / "errors.txt", os.O_WRONLY | os.O_CREAT | os.O_TRUNC)
-            os.dup2(errors, 1)
-            os.dup2(errors, 2)
-            os.environ["PYTHIA_CHECKPOINTS"] = task[-1]
-            signal.alarm(SECONDS)
-            code = 1
-            try:
-                worker(*task)
-                code = 0
-            except BaseException:
-                traceback.print_exc()
-                sys.stderr.flush()
-            os._exit(code)
-        print(os.waitstatus_to_exitcode(os.waitpid(child, 0)[1]), flush=True)
-
-
-mine = threading.local()
-
-
-def servers():
-    if not hasattr(mine, "pair"):
-        mine.pair = Server(), Server()
-    return mine.pair
+    serve(worker, SECONDS)
 
 
 def difference(a, b):
@@ -219,7 +168,7 @@ def test_loop(loop, calls):
     record = {"loop": loop.name, "kind": loop.kind, "recorded_calls": len(calls)}
     if not calls:
         return {**record, "verdict": "no recorded call"}
-    first, second = servers()
+    first, second = servers(__file__)
     where = loop.module, loop.function, loop.line
     with tempfile.TemporaryDirectory() as root:
         def fresh():
@@ -273,7 +222,7 @@ def test_loop(loop, calls):
 
 def main():
     if sys.argv[1:] == ["--server"]:
-        return serve()
+        return serve_calls()
     parser = argparse.ArgumentParser()
     parser.add_argument("calls", type=Path)
     parser.add_argument("--part", required=True)
