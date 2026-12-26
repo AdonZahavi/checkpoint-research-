@@ -5,12 +5,13 @@ What is different:
   - The checkpoint belongs to the source file and to the values of the function's arguments. Pythia
     uses the printed form of all locals, so a start time or a RandomState object (printed with
     its memory address) makes a restarted run look like a different one.
-  - An argument that the loop may change is compared with its value before the loop. It is written
-    only if it did change, and it is restored inside the caller's own object.
+  - An argument that the loop may change is compared with its value before the loop, and so are the
+    objects inside it. Only the ones that did change are written, and they are restored in place.
   - A function that can't be saved, such as a lambda, may be an argument. The restarted run uses its own.
   - A name that has no value yet can be saved and restored as such.
   - Names needed only after the loop are written once, when no updates are left (`range` loops).
-  - Two saved arrays that overlap in memory are refused, because a restore would separate them.
+  - Saved arrays that share memory still share it after a restore. If that is impossible, the loop
+    is refused.
 """
 import collections
 import hashlib
@@ -21,6 +22,7 @@ from pathlib import Path
 import pickle
 import sys
 import tempfile
+import threading
 import types
 
 import numpy as np
@@ -36,154 +38,430 @@ class _NotSaved:
         return "NOT_SAVED"
 
 
+CALL = "pythia_call"
 UNBOUND = _Unbound()        # the name has no value
 NOT_SAVED = _NotSaved()     # the next update gives the name a value before anything reads it
 RANGES = (type(iter(range(0))), type(iter(range(2**70))))     # they know how many updates are left
 ATOMS = (int, float, complex, str, bytes, bool, type(None), type, types.ModuleType, _Unbound, np.generic, np.dtype)
 
 
+LOCKS = type(threading.Lock()), type(threading.RLock())
+
+
 def digest(data):
     return hashlib.sha256(data).digest()
 
 
+def is_function(value):
+    """A Python function, or a tool without data that the training needs: a compiled function from
+    Cython or Fortran, a lock, or joblib's object that runs work in parallel."""
+    return (isinstance(value, (types.FunctionType, *LOCKS))
+            or type(value).__name__ in ("cython_function_or_method", "fortran")
+            or any(base.__module__ == "joblib.parallel" for base in type(value).__mro__))
+
+
 def importable(function):
     """True if pickle can save the function by its name."""
-    found = sys.modules.get(function.__module__)
-    for part in function.__qualname__.split("."):
+    found = sys.modules.get(getattr(function, "__module__", None))
+    for part in getattr(function, "__qualname__", "?").split("."):
         found = getattr(found, part, None)
     return found is function
 
 
 def code_parts(code):
     return (code.co_code, code.co_names, code.co_varnames,
-            [code_parts(c) if isinstance(c, types.CodeType) else repr(c) for c in code.co_consts])
+            tuple(code_parts(c) if isinstance(c, types.CodeType) else repr(c) for c in code.co_consts))
 
 
-class Whole:
-    """Marks the one place in a checkpoint where the contents of an existing object are written."""
-
-    def __init__(self, value):
-        self.value = value
-
-    def __reduce__(self):
-        return Whole, (self.value,)
+def bounds(array):
+    """The first byte of an array in memory, and the byte after its last one."""
+    low = high = array.__array_interface__["data"][0]
+    for length, stride in zip(array.shape, array.strides):
+        low, high = low + min(0, (length - 1) * stride), high + max(0, (length - 1) * stride)
+    return low, high + array.itemsize
 
 
-class Existing:
-    """Objects that exist before the loop. A checkpoint refers to them instead of holding a copy."""
-
-    def __init__(self, values):
-        self.values = {name: value for name, value in values.items() if not isinstance(value, ATOMS)}
-        self.keys = {}
-        self.used = set()                     # the objects that the last dump referred to
-        for name, value in self.values.items():
-            self.keys.setdefault(id(value), ("existing", name))
-        self.functions = []                   # local functions and lambdas found in the arguments
-        self.start = {}
-        for name, value in values.items():
-            try:
-                self.start[name] = digest(self.dump(Whole(value), collect=True))
-            except Exception:                 # an open file, for example: only its type counts
-                self.start[name] = None
-        self.function_start = self.function_digests()
-
-    def dump(self, value, collect=False):
-        """Pickle `value`. Existing objects inside it become references, except in a `Whole`."""
-        arguments, whole = self, [None]
-        self.used = set()
-
-        class Pickler(pickle.Pickler):
-            def persistent_id(self, item):
-                if isinstance(item, Whole):
-                    whole[0] = item.value
-                    return None
-                if item is whole[0]:
-                    whole[0] = None
-                    if not isinstance(item, types.FunctionType):
-                        return None
-                if isinstance(item, types.FunctionType) and not importable(item):
-                    known = next((k for k, f in enumerate(arguments.functions) if f is item), None)
-                    if known is None and collect:
-                        arguments.functions.append(item)
-                        known = len(arguments.functions) - 1
-                    return None if known is None else ("function", known)
-                key = arguments.keys.get(id(item))
-                if key:
-                    arguments.used.add(key[1])
-                return key
-
-        out = io.BytesIO()
-        Pickler(out, protocol=5).dump(value)
-        return out.getvalue()
-
-    def load(self, data):
-        arguments = self
-
-        class Unpickler(pickle.Unpickler):
-            def persistent_load(self, key):
-                kind, which = key
-                return arguments.values[which] if kind == "existing" else arguments.functions[which]
-
-        return Unpickler(io.BytesIO(data)).load()
-
-    def function_digests(self):
-        found = []
-        k = 0
-        while k < len(self.functions):        # the list can grow: a lambda may hold another lambda
-            function = self.functions[k]
-            try:
-                cells = [cell.cell_contents for cell in function.__closure__ or ()]
-                held = (code_parts(function.__code__), function.__defaults__, function.__kwdefaults__, cells)
-                found.append(digest(self.dump(held, collect=True)))
-            except Exception as error:
-                raise ValueError(f"Pythia 1.5 cannot read the data held by the function {function.__qualname__}, "
-                                 "which is given as an argument") from error
-            k += 1
-        return found
-
-
-def put_back(own, saved):
-    """Give the caller's object the saved contents. False if this kind of object isn't supported."""
-    if type(own) is not type(saved):
+def share_memory(x, y):
+    if not np.may_share_memory(x, y):
         return False
-    if isinstance(own, np.ndarray):
-        if own.shape != saved.shape or own.dtype != saved.dtype:
-            return False
-        np.copyto(own, saved)
-    elif isinstance(own, list):
-        own[:] = saved
-    elif isinstance(own, collections.deque):
-        own.clear()
-        own.extend(saved)
-    elif isinstance(own, (dict, set)):
-        own.clear()
-        own.update(saved)
-        if hasattr(own, "__dict__") and own.__dict__ is not own:
-            own.__dict__.clear()
-            own.__dict__.update(saved.__dict__)
-    elif isinstance(own, np.random.RandomState):
-        own.set_state(saved.get_state())
-    elif isinstance(own, np.random.Generator) and type(own.bit_generator) is type(saved.bit_generator):
-        own.bit_generator.state = saved.bit_generator.state
-    elif plain_object(own):
-        own.__dict__.clear()
-        own.__dict__.update(saved.__dict__)
-    else:
-        return False
-    return True
+    try:
+        return np.shares_memory(x, y, max_work=100_000)
+    except np.exceptions.TooHardError:
+        return True
+
+
+def owner(array):
+    """The array that holds the memory of a view."""
+    while isinstance(array.base, np.ndarray):
+        array = array.base
+    return array
+
+
+def view_of(array, offset, shape, strides, dtype):
+    """The part of `array` that starts `offset` bytes after its first byte."""
+    memory = array.reshape(-1, order="A").view(np.uint8)
+    return np.ndarray(shape, dtype, memory, offset, strides)
+
+
+def place_in(array, part):
+    """The arguments that let `view_of` find `part` in `array`. None if it can't."""
+    (low, high), (first, last) = bounds(array), bounds(part)
+    if array.flags.forc and low <= first and last <= high:
+        return first - low, part.shape, part.strides, part.dtype
+    return None
 
 
 def plain_object(value):
     """An object of a class written in Python, whose whole state is its attributes."""
     kind = type(value)
-    return (hasattr(value, "__dict__") and kind.__flags__ & 512          # 512: made by a class statement
-            and all(base is object or base.__flags__ & 512 and not base.__dict__.get("__slots__")
+    if kind is types.SimpleNamespace:
+        return True
+    return (hasattr(value, "__dict__")
+            and kind.__reduce_ex__ is object.__reduce_ex__ and kind.__reduce__ is object.__reduce__
+            and all(base is object or base.__flags__ & 512               # not built into Python
+                    and base.__basicsize__ <= object.__basicsize__ + 16  # no data outside the attributes
+                    and not base.__dict__.get("__slots__")
                     for base in kind.__mro__))
 
 
 def can_put_back(value):
-    return plain_object(value) or isinstance(value, (
-        np.ndarray, list, dict, set, collections.deque, np.random.RandomState, np.random.Generator))
+    return (isinstance(value, (np.ndarray, list, dict, set, collections.deque, io.BytesIO, io.StringIO,
+                               np.random.RandomState, np.random.Generator)) or plain_object(value))
+
+
+def own_pickling(value):
+    """True if the class decides itself what is saved, like a pandas DataFrame or a scikit-learn model."""
+    kind = type(value)
+    return hasattr(kind, "__setstate__") and kind.__getstate__ is not object.__getstate__
+
+
+class Whole:
+    """Marks an object that is written itself, not as a reference."""
+
+    def __init__(self, value):
+        self.value = value
+
+    def __reduce__(self):
+        return whole, (self.value,)
+
+
+def whole(value):
+    return value
+
+
+def contents(value, compare=False):
+    """What an object holds, in a form that `put_back` can use. The objects inside it are not copied."""
+    more = tuple(vars(value).items()) if hasattr(value, "__dict__") else ()
+    if isinstance(value, np.ndarray):
+        return tuple(value.ravel().tolist()) if value.dtype == object else Whole(value)
+    if isinstance(value, (list, collections.deque, tuple)):
+        return tuple(value), more
+    if isinstance(value, dict):
+        return tuple(value.items()), more
+    if isinstance(value, set):
+        return tuple(sorted(value, key=repr) if compare else value), more
+    if isinstance(value, np.random.RandomState):
+        return value.get_state()
+    if isinstance(value, np.random.Generator):
+        return value.bit_generator.state
+    if isinstance(value, (io.BytesIO, io.StringIO)):
+        return Whole(value.__getstate__())
+    if plain_object(value) and own_pickling(value):
+        state = value.__getstate__()
+        if not isinstance(state, dict):
+            return Whole(state)
+        known = {id(item) for item in vars(value).values()}     # the rest was made just now
+        return tuple((name, item if id(item) in known or isinstance(item, ATOMS) else Whole(item))
+                     for name, item in state.items())
+    return more if plain_object(value) else Whole(value)
+
+
+def put_back(own, saved):
+    """Give an existing object the saved contents."""
+    if isinstance(own, np.ndarray):
+        if own.dtype == object:
+            own.flat = np.fromiter(saved, dtype=object, count=len(saved))
+        else:
+            np.copyto(own, saved)
+    elif isinstance(own, np.random.RandomState):
+        own.set_state(saved)
+    elif isinstance(own, np.random.Generator):
+        own.bit_generator.state = saved
+    elif isinstance(own, (io.BytesIO, io.StringIO)):
+        own.__setstate__(saved)
+    elif plain_object(own) and own_pickling(own) and not isinstance(own, (list, dict, set, collections.deque)):
+        new = object.__new__(type(own))
+        new.__setstate__(dict(saved) if isinstance(saved, tuple) else saved)
+        vars(own).clear()
+        vars(own).update(vars(new))
+    else:
+        attributes = saved
+        if isinstance(own, (list, dict, set, collections.deque)):
+            items, attributes = saved
+            own.clear()
+            if isinstance(own, dict):
+                for key, value in items:      # `update` of a Counter would count the pairs
+                    own[key] = value
+            else:
+                own.update(items) if isinstance(own, set) else own.extend(items)
+        if hasattr(own, "__dict__"):
+            vars(own).clear()
+            vars(own).update((sys.intern(name), value) for name, value in attributes)
+
+
+class Existing:
+    """Objects that exist before the loop, and all objects inside them that a loop can change.
+
+    Each has a key: the name through which it was found first, and its place in the order of finding,
+    which is the same after a restart. A checkpoint refers to these objects by their keys. The
+    contents of an object are written only if they are not what they were before the loop. A restart
+    puts them back into the restarted run's own object, so everything that is linked to it stays linked.
+
+    That isn't possible for an object of any other kind, such as scikit-learn's compiled `Tree`. It
+    counts as part of the object that holds it, and is written with it if it changed."""
+
+    OF_FUNCTIONS = "data held by functions"
+
+    def __init__(self, values):
+        self.objects = {}                     # key -> object
+        self.keys = {}                        # id of the object -> key
+        self.number = {}                      # key -> number, which is what a checkpoint contains
+        self.others = set()                   # keys of the objects of other kinds
+        self.before = {}                      # key -> digest of the contents before the loop, None if unreadable
+        self.count = collections.Counter()    # how many objects were found inside each name
+        self.functions = []                   # functions found in the objects that can't be saved
+        self.used = set()                     # the keys that the last dump referred to
+        self.arrays = None
+        self.start = {}                       # name -> digest of everything found through this name
+        for name, value in values.items():
+            if isinstance(value, ATOMS):
+                self.start[name] = self._digest(value, name)
+            else:
+                self.keys.setdefault(id(value), (name, 0))
+                self.objects[name, 0] = value
+                self.number[name, 0] = len(self.number)
+        for name, value in values.items():
+            if not isinstance(value, ATOMS):
+                self.start[name] = self._find(name)
+        self.function_start = self.function_digests(self.OF_FUNCTIONS)
+        self._find(self.OF_FUNCTIONS)
+        self.arrays = [(key, a) for key, a in self.objects.items() if isinstance(a, np.ndarray) and a.dtype != object]
+        self.shapes = {key: (a.shape, a.dtype) for key, a in self.objects.items() if isinstance(a, np.ndarray)}
+
+    def _find(self, name):
+        """Look through everything inside `name`."""
+        number, everything = 0, []
+        for number in itertools.count(int(name == self.OF_FUNCTIONS)):
+            if (name, number) not in self.objects:
+                break
+            if (name, number) in self.others:
+                continue
+            value = self.objects[name, number]
+            try:
+                self.before[name, number] = self._digest(value, name)
+            except Exception:                 # an open file, for example: only its type counts
+                self.before[name, number] = None
+            everything.append(self.before[name, number] or type(value).__qualname__.encode())
+        return digest(b"".join(everything))
+
+    def _digest(self, value, name=None):
+        inside = value if isinstance(value, ATOMS) or is_function(value) else contents(value, compare=True)
+        if not (isinstance(value, (list, dict, set, tuple, collections.deque)) or plain_object(value)
+                or is_function(value) or isinstance(value, np.ndarray) and value.dtype == object):
+            name = None                       # `contents` made new objects, which are not to be found
+        return digest(type(value).__qualname__.encode() + self.dump(inside, find=name, compare=True))
+
+    def dump(self, value, find=None, compare=False):
+        """Pickle `value`, with references to the existing objects in it.
+
+        With `find`, objects seen for the first time become existing objects, found through this name.
+        With `compare` the result is only for a digest."""
+        self.used = set()
+        shared = set()                        # owners of memory that several new arrays use
+        while True:
+            out = io.BytesIO()
+            pickler = Pickler(out, self, find, compare, shared)
+            pickler.dump(value)
+            if compare or not (more := pickler.overlaps() - shared):
+                return out.getvalue()
+            shared |= more
+
+    def load(self, data):
+        return Unpickler(io.BytesIO(data), self).load()
+
+    def reference(self, item, find, compare):
+        """The reference to an item in a pickle, or None if the item itself is written."""
+        if is_function(item):
+            if importable(item):
+                return None
+            known = next((k for k, f in enumerate(self.functions) if f is item), None)
+            if known is None and find is not None:
+                self.functions.append(item)
+                known = len(self.functions) - 1
+            return None if known is None else ("function", known)
+        key = self.keys.get(id(item))
+        if isinstance(item, (tuple, frozenset, types.BuiltinFunctionType)) and key is None:
+            return None
+        if key is None and find is not None:
+            self.count[find] += 1
+            key = self.keys[id(item)] = find, self.count[find]
+            self.objects[key] = item
+            self.number[key] = len(self.number)
+            if not can_put_back(item):
+                self.others.add(key)
+        if key in self.others:
+            used = self.used
+            try:
+                now = self._digest(item)
+            except Exception:
+                if find is None:
+                    raise
+                now = None
+            self.used |= used
+            if find is not None:
+                self.before[key] = now
+            if compare:
+                return "other", now or type(item).__qualname__
+            if now != self.before[key]:
+                return None
+        if key is not None:
+            self.used.add(key)
+            return self.number[key]
+        return None
+
+    def view(self, item):
+        """The reference to part of an existing array, or None if `item` has its own memory."""
+        for key, array in self.arrays or ():
+            if share_memory(array, item):
+                place = place_in(array, item)
+                if place is None:
+                    raise ValueError(f"Pythia 1.5 cannot save this loop: an array shares memory with {key[0]}")
+                self.used.add(key)
+                return "view", self.number[key], *place
+        return None
+
+    def changed(self, names, dump, always=()):
+        """The contents of the changed objects, and `dump(contents)`. Looks at everything found
+        through `names`, and at everything that the checkpoint refers to. Arrays found through the
+        names in `always` count as changed: `np.empty` gives other contents after a restart."""
+        written, checked = {}, set()
+        names = {*names, self.OF_FUNCTIONS}
+        while True:
+            while new := [key for key in self.objects if key[0] in names and key not in checked | self.others]:
+                for key in new:
+                    checked.add(key)
+                    value = self.objects[key]
+                    try:
+                        now = self._digest(value)
+                    except Exception as error:
+                        raise ValueError(f"Pythia 1.5 cannot save {key[0]}, because of an object of type "
+                                         f"{type(value).__name__}: {error}") from error
+                    names |= {name for name, _ in self.used}
+                    if now == self.before[key] and not (key[0] in always and key in self.shapes
+                                                          and value.flags.writeable):
+                        continue
+                    if not can_put_back(value) or key in self.shapes and self.shapes[key] != (value.shape, value.dtype):
+                        raise ValueError(f"Pythia 1.5 cannot restore {key[0]}: the loop changes "
+                                         f"an object of type {type(value).__name__}")
+                    written[key] = contents(value)
+            data = dump(written)
+            if {name for name, _ in self.used} <= names:
+                return written, data
+            names |= {name for name, _ in self.used}
+
+    def rest(self, written):
+        """Identifies the contents before the loop of all objects that are not written."""
+        parts = [repr((key, type(value).__qualname__, None if key in written else self.before.get(key)))
+                 for key, value in self.objects.items() if key[0] != NUMPY_RANDOM]
+        return digest("".join(parts).encode())[:16]
+
+    def function_digests(self, find=None):
+        found = []
+        k = 0
+        while k < len(self.functions):        # the list can grow: a lambda may hold another lambda
+            function = self.functions[k]
+            k += 1
+            if not isinstance(function, types.FunctionType):
+                found.append(digest(repr(type(function)).encode() + getattr(function, "__name__", "").encode()))
+                continue
+            try:
+                cells = tuple(cell.cell_contents for cell in function.__closure__ or ())
+                held = (code_parts(function.__code__), function.__defaults__,
+                        tuple((function.__kwdefaults__ or {}).items()), cells)
+                found.append(digest(self.dump(held, find=find, compare=True)))
+            except Exception as error:
+                raise ValueError(f"Pythia 1.5 cannot read the data held by the function {function.__qualname__}, "
+                                 "which is given as an argument") from error
+        return found
+
+
+class Pickler(pickle.Pickler):
+    def __init__(self, out, existing, find, compare, shared):
+        super().__init__(out, protocol=5)
+        self.fast = compare                   # equal contents give equal bytes, also if a string is a copy
+        self.existing, self.find, self.compare, self.shared = existing, find, compare, shared
+        self.itself = None
+        self.new = {}
+
+    def persistent_id(self, item):
+        if isinstance(item, ATOMS):
+            return None
+        if isinstance(item, Whole):
+            self.itself = item.value
+            return None
+        if item is self.itself:
+            self.itself = None
+            return None
+        reference = self.existing.reference(item, self.find, self.compare)
+        if reference is None and self.compare and type(item) in (set, frozenset):
+            return "set", sorted(item, key=repr)       # the same order in every process
+        if reference is None and not self.compare and type(item) is np.ndarray and item.dtype != object:
+            reference = self.existing.view(item)
+            if reference is None:
+                self.new[id(item)] = item
+        return reference
+
+    def reducer_override(self, item):
+        if type(item) is np.ndarray and id(owner(item)) in self.shared and item is not owner(item):
+            place = place_in(owner(item), item)
+            if place is None:
+                raise ValueError("Pythia 1.5 cannot save this loop: two of its arrays share memory")
+            return view_of, (owner(item), *place)
+        return NotImplemented
+
+    def overlaps(self):
+        """The owners of memory that more than one of the new arrays uses."""
+        found, reach = set(), []
+        for low, high, _, item in sorted((*bounds(a), k, a) for k, a in self.new.items() if a.size):
+            reach = [(end, other) for end, other in reach if end > low]
+            for _, other in reach:
+                if share_memory(item, other) and item is not owner(other) and other is not owner(item):
+                    if owner(item) is not owner(other):
+                        raise ValueError("Pythia 1.5 cannot save this loop: two of its arrays share memory")
+                    found.add(id(owner(item)))
+                elif share_memory(item, other):
+                    found.add(id(owner(item)))
+            reach.append((high, item))
+        return found
+
+
+class Unpickler(pickle.Unpickler):
+    def __init__(self, data, existing):
+        super().__init__(data)
+        self.existing = existing
+        self.objects = list(existing.objects.values())      # in the order of their numbers
+
+    def persistent_load(self, key):
+        if isinstance(key, int):
+            return self.objects[key]
+        kind, number, *place = key
+        return self.existing.functions[number] if kind == "function" else view_of(self.objects[number], *place)
+
+
+def call(values):
+    """What identifies a call: the contents of its arguments when the function starts."""
+    existing = Existing(values)
+    return digest(repr([*existing.start.items(), *existing.function_start]).encode())
 
 
 NUMPY_RANDOM = "numpy's global random generator"
@@ -191,40 +469,38 @@ NUMPY_RANDOM = "numpy's global random generator"
 
 class Loader:
     def __init__(self, source_file, place, values, arguments, names, changed=(), last=()):
-        """`place` names the loop. `names` are saved. `changed` are the names whose object exists before
-        the loop and may be changed in it. The names in `last` are needed only after the loop: a
-        `range` loop saves them once, at its last update."""
+        """`place` names the loop. `values` are all local names, with the result of `call` as `CALL`.
+        `names` are saved. `changed` are the names whose object exists before the loop and may be
+        changed in it. The names in `last` are needed only after the loop: a `range` loop saves
+        them once, at its last update."""
         self.last = {name: values.get(name, UNBOUND) for name in last}
         existing = {name: values.get(name, UNBOUND) for name in arguments}
         for name in changed:                  # an object of another kind is written in full every time
-            if name not in existing and can_put_back(values.get(name)):
+            if name not in existing and (can_put_back(values.get(name)) or is_function(values.get(name))):
                 existing[name] = values[name]
         existing[NUMPY_RANDOM] = np.random.mtrand._rand
-        self.existing = Existing(existing)
         self.made_before = [name for name in existing if name not in arguments and name != NUMPY_RANDOM]
+        self.existing = Existing(existing)
+        key = hashlib.sha256(Path(source_file).read_bytes() + place.encode() + values[CALL])
         values.clear()
         self.names = names
-        self.changed = [name for name in [*changed, NUMPY_RANDOM] if name in self.existing.values]
-        key = hashlib.sha256(Path(source_file).read_bytes() + place.encode())
-        for name in arguments:
-            content = self.existing.start[name]
-            key.update(name.encode() + b"\0" + (content or type(self.existing.values.get(name)).__qualname__.encode()))
-        key.update(b"".join(self.existing.function_start))
+        self.changed = [name for name in [*changed, NUMPY_RANDOM] if name in existing]
         root = Path(os.environ.get("PYTHIA_CHECKPOINTS", tempfile.gettempdir()))
         self.file = root / f"pythia15-{key.hexdigest()[:32]}.pickle"
         self.saves = 0
         self.last_size = None
         self.iterator = self.state = None
         if self.file.exists():
-            saves, unchanged, data = pickle.loads(self.file.read_bytes())
-            # Objects made before the loop were not written if the loop had not changed them. If they
-            # are different this time, the checkpoint does not fit, and the training starts again.
-            if all(self.existing.start.get(name) == start for name, start in unchanged.items()):
+            saves, numbers, rest, data = pickle.loads(self.file.read_bytes())
+            keys = list(self.existing.objects)
+            written = [keys[k] for k in numbers if k < len(keys)]
+            # Objects that the loop had not changed were not written. If one of them is different
+            # this time, the checkpoint does not fit, and the loop starts from the beginning.
+            if self.existing.rest(written) == rest:
                 self.saves = saves
-                contents, self.state, self.iterator = self.decode(data)
-                for name, content in contents.items():
-                    if not put_back(self.existing.values[name], content.value):
-                        raise ValueError(f"Pythia 1.5 cannot restore {name}")
+                saved, self.state, self.iterator = self.decode(data)
+                for key, content in zip(written, saved):
+                    put_back(self.existing.objects[key], content)
 
     def __enter__(self):
         return self
@@ -249,18 +525,14 @@ class Loader:
         more = isinstance(self.iterator, RANGES) and self.iterator.__length_hint__() > 0
         state = tuple(NOT_SAVED if more and name in self.last else values.get(name, UNBOUND) for name in self.names)
         values.clear()                        # do not keep temporary arrays alive until the next save
-        contents = self._changed_contents()
-        self._refuse_overlap(state, contents)
-        unchanged = {name: self.existing.start[name] for name in self.made_before if name not in contents}
-        data = self.encode((contents, state, self.iterator))
-        # The saved values may contain an object that the analysis takes for unchanged, for example
-        # because a function was wrongly declared `@new`. Then its contents are written too.
-        while more := {name: Whole(self.existing.values[name]) for name in sorted(self.existing.used - {*contents})
-                       if name not in self.changed and self._differs(name)}:
-            contents |= more
-            data = self.encode((contents, state, self.iterator))
+        if self.existing.function_digests() != self.existing.function_start:
+            raise ValueError("Pythia 1.5 cannot save this loop: a function given as an argument changes its own data")
+        written, data = self.existing.changed(
+            self.changed, lambda written: self.encode((tuple(written.values()), state, self.iterator)),
+            self.made_before)
         self.saves += 1
-        data = pickle.dumps((self.saves, unchanged, data), protocol=5)
+        numbers = tuple(self.existing.number[key] for key in written)
+        data = pickle.dumps((self.saves, numbers, self.existing.rest(written), data), protocol=5)
         write_atomically(self.file, data)
         self.last_size = len(data)
 
@@ -269,37 +541,6 @@ class Loader:
 
     def decode(self, data):
         return self.existing.load(data)
-
-    def _changed_contents(self):
-        """The existing objects that differ from their contents before the loop."""
-        contents = {}
-        for name in self.changed:
-            value = self.existing.values[name]
-            if isinstance(value, types.FunctionType):
-                continue                      # checked below
-            if self._differs(name):
-                contents[name] = Whole(value)
-        if self.existing.functions and self.existing.function_digests() != self.existing.function_start:
-            raise ValueError("Pythia 1.5 cannot save this loop: a function given as an argument changes its own data")
-        return contents
-
-    def _differs(self, name):
-        """True if an existing object is no longer what it was before the loop."""
-        value = self.existing.values[name]
-        used = self.existing.used
-        same = digest(self.existing.dump(Whole(value))) == self.existing.start[name]
-        self.existing.used = used
-        if not same and not can_put_back(value):
-            raise ValueError(f"Pythia 1.5 cannot restore {name}: the loop changes "
-                             f"an object of type {type(value).__name__}")
-        return not same
-
-    def _refuse_overlap(self, state, contents):
-        arrays = [(n, v) for n, v in zip(self.names, state) if isinstance(v, np.ndarray)]
-        arrays += [(n, c.value) for n, c in contents.items() if isinstance(c.value, np.ndarray)]
-        for (a, x), (b, y) in itertools.combinations(arrays, 2):
-            if x is not y and np.may_share_memory(x, y):
-                raise ValueError(f"Pythia 1.5 cannot save {a} and {b}: they are different views of the same memory")
 
 
 def write_atomically(path, data):

@@ -46,6 +46,8 @@ def instrument(source, function, line, names, changed=(), last=()):
             return block
 
     Wrap().visit(node)
+    first = int(ast.get_docstring(node) is not None)
+    node.body.insert(first, ast.parse(f"{persist.CALL} = {PREFIX}persist.call(locals())").body[0])
     after = 0                                 # keep a docstring and __future__ imports first
     for k, statement in enumerate(tree.body):
         if (k == 0 and ast.get_docstring(tree) is not None

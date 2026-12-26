@@ -57,8 +57,10 @@ def parts():
 def leaves(value, path="", above=()):
     """The value as a list of (place, contents), for anything that can be pickled."""
     if isinstance(value, (type(None), bool, int, float, complex, str, bytes, type, np.generic, np.dtype,
-                          types.ModuleType, types.BuiltinFunctionType)):
+                          types.ModuleType)):
         yield path, f"{type(value).__name__} {value!r}"
+    elif isinstance(value, types.BuiltinFunctionType):
+        yield path, f"function {value.__module__}.{value.__qualname__}"
     elif id(value) in above:
         yield path, f"back to level {above.index(id(value))}"
     elif isinstance(value, types.FunctionType):
@@ -80,7 +82,13 @@ def leaves(value, path="", above=()):
             for k, item in enumerate(value):
                 yield from leaves(item, f"{path}[{k}]", above)
         else:
-            for k, part in enumerate(value.__reduce_ex__(4)):
+            parts = value.__reduce_ex__(4)
+            parts = parts if isinstance(parts, str) or len(parts) > 2 else (*parts, None)
+            for k, part in enumerate(parts):
+                if k == 2:                    # Python creates an empty __dict__ when somebody looks for it
+                    state = part if type(part) is tuple else (part,)
+                    state = tuple(None if isinstance(p, dict) and not p else p for p in state)
+                    part = state if type(part) is tuple else state[0]
                 if part is not None and not isinstance(part, (list, tuple, dict)) and k > 2:
                     part = list(part)          # the iterators that give the items of a list or dict
                 yield from leaves(part, f"{path}.{k}" if k != 2 else path, above)
@@ -174,6 +182,11 @@ def test_loop(loop, calls):
         def fresh():
             return tempfile.mkdtemp(dir=root)
 
+        def varies(call, expected):
+            """True if scikit-learn itself does not always give this result, for example with threads."""
+            runs = [second.run(fresh(), *where, str(call), "original", 0) for _ in range(20)]
+            return any(isinstance(r, str) or r["result"] != expected for r in runs)
+
         ready, skipped = [], Counter()
         for call in calls[:TRY]:
             a, b = (s.run(fresh(), *where, str(call), "original", 0) for s in (first, second))
@@ -186,6 +199,12 @@ def test_loop(loop, calls):
                 if isinstance(plain, str):
                     return {**record, "verdict": "slow" if plain.startswith("longer") else "refused", "detail": plain}
                 record["save"] = plain["save"]
+                stopped = difference(a["result"], plain["result"])
+                if stopped.startswith("with checkpoints raises"):
+                    return {**record, "verdict": "refused", "detail": stopped, "call": call.name}
+                if plain["result"] != a["result"] and varies(call, a["result"]):
+                    skipped["original gives different results in some of 20 runs"] += 1
+                    continue
                 if plain["result"] != a["result"]:
                     return {**record, "verdict": "wrong without a crash",
                             "detail": difference(a["result"], plain["result"]), "call": call.name}
@@ -208,15 +227,22 @@ def test_loop(loop, calls):
                     if isinstance(again, str):
                         result = "stops: " + again
                     elif again["resumed"] == 0:
-                        result = "did not continue from the save"
+                        result = "started again from the beginning, " + (
+                            difference(expected, again["result"]) or "correct result")
                     elif again["result"] == expected:
                         result = "correct"
+                    elif varies(call, expected):
+                        result = "original gives different results"
                     else:
                         result = "wrong: " + difference(expected, again["result"])
                 record["crashes"].append({"call": call.name, "saves": saves, "after_save": kill, "result": result})
             record.setdefault("bytes", []).append(round(sum(sizes) / len(sizes)) if sizes else 0)
+    record["not_used"] |= Counter(c["result"] for c in record["crashes"] if c["result"].startswith("original"))
+    record["crashes"] = [c for c in record["crashes"] if not c["result"].startswith("original")]
+    if not record["crashes"]:
+        return {**record, "verdict": "no repeatable call"}
     bad = [c["result"] for c in record["crashes"] if c["result"] != "correct"]
-    record["verdict"] = "correct" if not bad else bad[0].split(":")[0]
+    record["verdict"] = "correct" if not bad else bad[0].split(":")[0].split(",")[0]
     return record
 
 

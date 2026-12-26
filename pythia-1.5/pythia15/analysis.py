@@ -582,7 +582,7 @@ def names_to_save(code, loop, node, read, body_only):
     in_place = {id(n.target) for n in ast.walk(loop) if isinstance(n, ast.AugAssign)}
     rebound = {n.id for part in [loop.target, *loop.body] for n in ast.walk(part)
                if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del))
-               and not (id(n) in in_place and read.points[n.id] <= read.arrays)}
+               and not (id(n) in in_place and read.points.get(n.id, set()) <= read.arrays)}
     rebound &= flow(code, loop).stored_for_next_update()     # `done = True; break` changes nothing for a save
     objects = {name: read.reach(read.points.get(name, ())) for name in every_name}
     if not read.sees_locals:

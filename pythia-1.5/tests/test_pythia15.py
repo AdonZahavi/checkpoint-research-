@@ -3,6 +3,8 @@
 Every program is stopped right after each of its saves, started again with new arguments in a
 newly loaded module, and compared with the original program.
 """
+import io
+import itertools
 import os
 import pickle
 from pathlib import Path
@@ -17,7 +19,7 @@ from pythia15 import persist                                            # noqa: 
 from pythia15.analysis import choose                                    # noqa: E402
 from pythia15.transform import instrument, marked_line                  # noqa: E402
 
-HEADER = "import time\nimport numpy as np\n\n\n"
+HEADER = "import collections\nimport time\nimport types\nimport numpy as np\n\n\n"
 VECTOR = lambda: (np.array([1.0, 2.0, 3.0]), 4)                         # noqa: E731
 
 PROGRAMS = {
@@ -219,6 +221,115 @@ def run(x, n):
         x = x + np.random.random_sample()
     return x
 """,
+    "neighbours that point to each other": """
+def run(node, n):
+    made = []
+    for i in range(n):  # type: int
+        made.append(types.SimpleNamespace(value=i, neighbour=node.neighbour))
+    node.neighbour.made = made
+    return [m.neighbour is node.neighbour for m in made]
+""",
+    "second view of an argument": """
+def run(x, n):
+    y = x[::-1]
+    for i in range(n):  # type: int
+        y[0] += 1
+        x[0] += y[1]
+    return y
+""",
+    "function with its own state": """
+def run(f, x, n):
+    for i in range(n):  # type: int
+        x = f(x)
+    return x
+""",
+    "overlapping views": """
+def run(x, n):
+    s = np.zeros((2, 3))
+    row = s[0]
+    for i in range(n):  # type: int
+        s = s + x
+        row = s[0]
+        row += 1
+    s[0, 1] = 100
+    return s, row
+""",
+    "views inside an object": """
+def run(node, n):
+    for i in range(n):  # type: int
+        node.room = np.zeros(5)
+        node.used = node.room[:i + 1]
+        node.used += i
+    node.room[0] = 7
+    return node.used, node.room
+""",
+    "tree with links in both directions": """
+def run(node, n):
+    for i in range(n):  # type: int
+        child = types.SimpleNamespace(parent=node, value=i, before=node.last)
+        node.children.append(child)
+        node.last.value += 1
+        node.last = child
+    return [c.parent is node for c in node.children] + [c.before.value for c in node.children]
+""",
+    "compiled object that changes inside another one": """
+def run(node, n):
+    for i in range(n):  # type: int
+        next(node.numbers)
+        node.sum += next(node.numbers)
+    return node.sum
+""",
+    "array filled only later": """
+def run(x, n):
+    s = np.empty(4)
+    s[:] = time.perf_counter()
+    for i in range(2 * n):  # type: int
+        if i >= n:
+            s[i - n] = i
+    return s
+""",
+    "file in memory": """
+def run(file, n):
+    s = 0
+    for i in range(n):  # type: int
+        s += len(file.readline())
+        if i == n - 1:
+            return s, file.tell()
+""",
+    "other kinds of dict": """
+def run(x, n):
+    count, order, groups = collections.Counter(), collections.OrderedDict(), collections.defaultdict(list)
+    for i in range(n):  # type: int
+        count[i % 3] += 2
+        order[-i] = i
+        order.move_to_end(0)
+        groups[i % 2].append(i)
+    return sorted(count.items()), list(order.items()), [groups[0], groups[1]] == [[0, 2], [1, 3]]
+""",
+    "view of an array made before the loop": """
+def run(x, n):
+    s = np.zeros((2, 3))
+    row = s[0]
+    for i in range(n):  # type: int
+        s[0] += x
+        row[1] += 1
+    return s, row
+""",
+    "array with arbitrary contents before the loop": """
+def run(x, n):
+    s = np.empty(4)
+    s[:] = time.perf_counter()
+    for i in range(2 * n):  # type: int
+        s[i // 2] = i
+    return s
+""",
+    "set of names": """
+def run(names, n):
+    s = ""
+    for i in range(n):  # type: int
+        s = s + str(i)
+    return s, len(names)
+""",
     "one array inside another argument": """
 def run(x, holder, n):
     for i in range(n):  # type: int
@@ -248,9 +359,31 @@ def counting():
     return f, np.ones(3), 4
 
 
+ARGUMENTS["neighbours that point to each other"] = lambda: (types.SimpleNamespace(neighbour=types.SimpleNamespace()), 4)
+ARGUMENTS["file in memory"] = lambda: (io.StringIO("a\nbbb\ncc\nd\neeeeee"), 4)
+ARGUMENTS["views inside an object"] = ARGUMENTS["neighbours that point to each other"]
+ARGUMENTS["tree with links in both directions"] = lambda: (
+    types.SimpleNamespace(children=[], last=types.SimpleNamespace(value=5)), 4)
+ARGUMENTS["compiled object that changes inside another one"] = lambda: (
+    types.SimpleNamespace(numbers=itertools.count(3), sum=0), 4)
+ARGUMENTS["set of names"] = lambda: ({"one", "two", "three", "four"}, 4)
 ARGUMENTS["global random generator"] = lambda: np.random.seed(5) or VECTOR()
 ARGUMENTS["attribute and local name for one list"] = lambda: (types.SimpleNamespace(), 4)
 ARGUMENTS["function with its own state"] = counting
+
+
+def numbering():
+    count = 0
+
+    def f(v):
+        nonlocal count
+        count += 1
+        return v + count
+
+    return f, np.ones(3), 4
+
+
+ARGUMENTS["function with its own number"] = numbering
 
 
 def held():
@@ -268,23 +401,32 @@ SAVES = {   # exactly these names
     "argument changed in place": ["x"],
     "name set just before a break": ["x"],
 }
-# A function that keeps its own count can't be saved. This is refused, not ignored.
-COUNTING = """
+# These are refused, not ignored.
+REFUSED = {
+    "function with its own number": """
 def run(f, x, n):
     for i in range(n):  # type: int
         x = f(x)
     return x
-"""
-# Two saved names that are different views of one array: refused at the first save.
-REFUSED = """
+""",
+    "arrays on one buffer that is not an array": """
 def run(x, n):
-    s = np.zeros((2, 3))
-    row = s[0]
     for i in range(n):  # type: int
-        s[0] += x
-        row[1] += 1
+        memory = bytearray(24)
+        s = np.frombuffer(memory)
+        row = np.frombuffer(memory)
+        s[0] = i
     return s, row
-"""
+""",
+    "generator": """
+def run(x, n):
+    parts = (i for i in range(100))
+    for i in range(n):  # type: int
+        x = x + next(parts)
+    return x
+""",
+}
+
 
 
 class Stop(BaseException):
@@ -300,7 +442,7 @@ def module(code, path):
 
 
 def contents(arguments):
-    return [pickle.dumps(a) for a in arguments if not callable(a)]
+    return [pickle.dumps(a) for a in arguments if not callable(a) and not isinstance(a, io.IOBase)]
 
 
 def same(a, b):
@@ -361,14 +503,14 @@ def main():
             except Exception as error:
                 failed += 1
                 print("FAILED ", name, type(error).__name__, error)
-    for name, body in {"overlapping views": REFUSED, "function with its own state": COUNTING}.items():
+    for name, body in REFUSED.items():
         with tempfile.TemporaryDirectory() as folder:
             os.environ["PYTHIA_CHECKPOINTS"] = folder
             try:
                 try_program(name, body, Path(folder))
                 failed += 1
                 print("FAILED ", name, "was not refused")
-            except ValueError as error:
+            except (ValueError, TypeError) as error:
                 print("ok      refused:", name, "-", error)
     sys.exit(f"{failed} failed" if failed else 0)
 

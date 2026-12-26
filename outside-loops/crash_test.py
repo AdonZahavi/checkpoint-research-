@@ -39,11 +39,8 @@ UNSEEN = "--unseen" in sys.argv          # the loops of cases_unseen.py instead 
 def plain_loader(loader):
     """For the baselines: write a full copy of every saved name, as the paper's run-time does."""
     class Plain(loader):
-        encode = staticmethod(lambda state: pickle.dumps(state, protocol=5))
+        encode = staticmethod(lambda everything: pickle.dumps(everything, protocol=5))
         decode = staticmethod(pickle.loads)
-
-        def _refuse_overlap(self, state, contents):
-            pass
 
     return Plain
 
