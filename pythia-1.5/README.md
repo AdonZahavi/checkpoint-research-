@@ -5,7 +5,7 @@ Pythia (revision 7105170) accepts none of the 16 scikit-learn loops in
 [outside-loops](../outside-loops/README.md). Pythia 1.5 accepts all 16 without changing a line of them.
 
 This is a separate program. It does not change or import the original Pythia, which stays as it is
-for all earlier results. Pythia 2.0, for training that is not deterministic, is a later project.
+for all earlier results. Pythia 2.0 is a separate project.
 
 ## Use
 
