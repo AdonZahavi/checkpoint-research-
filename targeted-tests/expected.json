@@ -1,0 +1,31 @@
+{
+ "_about": "Wrong results and number of crashes, [wrong, crashes], for every program and mode (three seeds together). tests.py fails on anything else.",
+ "baseline": {
+  "early_stop_check_after|analyze": [0,39],
+  "early_stop_check_after|naive": [0,39],
+  "early_stop_check_in_else|analyze": [12,39],
+  "early_stop_check_in_else|naive": [0,39],
+  "early_stop_no_else|analyze": [0,39],
+  "early_stop_no_else|naive": [0,39],
+  "early_stop_branches_swapped|analyze": [0,39],
+  "early_stop_branches_swapped|naive": [0,39],
+  "random_global|analyze": [33,36],
+  "random_global|naive": [33,36],
+  "random_from_step|analyze": [0,36],
+  "random_from_step|naive": [0,36]
+ },
+ "fixed": {
+  "early_stop_check_after|analyze": [0,39],
+  "early_stop_check_after|naive": [0,39],
+  "early_stop_check_in_else|analyze": [0,39],
+  "early_stop_check_in_else|naive": [0,39],
+  "early_stop_no_else|analyze": [0,39],
+  "early_stop_no_else|naive": [0,39],
+  "early_stop_branches_swapped|analyze": [0,39],
+  "early_stop_branches_swapped|naive": [0,39],
+  "random_global|analyze": [33,36],
+  "random_global|naive": [33,36],
+  "random_from_step|analyze": [0,36],
+  "random_from_step|naive": [0,36]
+ }
+}
