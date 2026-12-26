@@ -1,6 +1,6 @@
 """Crash the 16 scikit-learn loops and compare the recovered result with the original one.
 
-    python crash_test.py [--loops 1,3] [--out results/crash-test.json]
+    python crash_test.py [--unseen] [--loops 1,3] [--out FILE]
 
 scikit-learn 1.5.0 is used as installed: no line of its files is changed. For every loop,
 setting and mode, a process is killed (SIGKILL) right after a chosen save. A new process then
@@ -16,6 +16,7 @@ only imported it. The crashed run and the recovering run come from two different
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import importlib
 import json
 import os
 from pathlib import Path
@@ -32,12 +33,13 @@ import traceback
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "pythia-1.5")]
 SEEDS = (11, 29, 47)
+UNSEEN = "--unseen" in sys.argv          # the loops of cases_unseen.py instead of scikit-learn's
 
 
 def worker(number, mode, seed, full, kill, folder):
     """Run one call. mode "original" is untouched scikit-learn. kill=0: no crash."""
     import numpy as np
-    from cases import CASES
+    CASES = importlib.import_module("cases_unseen" if UNSEEN else "cases").CASES
     from manual_state import MANUAL
     name, module, function, line, run = CASES[number]
     report = {"sizes": [], "resumed": 0}
@@ -47,7 +49,7 @@ def worker(number, mode, seed, full, kill, folder):
         if mode == "no table":
             effects.SCIKIT_LEARN.clear()
         elif mode != "pythia15":
-            import importlib, inspect
+            import inspect
             from pythia15.analysis import choose
             library = importlib.import_module(module)
             if mode in ("locals", "locals and arguments"):
@@ -85,7 +87,7 @@ class Server:
 
     def __init__(self):
         environment = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
-        self.process = subprocess.Popen([sys.executable, __file__, "--server"], env=environment, text=True,
+        self.process = subprocess.Popen([sys.executable, __file__, "--server", *(["--unseen"] if UNSEEN else [])], env=environment, text=True,
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 
     def run(self, folder, *task):
@@ -102,6 +104,8 @@ class Server:
 
 
 def serve():
+    if UNSEEN:
+        import ot, skimage.morphology, statsmodels.api                                              # noqa: E401, F401
     import sklearn.cluster, sklearn.covariance, sklearn.cross_decomposition, sklearn.decomposition  # noqa: E401
     import sklearn.ensemble, sklearn.linear_model, sklearn.manifold                                 # noqa: E401
     for line in sys.stdin:
@@ -186,11 +190,13 @@ def one_loop(number, mode, full, original):
 def main():
     if sys.argv[1:2] == ["--server"]:
         return serve()
-    from cases import CASES, DRAWN
+    cases = importlib.import_module("cases_unseen" if UNSEEN else "cases")
+    CASES, DRAWN = cases.CASES, cases.DRAWN
     from manual_state import MANUAL
     parser = argparse.ArgumentParser()
     parser.add_argument("--loops", default=",".join(map(str, CASES)))
-    parser.add_argument("--out", type=Path, default=HERE / "results/crash-test.json")
+    parser.add_argument("--unseen", action="store_true")
+    parser.add_argument("--out", type=Path, default=HERE / f"results/crash-test{'-unseen' if UNSEEN else ''}.json")
     args = parser.parse_args()
     tasks = []
     for number in map(int, args.loops.split(",")):
