@@ -1,0 +1,4931 @@
+{
+ "python": "3.12.3",
+ "scikit_learn": "1.5.0",
+ "numpy": "1.26.4",
+ "scipy": "1.17.1",
+ "seeds": [
+  11,
+  29,
+  47
+ ],
+ "records": [
+  {
+   "loop": 1,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "E",
+    "R",
+    "e",
+    "it"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378475.0,
+    378475.0,
+    378475.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 23,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 24,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "E",
+    "R",
+    "e",
+    "it"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378475.0,
+    378475.0,
+    378475.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "E",
+    "I",
+    "K",
+    "R",
+    "Y",
+    "Y2",
+    "c",
+    "cluster_centers_indices",
+    "dA",
+    "e",
+    "ii",
+    "ind",
+    "it",
+    "j",
+    "k",
+    "labels",
+    "n_samples",
+    "never_converged",
+    "se",
+    "tmp",
+    "unconverged"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    565202.55,
+    565061.1176470588,
+    565202.55
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 23,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 24,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "E",
+    "I",
+    "K",
+    "R",
+    "Y",
+    "Y2",
+    "c",
+    "cluster_centers_indices",
+    "dA",
+    "e",
+    "ii",
+    "ind",
+    "it",
+    "j",
+    "k",
+    "labels",
+    "n_samples",
+    "never_converged",
+    "se",
+    "tmp",
+    "unconverged"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    564771.0,
+    564771.0,
+    564771.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "manual",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "R",
+    "e",
+    "E",
+    "it"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378475.0,
+    378475.0,
+    378475.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 23,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 24,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "manual",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "R",
+    "e",
+    "E",
+    "it"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378475.0,
+    378475.0,
+    378475.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without A",
+   "setting": "stops",
+   "saved_names": [
+    "R",
+    "e",
+    "E",
+    "it"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    198439.0
+   ],
+   "crashes": [
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 24,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without A",
+   "setting": "full",
+   "saved_names": [
+    "R",
+    "e",
+    "E",
+    "it"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    198439.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without R",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "e",
+    "E",
+    "it"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    198439.0
+   ],
+   "crashes": [
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 24,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without R",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "e",
+    "E",
+    "it"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    198439.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without e",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "R",
+    "E",
+    "it"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    360448.0
+   ],
+   "crashes": [
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 24,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without e",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "R",
+    "E",
+    "it"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    360448.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without E",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "R",
+    "e",
+    "it"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378264.0
+   ],
+   "crashes": [
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 24,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without E",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "R",
+    "e",
+    "it"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378264.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'E' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without it",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "R",
+    "e",
+    "E"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378473.0
+   ],
+   "crashes": [
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 24,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "without it",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "R",
+    "e",
+    "E"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378473.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'it' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 2,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "X_scaled"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19390.0,
+    19390.0,
+    19390.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 2,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "X_scaled"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19389.0,
+    19389.0,
+    19389.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 2,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "X_new",
+    "X_scaled",
+    "_",
+    "dist"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19790.0,
+    19790.0,
+    19790.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 2,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "X_new",
+    "X_scaled",
+    "_",
+    "dist"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19789.0,
+    19789.0,
+    19789.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "center_half_distances",
+    "center_shift",
+    "centers",
+    "centers_new",
+    "distance_next_center",
+    "i",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "strict_convergence",
+    "upper_bounds",
+    "weight_in_clusters"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    122200.0,
+    122200.0,
+    122200.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "center_half_distances",
+    "center_shift",
+    "centers",
+    "centers_new",
+    "distance_next_center",
+    "i",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "strict_convergence",
+    "upper_bounds",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    122199.0,
+    122199.0,
+    122199.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "_inertia",
+    "center_half_distances",
+    "center_shift",
+    "center_shift_tot",
+    "centers",
+    "centers_new",
+    "distance_next_center",
+    "elkan_iter",
+    "i",
+    "inertia",
+    "init_bounds",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "n_clusters",
+    "n_samples",
+    "strict_convergence",
+    "upper_bounds",
+    "weight_in_clusters"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    122427.0,
+    122427.0,
+    122427.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "_inertia",
+    "center_half_distances",
+    "center_shift",
+    "center_shift_tot",
+    "centers",
+    "centers_new",
+    "distance_next_center",
+    "elkan_iter",
+    "i",
+    "inertia",
+    "init_bounds",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "n_clusters",
+    "n_samples",
+    "strict_convergence",
+    "upper_bounds",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    122426.0,
+    122426.0,
+    122426.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "manual",
+   "setting": "stops",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    121482.0,
+    121482.0,
+    121482.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "manual",
+   "setting": "full",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    121481.0,
+    121481.0,
+    121481.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without centers",
+   "setting": "stops",
+   "saved_names": [
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    120943.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without centers",
+   "setting": "full",
+   "saved_names": [
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    120942.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 5,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without labels",
+   "setting": "stops",
+   "saved_names": [
+    "centers",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    115456.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without labels",
+   "setting": "full",
+   "saved_names": [
+    "centers",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    115455.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 5,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without labels_old",
+   "setting": "stops",
+   "saved_names": [
+    "centers",
+    "labels",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    115456.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without labels_old",
+   "setting": "full",
+   "saved_names": [
+    "centers",
+    "labels",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    115455.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without upper_bounds",
+   "setting": "stops",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    109456.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without upper_bounds",
+   "setting": "full",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    109455.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 5,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without lower_bounds",
+   "setting": "stops",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    25445.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without lower_bounds",
+   "setting": "full",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "center_half_distances",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    25444.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 5,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without center_half_distances",
+   "setting": "stops",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    120943.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without center_half_distances",
+   "setting": "full",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "distance_next_center",
+    "i"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    120942.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without distance_next_center",
+   "setting": "stops",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "i"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    121393.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without distance_next_center",
+   "setting": "full",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "i"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    121392.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without i",
+   "setting": "stops",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    121480.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "without i",
+   "setting": "full",
+   "saved_names": [
+    "centers",
+    "labels",
+    "labels_old",
+    "upper_bounds",
+    "lower_bounds",
+    "center_half_distances",
+    "distance_next_center"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    121479.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 4,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "center_shift",
+    "centers",
+    "centers_new",
+    "i",
+    "labels",
+    "labels_old",
+    "strict_convergence",
+    "weight_in_clusters"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    13509.0,
+    13509.0,
+    13509.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 4,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "center_shift",
+    "centers",
+    "centers_new",
+    "i",
+    "labels",
+    "labels_old",
+    "strict_convergence",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    13508.0,
+    13508.0,
+    13508.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 4,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "_inertia",
+    "center_shift",
+    "center_shift_tot",
+    "centers",
+    "centers_new",
+    "i",
+    "inertia",
+    "labels",
+    "labels_old",
+    "lloyd_iter",
+    "n_clusters",
+    "strict_convergence",
+    "weight_in_clusters"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    13709.0,
+    13709.0,
+    13709.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 4,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "_inertia",
+    "center_shift",
+    "center_shift_tot",
+    "centers",
+    "centers_new",
+    "i",
+    "inertia",
+    "labels",
+    "labels_old",
+    "lloyd_iter",
+    "n_clusters",
+    "strict_convergence",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    13708.0,
+    13708.0,
+    13708.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "coefs",
+    "costs",
+    "covariance_",
+    "d_gap",
+    "i",
+    "precision_",
+    "sub_covariance"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6671.102040816327,
+    6530.785714285715,
+    7612.03125
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 26,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 52,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 53,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "coefs",
+    "costs",
+    "covariance_",
+    "d_gap",
+    "i",
+    "precision_",
+    "sub_covariance"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5689.75,
+    5689.75,
+    5689.75
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "_",
+    "coefs",
+    "cost",
+    "costs",
+    "covariance_",
+    "d_gap",
+    "di",
+    "diagonal",
+    "errors",
+    "i",
+    "idx",
+    "indices",
+    "n_features",
+    "precision_",
+    "row",
+    "sub_covariance"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7180.102040816327,
+    7039.785714285715,
+    8121.03125
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 26,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 52,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 53,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "_",
+    "coefs",
+    "cost",
+    "costs",
+    "covariance_",
+    "d_gap",
+    "di",
+    "diagonal",
+    "errors",
+    "i",
+    "idx",
+    "indices",
+    "n_features",
+    "precision_",
+    "row",
+    "sub_covariance"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6198.75,
+    6198.75,
+    6198.75
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "manual",
+   "setting": "stops",
+   "saved_names": [
+    "covariance_",
+    "precision_",
+    "costs",
+    "d_gap",
+    "i"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    4939.102040816327,
+    4798.785714285715,
+    5880.03125
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 26,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 52,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 53,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "manual",
+   "setting": "full",
+   "saved_names": [
+    "covariance_",
+    "precision_",
+    "costs",
+    "d_gap",
+    "i"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    3957.75,
+    3957.75,
+    3957.75
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without covariance_",
+   "setting": "stops",
+   "saved_names": [
+    "precision_",
+    "costs",
+    "d_gap",
+    "i"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    3112.1020408163267
+   ],
+   "crashes": [
+    {
+     "after_save": 26,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 53,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without covariance_",
+   "setting": "full",
+   "saved_names": [
+    "precision_",
+    "costs",
+    "d_gap",
+    "i"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2130.75
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 4,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without precision_",
+   "setting": "stops",
+   "saved_names": [
+    "covariance_",
+    "costs",
+    "d_gap",
+    "i"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    3112.1020408163267
+   ],
+   "crashes": [
+    {
+     "after_save": 26,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 53,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without precision_",
+   "setting": "full",
+   "saved_names": [
+    "covariance_",
+    "costs",
+    "d_gap",
+    "i"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2130.75
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 4,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without costs",
+   "setting": "stops",
+   "saved_names": [
+    "covariance_",
+    "precision_",
+    "d_gap",
+    "i"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    3871.0
+   ],
+   "crashes": [
+    {
+     "after_save": 26,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 53,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without costs",
+   "setting": "full",
+   "saved_names": [
+    "covariance_",
+    "precision_",
+    "d_gap",
+    "i"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    3871.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 4,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without d_gap",
+   "setting": "stops",
+   "saved_names": [
+    "covariance_",
+    "precision_",
+    "costs",
+    "i"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    4936.0
+   ],
+   "crashes": [
+    {
+     "after_save": 26,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 53,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without d_gap",
+   "setting": "full",
+   "saved_names": [
+    "covariance_",
+    "precision_",
+    "costs",
+    "i"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    3955.75
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without i",
+   "setting": "stops",
+   "saved_names": [
+    "covariance_",
+    "precision_",
+    "costs",
+    "d_gap"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    4937.102040816327
+   ],
+   "crashes": [
+    {
+     "after_save": 26,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 53,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "without i",
+   "setting": "full",
+   "saved_names": [
+    "covariance_",
+    "precision_",
+    "costs",
+    "d_gap"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    3955.75
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 6,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "i",
+    "x_weights",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    1187.0,
+    1187.0,
+    1187.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 6,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "i",
+    "x_weights",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    1186.0,
+    1186.0,
+    1186.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 6,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "X_pinv",
+    "Y_pinv",
+    "col",
+    "eps",
+    "i",
+    "n_iter",
+    "x_score",
+    "x_weights",
+    "x_weights_diff",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2222.0,
+    2222.0,
+    2222.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 6,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "X_pinv",
+    "Y_pinv",
+    "col",
+    "eps",
+    "i",
+    "n_iter",
+    "x_score",
+    "x_weights",
+    "x_weights_diff",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2221.0,
+    2221.0,
+    2221.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 7,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "S",
+    "X",
+    "alpha",
+    "callback",
+    "code",
+    "code_init",
+    "current_cost",
+    "dE",
+    "dict_init",
+    "dictionary",
+    "dt",
+    "errors",
+    "ii",
+    "max_iter",
+    "method",
+    "method_max_iter",
+    "n_components",
+    "n_jobs",
+    "positive_code",
+    "positive_dict",
+    "random_state",
+    "return_n_iter",
+    "t0",
+    "tol",
+    "verbose"
+   ],
+   "saves": 40,
+   "normal_run": "same",
+   "bytes_per_save": [
+    17178.5,
+    17112.0,
+    17178.5
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 39,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 40,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 7,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "S",
+    "X",
+    "alpha",
+    "callback",
+    "code",
+    "code_init",
+    "current_cost",
+    "dE",
+    "dict_init",
+    "dictionary",
+    "dt",
+    "errors",
+    "ii",
+    "max_iter",
+    "method",
+    "method_max_iter",
+    "n_components",
+    "n_jobs",
+    "positive_code",
+    "positive_dict",
+    "random_state",
+    "return_n_iter",
+    "t0",
+    "tol",
+    "verbose"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    16848.2,
+    16848.2,
+    16848.2
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 7,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "S",
+    "code",
+    "current_cost",
+    "dE",
+    "dictionary",
+    "dt",
+    "errors",
+    "ii",
+    "r",
+    "t0"
+   ],
+   "saves": 40,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6697.5,
+    6631.0,
+    6697.5
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 39,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 40,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 7,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "S",
+    "code",
+    "current_cost",
+    "dE",
+    "dictionary",
+    "dt",
+    "errors",
+    "ii",
+    "r",
+    "t0"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6367.2,
+    6367.2,
+    6367.2
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "rotation_matrix",
+    "tmp",
+    "var"
+   ],
+   "saves": 41,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5868.0,
+    5868.0,
+    5868.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 40,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 41,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "rotation_matrix",
+    "tmp",
+    "var"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5868.0,
+    5868.0,
+    5868.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "_",
+    "comp_rot",
+    "ncol",
+    "nrow",
+    "rotation_matrix",
+    "s",
+    "tmp",
+    "u",
+    "v",
+    "var",
+    "var_new"
+   ],
+   "saves": 41,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12463.0,
+    12463.0,
+    12463.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 40,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 41,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "_",
+    "comp_rot",
+    "ncol",
+    "nrow",
+    "rotation_matrix",
+    "s",
+    "tmp",
+    "u",
+    "v",
+    "var",
+    "var_new"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12463.0,
+    12463.0,
+    12463.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "manual",
+   "setting": "stops",
+   "saved_names": [
+    "rotation_matrix",
+    "var"
+   ],
+   "saves": 41,
+   "normal_run": "same",
+   "bytes_per_save": [
+    1041.0,
+    1041.0,
+    1041.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 40,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 41,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "manual",
+   "setting": "full",
+   "saved_names": [
+    "rotation_matrix",
+    "var"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    1041.0,
+    1041.0,
+    1041.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "without rotation_matrix",
+   "setting": "stops",
+   "saved_names": [
+    "var"
+   ],
+   "saves": 41,
+   "normal_run": "same",
+   "bytes_per_save": [
+    177.0
+   ],
+   "crashes": [
+    {
+     "after_save": 20,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 41,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "without rotation_matrix",
+   "setting": "full",
+   "saved_names": [
+    "var"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    177.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 5,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "without var",
+   "setting": "stops",
+   "saved_names": [
+    "rotation_matrix"
+   ],
+   "saves": 41,
+   "normal_run": "same",
+   "bytes_per_save": [
+    989.0
+   ],
+   "crashes": [
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 41,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "without var",
+   "setting": "full",
+   "saved_names": [
+    "rotation_matrix"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    989.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 9,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "fun_args",
+    "g",
+    "ii"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    528.0,
+    528.0,
+    528.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 9,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "fun_args",
+    "g",
+    "ii"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    528.0,
+    528.0,
+    528.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 9,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "W1",
+    "g_wtx",
+    "gwtx",
+    "ii",
+    "lim",
+    "p_"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    576.0,
+    576.0,
+    576.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 9,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "W1",
+    "g_wtx",
+    "gwtx",
+    "ii",
+    "lim",
+    "p_"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    576.0,
+    576.0,
+    576.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "Ht",
+    "W",
+    "n_iter",
+    "rng",
+    "violation_init"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    10641.681957186544,
+    10641.0,
+    10641.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 165,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 330,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 331,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "Ht",
+    "W",
+    "n_iter",
+    "rng",
+    "violation_init"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    10640.0,
+    10640.0,
+    10640.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "Ht",
+    "n_iter",
+    "rng",
+    "violation",
+    "violation_init"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    4863.681957186544,
+    4863.0,
+    4863.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 165,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 330,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 331,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "Ht",
+    "n_iter",
+    "rng",
+    "violation",
+    "violation_init"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    4862.0,
+    4862.0,
+    4862.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 11,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "manual",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "Ht",
+    "violation_init",
+    "n_iter"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7909.681957186544,
+    7909.0,
+    7909.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 165,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 330,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 331,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "manual",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "Ht",
+    "violation_init",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7908.0,
+    7908.0,
+    7908.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "without W",
+   "setting": "stops",
+   "saved_names": [
+    "Ht",
+    "violation_init",
+    "n_iter"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2121.6819571865444
+   ],
+   "crashes": [
+    {
+     "after_save": 165,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 331,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "without W",
+   "setting": "full",
+   "saved_names": [
+    "Ht",
+    "violation_init",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2120.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "without Ht",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "violation_init",
+    "n_iter"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5961.681957186544
+   ],
+   "crashes": [
+    {
+     "after_save": 165,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 331,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "without Ht",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "violation_init",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5960.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "without violation_init",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "Ht",
+    "n_iter"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7899.681957186544
+   ],
+   "crashes": [
+    {
+     "after_save": 165,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'violation_init' where it is not associated with a value"
+    },
+    {
+     "after_save": 331,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'violation_init' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "without violation_init",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "Ht",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7898.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'violation_init' where it is not associated with a value"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "without n_iter",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "Ht",
+    "violation_init"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7906.4556574923545
+   ],
+   "crashes": [
+    {
+     "after_save": 165,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 331,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "without n_iter",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "Ht",
+    "violation_init"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7905.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "H",
+    "HHt",
+    "H_sum",
+    "W",
+    "XHt",
+    "n_iter",
+    "previous_error"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7955.0,
+    7955.0,
+    7955.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 64,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 128,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 129,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "H",
+    "HHt",
+    "H_sum",
+    "W",
+    "XHt",
+    "n_iter",
+    "previous_error"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7954.0,
+    7954.0,
+    7954.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "HHt",
+    "H_sum",
+    "XHt",
+    "end_time",
+    "error",
+    "error_at_init",
+    "gamma",
+    "iter_time",
+    "n_iter",
+    "previous_error",
+    "start_time"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    255.048,
+    254.96521739130435,
+    254.86666666666667
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 64,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 128,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 129,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "HHt",
+    "H_sum",
+    "XHt",
+    "end_time",
+    "error",
+    "error_at_init",
+    "gamma",
+    "iter_time",
+    "n_iter",
+    "previous_error",
+    "start_time"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    240.125,
+    240.125,
+    240.125
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 11,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "manual",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "H",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7952.0,
+    7952.0,
+    7952.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 64,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 128,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 129,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "manual",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "H",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7951.0,
+    7951.0,
+    7951.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without W",
+   "setting": "stops",
+   "saved_names": [
+    "H",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2164.0
+   ],
+   "crashes": [
+    {
+     "after_save": 64,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 129,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without W",
+   "setting": "full",
+   "saved_names": [
+    "H",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2163.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without H",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6004.0
+   ],
+   "crashes": [
+    {
+     "after_save": 64,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 129,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without H",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6003.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without previous_error",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "H",
+    "n_iter"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7899.0
+   ],
+   "crashes": [
+    {
+     "after_save": 64,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 129,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without previous_error",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "H",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7898.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without n_iter",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "H",
+    "previous_error"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7949.0
+   ],
+   "crashes": [
+    {
+     "after_save": 64,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 129,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without n_iter",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "H",
+    "previous_error"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7948.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 12,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "X",
+    "bootstrap",
+    "bootstrap_features",
+    "check_input",
+    "ensemble",
+    "estimators",
+    "estimators_features",
+    "max_features",
+    "max_samples",
+    "requires_feature_indexing",
+    "seeds",
+    "y"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    23443.0,
+    40803.0,
+    37503.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 12,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "bootstrap",
+    "bootstrap_features",
+    "check_input",
+    "ensemble",
+    "estimators",
+    "estimators_features",
+    "max_features",
+    "max_samples",
+    "requires_feature_indexing",
+    "seeds",
+    "y"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    23443.0,
+    40803.0,
+    37503.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 12,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "X_",
+    "bootstrap",
+    "bootstrap_features",
+    "consumes_sample_weight",
+    "curr_sample_weight",
+    "estimator",
+    "estimator_fit",
+    "estimators",
+    "estimators_features",
+    "features",
+    "fit_params_",
+    "has_check_input",
+    "i",
+    "indices",
+    "max_features",
+    "max_samples",
+    "n_features",
+    "n_samples",
+    "not_indices_mask",
+    "random_state",
+    "request_or_router",
+    "requires_feature_indexing",
+    "sample_counts",
+    "support_sample_weight",
+    "y_"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    21346.625,
+    38706.625,
+    35406.625
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 12,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "X_",
+    "bootstrap",
+    "bootstrap_features",
+    "consumes_sample_weight",
+    "curr_sample_weight",
+    "estimator",
+    "estimator_fit",
+    "estimators",
+    "estimators_features",
+    "features",
+    "fit_params_",
+    "has_check_input",
+    "i",
+    "indices",
+    "max_features",
+    "max_samples",
+    "n_features",
+    "n_samples",
+    "not_indices_mask",
+    "random_state",
+    "request_or_router",
+    "requires_feature_indexing",
+    "sample_counts",
+    "support_sample_weight",
+    "y_"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    21346.625,
+    38706.625,
+    35406.625
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    232.0,
+    232.0,
+    232.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    231.0,
+    231.0,
+    231.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    232.0,
+    232.0,
+    232.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    231.0,
+    231.0,
+    231.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "manual",
+   "setting": "stops",
+   "saved_names": [
+    "spatial_median_old",
+    "spatial_median",
+    "n_iter"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    232.0,
+    232.0,
+    232.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "manual",
+   "setting": "full",
+   "saved_names": [
+    "spatial_median_old",
+    "spatial_median",
+    "n_iter"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    231.0,
+    231.0,
+    231.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "without spatial_median_old",
+   "setting": "stops",
+   "saved_names": [
+    "spatial_median",
+    "n_iter"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    230.0
+   ],
+   "crashes": [
+    {
+     "after_save": 7,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 14,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "without spatial_median_old",
+   "setting": "full",
+   "saved_names": [
+    "spatial_median",
+    "n_iter"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    229.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "without spatial_median",
+   "setting": "stops",
+   "saved_names": [
+    "spatial_median_old",
+    "n_iter"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    230.0
+   ],
+   "crashes": [
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "without spatial_median",
+   "setting": "full",
+   "saved_names": [
+    "spatial_median_old",
+    "n_iter"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    229.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'spatial_median' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "without n_iter",
+   "setting": "stops",
+   "saved_names": [
+    "spatial_median_old",
+    "spatial_median"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    230.0
+   ],
+   "crashes": [
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "without n_iter",
+   "setting": "full",
+   "saved_names": [
+    "spatial_median_old",
+    "spatial_median"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    229.0
+   ],
+   "crashes": [
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 14,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "X",
+    "dissimilarities",
+    "ir",
+    "it",
+    "old_stress",
+    "sim_flat",
+    "sim_flat_w",
+    "stress"
+   ],
+   "saves": 93,
+   "normal_run": "same",
+   "bytes_per_save": [
+    73203.0,
+    73203.0,
+    73203.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 46,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 92,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 93,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 14,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "dissimilarities",
+    "ir",
+    "it",
+    "old_stress",
+    "sim_flat",
+    "sim_flat_w",
+    "stress"
+   ],
+   "saves": 6,
+   "normal_run": "same",
+   "bytes_per_save": [
+    73202.0,
+    73202.0,
+    73202.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 14,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "B",
+    "X",
+    "dis",
+    "dis_flat",
+    "dis_flat_w",
+    "disparities",
+    "disparities_flat",
+    "ir",
+    "it",
+    "n_samples",
+    "old_stress",
+    "ratio",
+    "sim_flat",
+    "sim_flat_w",
+    "stress"
+   ],
+   "saves": 93,
+   "normal_run": "same",
+   "bytes_per_save": [
+    130913.0,
+    130913.0,
+    130913.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 46,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 92,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 93,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 14,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "B",
+    "X",
+    "dis",
+    "dis_flat",
+    "dis_flat_w",
+    "disparities",
+    "disparities_flat",
+    "ir",
+    "it",
+    "n_samples",
+    "old_stress",
+    "ratio",
+    "sim_flat",
+    "sim_flat_w",
+    "stress"
+   ],
+   "saves": 6,
+   "normal_run": "same",
+   "bytes_per_save": [
+    130912.0,
+    130912.0,
+    130912.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 15,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "args",
+    "best_error",
+    "best_iter",
+    "error",
+    "gains",
+    "i",
+    "kwargs",
+    "objective",
+    "p",
+    "tic",
+    "update"
+   ],
+   "saves": 300,
+   "normal_run": "same",
+   "bytes_per_save": [
+    29473.25,
+    29977.25,
+    28585.25
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 150,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 299,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 300,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 15,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "args",
+    "best_error",
+    "best_iter",
+    "error",
+    "gains",
+    "i",
+    "kwargs",
+    "objective",
+    "p",
+    "tic",
+    "update"
+   ],
+   "saves": 260,
+   "normal_run": "same",
+   "bytes_per_save": [
+    29468.2890625,
+    29972.2890625,
+    28580.2890625
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 130,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 259,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 260,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 15,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "best_error",
+    "best_iter",
+    "check_convergence",
+    "dec",
+    "duration",
+    "error",
+    "gains",
+    "grad",
+    "grad_norm",
+    "i",
+    "inc",
+    "p",
+    "tic",
+    "toc",
+    "update"
+   ],
+   "saves": 300,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2595.7297297297296,
+    2595.7297297297296,
+    2595.7297297297296
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 150,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 299,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 300,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 15,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "best_error",
+    "best_iter",
+    "check_convergence",
+    "dec",
+    "duration",
+    "error",
+    "gains",
+    "grad",
+    "grad_norm",
+    "i",
+    "inc",
+    "p",
+    "tic",
+    "toc",
+    "update"
+   ],
+   "saves": 260,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2586.3125,
+    2586.3125,
+    2586.3125
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 130,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 259,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 260,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "pythia15",
+   "setting": "stops",
+   "saved_names": [
+    "Q"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12989.0,
+    12989.0,
+    12989.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "pythia15",
+   "setting": "full",
+   "saved_names": [
+    "Q"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12989.0,
+    12989.0,
+    12989.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "locals",
+   "setting": "stops",
+   "saved_names": [
+    "Q",
+    "_",
+    "is_array_api_compliant",
+    "normalizer",
+    "qr_normalizer",
+    "xp"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    16443.0,
+    16443.0,
+    16443.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "locals",
+   "setting": "full",
+   "saved_names": [
+    "Q",
+    "_",
+    "is_array_api_compliant",
+    "normalizer",
+    "qr_normalizer",
+    "xp"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    16443.0,
+    16443.0,
+    16443.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "manual",
+   "setting": "stops",
+   "saved_names": [
+    "Q"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12989.0,
+    12989.0,
+    12989.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "manual",
+   "setting": "full",
+   "saved_names": [
+    "Q"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12989.0,
+    12989.0,
+    12989.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "without Q",
+   "setting": "stops",
+   "saved_names": [],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    72.0
+   ],
+   "crashes": [
+    {
+     "after_save": 4,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 8,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "without Q",
+   "setting": "full",
+   "saved_names": [],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    72.0
+   ],
+   "crashes": [
+    {
+     "after_save": 4,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 8,
+     "outcome": "silently wrong"
+    }
+   ]
+  }
+ ]
+}
