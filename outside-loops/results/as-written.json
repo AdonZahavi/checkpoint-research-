@@ -1,0 +1,894 @@
+{
+  "pythia": "7105170f6c35fb14ce2ec9806160c1ecb4b1c102",
+  "scikit_learn": "1.5.0",
+  "python": "3.12.3",
+  "controls": [
+    {
+      "program": "linear-regression-lab/gradient.py",
+      "accepted": true,
+      "saves": [
+        "theta"
+      ],
+      "same_as_stored_file": true
+    },
+    {
+      "program": "linear-regression-lab/momentum.py",
+      "accepted": true,
+      "saves": [
+        "theta",
+        "velocity"
+      ],
+      "same_as_stored_file": true
+    },
+    {
+      "program": "model-lab/forest.py",
+      "accepted": true,
+      "saves": [
+        "trees"
+      ],
+      "same_as_stored_file": true
+    },
+    {
+      "program": "model-lab/gmm.py",
+      "accepted": true,
+      "saves": [
+        "means",
+        "variances",
+        "weights"
+      ],
+      "same_as_stored_file": true
+    },
+    {
+      "program": "model-lab/mlp.py",
+      "accepted": true,
+      "saves": [
+        "hidden_bias",
+        "hidden_weights",
+        "output_bias",
+        "output_weights"
+      ],
+      "same_as_stored_file": true
+    }
+  ],
+  "loops": [
+    {
+      "number": 1,
+      "file": "cluster/_affinity_propagation.py",
+      "line": 87,
+      "function": "_affinity_propagation",
+      "whole_file": {
+        "accepted": false,
+        "error": "ValueError",
+        "message": "malformed node or string: None",
+        "raised_in": "ast_transform.py:45 iterate_purified_functions",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "ValueError",
+        "message": "malformed node or string: None",
+        "raised_in": "ast_transform.py:45 iterate_purified_functions",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 8,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 7,
+        "uses": [],
+        "numpy_calls_without_note": [
+          "np.add",
+          "np.diag",
+          "np.finfo",
+          "np.flatnonzero",
+          "np.max",
+          "np.maximum",
+          "np.searchsorted",
+          "np.subtract"
+        ],
+        "other_calls_without_note": [
+          "_equal_similarities_and_preferences",
+          "warnings.warn"
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "file": "cluster/_bicluster.py",
+      "line": 54,
+      "function": "_bistochastic_normalize",
+      "whole_file": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Expected Overloaded type, got BOT",
+        "raised_in": "dom_typed_pointer.py:577 resolve_call_overload",
+        "notes": [
+          "At (2, 0)",
+          "From $4 = BIND $2($3)"
+        ]
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Expected Overloaded type, got BOT",
+        "raised_in": "dom_typed_pointer.py:577 resolve_call_overload",
+        "notes": [
+          "At (2, 0)",
+          "From $4 = BIND $2($3)"
+        ]
+      },
+      "reading": {
+        "parameters": 3,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [],
+        "numpy_calls_without_note": [],
+        "other_calls_without_note": [
+          "_scale_normalize",
+          "issparse",
+          "make_nonnegative",
+          "norm"
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "file": "cluster/_kmeans.py",
+      "line": 554,
+      "function": "_kmeans_single_elkan",
+      "whole_file": {
+        "accepted": false,
+        "error": "NameError",
+        "message": "name 'validate_params' is not defined",
+        "raised_in": "disassemble.py:66 read_file",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "NotImplementedError",
+        "message": "FORMAT_VALUE, (None, False), ",
+        "raised_in": "tac.py:1034 make_tac_no_dels",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 7,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [
+          "f-string"
+        ],
+        "numpy_calls_without_note": [
+          "np.array_equal",
+          "np.asarray",
+          "np.partition",
+          "np.zeros_like"
+        ],
+        "other_calls_without_note": [
+          "euclidean_distances",
+          "sp.issparse"
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "file": "cluster/_kmeans.py",
+      "line": 703,
+      "function": "_kmeans_single_lloyd",
+      "whole_file": {
+        "accepted": false,
+        "error": "NameError",
+        "message": "name 'validate_params' is not defined",
+        "raised_in": "disassemble.py:66 read_file",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "NotImplementedError",
+        "message": "FORMAT_VALUE, (None, False), ",
+        "raised_in": "tac.py:1034 make_tac_no_dels",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 7,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [
+          "f-string"
+        ],
+        "numpy_calls_without_note": [
+          "np.array_equal",
+          "np.zeros_like"
+        ],
+        "other_calls_without_note": [
+          "_threadpool_controller.wrap",
+          "sp.issparse"
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "file": "covariance/_graph_lasso.py",
+      "line": 120,
+      "function": "_graphical_lasso",
+      "whole_file": {
+        "accepted": false,
+        "error": "ValueError",
+        "message": "malformed node or string on line 80: <ast.Attribute>",
+        "raised_in": "ast_transform.py:45 iterate_purified_functions",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "ValueError",
+        "message": "malformed node or string on line 41: <ast.Attribute>",
+        "raised_in": "ast_transform.py:45 iterate_purified_functions",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 9,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [
+          "*args or **kwargs in a call",
+          "try",
+          "with"
+        ],
+        "numpy_calls_without_note": [
+          "np.abs",
+          "np.copy",
+          "np.errstate",
+          "np.finfo",
+          "np.isfinite",
+          "np.log"
+        ],
+        "other_calls_without_note": [
+          "FloatingPointError",
+          "_dual_gap",
+          "_objective",
+          "cd_fast.enet_coordinate_descent_gram",
+          "check_random_state",
+          "lars_path_gram",
+          "linalg.inv",
+          "linalg.pinvh",
+          "log_likelihood",
+          "warnings.warn"
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "file": "cross_decomposition/_pls.py",
+      "line": 87,
+      "function": "_get_first_singular_vectors_power_method",
+      "whole_file": {
+        "accepted": false,
+        "error": "NotImplementedError",
+        "message": "<ast.For>, <class 'ast.For'>",
+        "raised_in": "type_system.py:2060 stmt_to_rows",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "for all we know. we assume no exceptions",
+        "raised_in": "instruction_cfg.py:65 calculate_stack_effect",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 6,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [
+          "generator expression",
+          "try"
+        ],
+        "numpy_calls_without_note": [
+          "np.abs",
+          "np.any",
+          "np.finfo",
+          "np.sqrt"
+        ],
+        "other_calls_without_note": [
+          "StopIteration",
+          "_pinv2_old",
+          "warnings.warn"
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "file": "decomposition/_dict_learning.py",
+      "line": 608,
+      "function": "_dict_learning",
+      "whole_file": {
+        "accepted": false,
+        "error": "ValueError",
+        "message": "malformed node or string: None",
+        "raised_in": "ast_transform.py:45 iterate_purified_functions",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "ValueError",
+        "message": "malformed node or string: None",
+        "raised_in": "ast_transform.py:45 iterate_purified_functions",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 16,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 14,
+        "uses": [
+          "locals()"
+        ],
+        "numpy_calls_without_note": [
+          "np.abs",
+          "np.asfortranarray"
+        ],
+        "other_calls_without_note": [
+          "_update_dict",
+          "linalg.svd",
+          "locals",
+          "sparse_encode",
+          "svd_flip",
+          "sys.stdout.flush",
+          "sys.stdout.write",
+          "time.time"
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "file": "decomposition/_factor_analysis.py",
+      "line": 445,
+      "function": "_ortho_rotation",
+      "whole_file": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Cannot resolve shape in ()",
+        "raised_in": "dom_typed_pointer.py:1005 attribute",
+        "notes": [
+          "At (1, 0)",
+          "From $1 = $1.shape"
+        ]
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Cannot resolve shape in ()",
+        "raised_in": "dom_typed_pointer.py:1005 attribute",
+        "notes": [
+          "At (1, 0)",
+          "From $1 = $1.shape"
+        ]
+      },
+      "reading": {
+        "parameters": 4,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [],
+        "numpy_calls_without_note": [],
+        "other_calls_without_note": []
+      }
+    },
+    {
+      "number": 9,
+      "file": "decomposition/_fastica.py",
+      "line": 116,
+      "function": "_ica_par",
+      "whole_file": {
+        "accepted": false,
+        "error": "NameError",
+        "message": "name 'validate_params' is not defined",
+        "raised_in": "disassemble.py:66 read_file",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Expected Overloaded type, got BOT",
+        "raised_in": "dom_typed_pointer.py:584 resolve_call_overload",
+        "notes": [
+          "At (2, 0)",
+          "From $4 = BIND $2($3)"
+        ]
+      },
+      "reading": {
+        "parameters": 6,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [],
+        "numpy_calls_without_note": [
+          "np.einsum"
+        ],
+        "other_calls_without_note": [
+          "_sym_decorrelation",
+          "warnings.warn"
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "file": "decomposition/_nmf.py",
+      "line": 500,
+      "function": "_fit_coordinate_descent",
+      "whole_file": {
+        "accepted": false,
+        "error": "NameError",
+        "message": "name 'validate_params' is not defined",
+        "raised_in": "disassemble.py:66 read_file",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Cannot resolve T in ()",
+        "raised_in": "dom_typed_pointer.py:1005 attribute",
+        "notes": [
+          "At (2, 0)",
+          "From $3 = $3.T"
+        ]
+      },
+      "reading": {
+        "parameters": 13,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [],
+        "numpy_calls_without_note": [],
+        "other_calls_without_note": [
+          "_update_coordinate_descent",
+          "check_array",
+          "check_random_state"
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "file": "decomposition/_nmf.py",
+      "line": 835,
+      "function": "_fit_multiplicative_update",
+      "whole_file": {
+        "accepted": false,
+        "error": "NameError",
+        "message": "name 'validate_params' is not defined",
+        "raised_in": "disassemble.py:66 read_file",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Expected Overloaded type, got BOT",
+        "raised_in": "dom_typed_pointer.py:577 resolve_call_overload",
+        "notes": [
+          "At (2, 0)",
+          "From $3 = BIND $2()"
+        ]
+      },
+      "reading": {
+        "parameters": 12,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [],
+        "numpy_calls_without_note": [
+          "np.finfo"
+        ],
+        "other_calls_without_note": [
+          "_beta_divergence",
+          "_beta_loss_to_float",
+          "_multiplicative_update_h",
+          "_multiplicative_update_w",
+          "time.time"
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "file": "ensemble/_bagging.py",
+      "line": 127,
+      "function": "_parallel_build_estimators",
+      "whole_file": {
+        "accepted": false,
+        "error": "NotImplementedError",
+        "message": "DICT_MERGE, 1, ",
+        "raised_in": "tac.py:1034 make_tac_no_dels",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "NotImplementedError",
+        "message": "DICT_MERGE, 1, ",
+        "raised_in": "tac.py:1034 make_tac_no_dels",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 9,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [
+          "*args or **kwargs in a call"
+        ],
+        "numpy_calls_without_note": [
+          "np.bincount"
+        ],
+        "other_calls_without_note": [
+          "ValueError",
+          "_check_method_params",
+          "_check_sample_weight",
+          "_generate_bagging_indices",
+          "_routing_enabled",
+          "_safe_indexing",
+          "get_routing_for_object",
+          "has_fit_parameter",
+          "indices_to_mask",
+          "partial"
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "file": "linear_model/_theil_sen.py",
+      "line": 121,
+      "function": "_spatial_median",
+      "whole_file": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Cannot resolve shape in ()",
+        "raised_in": "dom_typed_pointer.py:1005 attribute",
+        "notes": [
+          "At (1, 0)",
+          "From $1 = $1.shape"
+        ]
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Cannot resolve shape in ()",
+        "raised_in": "dom_typed_pointer.py:1005 attribute",
+        "notes": [
+          "At (1, 0)",
+          "From $1 = $1.shape"
+        ]
+      },
+      "reading": {
+        "parameters": 3,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [],
+        "numpy_calls_without_note": [
+          "np.median"
+        ],
+        "other_calls_without_note": [
+          "_modified_weiszfeld_step",
+          "warnings.warn"
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "file": "manifold/_mds.py",
+      "line": 126,
+      "function": "_smacof_single",
+      "whole_file": {
+        "accepted": false,
+        "error": "NameError",
+        "message": "name 'validate_params' is not defined",
+        "raised_in": "disassemble.py:66 read_file",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "Expected Overloaded type, got BOT",
+        "raised_in": "dom_typed_pointer.py:577 resolve_call_overload",
+        "notes": [
+          "At (3, 0)",
+          "From $5 = BIND $2($3, raise_exception=$4)"
+        ]
+      },
+      "reading": {
+        "parameters": 9,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [],
+        "numpy_calls_without_note": [
+          "np.sqrt",
+          "np.tri"
+        ],
+        "other_calls_without_note": [
+          "IsotonicRegression",
+          "ValueError",
+          "check_random_state",
+          "check_symmetric",
+          "euclidean_distances"
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "file": "manifold/_t_sne.py",
+      "line": 398,
+      "function": "_gradient_descent",
+      "whole_file": {
+        "accepted": false,
+        "error": "NameError",
+        "message": "name 'validate_params' is not defined",
+        "raised_in": "disassemble.py:66 read_file",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "AssertionError",
+        "message": "added in python3.12",
+        "raised_in": "tac.py:965 make_tac_no_dels",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 13,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 0,
+        "uses": [
+          "*args or **kwargs in a call"
+        ],
+        "numpy_calls_without_note": [
+          "np.clip",
+          "np.finfo",
+          "np.invert",
+          "np.ones_like",
+          "np.zeros_like"
+        ],
+        "other_calls_without_note": [
+          "linalg.norm",
+          "time"
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "file": "utils/extmath.py",
+      "line": 339,
+      "function": "randomized_range_finder",
+      "whole_file": {
+        "accepted": false,
+        "error": "ValueError",
+        "message": "malformed node or string: None",
+        "raised_in": "ast_transform.py:45 iterate_purified_functions",
+        "notes": []
+      },
+      "function_only": {
+        "accepted": false,
+        "error": "ValueError",
+        "message": "malformed node or string: None",
+        "raised_in": "ast_transform.py:45 iterate_purified_functions",
+        "notes": []
+      },
+      "reading": {
+        "parameters": 5,
+        "annotated_parameters": 0,
+        "keyword_only_without_default": 2,
+        "uses": [
+          "hasattr()"
+        ],
+        "numpy_calls_without_note": [],
+        "other_calls_without_note": [
+          "ValueError",
+          "check_random_state",
+          "device",
+          "get_namespace",
+          "hasattr",
+          "partial",
+          "warnings.warn"
+        ]
+      }
+    }
+  ],
+  "probes": [
+    {
+      "change": "unchanged",
+      "accepted": true,
+      "saves": [
+        "theta"
+      ]
+    },
+    {
+      "change": "no type annotations",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "Cannot resolve shape in ()",
+      "raised_in": "dom_typed_pointer.py:1005 attribute",
+      "notes": [
+        "At (3, 0)",
+        "From $3 = $3.shape"
+      ]
+    },
+    {
+      "change": "keyword-only parameter without a default",
+      "accepted": false,
+      "error": "ValueError",
+      "message": "malformed node or string: None",
+      "raised_in": "ast_transform.py:45 iterate_purified_functions",
+      "notes": []
+    },
+    {
+      "change": "keyword-only parameter with a default",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "BOT",
+      "raised_in": "type_system.py:1550 get_binop",
+      "notes": [
+        "At (120, 0)",
+        "From $3 = $3 * $4"
+      ]
+    },
+    {
+      "change": "default value np.inf",
+      "accepted": false,
+      "error": "ValueError",
+      "message": "malformed node or string on line 6: <ast.Attribute>",
+      "raised_in": "ast_transform.py:45 iterate_purified_functions",
+      "notes": []
+    },
+    {
+      "change": "f-string",
+      "accepted": false,
+      "error": "NotImplementedError",
+      "message": "FORMAT_VALUE, (None, False), ",
+      "raised_in": "tac.py:1034 make_tac_no_dels",
+      "notes": []
+    },
+    {
+      "change": "print with %",
+      "accepted": true,
+      "saves": [
+        "theta"
+      ]
+    },
+    {
+      "change": "break",
+      "accepted": true,
+      "saves": [
+        "theta"
+      ]
+    },
+    {
+      "change": "break and for-else",
+      "accepted": true,
+      "saves": [
+        "theta"
+      ]
+    },
+    {
+      "change": "try/except",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "for all we know. we assume no exceptions",
+      "raised_in": "instruction_cfg.py:65 calculate_stack_effect",
+      "notes": []
+    },
+    {
+      "change": "with block",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "for all we know. we assume no exceptions",
+      "raised_in": "instruction_cfg.py:65 calculate_stack_effect",
+      "notes": []
+    },
+    {
+      "change": "generator expression",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "LOAD_CONST, <code object <genexpr>, file \"\", line 13>, <code object <genexpr>, file \"\", line 13>",
+      "raised_in": "tac.py:616 make_tac_no_dels",
+      "notes": []
+    },
+    {
+      "change": "call with **kwargs",
+      "accepted": false,
+      "error": "NotImplementedError",
+      "message": "DICT_MERGE, 1, ",
+      "raised_in": "tac.py:1034 make_tac_no_dels",
+      "notes": []
+    },
+    {
+      "change": "call with *args",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "",
+      "raised_in": "tac.py:967 make_tac_no_dels",
+      "notes": []
+    },
+    {
+      "change": "locals()",
+      "accepted": false,
+      "error": "UnsupportedFeatureError",
+      "message": "ERROR at (123, 0): locals() is not yet supported \u2014 needs a stub in typeshed_mini/builtins.pyi [not_yet_supported]",
+      "raised_in": "validate.py:426 validate",
+      "notes": []
+    },
+    {
+      "change": "library call without a type note (scipy)",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "Expected Overloaded type, got BOT",
+      "raised_in": "dom_typed_pointer.py:577 resolve_call_overload",
+      "notes": [
+        "At (120, 0)",
+        "From $5 = BIND $3($4)"
+      ]
+    },
+    {
+      "change": "library call without a type note (np.sqrt)",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "Expected Overloaded type, got BOT",
+      "raised_in": "dom_typed_pointer.py:584 resolve_call_overload",
+      "notes": [
+        "At (120, 0)",
+        "From $5 = BIND $3($4)"
+      ]
+    },
+    {
+      "change": "warnings.warn",
+      "accepted": false,
+      "error": "AssertionError",
+      "message": "Expected Overloaded type, got BOT",
+      "raised_in": "dom_typed_pointer.py:577 resolve_call_overload",
+      "notes": [
+        "At (126, 0)",
+        "From $5 = BIND $3($4)"
+      ]
+    },
+    {
+      "change": "in-place update of a local array",
+      "accepted": true,
+      "saves": [
+        "theta"
+      ]
+    },
+    {
+      "change": "elsewhere in the file: unknown decorator",
+      "accepted": false,
+      "error": "NameError",
+      "message": "name 'decorated' is not defined",
+      "raised_in": "disassemble.py:66 read_file",
+      "notes": []
+    },
+    {
+      "change": "elsewhere in the file: keyword-only parameter without a default",
+      "accepted": false,
+      "error": "ValueError",
+      "message": "malformed node or string: None",
+      "raised_in": "ast_transform.py:45 iterate_purified_functions",
+      "notes": []
+    },
+    {
+      "change": "elsewhere in the file: default value np.inf",
+      "accepted": false,
+      "error": "ValueError",
+      "message": "malformed node or string on line 16: <ast.Attribute>",
+      "raised_in": "ast_transform.py:45 iterate_purified_functions",
+      "notes": []
+    },
+    {
+      "change": "elsewhere in the file: try statement",
+      "accepted": false,
+      "error": "NotImplementedError",
+      "message": "<ast.Try>, <class 'ast.Try'>",
+      "raised_in": "type_system.py:2060 stmt_to_rows",
+      "notes": []
+    },
+    {
+      "change": "elsewhere in the file: for loop",
+      "accepted": false,
+      "error": "NotImplementedError",
+      "message": "<ast.For>, <class 'ast.For'>",
+      "raised_in": "type_system.py:2060 stmt_to_rows",
+      "notes": []
+    },
+    {
+      "change": "elsewhere in the file: class",
+      "accepted": true,
+      "saves": [
+        "theta"
+      ]
+    }
+  ]
+}
