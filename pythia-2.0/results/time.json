@@ -1,0 +1,6806 @@
+[
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.00652153099986208,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.010367628000039986,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.007468840000001364,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.008453224999811937,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.011410636999926282,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.0004828199998883065,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.010249187999988862,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.009077630999854591,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.007732089000000997,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.009853340000063326,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.005650702999901114,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.0005073120000815834,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.010324154000045382,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.00047503400014647923,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.006515976999935447,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.009163699999817254,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.010358474999975442,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.010543095000002722,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.0076683990000674385,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.008548037000082331,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.007331932000170127,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.000603955000087808,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.013554673999806255,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.01175485499993556,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.0077601489999779005,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.010480916000005891,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.010519668000142701,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.0004976630000328441,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.007566569999880812,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.01101805799999056,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.006608250999988741,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.0004945570001382293,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.013091560000020763,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.010349881000138339,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.007062372000063988,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.008658580999963306,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.005541243000152463,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.009280052999883992,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.006776209000008748,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.008871622000015122,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.009570863999897483,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.0005113709999022831,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.008694420999972863,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.00820585199994639,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.007018634000132806,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.0080565129999286,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.006263090999937049,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.000512681999907727,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.009035700999902474,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.0005149920000349084,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.007626279999840335,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.007632581000052596,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.005495114000041212,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.008950394999828859,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.004909410999971442,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.00640943800021887,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.005284931999995024,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.0004149809999489662,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.008493935999922542,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.0057522449999396486,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.005829769000001761,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.008113112999808436,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.010239092000119854,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.00043391500003053807,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.004597481000018888,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.0064481069998691964,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.0048468879999745695,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.0004002079999736452,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.007174114000008558,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.006347290999883626,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.005305132999865236,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.006637904999934108,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.004850755000006757,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.0072518900001341535,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.00529274800010171,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.0063152440000067145,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.00762119499995606,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.00039219100017362507,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.008750765000058891,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.005762794000020222,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.005321951999803787,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.006115734000104567,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.0051566889999321575,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.00038194199987628963,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.009452925000005052,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.0004942550001487689,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.005310183999881701,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.007927223000024242,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.006343427000047086,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.008721311000044807,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.006457282000155828,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.007028564000165716,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.006855057000166198,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.0004920429998946929,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.013726123999958872,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.0075649579998753325,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.0063144169998849975,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.010413564000145925,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.013934755000036603,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.0005494520000866032,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.005984586999829844,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.008883170999979484,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.006802791999916735,
+  "bytes": 1274,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.00048096099999384023,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.008877170000005208,
+  "bytes": 791160,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.008238512999923842,
+  "bytes": 3108,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.007410653000079037,
+  "bytes": 1954,
+  "updates": 12
+ },
+ {
+  "model": "linear",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.010157202000073084,
+  "bytes": 2184,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.006381121999993411,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.008249966999983371,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.006205032000025312,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.007676403000004939,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.01137459200003832,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.0006049869998605573,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.01189233900004183,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.008543788999986646,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.005767927999841049,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.008977362999985417,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.005640771000116729,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.00044653400004790456,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.01079404600000089,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.00040976899981615134,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.0061133369999879505,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.011411133999899903,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.007516337000197382,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.008925657999952818,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.0072022920001018065,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.009367617999942013,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.006997981000040454,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.0005453690000649658,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.014330215999962093,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.00924863699992784,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.008014988000013545,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.007202710000001389,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.00993172600010439,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.000547105000123338,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.005416287999878477,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.008008893000123862,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.006302709999999934,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.0005769609999788372,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.013587490999952934,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.007364680999899065,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.009172497000008661,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.00811164199990344,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.006533514000011564,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.009208396000076391,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.008051496999996743,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.0103568350000387,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.009475426999870251,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.0005405099998370133,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.011982686999999714,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.009709607999866421,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.00784346899990851,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.009777842999938002,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.005659228000013172,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.00047374900009344856,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.01103737500011448,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.0005390670000906539,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.006694968000147128,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.008354006999979902,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.00783672900001875,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.009536710000020321,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.008138561999885496,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.009085391000098753,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.00555920400006471,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.0005181199999242381,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.009211159999949814,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.008955681000088589,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.008021967000104269,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.010357053999996424,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.011293930999954682,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.0003931809999357938,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.008315739000181566,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.00965526099980707,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.006221697999990283,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.0004987269999219279,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.01165647299990269,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.008144386000140003,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.008334462999982861,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.009521335000044928,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.005458466999925804,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.010336239000025671,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.00806751400000394,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.009119601000065813,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.01367368000001079,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.0005102130000977922,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.011775800000123127,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.008654565999904662,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.0083161539998855,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.009382503000097131,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.005922651999981099,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.0005150209999555955,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.011506723000138663,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.0005984090000765718,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.013376210999922478,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.013649026999928537,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.009954652000033093,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.011912515999938478,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.008374889000151597,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.008267820999890318,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.007129515000087849,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.0005453449998640281,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.012604468999825258,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.011649168000076315,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.007302328999912788,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.00926406999997198,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.009655032999944524,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.0005328429999735818,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.0053981759999714996,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.008507575000066936,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.005575346999876274,
+  "bytes": 1778,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.0006090310000672616,
+  "bytes": 0,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.01057400200011216,
+  "bytes": 792324,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.008385806999967826,
+  "bytes": 4272,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.0065440899998066016,
+  "bytes": 2786,
+  "updates": 12
+ },
+ {
+  "model": "momentum",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.010947517999966294,
+  "bytes": 3048,
+  "updates": 12
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.016520880999905785,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.023284188999923572,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.017022049999923183,
+  "bytes": 5096,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.024326437999889094,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.03196223600002668,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.002514204999897629,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.03162407199988593,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.021120678999977827,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.013144788000090557,
+  "bytes": 5096,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.02246975499997461,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.01373230500007594,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.001942296000152055,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.02957664499990642,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.0026117889999568433,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.018832234000001336,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.0361816209999688,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.017327979000128835,
+  "bytes": 5096,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.01816459900010159,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.013558926000087013,
+  "bytes": 5096,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.021568892999994205,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.013497613000026831,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.0019957949998570257,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.027731567000046198,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.022174756000140405,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.016373860000157947,
+  "bytes": 5096,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.028334207999932914,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.039954288999979326,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.002769337000017913,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.019119969000030324,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.03460237300009794,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.0208412499998758,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.002611139999999068,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.0423908370000845,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.027408657000023595,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.017520919999924445,
+  "bytes": 5096,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.028341668000166464,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.013802720000057889,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.02758680099987032,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.013913514000023497,
+  "bytes": 4968,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.02564720300006229,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.03572273600002518,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.002418940999859842,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.041944971000020814,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.030436538000003566,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.01999714899989158,
+  "bytes": 4968,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.028151109000191354,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.017530506999946738,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.0021799010000904673,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.0365784089999579,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.0020995760000914743,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.017897501000106786,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.029380067000147392,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.019078875000104745,
+  "bytes": 4968,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.02551494899989848,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.019169503000057375,
+  "bytes": 4968,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.027932347000160007,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.013598808000097051,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.0019140980000429408,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.024762057999851095,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.021208163999972385,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.017163772999992943,
+  "bytes": 4968,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.02322044800007461,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.033717692999971405,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.0025074769998809643,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.01611051800000496,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.03576580699996157,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.017398521999894,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.0021144479999293253,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.0276125839998258,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.017765072999964104,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.013262358000019958,
+  "bytes": 4968,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.02161581599989404,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.011701800999844636,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.02002309499994226,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.014308411999991222,
+  "bytes": 5256,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.02297514599990791,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.027013095000029352,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.0024598019999757526,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.03108334500007004,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.024335473000064667,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.015827342999955363,
+  "bytes": 5256,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.027914306000184297,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.015529539999988629,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.00206377200015595,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.036360975999969014,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.002435154000067996,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.01965436899990891,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.02521158700005799,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.016732061999846337,
+  "bytes": 5256,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.02479403100005584,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.017233980999890264,
+  "bytes": 5256,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.026021357999979955,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.01705579300005411,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.0020572120001816074,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.0341788410000845,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.028101448999905188,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.02089702699981899,
+  "bytes": 5256,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.033073827999942296,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.030930650000073,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.002493990999937523,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.017535973999883936,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.027245189000041137,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.015607241999987309,
+  "bytes": 3600,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.002030718000014531,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.022464680999974007,
+  "bytes": 3453030,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.017406431000154043,
+  "bytes": 10010,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.011908395999853383,
+  "bytes": 5256,
+  "updates": 35
+ },
+ {
+  "model": "logistic",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.018892474000040238,
+  "bytes": 7000,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.023006221000059668,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.030136056000173994,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.03150911900002029,
+  "bytes": 11200,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.03963898199981486,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.13684902099998908,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.011573038000051383,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.14319686800013187,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.03768557800003691,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.032264741999824764,
+  "bytes": 11200,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.035818197000025975,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.026739170999917405,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.010153399000046193,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.14367155699983414,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.009098988000005193,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.025451444999816886,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.03132371299989245,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.027301891999968575,
+  "bytes": 11200,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.030061920000207465,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.02784085000007508,
+  "bytes": 11200,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.037330272999952285,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.023438232999978936,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.00851402499984033,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.13780634799991276,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.033734744999947,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.03064971899993907,
+  "bytes": 11200,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.03316388600001119,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.15038987100001577,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.013116700999944442,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.029644164000046658,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.03993374999981825,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.027231384000060643,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.009984631000179434,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.14230319399985092,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.039922711999906824,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.03216205200010336,
+  "bytes": 11200,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.03844250599991028,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.02940044700017097,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.041969284999822776,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.03374071300004289,
+  "bytes": 11552,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.032803577000095174,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.14498099000002185,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.010751589999927091,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.14435435000018515,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.03919166800005769,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.037725961999967694,
+  "bytes": 11552,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.04102423700010149,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.028990703999852485,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.01084506400002283,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.13900208600011865,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.011440976999892882,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.02759702000003017,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.03307103399993139,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.02737093900009313,
+  "bytes": 11552,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.0380425920000107,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.02796899600002689,
+  "bytes": 11552,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.03658526999993228,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.026717012000062823,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.00828086199999234,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.14240642599997955,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.036227235999831464,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.027477075999968292,
+  "bytes": 11552,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.03705442399996173,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.14583830300011869,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.00868953799999872,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.02903303900006904,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.043058402000042406,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.029782430000068416,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.010506659999919066,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.13305479399991782,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.03468634800015025,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.030888832000073307,
+  "bytes": 11552,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.03700784499983456,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.028607999000087148,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.04082037099988156,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.0356962939999903,
+  "bytes": 11632,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.038609150999945996,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.1392478730001585,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.008372109999982058,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.14173237900013191,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.03803036199997223,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.03400852199979454,
+  "bytes": 11632,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.039026578000175505,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.027717638000012812,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.010217001000000892,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.14104266200001803,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.01044030200000634,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.023574237000048015,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.03179386299984799,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.02672489500014308,
+  "bytes": 11632,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.03309121300003426,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.029671518999975888,
+  "bytes": 11632,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.03681217000007564,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.0279904430001352,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.010120739000058165,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.13610788599999069,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.03892372599989358,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.0314940650000608,
+  "bytes": 11632,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.035409483000194086,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.13444795800000975,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.011849545999893962,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.02998750500000824,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.03885419199991702,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.025572960999852512,
+  "bytes": 8784,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.011074429000018426,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.13147554900001523,
+  "bytes": 79158170,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.03610461299990675,
+  "bytes": 20090,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.027610450999873137,
+  "bytes": 11632,
+  "updates": 35
+ },
+ {
+  "model": "poly",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.036388821000173266,
+  "bytes": 17080,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.06462745600015296,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.07756709999989653,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.06837217799989048,
+  "bytes": 30049,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.07798184000012043,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.15699963500014746,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.03552935199991225,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.1468527960000756,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.0749247109999942,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.06564838799999961,
+  "bytes": 30049,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.0734685319998789,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.061233653000044796,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.045621595000056914,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.14946307200011688,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.04615230099989276,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.06910091599979751,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.07735019799997644,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.056478392999906646,
+  "bytes": 30049,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.0735396050001782,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.07033912400015652,
+  "bytes": 30049,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.08668450999994093,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.06299015399986274,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.04451608399995166,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.15123805899997933,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.08029344500005209,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.06756152299999485,
+  "bytes": 30049,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.07480135200012228,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.1536927580000338,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.035192896999888035,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.06540200400013418,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.07804057900011685,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.06241519700006393,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.03505898599996726,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.15988982300018506,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.08229561199982527,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.07123237099995094,
+  "bytes": 30049,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.08120981299998675,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.06230658700019376,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.07078686300019399,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.06971393499998157,
+  "bytes": 29305,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.0815137939998749,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.15654825999990862,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.046761085000071034,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.15607525899986285,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.08373937999999725,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.07068030200002795,
+  "bytes": 29305,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.07977764199995363,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.06344917199999145,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.03747905799991713,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.16758916499998122,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.046484795000196755,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.07136973499996202,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.08091369299995677,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.07006554000008691,
+  "bytes": 29305,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.07707678599990686,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.06924892699998964,
+  "bytes": 29305,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.07816034199981914,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.06432541300000594,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.0464298660001532,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.15241577300002973,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.07797816300012528,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.05640996600004655,
+  "bytes": 29305,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.06310765000011997,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.14902331000007507,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.044632911999997305,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.059773572000040076,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.06325992100005351,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.05368199400004414,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.047044705999951475,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.147052727000073,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.06517732099996465,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.05437275999997837,
+  "bytes": 29305,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.061501896999970995,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.06487691500001347,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.07812332200001038,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.06982623800013243,
+  "bytes": 30345,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.07524954699988484,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.15322093999998287,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.0365550470000926,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.14830429700009518,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.07643581100001029,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.06631076000007852,
+  "bytes": 30345,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.0631202970000686,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.05730082900004163,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.04470505199992658,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.1387363759999971,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.04425764000006893,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.059503026000129466,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.07179657899996528,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.062442088999887346,
+  "bytes": 30345,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.08203841099998499,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.06692472999998245,
+  "bytes": 30345,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.07578919399998085,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.06507720900003733,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.045155224999916754,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.1564920749999601,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.07714187800002037,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.0690937940000822,
+  "bytes": 30345,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.08517759699998351,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.15587528699984432,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.03467475200000081,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.050083563000043796,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.05972021200000199,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.048694980999925974,
+  "bytes": 26550,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.034015848999843,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.1528268089998619,
+  "bytes": 58549925,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.07874530599997343,
+  "bytes": 54425,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.06990553000014188,
+  "bytes": 30345,
+  "updates": 35
+ },
+ {
+  "model": "mlp",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.0826520509999682,
+  "bytes": 51625,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 1.4407669560000613,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 1.3915328039997803,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 1.5562927829998898,
+  "bytes": 16217,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 1.5447108690000277,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 2.0860700970001744,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 1.2456170589998692,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 2.1007892390000507,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 1.427287166000042,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 1.4297909949998484,
+  "bytes": 16217,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 1.5403111470000113,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 1.3715775670000312,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 1.4948680079999122,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 2.065545404999966,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 1.2655293899999833,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 1.3246482530000776,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 1.4457284820000496,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 1.4619439440000406,
+  "bytes": 16217,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 1.5043757329999607,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 1.477987093000138,
+  "bytes": 16217,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 1.5431743519998236,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 1.2958939979998831,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 1.5249338650000936,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 2.1395112140000947,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 1.4934634429998823,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 1.4157520629998999,
+  "bytes": 16217,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 1.3543712580001284,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 2.0626290079999308,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 1.384512414000028,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 1.26108181099994,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 1.2807434410001406,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 1.5237451289999626,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 1.266909817999931,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 2.050608583999974,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 1.4629180639999504,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 1.3505318089999037,
+  "bytes": 16217,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 1.3932199650000712,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 1.3861616280000817,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 1.423991569000009,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 1.3745321619999231,
+  "bytes": 15481,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 1.1885923099998763,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 2.0868072499999926,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 1.1392062150000584,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 2.027999022000131,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 1.5210839780002061,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 1.5211764220000532,
+  "bytes": 15481,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 1.4887712080001165,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 1.4792156380001416,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 1.4554901229998904,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 2.1577247599998373,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 1.5098761770000237,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 1.4153969909998523,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 1.5094178580000062,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 1.527792017000138,
+  "bytes": 15481,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 1.5418804199998704,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 1.5160571650001202,
+  "bytes": 15481,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 1.5387072529999841,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 1.2164943550001226,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 1.4063520330000756,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 2.096997199999805,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 1.5013279639999837,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 1.5738926259998607,
+  "bytes": 15481,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 1.349410584999987,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 2.1293444860000363,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 1.3870079830001032,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 1.5009285969999837,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 1.5256198520000908,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 1.381881440000143,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 1.4804475509999975,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 2.0988596910001434,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 1.4817421830000512,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 1.3867325019998589,
+  "bytes": 15481,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 1.3990725589999329,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 1.3935516019998886,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 1.5506988239999373,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 1.4599418870000136,
+  "bytes": 15473,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 1.5122011500000099,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 2.13418601699982,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 1.5582085410001127,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 2.1602619099999174,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 1.5328448110001318,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 1.5115265449999242,
+  "bytes": 15473,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 1.5456650539999828,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 1.5046470600000248,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 1.1741959119999592,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 2.0399174980000225,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 1.2675849049999215,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 1.5085747260000062,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 1.367693202000055,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 1.2853008700001283,
+  "bytes": 15473,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 1.4223787979999543,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 1.2791829529999177,
+  "bytes": 15473,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 1.5014158049998514,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 1.4431378920000952,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 1.4909853859999203,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 2.0814530279999417,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 1.5900257239998155,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 1.5677245179999773,
+  "bytes": 15473,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 1.3136483800001315,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 2.137656732000096,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 1.2449602609999602,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 1.4817467160000888,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 1.5418848870001511,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 1.5657163840000976,
+  "bytes": 12402,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 1.571511293000185,
+  "bytes": 0,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 2.1657334730000457,
+  "bytes": 443926035,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 1.557910953999908,
+  "bytes": 27405,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 1.4999175289999584,
+  "bytes": 15473,
+  "updates": 35
+ },
+ {
+  "model": "lora",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 1.5182572199998958,
+  "bytes": 24115,
+  "updates": 35
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.32693616100004874,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.6094443169999977,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.6001553549999699,
+  "bytes": 216795801,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.6043072089998986,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.5521741659999861,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 0,
+  "seconds": 0.024848609000173383,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.6271127800000613,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.6800381259999995,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.626028665000149,
+  "bytes": 216795801,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.7358455180001329,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.39143849199990655,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 1,
+  "seconds": 0.03257580399986182,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.6473526360000506,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.027404609000086566,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.39321068399999604,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.6891309540001203,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.6062338460001229,
+  "bytes": 216795801,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 2,
+  "seconds": 0.6147234390000449,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.6326212500000565,
+  "bytes": 216795801,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.7471217379998052,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.3866043569998965,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.02576664000002893,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.619861113999832,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 3,
+  "seconds": 0.6277153810001437,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.6185224730002119,
+  "bytes": 216795801,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.5784592919999341,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.6258153569999649,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.03257402799999909,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.3922381289999066,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 4,
+  "seconds": 0.6980657679998785,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.38309155299998565,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.03225090499995531,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.6123111520000748,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.6060241130001032,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.6022145590000036,
+  "bytes": 216795801,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 11,
+  "repeat": 5,
+  "seconds": 0.658278915999972,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.3632767189999413,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.6695595900000626,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.6320521200000258,
+  "bytes": 216789545,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.5836262320001424,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.6305958499999633,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 0,
+  "seconds": 0.02801122200003192,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.6367047070000353,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.6237658640000063,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.6249712479998379,
+  "bytes": 216789545,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.6849378430001707,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.3825724309999714,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 1,
+  "seconds": 0.03377816199986228,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.5689987040000233,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.03255116400009683,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.37480844099991373,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.7153280640000048,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.6216856809999172,
+  "bytes": 216789545,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 2,
+  "seconds": 0.6593357920000926,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.6350755890000528,
+  "bytes": 216789545,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.7156729870000618,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.3896682160000182,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.029287727000109953,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.6666364459999841,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 3,
+  "seconds": 0.6579578840000977,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.5701440909999747,
+  "bytes": 216789545,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.5136618770000041,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.5759440760000416,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.031450598999981594,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.33379057899992404,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 4,
+  "seconds": 0.6545212859998628,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.3806169269998918,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.032015167000054134,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.6404181570001128,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.6180650280000464,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.5655011039998499,
+  "bytes": 216789545,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 29,
+  "repeat": 5,
+  "seconds": 0.6084743619999244,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.3612286889999723,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.6780807889999778,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.6323197900001105,
+  "bytes": 216786809,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.5881478809999408,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.6089322479999737,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 0,
+  "seconds": 0.03761972000006608,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.6045763679999254,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.6175129880000441,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.5696596479999698,
+  "bytes": 216786809,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.5791507829999318,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.38979120799990596,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 1,
+  "seconds": 0.03219965100015543,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.6370569390001037,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.03419944899997063,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.40193175499985045,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.730972126999859,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.5829228410000269,
+  "bytes": 216786809,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 2,
+  "seconds": 0.5138958229999844,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.6014972600000874,
+  "bytes": 216786809,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.7150973640000302,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.39865347699992526,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.02579018799997357,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.6772921130000213,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 3,
+  "seconds": 0.6012664610000229,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.6377233870000509,
+  "bytes": 216786809,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.6212705000000369,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.6291222070001368,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.03230135899980269,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.37401301800014153,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 4,
+  "seconds": 0.7075999019998562,
+  "bytes": 216948989,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-every2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.3658864930000618,
+  "bytes": 109197659,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "none",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.03198126699999193,
+  "bytes": 0,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "locals",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.6055755009999757,
+  "bytes": 220665477,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.6512425800001438,
+  "bytes": 216958289,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.6337590309999541,
+  "bytes": 216786809,
+  "updates": 300
+ },
+ {
+  "model": "dqn",
+  "mode": "pythia2-all",
+  "seed": 47,
+  "repeat": 5,
+  "seconds": 0.7581856540000445,
+  "bytes": 216948989,
+  "updates": 300
+ }
+]
