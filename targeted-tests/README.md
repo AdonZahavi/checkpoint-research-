@@ -107,7 +107,9 @@ saved.
   agree.
 
 `tests.py` fails if a crash is not valid, if the versions differ in more than the end of the loop,
-or if any count differs from [`expected.json`](expected.json).
+or if any count differs from [`expected.json`](expected.json). Those counts were copied from the first
+run, so they only show that later runs agree with it. What was written down before the first run is
+whether each program would be right or wrong (`PREDICTED` in `tests.py`).
 
 ## Reproduce
 
