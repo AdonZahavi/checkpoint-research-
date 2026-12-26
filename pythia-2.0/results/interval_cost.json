@@ -1,0 +1,338 @@
+[
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "seconds_per_update": 0.005304535558676113,
+  "disk_bytes": 2834322,
+  "restart_seconds": 0.014868492000005062
+ },
+ {
+  "task": "digits",
+  "method": "exact every 3rd",
+  "seconds_per_update": 0.004081652978936893,
+  "disk_bytes": 2821928,
+  "restart_seconds": 0.24444413900005202
+ },
+ {
+  "task": "digits",
+  "method": "exact every 4th",
+  "seconds_per_update": 0.0036718394694081084,
+  "disk_bytes": 2821928,
+  "restart_seconds": 0.24447123699997064
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 10",
+  "seconds_per_update": 0.006265286089267856,
+  "disk_bytes": 6959797,
+  "restart_seconds": 0.2579004439999153
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 100",
+  "seconds_per_update": 0.0066858006820461535,
+  "disk_bytes": 66566431,
+  "restart_seconds": 0.5463647080000555
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 1000",
+  "seconds_per_update": 0.006807568249749178,
+  "disk_bytes": 1760259984,
+  "restart_seconds": 5.518016847999888
+ },
+ {
+  "task": "digits",
+  "method": "blocks, every 10",
+  "seconds_per_update": 0.00414132353159481,
+  "disk_bytes": 2850424,
+  "restart_seconds": 0.2296753359999002
+ },
+ {
+  "task": "digits",
+  "method": "blocks, every 1000",
+  "seconds_per_update": 0.004524425890672013,
+  "disk_bytes": 2850424,
+  "restart_seconds": 0.23530297100001007
+ },
+ {
+  "task": "digits",
+  "method": "exact every 3rd",
+  "seconds_per_update": 0.004370575623871731,
+  "disk_bytes": 2821928,
+  "restart_seconds": 0.24937435900005767
+ },
+ {
+  "task": "digits",
+  "method": "exact every 4th",
+  "seconds_per_update": 0.0040237853931795855,
+  "disk_bytes": 2821928,
+  "restart_seconds": 0.24596388599979946
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 10",
+  "seconds_per_update": 0.006383595826479641,
+  "disk_bytes": 6959797,
+  "restart_seconds": 0.26565885799982425
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 100",
+  "seconds_per_update": 0.006347029486459267,
+  "disk_bytes": 66566431,
+  "restart_seconds": 0.6034863809998114
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 1000",
+  "seconds_per_update": 0.007419559432296734,
+  "disk_bytes": 1760259984,
+  "restart_seconds": 6.341181678999874
+ },
+ {
+  "task": "digits",
+  "method": "blocks, every 10",
+  "seconds_per_update": 0.004474103070210681,
+  "disk_bytes": 2850424,
+  "restart_seconds": 0.2660178910000468
+ },
+ {
+  "task": "digits",
+  "method": "blocks, every 1000",
+  "seconds_per_update": 0.004828540678034246,
+  "disk_bytes": 2850424,
+  "restart_seconds": 0.23704865400009112
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "seconds_per_update": 0.006297343620862391,
+  "disk_bytes": 2834322,
+  "restart_seconds": 0.015205392999860123
+ },
+ {
+  "task": "digits",
+  "method": "exact every 4th",
+  "seconds_per_update": 0.003933761192577685,
+  "disk_bytes": 2821928,
+  "restart_seconds": 0.2480420699998831
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 10",
+  "seconds_per_update": 0.0065973542788366705,
+  "disk_bytes": 6959797,
+  "restart_seconds": 0.27990253400002985
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 100",
+  "seconds_per_update": 0.0063017274152458985,
+  "disk_bytes": 66566431,
+  "restart_seconds": 0.5544221560001006
+ },
+ {
+  "task": "digits",
+  "method": "weights, every 1000",
+  "seconds_per_update": 0.007783082643931797,
+  "disk_bytes": 1760259984,
+  "restart_seconds": 5.913874945000089
+ },
+ {
+  "task": "digits",
+  "method": "blocks, every 10",
+  "seconds_per_update": 0.004493234884653945,
+  "disk_bytes": 2850424,
+  "restart_seconds": 0.23890495699993153
+ },
+ {
+  "task": "digits",
+  "method": "blocks, every 1000",
+  "seconds_per_update": 0.005048055837512513,
+  "disk_bytes": 2850424,
+  "restart_seconds": 0.2356706379998741
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "seconds_per_update": 0.0055857176890672785,
+  "disk_bytes": 2834322,
+  "restart_seconds": 0.016043577999880654
+ },
+ {
+  "task": "digits",
+  "method": "exact every 3rd",
+  "seconds_per_update": 0.004017433355065239,
+  "disk_bytes": 2821928,
+  "restart_seconds": 0.2326926389998789
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "seconds_per_update": 0.010137390284854749,
+  "disk_bytes": 3589467,
+  "restart_seconds": 0.02550843199992414
+ },
+ {
+  "task": "text",
+  "method": "exact every 3rd",
+  "seconds_per_update": 0.008432884031093291,
+  "disk_bytes": 3577140,
+  "restart_seconds": 0.03476162899983137
+ },
+ {
+  "task": "text",
+  "method": "exact every 4th",
+  "seconds_per_update": 0.007944896142427264,
+  "disk_bytes": 3577140,
+  "restart_seconds": 0.033907191000025705
+ },
+ {
+  "task": "text",
+  "method": "weights, every 10",
+  "seconds_per_update": 0.011088998250752201,
+  "disk_bytes": 11093898,
+  "restart_seconds": 0.07078696600001422
+ },
+ {
+  "task": "text",
+  "method": "weights, every 100",
+  "seconds_per_update": 0.012834398082246762,
+  "disk_bytes": 107115270,
+  "restart_seconds": 0.5225679520001449
+ },
+ {
+  "task": "text",
+  "method": "weights, every 1000",
+  "seconds_per_update": 0.014546053851554571,
+  "disk_bytes": 3232284287,
+  "restart_seconds": 9.670886487000189
+ },
+ {
+  "task": "text",
+  "method": "blocks, every 10",
+  "seconds_per_update": 0.01028226017652945,
+  "disk_bytes": 3605644,
+  "restart_seconds": 0.02392664099988906
+ },
+ {
+  "task": "text",
+  "method": "blocks, every 1000",
+  "seconds_per_update": 0.011556885310932768,
+  "disk_bytes": 3605644,
+  "restart_seconds": 0.026376110000001063
+ },
+ {
+  "task": "text",
+  "method": "exact every 3rd",
+  "seconds_per_update": 0.009640831772316946,
+  "disk_bytes": 3577140,
+  "restart_seconds": 0.039300232999949
+ },
+ {
+  "task": "text",
+  "method": "exact every 4th",
+  "seconds_per_update": 0.008392457115346181,
+  "disk_bytes": 3577140,
+  "restart_seconds": 0.04083712200008449
+ },
+ {
+  "task": "text",
+  "method": "weights, every 10",
+  "seconds_per_update": 0.011823378745235648,
+  "disk_bytes": 11093898,
+  "restart_seconds": 0.07155078400001003
+ },
+ {
+  "task": "text",
+  "method": "weights, every 100",
+  "seconds_per_update": 0.011814205928786507,
+  "disk_bytes": 107115270,
+  "restart_seconds": 0.5286919419997957
+ },
+ {
+  "task": "text",
+  "method": "weights, every 1000",
+  "seconds_per_update": 0.014024184962888814,
+  "disk_bytes": 3232284287,
+  "restart_seconds": 9.60444357099982
+ },
+ {
+  "task": "text",
+  "method": "blocks, every 10",
+  "seconds_per_update": 0.009959837879638854,
+  "disk_bytes": 3605644,
+  "restart_seconds": 0.0338630749999993
+ },
+ {
+  "task": "text",
+  "method": "blocks, every 1000",
+  "seconds_per_update": 0.01065197371113342,
+  "disk_bytes": 3605644,
+  "restart_seconds": 0.022830309000028137
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "seconds_per_update": 0.010321226357071075,
+  "disk_bytes": 3589467,
+  "restart_seconds": 0.02716643799999474
+ },
+ {
+  "task": "text",
+  "method": "exact every 4th",
+  "seconds_per_update": 0.008324517831494469,
+  "disk_bytes": 3577140,
+  "restart_seconds": 0.037712744999907954
+ },
+ {
+  "task": "text",
+  "method": "weights, every 10",
+  "seconds_per_update": 0.011473295928786317,
+  "disk_bytes": 11093898,
+  "restart_seconds": 0.07028185900003336
+ },
+ {
+  "task": "text",
+  "method": "weights, every 100",
+  "seconds_per_update": 0.01146136530391188,
+  "disk_bytes": 107115270,
+  "restart_seconds": 0.5042880650000825
+ },
+ {
+  "task": "text",
+  "method": "weights, every 1000",
+  "seconds_per_update": 0.014028162499498504,
+  "disk_bytes": 3232284287,
+  "restart_seconds": 9.501417559999936
+ },
+ {
+  "task": "text",
+  "method": "blocks, every 10",
+  "seconds_per_update": 0.00954608320762281,
+  "disk_bytes": 3605644,
+  "restart_seconds": 0.024495228999967367
+ },
+ {
+  "task": "text",
+  "method": "blocks, every 1000",
+  "seconds_per_update": 0.009512289783350029,
+  "disk_bytes": 3605644,
+  "restart_seconds": 0.023188387000118382
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "seconds_per_update": 0.010620107621865755,
+  "disk_bytes": 3589467,
+  "restart_seconds": 0.027402722000033464
+ },
+ {
+  "task": "text",
+  "method": "exact every 3rd",
+  "seconds_per_update": 0.008415351851554608,
+  "disk_bytes": 3577140,
+  "restart_seconds": 0.025731167000003552
+ }
+]

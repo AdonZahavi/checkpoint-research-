@@ -28,7 +28,8 @@ def full_record(index, iterator, others, layout, weights, followers):
 def partial_record(index, iterator, others, mask, weights, followers):
     exact = pickle.dumps((index, iterator, others), protocol=5)
     # A follower (e.g. a momentum) exists for some weights only; its unused places are not saved.
-    values = b"".join(a[mask].tobytes() for a in (weights, *followers))
+    chosen = np.flatnonzero(mask)
+    values = b"".join(a.take(chosen).tobytes() for a in (weights, *followers))
     return pack(PARTIAL, exact, np.packbits(mask).tobytes() + values)
 
 

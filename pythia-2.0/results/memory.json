@@ -1,0 +1,128 @@
+[
+ {
+  "task": "digits",
+  "method": "Locals",
+  "kept_mean": 15298.521739130434,
+  "kept_most": 18365,
+  "kept_usual": 16179,
+  "peak_usual": 6659429,
+  "peak_most": 6661947
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "kept_mean": 22596.478260869564,
+  "kept_most": 32946,
+  "kept_usual": 23389,
+  "peak_usual": 4044718,
+  "peak_most": 4046450
+ },
+ {
+  "task": "digits",
+  "method": "probability",
+  "kept_mean": 1973624.8260869565,
+  "kept_most": 2833160,
+  "kept_usual": 1891834,
+  "peak_usual": 8466600,
+  "peak_most": 10414350
+ },
+ {
+  "task": "digits",
+  "method": "largest change",
+  "kept_mean": 6510750.043478261,
+  "kept_most": 6593189,
+  "kept_usual": 6592467,
+  "peak_usual": 9473215,
+  "peak_most": 10414031
+ },
+ {
+  "task": "digits",
+  "method": "everything, 2.0 format",
+  "kept_mean": 947715.304347826,
+  "kept_most": 948098,
+  "kept_usual": 947726,
+  "peak_usual": 8467009,
+  "peak_most": 8467009
+ },
+ {
+  "task": "digits",
+  "method": "exact every 2nd",
+  "kept_mean": 7430.565217391304,
+  "kept_most": 7940,
+  "kept_usual": 7399,
+  "peak_usual": 942040,
+  "peak_most": 8467009
+ },
+ {
+  "task": "digits",
+  "method": "one probability per block",
+  "kept_mean": 123189.04347826086,
+  "kept_most": 984591,
+  "kept_usual": 41576,
+  "peak_usual": 10014,
+  "peak_most": 2009283
+ },
+ {
+  "task": "text",
+  "method": "Locals",
+  "kept_mean": 13620.826086956522,
+  "kept_most": 15347,
+  "kept_usual": 13956,
+  "peak_usual": 7712667,
+  "peak_most": 7714769
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "kept_mean": 14065.826086956522,
+  "kept_most": 20218,
+  "kept_usual": 15059,
+  "peak_usual": 5173374,
+  "peak_most": 5174300
+ },
+ {
+  "task": "text",
+  "method": "probability",
+  "kept_mean": 2495467.347826087,
+  "kept_most": 3584741,
+  "kept_usual": 2391771,
+  "peak_usual": 10732260,
+  "peak_most": 16884772
+ },
+ {
+  "task": "text",
+  "method": "largest change",
+  "kept_mean": 8248743.565217392,
+  "kept_most": 8353060,
+  "kept_usual": 8352368,
+  "peak_usual": 13117012,
+  "peak_most": 16881328
+ },
+ {
+  "task": "text",
+  "method": "everything, 2.0 format",
+  "kept_mean": 1198206.3043478262,
+  "kept_most": 1198587,
+  "kept_usual": 1198215,
+  "peak_usual": 10732725,
+  "peak_most": 10732725
+ },
+ {
+  "task": "text",
+  "method": "exact every 2nd",
+  "kept_mean": 5929.95652173913,
+  "kept_most": 6622,
+  "kept_usual": 5943,
+  "peak_usual": 1193660,
+  "peak_most": 10732725
+ },
+ {
+  "task": "text",
+  "method": "one probability per block",
+  "kept_mean": 152260.26086956522,
+  "kept_most": 1242858,
+  "kept_usual": 48708,
+  "peak_usual": 11570,
+  "peak_most": 2623904
+ }
+]

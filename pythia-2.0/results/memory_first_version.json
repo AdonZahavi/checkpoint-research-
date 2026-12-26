@@ -1,0 +1,110 @@
+[
+ {
+  "task": "digits",
+  "method": "Locals",
+  "kept_mean": 24782.130434782608,
+  "kept_most": 29702,
+  "kept_usual": 28119,
+  "peak_usual": 6659639,
+  "peak_most": 6662892
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "kept_mean": 28018.521739130436,
+  "kept_most": 40268,
+  "kept_usual": 30824,
+  "peak_usual": 4045840,
+  "peak_most": 4046450
+ },
+ {
+  "task": "digits",
+  "method": "probability",
+  "kept_mean": 7771085.0869565215,
+  "kept_most": 7772232,
+  "kept_usual": 7770947,
+  "peak_usual": 7468947,
+  "peak_most": 9648216
+ },
+ {
+  "task": "digits",
+  "method": "largest change",
+  "kept_mean": 7769370.9130434785,
+  "kept_most": 7770622,
+  "kept_usual": 7769227,
+  "peak_usual": 7985511,
+  "peak_most": 11529406
+ },
+ {
+  "task": "digits",
+  "method": "everything, 2.0 format",
+  "kept_mean": 2830664.434782609,
+  "kept_most": 2831997,
+  "kept_usual": 2830676,
+  "peak_usual": 8467009,
+  "peak_most": 8467009
+ },
+ {
+  "task": "digits",
+  "method": "exact every 2nd",
+  "kept_mean": 2829046.347826087,
+  "kept_most": 2829623,
+  "kept_usual": 2829027,
+  "peak_usual": 2822616,
+  "peak_most": 8467009
+ },
+ {
+  "task": "text",
+  "method": "Locals",
+  "kept_mean": 19264.08695652174,
+  "kept_most": 25792,
+  "kept_usual": 21687,
+  "peak_usual": 7713869,
+  "peak_most": 7714796
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "kept_mean": 15472.173913043478,
+  "kept_most": 21001,
+  "kept_usual": 16592,
+  "peak_usual": 5173312,
+  "peak_most": 5174683
+ },
+ {
+  "task": "text",
+  "method": "probability",
+  "kept_mean": 9844526.913043479,
+  "kept_most": 9845399,
+  "kept_usual": 9844589,
+  "peak_usual": 8999267,
+  "peak_most": 13562374
+ },
+ {
+  "task": "text",
+  "method": "largest change",
+  "kept_mean": 9844546.956521738,
+  "kept_most": 9845662,
+  "kept_usual": 9844579,
+  "peak_usual": 10596272,
+  "peak_most": 14613311
+ },
+ {
+  "task": "text",
+  "method": "everything, 2.0 format",
+  "kept_mean": 3584283.4782608696,
+  "kept_most": 3585099,
+  "kept_usual": 3584320,
+  "peak_usual": 10732725,
+  "peak_most": 10732725
+ },
+ {
+  "task": "text",
+  "method": "exact every 2nd",
+  "kept_mean": 3582997.0,
+  "kept_most": 3583573,
+  "kept_usual": 3583030,
+  "peak_usual": 3577820,
+  "peak_most": 10732725
+ }
+]

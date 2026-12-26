@@ -28,6 +28,7 @@ A restart says whether it is exact or approximate, how many weights are old, and
 | `pythia2/choose.py` | The probabilities, and the simpler rules used for comparison |
 | `pythia2/journal.py` | The checkpoint file: a full record, then partial records with checksums |
 | `pythia2/persist.py` | Saving and restarting |
+| `pythia2/blocks.py` | A cheaper runtime: one probability per block of weights, one copy of the model on disk |
 | `pythia2/transform.py` | Calls the original Pythia and connects its output to the 2.0 runtime |
 | `experiment/` | The comparison, crash and timing experiments |
 | `convergence/` | Two larger networks: training after a crash, and the cost of a checkpoint |
@@ -46,12 +47,16 @@ python experiment/table.py time results/time.json     # on an otherwise idle mac
 python experiment/summarize.py
 ```
 
+To use blocks, pass `runtime="blocks"` to `instrument`.
+
 Settings are read from the `PYTHIA2` variable, for example `PYTHIA2='{"every": 5}'`.
 
 ## Limits
 
 - The seven programs have between 9 and 513 weights. Two networks with Adam have 235,146 and 298,081, see
   [CONVERGENCE.md](CONVERGENCE.md). Nothing larger is tested.
-- On those two networks a 2.0 checkpoint is smaller but slower than the original's on a fast local disk.
-- The rule keeps a second copy of the weights and one probability per weight in memory.
+- With single weights, a 2.0 checkpoint is smaller but slower than the original's on those two networks, and it needs more
+  memory and storage. The block version removes these costs, see [COST.md](COST.md).
+- With single weights, the rule keeps one probability per weight in memory.
+- The times and crash tests of the seven programs in RESULTS.md were measured on the first version of the runtime.
 - Times come from one cloud machine and are not comparable with the laptop times in the repository's other results.

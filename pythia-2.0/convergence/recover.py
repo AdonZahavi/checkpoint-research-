@@ -21,6 +21,7 @@ import numpy as np
 from tasks import HERE, STEPS, WEIGHTS, load, marks
 from compare import MemoryStore, rounded
 from pythia2 import persist
+from pythia2.blocks import BlockChooser
 from pythia2.choose import Chooser, Settings
 from pythia2.journal import full_record, replay, split
 from pythia2.transform import instrument
@@ -85,23 +86,37 @@ def one(job):
         if not tracks:
             for gap in GAPS:
                 for label, rule in RULES.items():
-                    chooser = Chooser(Settings(gap=gap, **rule), [a.size for a in arrays])
-                    chooser.start(loader.chooser.previous)
-                    tracks[label, gap] = dict(chooser=chooser, bytes=0, full=0, last=None)
+                    options = dict(rule)
+                    kind = BlockChooser if options.pop("blocks", False) else Chooser
+                    chooser = kind(Settings(gap=gap, **options), [a.size for a in arrays])
+                    before = loader.chooser.previous
+                    if kind is BlockChooser:
+                        before = np.split(before, np.cumsum([a.size for a in arrays])[:-1])
+                    chooser.start(before)
+                    tracks[label, gap] = dict(chooser=chooser, bytes=0, full=0, file=0, peak=0, late=0)
         flat = None
         for (label, gap), t in tracks.items():
             if k % gap:
                 continue
             if flat is None:
                 flat = np.stack([loader._flat([values[p + n] for n in names]) for p in ("", "m_", "v_")])
-            mask = t["chooser"].choose(k, flat[0])
+            if isinstance(t["chooser"], BlockChooser):
+                mask = t["chooser"].choose(k, [a.ravel() for a in arrays])
+                mask = mask if mask is None else t["chooser"].spread(mask)
+            else:
+                mask = t["chooser"].choose(k, flat[0])
             whole = flat.nbytes + 700
             if mask is None:
                 t["rows"] = flat.copy()
-                t["bytes"] += whole
+                size = whole
+                t["file"] = 0  # a full save starts a new file
             else:
                 np.copyto(t["rows"], flat, where=mask)
-                t["bytes"] += 3 * 4 * int(mask.sum()) + mask.size // 8 + 90
+                size = 3 * 4 * int(mask.sum()) + mask.size // 8 + 90
+            t["bytes"] += size
+            t["file"] += size
+            t["late"] += size / whole if k >= 2 * steps // 3 else 0
+            t["peak"] = max(t["peak"], t["file"])
             t["full"] += whole
             if k in points[gap]:
                 states[label, gap, k] = full_record(k, loader.iterator, [], layout, t["rows"][0], t["rows"][1:])
@@ -144,6 +159,8 @@ def one(job):
         t = tracks.get((label, gap))
         rows.append(dict(task=task, seed=seed, method=label, gap=gap, crash=crash,
                          bytes_share=t["bytes"] / t["full"] if t else None,
+                         last_third_share=t["late"] / len([k for k in range(2 * steps // 3, steps) if k % gap == 0]) if t else None,
+                         largest_file=t["peak"] if t else None,
                          after=[after[j] for j in range(0, AFTER + 1, EACH)],
                          uninterrupted=[curve[crash + j] for j in range(0, AFTER + 1, EACH)],
                          accuracy=end_accuracy[0], uninterrupted_accuracy=held[crash + AFTER]))

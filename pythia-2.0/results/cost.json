@@ -2,421 +2,541 @@
  {
   "task": "digits",
   "method": "no checkpoints",
-  "seconds_per_update": 0.005561656540983856,
+  "seconds_per_update": 0.0030462309999978463,
   "bytes_per_update": 0
  },
  {
   "task": "digits",
   "method": "Locals",
-  "seconds_per_update": 0.012507433627117773,
+  "seconds_per_update": 0.00661463245762854,
   "bytes_per_update": 4565299
  },
  {
   "task": "digits",
   "method": "original Pythia",
-  "seconds_per_update": 0.010215734440677452,
+  "seconds_per_update": 0.005312771694916283,
   "bytes_per_update": 2822449
  },
  {
   "task": "digits",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.0042795267457654135,
+  "bytes_per_update": 1387305.440677966
+ },
+ {
+  "task": "digits",
   "method": "probability",
-  "seconds_per_update": 0.015655733796612843,
-  "bytes_per_update": 1347382.3898305085
+  "seconds_per_update": 0.0066883434915248705,
+  "bytes_per_update": 1347381.779661017
  },
  {
   "task": "digits",
   "method": "largest change",
-  "seconds_per_update": 0.018694803627120997,
+  "seconds_per_update": 0.010726821593218151,
   "bytes_per_update": 1421724.220338983
  },
  {
   "task": "digits",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.011647750186442617,
+  "seconds_per_update": 0.0069492000508474166,
   "bytes_per_update": 2821925
  },
  {
   "task": "digits",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.00927532040677915,
+  "seconds_per_update": 0.004461607135592696,
   "bytes_per_update": 1387047.8813559322
  },
  {
   "task": "digits",
+  "method": "one probability per block",
+  "seconds_per_update": 0.004323189338986024,
+  "bytes_per_update": 1320579.1016949152
+ },
+ {
+  "task": "digits",
   "method": "Locals",
-  "seconds_per_update": 0.011213298169492437,
+  "seconds_per_update": 0.006593056728811693,
   "bytes_per_update": 4565299
  },
  {
   "task": "digits",
   "method": "original Pythia",
-  "seconds_per_update": 0.009204974898304531,
+  "seconds_per_update": 0.005172325644067869,
   "bytes_per_update": 2822449
  },
  {
   "task": "digits",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.0038355256610191,
+  "bytes_per_update": 1387305.440677966
+ },
+ {
+  "task": "digits",
   "method": "probability",
-  "seconds_per_update": 0.01364668193220218,
-  "bytes_per_update": 1347382.3898305085
+  "seconds_per_update": 0.00645417837287854,
+  "bytes_per_update": 1347381.779661017
  },
  {
   "task": "digits",
   "method": "largest change",
-  "seconds_per_update": 0.01745798659322198,
+  "seconds_per_update": 0.01057192211864646,
   "bytes_per_update": 1421724.220338983
  },
  {
   "task": "digits",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.011622610423728474,
+  "seconds_per_update": 0.006797365627119426,
   "bytes_per_update": 2821925
  },
  {
   "task": "digits",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.009087364406776927,
+  "seconds_per_update": 0.004591301237288632,
   "bytes_per_update": 1387047.8813559322
  },
  {
   "task": "digits",
+  "method": "one probability per block",
+  "seconds_per_update": 0.004342798440679332,
+  "bytes_per_update": 1320579.1016949152
+ },
+ {
+  "task": "digits",
   "method": "no checkpoints",
-  "seconds_per_update": 0.005855470459015928,
+  "seconds_per_update": 0.0022897599836060032,
   "bytes_per_update": 0
  },
  {
   "task": "digits",
   "method": "original Pythia",
-  "seconds_per_update": 0.009707514796611761,
+  "seconds_per_update": 0.005209947813559126,
   "bytes_per_update": 2822449
  },
  {
   "task": "digits",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.0038257526440686933,
+  "bytes_per_update": 1387305.440677966
+ },
+ {
+  "task": "digits",
   "method": "probability",
-  "seconds_per_update": 0.015184014288132534,
-  "bytes_per_update": 1347382.3898305085
+  "seconds_per_update": 0.006733166203387446,
+  "bytes_per_update": 1347381.779661017
  },
  {
   "task": "digits",
   "method": "largest change",
-  "seconds_per_update": 0.017554961050845416,
+  "seconds_per_update": 0.013336728152542152,
   "bytes_per_update": 1421724.220338983
  },
  {
   "task": "digits",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.012071772101697175,
+  "seconds_per_update": 0.00807397281355946,
   "bytes_per_update": 2821925
  },
  {
   "task": "digits",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.009186046237288284,
+  "seconds_per_update": 0.006398104118642997,
   "bytes_per_update": 1387047.8813559322
  },
  {
   "task": "digits",
+  "method": "one probability per block",
+  "seconds_per_update": 0.004212111983048028,
+  "bytes_per_update": 1320579.1016949152
+ },
+ {
+  "task": "digits",
   "method": "no checkpoints",
-  "seconds_per_update": 0.00535134672130895,
+  "seconds_per_update": 0.0022979131147539953,
   "bytes_per_update": 0
  },
  {
   "task": "digits",
   "method": "Locals",
-  "seconds_per_update": 0.0119623563050867,
+  "seconds_per_update": 0.007310790203391816,
   "bytes_per_update": 4565299
  },
  {
   "task": "digits",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.004066076101696388,
+  "bytes_per_update": 1387305.440677966
+ },
+ {
+  "task": "digits",
   "method": "probability",
-  "seconds_per_update": 0.014387504000000016,
-  "bytes_per_update": 1347382.3898305085
+  "seconds_per_update": 0.010415555152541733,
+  "bytes_per_update": 1347381.779661017
  },
  {
   "task": "digits",
   "method": "largest change",
-  "seconds_per_update": 0.017432920474575286,
+  "seconds_per_update": 0.010442476983047589,
   "bytes_per_update": 1421724.220338983
  },
  {
   "task": "digits",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.013147564983050947,
+  "seconds_per_update": 0.0067972664745774005,
   "bytes_per_update": 2821925
  },
  {
   "task": "digits",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.009522620491525694,
+  "seconds_per_update": 0.00471882635593382,
   "bytes_per_update": 1387047.8813559322
  },
  {
   "task": "digits",
+  "method": "one probability per block",
+  "seconds_per_update": 0.004237820186440562,
+  "bytes_per_update": 1320579.1016949152
+ },
+ {
+  "task": "digits",
   "method": "no checkpoints",
-  "seconds_per_update": 0.00820768931147481,
+  "seconds_per_update": 0.0022663199508210934,
   "bytes_per_update": 0
  },
  {
   "task": "digits",
   "method": "Locals",
-  "seconds_per_update": 0.011874661084744977,
+  "seconds_per_update": 0.006512430881353424,
   "bytes_per_update": 4565299
  },
  {
   "task": "digits",
   "method": "original Pythia",
-  "seconds_per_update": 0.009849534406778005,
+  "seconds_per_update": 0.005054497779660856,
   "bytes_per_update": 2822449
  },
  {
   "task": "digits",
+  "method": "probability",
+  "seconds_per_update": 0.0066277406271167865,
+  "bytes_per_update": 1347381.779661017
+ },
+ {
+  "task": "digits",
   "method": "largest change",
-  "seconds_per_update": 0.01767438781355896,
+  "seconds_per_update": 0.010803277694915361,
   "bytes_per_update": 1421724.220338983
  },
  {
   "task": "digits",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.011687678779661976,
+  "seconds_per_update": 0.006369093813557394,
   "bytes_per_update": 2821925
  },
  {
   "task": "digits",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.009181345288136257,
+  "seconds_per_update": 0.004453872694912823,
   "bytes_per_update": 1387047.8813559322
  },
  {
   "task": "digits",
+  "method": "one probability per block",
+  "seconds_per_update": 0.004225571779659084,
+  "bytes_per_update": 1320579.1016949152
+ },
+ {
+  "task": "digits",
   "method": "no checkpoints",
-  "seconds_per_update": 0.005456590475406585,
+  "seconds_per_update": 0.0023113071639332314,
   "bytes_per_update": 0
  },
  {
   "task": "digits",
   "method": "Locals",
-  "seconds_per_update": 0.011723400016947735,
+  "seconds_per_update": 0.006252706169492493,
   "bytes_per_update": 4565299
  },
  {
   "task": "digits",
   "method": "original Pythia",
-  "seconds_per_update": 0.010043203474574743,
+  "seconds_per_update": 0.005175005067793775,
   "bytes_per_update": 2822449
  },
  {
   "task": "digits",
-  "method": "probability",
-  "seconds_per_update": 0.014249314033901039,
-  "bytes_per_update": 1347382.3898305085
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.003654763949151533,
+  "bytes_per_update": 1387305.440677966
  },
  {
   "task": "text",
   "method": "no checkpoints",
-  "seconds_per_update": 0.017333941213113664,
+  "seconds_per_update": 0.007063516540983237,
   "bytes_per_update": 0
  },
  {
   "task": "text",
   "method": "Locals",
-  "seconds_per_update": 0.026360361593221675,
+  "seconds_per_update": 0.013058420423726987,
   "bytes_per_update": 6446626
  },
  {
   "task": "text",
   "method": "original Pythia",
-  "seconds_per_update": 0.02422320925423696,
+  "seconds_per_update": 0.01039286938983084,
   "bytes_per_update": 3577594
  },
  {
   "task": "text",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.008830840423728413,
+  "bytes_per_update": 1758478.406779661
+ },
+ {
+  "task": "text",
   "method": "probability",
-  "seconds_per_update": 0.030277198288134875,
+  "seconds_per_update": 0.01214404527118566,
   "bytes_per_update": 1848828.4576271186
  },
  {
   "task": "text",
   "method": "largest change",
-  "seconds_per_update": 0.03717308537288464,
+  "seconds_per_update": 0.018857742796607284,
   "bytes_per_update": 1960898.6949152541
  },
  {
   "task": "text",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.027839093152540614,
+  "seconds_per_update": 0.013147628474575483,
   "bytes_per_update": 3577137
  },
  {
   "task": "text",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.02398972398304977,
+  "seconds_per_update": 0.009805423661018105,
   "bytes_per_update": 1758253.779661017
+ },
+ {
+  "task": "text",
+  "method": "one probability per block",
+  "seconds_per_update": 0.00917651942372917,
+  "bytes_per_update": 1816409.3220338982
  },
  {
   "task": "text",
   "method": "Locals",
-  "seconds_per_update": 0.027230608118643584,
+  "seconds_per_update": 0.012534225542375202,
   "bytes_per_update": 6446626
  },
  {
   "task": "text",
   "method": "original Pythia",
-  "seconds_per_update": 0.022410889711867856,
+  "seconds_per_update": 0.010344205915255046,
   "bytes_per_update": 3577594
  },
  {
   "task": "text",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.008373473372881501,
+  "bytes_per_update": 1758478.406779661
+ },
+ {
+  "task": "text",
   "method": "probability",
-  "seconds_per_update": 0.027671531423732368,
+  "seconds_per_update": 0.0120226256101702,
   "bytes_per_update": 1848828.4576271186
  },
  {
   "task": "text",
   "method": "largest change",
-  "seconds_per_update": 0.03380136596610162,
+  "seconds_per_update": 0.018175363135592846,
   "bytes_per_update": 1960898.6949152541
  },
  {
   "task": "text",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.024296792610168608,
+  "seconds_per_update": 0.012060694152543135,
   "bytes_per_update": 3577137
  },
  {
   "task": "text",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.02213514238983176,
+  "seconds_per_update": 0.01005704477966069,
   "bytes_per_update": 1758253.779661017
  },
  {
   "task": "text",
+  "method": "one probability per block",
+  "seconds_per_update": 0.008862894355931947,
+  "bytes_per_update": 1816409.3220338982
+ },
+ {
+  "task": "text",
   "method": "no checkpoints",
-  "seconds_per_update": 0.016582816311476383,
+  "seconds_per_update": 0.00655286037704918,
   "bytes_per_update": 0
  },
  {
   "task": "text",
   "method": "original Pythia",
-  "seconds_per_update": 0.022256896271185617,
+  "seconds_per_update": 0.009804276152539449,
   "bytes_per_update": 3577594
  },
  {
   "task": "text",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.008236015457630516,
+  "bytes_per_update": 1758478.406779661
+ },
+ {
+  "task": "text",
   "method": "probability",
-  "seconds_per_update": 0.02805767500000017,
+  "seconds_per_update": 0.011865453593222578,
   "bytes_per_update": 1848828.4576271186
  },
  {
   "task": "text",
   "method": "largest change",
-  "seconds_per_update": 0.034730433813558066,
+  "seconds_per_update": 0.018517170983051397,
   "bytes_per_update": 1960898.6949152541
  },
  {
   "task": "text",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.02601559427118399,
+  "seconds_per_update": 0.012169221711863397,
   "bytes_per_update": 3577137
  },
  {
   "task": "text",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.021981853338984055,
+  "seconds_per_update": 0.009188420796609705,
   "bytes_per_update": 1758253.779661017
  },
  {
   "task": "text",
+  "method": "one probability per block",
+  "seconds_per_update": 0.008830300288136025,
+  "bytes_per_update": 1816409.3220338982
+ },
+ {
+  "task": "text",
   "method": "no checkpoints",
-  "seconds_per_update": 0.014454462049179412,
+  "seconds_per_update": 0.005857614426229732,
   "bytes_per_update": 0
  },
  {
   "task": "text",
   "method": "Locals",
-  "seconds_per_update": 0.027494675101691474,
+  "seconds_per_update": 0.013003739288135767,
   "bytes_per_update": 6446626
  },
  {
   "task": "text",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.008104078881357148,
+  "bytes_per_update": 1758478.406779661
+ },
+ {
+  "task": "text",
   "method": "probability",
-  "seconds_per_update": 0.027794595491525534,
+  "seconds_per_update": 0.012124906728813277,
   "bytes_per_update": 1848828.4576271186
  },
  {
   "task": "text",
   "method": "largest change",
-  "seconds_per_update": 0.03421157345762706,
+  "seconds_per_update": 0.0182109583389836,
   "bytes_per_update": 1960898.6949152541
  },
  {
   "task": "text",
   "method": "everything, 2.0 format",
-  "seconds_per_update": 0.025510801423729777,
+  "seconds_per_update": 0.011576052203389413,
   "bytes_per_update": 3577137
  },
  {
   "task": "text",
   "method": "exact every 2nd",
-  "seconds_per_update": 0.02132550374576028,
+  "seconds_per_update": 0.008900211576269997,
   "bytes_per_update": 1758253.779661017
  },
  {
   "task": "text",
+  "method": "one probability per block",
+  "seconds_per_update": 0.008347808525425118,
+  "bytes_per_update": 1816409.3220338982
+ },
+ {
+  "task": "text",
   "method": "no checkpoints",
-  "seconds_per_update": 0.01730039291803342,
+  "seconds_per_update": 0.005891917426227144,
   "bytes_per_update": 0
  },
  {
   "task": "text",
   "method": "Locals",
-  "seconds_per_update": 0.025443303644070218,
-  "bytes_per_update": 6446626
- },
- {
-  "task": "text",
-  "method": "original Pythia",
-  "seconds_per_update": 0.02248153516949075,
-  "bytes_per_update": 3577594
- },
- {
-  "task": "text",
-  "method": "largest change",
-  "seconds_per_update": 0.03334848194915247,
-  "bytes_per_update": 1960898.6949152541
- },
- {
-  "task": "text",
-  "method": "everything, 2.0 format",
-  "seconds_per_update": 0.024885338491523756,
-  "bytes_per_update": 3577137
- },
- {
-  "task": "text",
-  "method": "exact every 2nd",
-  "seconds_per_update": 0.022104073983054133,
-  "bytes_per_update": 1758253.779661017
- },
- {
-  "task": "text",
-  "method": "no checkpoints",
-  "seconds_per_update": 0.01688910181967197,
-  "bytes_per_update": 0
- },
- {
-  "task": "text",
-  "method": "Locals",
-  "seconds_per_update": 0.025572920728814483,
+  "seconds_per_update": 0.011767201491523846,
   "bytes_per_update": 6446626
  },
  {
   "task": "text",
   "method": "original Pythia",
-  "seconds_per_update": 0.022456981338984282,
+  "seconds_per_update": 0.01018769040677984,
   "bytes_per_update": 3577594
  },
  {
   "task": "text",
   "method": "probability",
-  "seconds_per_update": 0.027987370847459732,
+  "seconds_per_update": 0.011987560813560961,
   "bytes_per_update": 1848828.4576271186
+ },
+ {
+  "task": "text",
+  "method": "largest change",
+  "seconds_per_update": 0.01759769216949018,
+  "bytes_per_update": 1960898.6949152541
+ },
+ {
+  "task": "text",
+  "method": "everything, 2.0 format",
+  "seconds_per_update": 0.011853633711865059,
+  "bytes_per_update": 3577137
+ },
+ {
+  "task": "text",
+  "method": "exact every 2nd",
+  "seconds_per_update": 0.009006206152542877,
+  "bytes_per_update": 1758253.779661017
+ },
+ {
+  "task": "text",
+  "method": "one probability per block",
+  "seconds_per_update": 0.008338776033897991,
+  "bytes_per_update": 1816409.3220338982
+ },
+ {
+  "task": "text",
+  "method": "no checkpoints",
+  "seconds_per_update": 0.005843657803280457,
+  "bytes_per_update": 0
+ },
+ {
+  "task": "text",
+  "method": "Locals",
+  "seconds_per_update": 0.012113561016950386,
+  "bytes_per_update": 6446626
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "seconds_per_update": 0.009809961254238985,
+  "bytes_per_update": 3577594
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 2nd",
+  "seconds_per_update": 0.008494855542371085,
+  "bytes_per_update": 1758478.406779661
  }
 ]

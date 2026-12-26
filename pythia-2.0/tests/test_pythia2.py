@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / "experiment")]
 
 from models import PROGRAMS, ROOT, case, datasets  # noqa: E402
+from pythia2 import blocks  # noqa: E402
 from pythia2.choose import SKIP, Chooser, Settings  # noqa: E402
 from pythia2.journal import FileStore, full_record, partial_record, replay, split  # noqa: E402
 from pythia2.persist import Loader  # noqa: E402
@@ -134,7 +135,7 @@ import numpy as np
 sys.path[:0] = [{two!r}, {exp!r}]
 import importlib.util
 from models import case
-from pythia2 import persist
+from pythia2 import {runtime} as persist
 kill = int(sys.argv[4])
 real = persist.Loader.commit
 def commit(self, *a):
@@ -156,14 +157,15 @@ print(*first)
 """
 
 
+@pytest.mark.parametrize("runtime", ["persist", "blocks"])
 @pytest.mark.parametrize("model", PROGRAMS)
-def test_killed_process_recovers(model, tmp_path):
+def test_killed_process_recovers(model, runtime, tmp_path):
     """SIGKILL in a real process: in the middle, and after the last checkpoint."""
     source, steps, weights = PROGRAMS[model]
     program = tmp_path / "program.py"
-    program.write_text(instrument(ROOT / source, weights))
+    program.write_text(instrument(ROOT / source, weights, runtime=runtime))
     worker = tmp_path / "worker.py"
-    worker.write_text(WORKER.format(two=str(HERE.parent), exp=str(HERE.parent / "experiment")))
+    worker.write_text(WORKER.format(two=str(HERE.parent), exp=str(HERE.parent / "experiment"), runtime=runtime))
     dataset = datasets(model)[0]
     plain = {}
     exec((ROOT / source).read_text(), plain)
@@ -183,12 +185,12 @@ def test_killed_process_recovers(model, tmp_path):
         with np.load(folder / "out.npz") as got:
             got = [got[k] for k in got.files]
         if kill == steps - 1:
-            assert "exact recovery" in done.stderr
+            assert "exact recovery" in done.stderr or ", 0 of" in done.stderr
             for a, b in zip(got, expected, strict=True):
                 np.testing.assert_array_equal(a, b, strict=True)
         else:
-            assert "APPROXIMATE" in done.stderr or "exact recovery" in done.stderr
-        assert not list(folder.glob("pythia2-*/journal.bin"))
+            assert "APPROXIMATE" in done.stderr or "recovery at checkpoint" in done.stderr
+        assert not list(folder.glob("pythia2-*/*"))
 
 
 @pytest.mark.parametrize("model", PROGRAMS)
@@ -198,7 +200,7 @@ def test_exact_rival_returns_the_identical_model(model, tmp_path):
     program = tmp_path / "program.py"
     program.write_text(instrument(ROOT / source, weights))
     worker = tmp_path / "worker.py"
-    worker.write_text(WORKER.format(two=str(HERE.parent), exp=str(HERE.parent / "experiment")))
+    worker.write_text(WORKER.format(two=str(HERE.parent), exp=str(HERE.parent / "experiment"), runtime="persist"))
     env = dict(os.environ, PYTHIA2_DIR=str(tmp_path), PYTHIA2='{"rule": "exact", "every": 2}')
     kill = steps // 2 + (steps // 2 + 1) % 2
     dataset = datasets(model)[0]
@@ -224,3 +226,84 @@ def test_gap_saves_only_every_so_many_updates_and_the_last(tmp_path, monkeypatch
         loader.commit(np.full(3, float(i)))
     assert [k for k, size in enumerate(loader.written) if size] == [0, 4, 8, 10]
     np.testing.assert_array_equal(replay(loader.store.load())[4], np.full((1, 3), 10.0))
+
+
+def test_block_probability_is_the_average_of_its_weights():
+    rng = np.random.default_rng(3)
+    before = [rng.normal(size=n).astype(np.float32) for n in (2500, 7)]
+    after = [a + np.float32(0.02) * rng.normal(size=a.size).astype(np.float32) ** 3 for a in before]
+    single = Chooser(Settings(), [2500, 7])
+    single.start(np.concatenate(before))
+    single.choose(0, np.concatenate(after))
+    block = blocks.BlockChooser(Settings(), [2500, 7])
+    block.start(before)
+    assert block.choose(0, after) is None
+    p = single.probability
+    np.testing.assert_allclose(block.probability, [p[:1024].mean(), p[1024:2048].mean(), p[2048:2500].mean(),
+                                                   p[2500:].mean()], rtol=1e-5)
+    assert block.spread(np.array([True, False, False, True])).sum() == 1024 + 7
+
+
+def block_run(count, weights, crash=None, monkeypatch=None):
+    """Checkpoints of two weights with a momentum; `crash` = (checkpoint, blocks written before it fails)."""
+    loader = blocks.Loader(__file__, {}, names=["w", "m", "b", "n", "i"], weights={"w": ["m"], "b": ["n"]})
+    real, done = os.pwritev, [0]
+    def broken(*args):
+        if loader.index == crash[0]:
+            if done[0] == crash[1]:
+                raise KeyboardInterrupt
+            done[0] += 1
+        return real(*args)
+    if crash:
+        monkeypatch.setattr(os, "pwritev", broken)
+    for i in loader.iterate(range(count)):
+        loader.commit(*weights(i), i)
+        yield loader
+
+
+def block_weights(i):
+    """Every element holds the number of its checkpoint, so its age can be read back."""
+    return tuple(np.full(shape, float(i + 1) + part) for shape in ((50, 60), (9,)) for part in (0, 0.5))
+
+
+def test_blocks_restore_what_was_last_written(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHIA2_DIR", str(tmp_path))
+    monkeypatch.setenv("PYTHIA2", '{"every": 50, "high": 0.5}')
+    for loader in block_run(100, block_weights):
+        if loader.index == 30:
+            break
+    again = blocks.Loader(__file__, {}, names=loader.names, weights=loader.weights)
+    w, m, b, n, i = again.restored
+    age = np.concatenate([w.ravel(), b]) - 1
+    np.testing.assert_array_equal(age, again.chooser.spread(np.ones(4, bool)) * np.repeat(loader.source, [1024, 1024, 952, 9]))
+    np.testing.assert_array_equal(m, w + 0.5)
+    np.testing.assert_array_equal(n, b + 0.5)
+    assert i == 30 and again.report["older"] == (age < 30).sum() and list(again.iterate(None)) == list(range(31, 100))
+
+
+@pytest.mark.parametrize("written", [0, 1, 2, 3])
+def test_crash_while_blocks_are_written(tmp_path, monkeypatch, written):
+    """The restart uses the checkpoint before; blocks already written are one checkpoint newer."""
+    monkeypatch.setenv("PYTHIA2_DIR", str(tmp_path))
+    monkeypatch.setenv("PYTHIA2", '{"every": 5}')
+    with pytest.raises(KeyboardInterrupt):
+        for loader in block_run(20, block_weights, (10, written), monkeypatch):
+            pass
+    again = blocks.Loader(__file__, {}, names=loader.names, weights=loader.weights)
+    ages = np.unique(np.concatenate([again.restored[0].ravel(), again.restored[2]]) - 1)
+    assert again.index == again.restored[4] == 9
+    assert ages.min() >= 5 and ages.max() == (10 if written else ages.max()) and ages.max() <= 10
+
+
+def test_last_block_checkpoint_is_exact_and_a_torn_header_is_ignored(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHIA2_DIR", str(tmp_path))
+    for loader in block_run(8, block_weights):
+        pass
+    again = blocks.Loader(__file__, {}, names=loader.names, weights=loader.weights)
+    assert again.report == dict(checkpoint=7, weights=3009, older=0, oldest=0)
+    for got, expected in zip(again.restored, block_weights(7)):
+        np.testing.assert_array_equal(got, expected)
+    raw = bytearray(loader.store.path.read_bytes())
+    raw[blocks.PAGE + loader.store.count % 2 * loader.store.slot + 40] ^= 1
+    loader.store.path.write_bytes(raw)
+    assert blocks.Loader(__file__, {}, names=loader.names, weights=loader.weights).index == 6

@@ -60,8 +60,9 @@ def leaves_early(loop):
     return search(loop.body, False)
 
 
-def instrument(path, weights, function="run"):
-    """The Pythia 2.0 version of a program. weights: {weight: [variables saved with it]}."""
+def instrument(path, weights, function="run", runtime="persist"):
+    """The Pythia 2.0 version of a program. weights: {weight: [variables saved with it]}.
+    runtime: "persist" chooses single weights, "blocks" chooses blocks of neighbouring weights."""
     from instrument import generate_instrumented_file_text  # the original Pythia
 
     tree = ast.parse(generate_instrumented_file_text("analyze", pathlib.Path(path), function))
@@ -74,6 +75,7 @@ def instrument(path, weights, function="run"):
     for node in tree.body:
         if isinstance(node, ast.ImportFrom) and node.module == "checkpoint":
             node.module = "pythia2"
+            node.names = [ast.alias(runtime, "persist" if runtime != "persist" else None)]
     loader.keywords += [ast.keyword("names", ast.parse(repr(names), mode="eval").body),
                         ast.keyword("weights", ast.parse(repr(weights), mode="eval").body)]
     return ast.unparse(ast.fix_missing_locations(tree)) + "\n"

@@ -51,7 +51,7 @@ class Chooser:
     def start(self, weights):
         """`weights`: the values before the next update. The next checkpoint saves everything."""
         self.previous = weights.copy()
-        self.moved = np.zeros(weights.size)
+        self.moved = 0
         self.updates = 0
         self.age = None
 
@@ -67,28 +67,34 @@ class Chooser:
         strength = np.nan_to_num(strength, nan=np.inf, posinf=np.inf)
         s = self.settings
         self.probability = s.low + (s.high - s.low) * np.minimum(1, strength / s.scale)
-        self.budget = int(round(self.probability.sum()))
-        self.top = largest(strength, self.budget)
-        self.size = np.where(size > 0, size, 1)
+        if s.rule in (FIXED, DRIFT):
+            self.budget = int(round(self.probability.sum()))
+        if s.rule == FIXED:
+            self.top = largest(strength, self.budget)
+        if s.rule == DRIFT:
+            self.size = np.where(size > 0, size, 1)
 
     def choose(self, index, weights):
         """None: save everything. SKIP: write nothing. Otherwise a mask of the weights to save."""
         s = self.settings
-        step = np.abs(weights - self.previous)
-        self.previous = weights.copy()
-        self.moved += step
-        self.updates += 1
         if s.rule == ALL:
             return None
-        if self.age is None or self.age + 1 >= s.every:
-            self.age = 0
+        recalculate = self.age is None or self.age + 1 >= s.every
+        self.age = 0 if recalculate else self.age + 1
+        window = s.signal == "window"
+        step = np.abs(weights - self.previous) if window or (recalculate and s.rule != EXACT) else None
+        if window:
+            self.moved = self.moved + step
+            self.updates += 1
+        # The older values are needed only if the next call measures how far the weights moved.
+        self.previous = weights.copy() if window or (self.age + 1 >= s.every and s.rule != EXACT) else None
+        if recalculate:
             if s.rule != EXACT:
                 self.recalculate(weights, step)
-                self.saved = weights.copy()
-                self.moved[:] = 0
-                self.updates = 0
+                self.moved, self.updates = 0, 0
+                if s.rule == DRIFT:
+                    self.saved = weights.copy()
             return None
-        self.age += 1
         if s.rule == EXACT:
             return SKIP
         if s.rule == FIXED:
