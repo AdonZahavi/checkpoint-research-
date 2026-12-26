@@ -3,6 +3,7 @@
 Every program is stopped right after each of its saves, started again with new arguments in a
 newly loaded module, and compared with the original program.
 """
+import functools
 import io
 import itertools
 import os
@@ -10,6 +11,7 @@ import pickle
 from pathlib import Path
 import sys
 import tempfile
+import time
 import types
 
 import numpy as np
@@ -306,6 +308,19 @@ def run(x, n):
         groups[i % 2].append(i)
     return sorted(count.items()), list(order.items()), [groups[0], groups[1]] == [[0, 2], [1, 3]]
 """,
+    "compiled objects that hold each other": """
+def run(node, n):
+    for i in range(n):  # type: int
+        node.sum += node.first(i) + node.second(1)
+    return node.sum
+""",
+    "argument without contents yet": """
+def run(out, x, n):
+    out[:] = x
+    for i in range(n):  # type: int
+        out += i
+    return out.sum()
+""",
     "view of an array made before the loop": """
 def run(x, n):
     s = np.zeros((2, 3))
@@ -384,6 +399,20 @@ def numbering():
 
 
 ARGUMENTS["function with its own number"] = numbering
+
+
+ARGUMENTS["argument without contents yet"] = lambda: (np.full(3, time.perf_counter()), np.ones(3), 4)
+
+
+def cycle():
+    """Two objects with compiled parts that point to each other."""
+    first, second = functools.partial(max, 2), functools.partial(max, 3)
+    first.other, second.other = second, first
+    first.itself = [first]
+    return types.SimpleNamespace(first=first, second=second, sum=0), 4
+
+
+ARGUMENTS["compiled objects that hold each other"] = cycle
 
 
 def held():

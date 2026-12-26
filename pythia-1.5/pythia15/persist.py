@@ -231,6 +231,7 @@ class Existing:
         self.count = collections.Counter()    # how many objects were found inside each name
         self.functions = []                   # functions found in the objects that can't be saved
         self.used = set()                     # the keys that the last dump referred to
+        self.rewritten = set()                # keys of the objects of other kinds that did change
         self.arrays = None
         self.start = {}                       # name -> digest of everything found through this name
         for name, value in values.items():
@@ -254,8 +255,6 @@ class Existing:
         for number in itertools.count(int(name == self.OF_FUNCTIONS)):
             if (name, number) not in self.objects:
                 break
-            if (name, number) in self.others:
-                continue
             value = self.objects[name, number]
             try:
                 self.before[name, number] = self._digest(value, name)
@@ -289,7 +288,7 @@ class Existing:
     def load(self, data):
         return Unpickler(io.BytesIO(data), self).load()
 
-    def reference(self, item, find, compare):
+    def reference(self, item, find):
         """The reference to an item in a pickle, or None if the item itself is written."""
         if is_function(item):
             if importable(item):
@@ -309,21 +308,8 @@ class Existing:
             self.number[key] = len(self.number)
             if not can_put_back(item):
                 self.others.add(key)
-        if key in self.others:
-            used = self.used
-            try:
-                now = self._digest(item)
-            except Exception:
-                if find is None:
-                    raise
-                now = None
-            self.used |= used
-            if find is not None:
-                self.before[key] = now
-            if compare:
-                return "other", now or type(item).__qualname__
-            if now != self.before[key]:
-                return None
+        if key in self.rewritten:
+            return None
         if key is not None:
             self.used.add(key)
             return self.number[key]
@@ -344,10 +330,25 @@ class Existing:
         """The contents of the changed objects, and `dump(contents)`. Looks at everything found
         through `names`, and at everything that the checkpoint refers to. Arrays found through the
         names in `always` count as changed: `np.empty` gives other contents after a restart."""
-        written, checked = {}, set()
+        written, checked, holders = {}, set(), collections.defaultdict(set)
         names = {*names, self.OF_FUNCTIONS}
+        self.rewritten = set()
+
+        def write(key):
+            value = self.objects[key]
+            if key in self.others:            # it is written as part of the objects that hold it
+                if key not in self.rewritten:
+                    self.rewritten.add(key)
+                    for holder in holders[key]:
+                        write(holder)
+            elif not can_put_back(value) or key in self.shapes and self.shapes[key] != (value.shape, value.dtype):
+                raise ValueError(f"Pythia 1.5 cannot restore {key[0]}: the loop changes "
+                                 f"an object of type {type(value).__name__}")
+            else:
+                written[key] = contents(value)
+
         while True:
-            while new := [key for key in self.objects if key[0] in names and key not in checked | self.others]:
+            while new := [key for key in self.objects if key[0] in names and key not in checked]:
                 for key in new:
                     checked.add(key)
                     value = self.objects[key]
@@ -357,13 +358,11 @@ class Existing:
                         raise ValueError(f"Pythia 1.5 cannot save {key[0]}, because of an object of type "
                                          f"{type(value).__name__}: {error}") from error
                     names |= {name for name, _ in self.used}
-                    if now == self.before[key] and not (key[0] in always and key in self.shapes
-                                                          and value.flags.writeable):
-                        continue
-                    if not can_put_back(value) or key in self.shapes and self.shapes[key] != (value.shape, value.dtype):
-                        raise ValueError(f"Pythia 1.5 cannot restore {key[0]}: the loop changes "
-                                         f"an object of type {type(value).__name__}")
-                    written[key] = contents(value)
+                    for inside in self.used:
+                        holders[inside].add(key)
+                    fresh = key[0] in always and key in self.shapes and value.flags.writeable
+                    if now != self.before[key] or fresh or self.used & self.rewritten:
+                        write(key)
             data = dump(written)
             if {name for name, _ in self.used} <= names:
                 return written, data
@@ -398,12 +397,13 @@ class Existing:
 class Pickler(pickle.Pickler):
     def __init__(self, out, existing, find, compare, shared):
         super().__init__(out, protocol=5)
-        self.fast = compare                   # equal contents give equal bytes, also if a string is a copy
         self.existing, self.find, self.compare, self.shared = existing, find, compare, shared
         self.itself = None
         self.new = {}
 
     def persistent_id(self, item):
+        if self.compare and isinstance(item, (str, bytes)):     # the same bytes for one string and for two equal ones
+            return digest(item if isinstance(item, bytes) else item.encode("utf-8", "surrogatepass"))
         if isinstance(item, ATOMS):
             return None
         if isinstance(item, Whole):
@@ -412,7 +412,7 @@ class Pickler(pickle.Pickler):
         if item is self.itself:
             self.itself = None
             return None
-        reference = self.existing.reference(item, self.find, self.compare)
+        reference = self.existing.reference(item, self.find)
         if reference is None and self.compare and type(item) in (set, frozenset):
             return "set", sorted(item, key=repr)       # the same order in every process
         if reference is None and not self.compare and type(item) is np.ndarray and item.dtype != object:
@@ -458,9 +458,12 @@ class Unpickler(pickle.Unpickler):
         return self.existing.functions[number] if kind == "function" else view_of(self.objects[number], *place)
 
 
-def call(values):
-    """What identifies a call: the contents of its arguments when the function starts."""
+def call(values, strict=False):
+    """What identifies a call: the contents of its arguments when the function starts. With `strict`
+    the result is None if a value can't be read."""
     existing = Existing(values)
+    if strict and None in existing.before.values():
+        return None
     return digest(repr([*existing.start.items(), *existing.function_start]).encode())
 
 
@@ -481,12 +484,19 @@ class Loader:
         existing[NUMPY_RANDOM] = np.random.mtrand._rand
         self.made_before = [name for name in existing if name not in arguments and name != NUMPY_RANDOM]
         self.existing = Existing(existing)
-        key = hashlib.sha256(Path(source_file).read_bytes() + place.encode() + values[CALL])
+        source = Path(source_file).read_bytes() + place.encode()
+        key = digest(source + values.pop(CALL)).hex()
+        same_start = call(values, strict=True) or os.urandom(32)
         values.clear()
         self.names = names
         self.changed = [name for name in [*changed, NUMPY_RANDOM] if name in existing]
         root = Path(os.environ.get("PYTHIA_CHECKPOINTS", tempfile.gettempdir()))
-        self.file = root / f"pythia15-{key.hexdigest()[:32]}.pickle"
+        self.file = root / f"pythia15-{key[:32]}.pickle"
+        # The arguments may differ after a restart because one of them is an array without contents yet
+        # (`np.empty`). The checkpoint fits too if all local names are equal when the loop starts.
+        self.link = root / f"pythia15-{digest(source + same_start).hex()[:32]}.link"
+        if self.link.exists() and not self.file.exists():
+            self.file = root / self.link.read_text()
         self.saves = 0
         self.last_size = None
         self.iterator = self.state = None
@@ -508,6 +518,7 @@ class Loader:
     def __exit__(self, kind, value, trace):
         if kind is None:
             self.file.unlink(missing_ok=True)
+            self.link.unlink(missing_ok=True)
 
     def __bool__(self):
         return self.state is not None
@@ -530,6 +541,8 @@ class Loader:
         written, data = self.existing.changed(
             self.changed, lambda written: self.encode((tuple(written.values()), state, self.iterator)),
             self.made_before)
+        if self.saves == 0:
+            write_atomically(self.link, self.file.name.encode())
         self.saves += 1
         numbers = tuple(self.existing.number[key] for key in written)
         data = pickle.dumps((self.saves, numbers, self.existing.rest(written), data), protocol=5)
@@ -544,7 +557,7 @@ class Loader:
 
 
 def write_atomically(path, data):
-    temporary = path.with_suffix(".tmp")
+    temporary = path.with_name(path.name + ".tmp")
     with temporary.open("wb") as handle:
         handle.write(data)
         handle.flush()
