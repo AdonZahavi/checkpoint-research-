@@ -54,6 +54,8 @@ Limit 1e-5. The loss gap is the average over the 250 updates after the restart, 
 | Digits, constant | −0.13 [−0.76, 0.46] | −0.32 [−1.18, 1.19] | −6 | 0.00 |
 | Text, constant | 0.02 [−0.30, 0.45] | 0.11 [−0.13, 0.29] | 0.6 | +0.01 |
 
+![Training loss after a crash](results/recovery.png)
+
 With a decreasing learning rate, crashes just before a recalculation were the worst case: 24 updates behind on digits and 2.8 on text,
 against −1.5 and 0.5 for crashes at a random update. On digits the ranges are wide and include zero.
 
@@ -100,5 +102,6 @@ repeating 25 of them costs almost nothing, and the rival is cheaper overall. Thi
 python convergence/settle.py results/settle.json          # about 20 minutes on 4 cores
 python convergence/settle_table.py results/settle.json
 python convergence/settle_chart.py results/settle.json results/settle.png
+python convergence/recovery_chart.py results/settle.json results/recovery.png
 python convergence/settle_cost.py time.json digits time   # then text, and memory; on an idle machine
 ```
