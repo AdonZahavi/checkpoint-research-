@@ -1,0 +1,142 @@
+[
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "usual": 4074286.0,
+  "kept_most": 31337,
+  "peak_most": 4043798
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 2",
+  "usual": 2034198.5,
+  "kept_most": 14001,
+  "peak_most": 4044427
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 3",
+  "usual": 10776.5,
+  "kept_most": 9031,
+  "peak_most": 4044369
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 5",
+  "usual": 8088.0,
+  "kept_most": 7255,
+  "peak_most": 4044045
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 10",
+  "usual": 6428.0,
+  "kept_most": 5771,
+  "peak_most": 4044151
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 30",
+  "usual": 4448.0,
+  "kept_most": 3623,
+  "peak_most": 4043824
+ },
+ {
+  "task": "digits",
+  "method": "current 2.0",
+  "usual": 54722.5,
+  "kept_most": 985183,
+  "peak_most": 2009040
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 0.0001",
+  "usual": 2440470.5,
+  "kept_most": 968697,
+  "peak_most": 2413747
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 1e-05",
+  "usual": 2436786.5,
+  "kept_most": 965312,
+  "peak_most": 2413702
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 1e-06",
+  "usual": 2435779.0,
+  "kept_most": 963954,
+  "peak_most": 2413747
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "usual": 5197646.5,
+  "kept_most": 25218,
+  "peak_most": 5172990
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 2",
+  "usual": 2591924.5,
+  "kept_most": 5006,
+  "peak_most": 5172868
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 3",
+  "usual": 4846.0,
+  "kept_most": 3703,
+  "peak_most": 5172776
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 5",
+  "usual": 4299.0,
+  "kept_most": 3159,
+  "peak_most": 5172714
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 10",
+  "usual": 4560.0,
+  "kept_most": 3420,
+  "peak_most": 5172729
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 30",
+  "usual": 3983.0,
+  "kept_most": 2966,
+  "peak_most": 5172805
+ },
+ {
+  "task": "text",
+  "method": "current 2.0",
+  "usual": 65812.5,
+  "kept_most": 1246598,
+  "peak_most": 2623760
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 0.0001",
+  "usual": 3180421.0,
+  "kept_most": 1222859,
+  "peak_most": 3151323
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 1e-05",
+  "usual": 3177226.5,
+  "kept_most": 1219620,
+  "peak_most": 3151278
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 1e-06",
+  "usual": 3174638.5,
+  "kept_most": 1217110,
+  "peak_most": 3151277
+ }
+]

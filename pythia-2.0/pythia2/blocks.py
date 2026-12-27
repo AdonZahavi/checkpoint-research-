@@ -19,7 +19,7 @@ import zlib
 import numpy as np
 
 from pythia2 import persist
-from pythia2.choose import CHANCE
+from pythia2.choose import CHANCE, ERROR
 
 BLOCK = 1024
 PAGE = 4096
@@ -56,7 +56,7 @@ class BlockChooser:
             parts.append(np.add.reduceat(step, starts) / np.diff(np.append(starts, a.size)))
         self.probability = s.low + (s.high - s.low) * np.concatenate(parts)
 
-    def choose(self, index, arrays):
+    def choose(self, index, arrays, squares=None):
         """`arrays` are flat. None: save everything. Otherwise a mask of the blocks to save."""
         if self.age is None or self.age + 1 >= self.settings.every:
             self.recalculate(arrays)
@@ -71,6 +71,100 @@ class BlockChooser:
     def spread(self, chosen):
         """The mask of single weights for a mask of blocks."""
         return np.repeat(chosen, [end - left for _, left, end in self.blocks])
+
+
+class ErrorChooser(BlockChooser):
+    """No minimum probability, and less is saved as the weights settle.
+
+    A block that is saved with probability p misses (1 - p) / p updates on average. If its weights move
+    by s per update, in varying directions, and the loss has curvature h there, the old copy changes the
+    loss by about h s^2 (1 - p) / (2 p) per weight. The fewest saves that keep the expected total at
+    `limit` have p = min(1, c sqrt(h) s), with one c for the whole model. As training settles, h s^2
+    falls, so p falls. For h we use batch x Adam's average squared gradient, an approximation.
+
+    Everything is saved at the first checkpoint and at every recalculation. While too little is known
+    about the movement, recalculations come sooner: at checkpoints 1, 2, 4, 8, ... up to `every`.
+    """
+
+    def __init__(self, settings, sizes, block=BLOCK):
+        self.settings = settings
+        self.sizes = np.concatenate([np.diff(np.append(np.arange(0, size, block), size)) for size in sizes])
+        self.starts = [np.arange(0, size, block) for size in sizes]
+        self.blocks = _Blocks(sizes, self.starts, block)
+        self.stride = max(1, settings.every // 10)  # movement is measured at 10 updates per interval
+
+    def start(self, arrays):
+        self.previous = [a.copy() for a in arrays]
+        self.count = -1
+        self.total, self.measured = 0, 0
+        self.probability = None
+
+    def recalculate(self):
+        s = self.settings
+        strength = np.sqrt(self.total / self.measured * s.batch / 2)
+        # Anything undefined is always saved.
+        strength = np.nan_to_num(strength, nan=np.inf, posinf=np.inf)
+        free = (strength > 0) & np.isfinite(strength)
+        c = 0.0
+        while free.any():
+            weight = self.sizes[free] * strength[free]
+            c = weight.sum(dtype=float) / (s.limit + (weight * strength[free]).sum(dtype=float))
+            still = free & (strength * c < 1)
+            if (still == free).all():
+                break
+            free = still
+        else:
+            c = np.inf
+        self.probability = np.where(strength > 0, 1.0, 0.0)
+        self.probability[free] = c * strength[free]
+        self.total, self.measured = 0, 0
+
+    def choose(self, index, arrays, squares):
+        """`squares`: Adam's average squared gradients, flat, in the order of `arrays`."""
+        s = self.settings
+        self.count += 1
+        k = self.count
+        early = k < s.every
+        if self.previous is not None and (early or k % self.stride == 0):
+            parts = []
+            for a, before, v, starts, size in zip(arrays, self.previous, squares, self.starts, self._counts()):
+                step = a - before
+                step *= step
+                step *= v
+                parts.append(np.add.reduceat(step, starts, dtype=float) / size)
+            self.total = self.total + np.concatenate(parts)
+            self.measured += 1
+        full = k % s.every == 0 or (early and k & (k - 1) == 0)
+        if full:
+            self.recalculate()
+        self.previous = [a.copy() for a in arrays] if k + 1 < s.every or (k + 1) % self.stride == 0 else None
+        if full:
+            return None
+        return np.random.default_rng([s.seed, index]).random(len(self.sizes)) < self.probability
+
+    def _counts(self):
+        return np.split(self.sizes, np.cumsum([len(x) for x in self.starts])[:-1])
+
+    def spread(self, chosen):
+        return np.repeat(chosen, self.sizes)
+
+
+class _Blocks:
+    """The list of (array, first weight, end), made when it is needed."""
+
+    def __init__(self, sizes, starts, block):
+        self.sizes, self.starts, self.block = sizes, starts, block
+        self.first = np.cumsum([0, *(len(s) for s in starts)])
+
+    def __len__(self):
+        return int(self.first[-1])
+
+    def __getitem__(self, b):
+        if not 0 <= b < len(self):
+            raise IndexError(b)
+        k = int(np.searchsorted(self.first, b, side="right")) - 1
+        left = int(b - self.first[k]) * self.block
+        return k, left, min(left + self.block, self.sizes[k])
 
 
 class InPlaceFile:
@@ -176,7 +270,10 @@ class Loader(persist.Loader):
         return [values[n] for n in self.names]
 
     def _begin(self, arrays):
-        self.chooser = BlockChooser(self.config, [a.size for a in arrays], self.block)
+        kind = ErrorChooser if self.config.rule == ERROR else BlockChooser
+        if kind is ErrorChooser and not self.config.square < self.depth:
+            raise ValueError("the error rule needs Adam's average squared gradient saved with every weight")
+        self.chooser = kind(self.config, [a.size for a in arrays], self.block)
         self.chooser.start([a.ravel() for a in arrays])
         # A block is stored with its followers, so its place depends only on the blocks before it.
         width = arrays[0].itemsize * (1 + self.depth) if arrays else 0
@@ -200,7 +297,9 @@ class Loader(persist.Loader):
             raise TypeError("weights must be stored row by row without gaps")
         if self.chooser is None:
             self._begin(arrays)
-        chosen = self.chooser.choose(self.index, [a.reshape(-1) for a in arrays])
+        squares = [values[self.weights[n][self.config.square]].reshape(-1) for n in self.weights] \
+            if self.config.rule == ERROR else None
+        chosen = self.chooser.choose(self.index, [a.reshape(-1) for a in arrays], squares)
         if chosen is None or last or self.store.file is None:
             chosen = np.ones(len(self.chooser.blocks), bool)
             self.source = np.full(len(chosen), self.index)

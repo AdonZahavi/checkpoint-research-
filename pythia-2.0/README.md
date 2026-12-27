@@ -49,6 +49,8 @@ python experiment/summarize.py
 
 To use blocks, pass `runtime="blocks"` to `instrument`.
 
+A newer rule without a minimum probability is described in [SETTLE.md](SETTLE.md). It needs the blocks runtime and Adam.
+
 Settings are read from the `PYTHIA2` variable, for example `PYTHIA2='{"every": 5}'`.
 
 ## Limits

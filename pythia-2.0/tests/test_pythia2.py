@@ -307,3 +307,57 @@ def test_last_block_checkpoint_is_exact_and_a_torn_header_is_ignored(tmp_path, m
     raw[blocks.PAGE + loader.store.count % 2 * loader.store.slot + 40] ^= 1
     loader.store.path.write_bytes(raw)
     assert blocks.Loader(__file__, {}, names=loader.names, weights=loader.weights).index == 6
+
+
+def error_chooser(sizes, moves, square, block=4, every=4, limit=0.001):
+    """After the warm-up of an ErrorChooser on arrays whose weights move by `moves` at every update."""
+    c = blocks.ErrorChooser(Settings(rule="error", every=every, limit=limit, batch=2), sizes, block)
+    w = [np.zeros(n, np.float32) for n in sizes]
+    c.start(w)
+    chosen = []
+    for k in range(3 * every + 1):
+        w = [a + np.float32(m) for a, m in zip(w, moves)]
+        chosen.append(c.choose(k, w, [np.full(n, v, np.float32) for n, v in zip(sizes, square)]))
+    return c, chosen
+
+
+def test_error_rule_saves_everything_first_and_at_every_recalculation():
+    _, chosen = error_chooser([8, 5], [0.01, 0.02], [1, 1])
+    assert [k for k, mask in enumerate(chosen) if mask is None] == [0, 1, 2, 4, 8, 12]
+
+
+def test_error_rule_has_no_minimum_and_meets_its_limit():
+    """A still block is never saved. The others follow sensitivity x movement, up to the limit."""
+    c, chosen = error_chooser([4, 4, 4], [0.0, 0.01, 0.04], [1.0, 4.0, 1.0], every=8, limit=0.01)
+    p = c.probability
+    assert p[0] == 0 and not any(mask[0] for mask in chosen if mask is not None)
+    np.testing.assert_allclose(p[2] / p[1], 0.04 / (2 * 0.01), rtol=1e-5)
+    damage = 4 * np.array([4 * 0.01 ** 2, 0.04 ** 2]) * (1 / p[1:] - 1)
+    np.testing.assert_allclose(damage.sum(), 0.01, rtol=1e-4)
+
+
+def test_error_rule_saves_less_as_weights_settle():
+    shares = [error_chooser([64], [move], [1.0], every=8)[0].probability.mean() for move in (0.1, 0.01, 0.001)]
+    damage = 64 * np.array([0.1, 0.01, 0.001]) ** 2
+    np.testing.assert_allclose(shares, damage / (0.001 + damage), rtol=1e-3)
+
+
+def test_error_rule_restarts_from_the_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHIA2_DIR", str(tmp_path))
+    monkeypatch.setenv("PYTHIA2", '{"rule": "error", "every": 20, "square": 0}')
+    def weights(i):
+        return tuple(np.full(n, np.float32(x)) for n in (3000, 9) for x in (np.log(i + 1), 1e-6))
+    for loader in block_run(50, weights):
+        if loader.index == 33:
+            break
+    again = blocks.Loader(__file__, {}, names=loader.names, weights=loader.weights)
+    age = np.exp(again.restored[0]) - 1
+    np.testing.assert_allclose(age, np.repeat(loader.source[:3], [1024, 1024, 952]), rtol=1e-3)
+    assert again.index == 33 and age.min() >= 20
+
+
+def test_error_rule_needs_the_squared_gradient(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHIA2_DIR", str(tmp_path))
+    monkeypatch.setenv("PYTHIA2", '{"rule": "error"}')
+    with pytest.raises(ValueError, match="squared gradient"):
+        blocks.Loader(__file__, {"w": np.ones(3)}, names=["w"], weights={"w": []})

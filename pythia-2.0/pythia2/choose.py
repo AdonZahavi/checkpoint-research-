@@ -13,7 +13,8 @@ import numpy as np
 
 CHANCE, FIXED, UNIFORM, DRIFT = "chance", "fixed", "uniform", "drift"
 ALL, EXACT = "all", "exact"
-RULES = (CHANCE, FIXED, UNIFORM, DRIFT, ALL, EXACT)
+ERROR = "error"  # blocks only: see ErrorChooser
+RULES = (CHANCE, FIXED, UNIFORM, DRIFT, ALL, EXACT, ERROR)
 SKIP = "skip"
 
 
@@ -27,12 +28,15 @@ class Settings:
     high: float = 0.9
     seed: int = 0
     gap: int = 1             # updates between checkpoints; movement is measured across this gap
+    limit: float = 1e-5      # "error" only: the expected change in loss that old copies may cause
+    batch: int = 1           # "error" only: training examples per update
+    square: int = 1          # "error" only: which follower is the average squared gradient (Adam's v)
 
     def __post_init__(self):
         if self.rule not in RULES or self.signal not in ("latest", "window"):
             raise ValueError(f"unknown rule or signal: {self.rule}, {self.signal}")
-        if self.every < 1 or self.gap < 1 or self.scale <= 0 or not 0 <= self.low <= self.high <= 1:
-            raise ValueError("need every >= 1, gap >= 1, scale > 0 and 0 <= low <= high <= 1")
+        if self.every < 1 or self.gap < 1 or self.scale <= 0 or self.limit <= 0 or not 0 <= self.low <= self.high <= 1:
+            raise ValueError("need every >= 1, gap >= 1, scale > 0, limit > 0 and 0 <= low <= high <= 1")
 
 
 def largest(values, count):
@@ -44,6 +48,8 @@ def largest(values, count):
 
 class Chooser:
     def __init__(self, settings, sizes):
+        if settings.rule == ERROR:
+            raise ValueError("the error rule needs the blocks runtime")
         self.settings = settings
         self.edges = np.cumsum([0, *sizes])
         self.probability = None

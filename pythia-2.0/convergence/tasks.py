@@ -19,6 +19,19 @@ def marks(task):
     return {w: [f"m_{w}", f"v_{w}"] for w in WEIGHTS[task]}
 
 
+def source(task, decay, folder):
+    """The program, or a copy of it whose learning rate falls to zero along half a cosine."""
+    path = HERE / (task + ".py")
+    if not decay:
+        return path
+    text = path.read_text().replace(", step, rate)\n", ", step, falling(rate, step, steps))\n")
+    text = text.replace("def run(", "@new\ndef falling(rate: float, step: int, steps: int) -> float:\n"
+                        "    return rate * 0.5 * (1 + float(np.cos(np.pi * step / steps)))\n\n\ndef run(")
+    copy = Path(folder) / (task + "_falling.py")
+    copy.write_text(text)
+    return copy
+
+
 def start(rng, inputs, outputs):
     return (rng.normal(0, np.sqrt(2 / inputs), (inputs, outputs)).astype(np.float32),
             np.zeros(outputs, np.float32))

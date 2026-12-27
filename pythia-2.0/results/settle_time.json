@@ -1,0 +1,398 @@
+[
+ {
+  "task": "digits",
+  "method": "no checkpoints",
+  "seconds_per_update": 0.0062816872292357955,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "seconds_per_update": 0.011497629385229776,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 2",
+  "seconds_per_update": 0.010256485898203762,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 3",
+  "seconds_per_update": 0.009353775253492916,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 5",
+  "seconds_per_update": 0.008449483283433284,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 10",
+  "seconds_per_update": 0.007297687600798409,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 30",
+  "seconds_per_update": 0.006688613477045763,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "current 2.0",
+  "seconds_per_update": 0.009831499852295426,
+  "bytes_per_update": 699161.2954091816
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 0.0001",
+  "seconds_per_update": 0.007584312121756187,
+  "bytes_per_update": 40770.73253493014
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 1e-05",
+  "seconds_per_update": 0.007881985079840448,
+  "bytes_per_update": 83993.77445109781
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 1e-06",
+  "seconds_per_update": 0.008555314215568533,
+  "bytes_per_update": 379596.8882235529
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 3",
+  "seconds_per_update": 0.00920188861676682,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 5",
+  "seconds_per_update": 0.0074647391017965865,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 10",
+  "seconds_per_update": 0.006633965081836343,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 30",
+  "seconds_per_update": 0.006187934053891849,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "current 2.0",
+  "seconds_per_update": 0.008449987241516998,
+  "bytes_per_update": 699161.2954091816
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 0.0001",
+  "seconds_per_update": 0.0073381406986029645,
+  "bytes_per_update": 40770.73253493014
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 1e-05",
+  "seconds_per_update": 0.007322394189620541,
+  "bytes_per_update": 83993.77445109781
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 1e-06",
+  "seconds_per_update": 0.008002358175648617,
+  "bytes_per_update": 379596.8882235529
+ },
+ {
+  "task": "digits",
+  "method": "no checkpoints",
+  "seconds_per_update": 0.005542130392026566,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "seconds_per_update": 0.01214321244510947,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 2",
+  "seconds_per_update": 0.009373753722554997,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 30",
+  "seconds_per_update": 0.00631255992614782,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "current 2.0",
+  "seconds_per_update": 0.008717705487025775,
+  "bytes_per_update": 699161.2954091816
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 0.0001",
+  "seconds_per_update": 0.0069425637984033145,
+  "bytes_per_update": 40770.73253493014
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 1e-05",
+  "seconds_per_update": 0.007952986756486907,
+  "bytes_per_update": 83993.77445109781
+ },
+ {
+  "task": "digits",
+  "method": "no minimum, limit 1e-06",
+  "seconds_per_update": 0.008547349506985763,
+  "bytes_per_update": 379596.8882235529
+ },
+ {
+  "task": "digits",
+  "method": "no checkpoints",
+  "seconds_per_update": 0.005434430485049605,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia",
+  "seconds_per_update": 0.011461189736527178,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 2",
+  "seconds_per_update": 0.00937447790818373,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 3",
+  "seconds_per_update": 0.008124552133732303,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 5",
+  "seconds_per_update": 0.006957508031936034,
+  "bytes_per_update": null
+ },
+ {
+  "task": "digits",
+  "method": "original Pythia, every 10",
+  "seconds_per_update": 0.006900039353293671,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "no checkpoints",
+  "seconds_per_update": 0.018592527521594432,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "seconds_per_update": 0.030578540303393315,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 2",
+  "seconds_per_update": 0.029026937435129817,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 3",
+  "seconds_per_update": 0.027376660960080172,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 5",
+  "seconds_per_update": 0.02488893177245475,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 10",
+  "seconds_per_update": 0.022049616576845902,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 30",
+  "seconds_per_update": 0.02113117032335314,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "current 2.0",
+  "seconds_per_update": 0.023343442139720647,
+  "bytes_per_update": 1144029.3373253492
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 0.0001",
+  "seconds_per_update": 0.02125737749301408,
+  "bytes_per_update": 133329.19361277446
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 1e-05",
+  "seconds_per_update": 0.02289499829940159,
+  "bytes_per_update": 708184.7624750499
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 1e-06",
+  "seconds_per_update": 0.026118562712575524,
+  "bytes_per_update": 2249147.4211576846
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 3",
+  "seconds_per_update": 0.023912280307385826,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 5",
+  "seconds_per_update": 0.02273768156886284,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 10",
+  "seconds_per_update": 0.022330151463073617,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 30",
+  "seconds_per_update": 0.02315062042514968,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "current 2.0",
+  "seconds_per_update": 0.025520968884231804,
+  "bytes_per_update": 1144029.3373253492
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 0.0001",
+  "seconds_per_update": 0.022293682890219775,
+  "bytes_per_update": 133329.19361277446
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 1e-05",
+  "seconds_per_update": 0.022901670590818685,
+  "bytes_per_update": 708184.7624750499
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 1e-06",
+  "seconds_per_update": 0.02845960116367255,
+  "bytes_per_update": 2249147.4211576846
+ },
+ {
+  "task": "text",
+  "method": "no checkpoints",
+  "seconds_per_update": 0.018679191445183027,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "seconds_per_update": 0.027983367253493194,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 2",
+  "seconds_per_update": 0.024320815449101644,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 30",
+  "seconds_per_update": 0.019587899127743807,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "current 2.0",
+  "seconds_per_update": 0.024902223479042397,
+  "bytes_per_update": 1144029.3373253492
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 0.0001",
+  "seconds_per_update": 0.024576597710578508,
+  "bytes_per_update": 133329.19361277446
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 1e-05",
+  "seconds_per_update": 0.023717062051896855,
+  "bytes_per_update": 708184.7624750499
+ },
+ {
+  "task": "text",
+  "method": "no minimum, limit 1e-06",
+  "seconds_per_update": 0.02662449130538899,
+  "bytes_per_update": 2249147.4211576846
+ },
+ {
+  "task": "text",
+  "method": "no checkpoints",
+  "seconds_per_update": 0.019447849727574497,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia",
+  "seconds_per_update": 0.026456472283432834,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 2",
+  "seconds_per_update": 0.023563078251497758,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 3",
+  "seconds_per_update": 0.020970883842315987,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 5",
+  "seconds_per_update": 0.02011053781836359,
+  "bytes_per_update": null
+ },
+ {
+  "task": "text",
+  "method": "original Pythia, every 10",
+  "seconds_per_update": 0.019113164037924818,
+  "bytes_per_update": null
+ }
+]
