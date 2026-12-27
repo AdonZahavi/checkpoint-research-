@@ -122,3 +122,20 @@ two runs averaged; the first 100 checkpoints are left out).
 A recalculation makes that one checkpoint slower than the original's, but it is rare. With made-up weights, 2.0 was
 faster at every size from 1,000 to 5,000,000 weights. It was still somewhat faster when it saved every weight
 (14.0 against 17.1 ms at 1,000,000), so part of its advantage comes from how the file is written, not from choosing.
+
+## Does the original keep its quality when it saves every 10th update?
+
+`convergence/real_crashes.py` kills one training six times with SIGKILL and restarts it from the files on disk
+(results/real_crashes.json; decreasing rate, 6,000 updates; three trainings on digits, one on text).
+
+| After six crashes | Digits, loss (seeds 11, 29, 47) | Digits, accuracy | Text, loss (seed 11) | Text, accuracy |
+| --- | --- | --- | --- | --- |
+| No crash | 0.0043, 0.0055, 0.0050 | 98.21, 98.34, 98.32% | 1.6396 | 46.56% |
+| Original, every update | the same | the same | the same | the same |
+| Original, every 10th update | the same | the same | the same | the same |
+| 2.0 | 0.0048, 0.0066, 0.0057 | 98.29, 98.32, 98.28% | 1.6417 | 46.46% |
+
+Both versions of the original end with every weight identical to the training without a crash. Saving every 10th update
+repeats 0 to 9 updates per crash (6.9 on average here, because half the crash points are the worst case for 2.0, just
+before a recalculation, which is also the worst case for every 10th). The repeated updates use the same batches,
+because these programs draw each batch from the seed and the update number.
