@@ -105,3 +105,20 @@ python convergence/settle_chart.py results/settle.json results/settle.png
 python convergence/recovery_chart.py results/settle.json results/recovery.png
 python convergence/settle_cost.py time.json digits time   # then text, and memory; on an idle machine
 ```
+
+## Is the original faster because it is static?
+
+`convergence/speed_parts.py` times the checkpoint call alone (results/speed_parts.json; 500 updates of each training,
+two runs averaged; the first 100 checkpoints are left out).
+
+| Milliseconds per checkpoint | Digits | Text |
+| --- | --- | --- |
+| Original, every checkpoint | 4.86 | 6.78 |
+| 2.0, checkpoint with a recalculation (1 in 100) | 5.44 | 7.27 |
+| 2.0, ordinary checkpoint | 1.29 | 2.79 |
+| 2.0, average | 1.34 | 2.83 |
+| Part of that average spent on choosing and recalculating | 0.17 | 0.23 |
+
+A recalculation makes that one checkpoint slower than the original's, but it is rare. With made-up weights, 2.0 was
+faster at every size from 1,000 to 5,000,000 weights. It was still somewhat faster when it saved every weight
+(14.0 against 17.1 ms at 1,000,000), so part of its advantage comes from how the file is written, not from choosing.
