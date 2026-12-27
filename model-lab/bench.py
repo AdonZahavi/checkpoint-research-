@@ -1,6 +1,7 @@
 """Benchmark original, generated selective, and generated naïve Python in the same image."""
 import ast
 import contextlib
+import hashlib
 import importlib.metadata
 import itertools
 import json
@@ -27,8 +28,18 @@ LAB = Path(__file__).resolve().parent
 OUT = Path("/out")
 SEEDS = (11, 29, 47)
 DATASETS = ("256", "2048", "8192", "real")
-STEPS = {"forest": 20, "gmm": 15, "mlp": 35}
+STEPS = {"forest": 20, "gmm": 15, "mlp": 35, "tree": 127, "tree_routed": 127, "bayes": 32,
+         "logistic": 35, "poly": 35, "als": 15, "hmm": 15, "lora": 35, "dqn": 300}
+# Run only some models: BENCH_MODELS=tree (default: all). Committed results of the others stay as they are.
+if os.environ.get("BENCH_MODELS"):
+    STEPS = {m: STEPS[m] for m in os.environ["BENCH_MODELS"].split(",")}
 MODES = ("original", "analyze", "naive")
+
+
+def modes_for(model):
+    """A model with a hand-written checkpoint in ideal/<model>.py gets a fourth mode, "ideal".
+    Then all 24 run orders are used (24 repeats) instead of 6; other models are unchanged."""
+    return MODES + ("ideal",) if (LAB / "ideal" / (model + ".py")).exists() else MODES
 
 
 def write_json(path, data):
@@ -42,7 +53,12 @@ def generate(model):
     directory.mkdir(parents=True, exist_ok=True)
     paths = {"original": LAB / (model + ".py")}
     selected = {}
-    for mode in MODES[1:]:
+    for mode in modes_for(model)[1:]:
+        if mode == "ideal":
+            # Same folder as the generated files, so persist.Loader logs to results/<model>/ideal.tsv.
+            paths[mode] = directory / "ideal.py"
+            paths[mode].write_text((LAB / "ideal" / (model + ".py")).read_text())
+            continue
         code = generate_instrumented_file_text(mode, paths["original"], "run")
         paths[mode] = directory / (mode + ".py")
         paths[mode].write_text(code)
@@ -63,7 +79,8 @@ def timings(model, paths, steps):
     runners = {mode: load_kernel(path) for mode, path in paths.items()}
     trials = []
     accuracies = []
-    orders = list(itertools.permutations(MODES))
+    modes = modes_for(model)
+    orders = list(itertools.permutations(modes))
     for dataset in DATASETS:
         for seed in SEEDS:
             args, xt, yt = make_case(model, dataset, seed, steps)
@@ -72,7 +89,7 @@ def timings(model, paths, steps):
             reference = runners["original"](*args)
             ref_pred = probabilities(model, reference, xt)
             # One untimed warmup per mode. Balance all six run orders within each pair.
-            for mode in MODES:
+            for mode in modes:
                 check_state(runners[mode](*args), reference)
             schedule = orders.copy()
             random.Random(seed).shuffle(schedule)
@@ -88,16 +105,20 @@ def timings(model, paths, steps):
                         log = Path("results") / model / (mode + ".tsv")
                         sizes = [int(s.split()[1]) for s in log.read_text().splitlines()]
                         assert len(sizes) == steps
+                    # DQN has no training rows: its size is the replay-memory capacity (args[3]).
                     trials.append(dict(dataset=dataset, seed=seed, repeat=repeat, mode=mode,
-                                       train_rows=len(args[0]), seconds=elapsed, bytes=sizes))
+                                       train_rows=None if model == "dqn" else len(args[0]),
+                                       memory_capacity=args[3] if model == "dqn" else None,
+                                       seconds=elapsed, bytes=sizes))
     return trials, accuracies
 
 
-def recovery(model, paths, steps, root, abrupt=False):
+def recovery(model, paths, steps, root, abrupt=False, datasets=None, seeds=None, schedules=None):
+    """The defaults are Or's protocol; tools/crash_every_step.py passes other crash points."""
     records = []
-    datasets = ("real",) if abrupt else ("2048", "real")
-    seeds = SEEDS[:1] if abrupt else SEEDS
-    schedules = ((steps//2,),) if abrupt else ((0,), (steps//2,), (steps-1,), (2, steps//2))
+    datasets = datasets or (("real",) if abrupt else ("2048", "real"))
+    seeds = seeds or (SEEDS[:1] if abrupt else SEEDS)
+    schedules = schedules or (((steps//2,),) if abrupt else ((0,), (steps//2,), (steps-1,), (2, steps//2)))
     for dataset in datasets:
         for seed in seeds:
             args, xt, _ = make_case(model, dataset, seed, steps)
@@ -105,7 +126,7 @@ def recovery(model, paths, steps, root, abrupt=False):
             ref_predictions = probabilities(model, expected, xt)
             inputs = root / "inputs.npz"
             np.savez(inputs, *args)
-            for mode in MODES[1:]:
+            for mode in modes_for(model)[1:]:
                 for stops in schedules:
                     with tempfile.TemporaryDirectory(dir=root) as folder:
                         start_at = 0
@@ -155,19 +176,38 @@ def recovery(model, paths, steps, root, abrupt=False):
 
 def summarize(trials):
     summary = []
+    # "original" first; trials are in shuffled run order, so take the order from here.
+    modes = tuple(m for m in (*MODES, "ideal") if any(t["mode"] == m for t in trials))
+    repeats = 1 + max(t["repeat"] for t in trials)
     for dataset in DATASETS:
         rows = [t for t in trials if t["dataset"] == dataset]
-        groups = {mode: [t for t in rows if t["mode"] == mode] for mode in MODES}
+        groups = {mode: [t for t in rows if t["mode"] == mode] for mode in modes}
         med_ms = {mode: 1000*statistics.median(t["seconds"] for t in group)
                   for mode, group in groups.items()}
         means = {mode: statistics.mean(statistics.mean(t["bytes"]) for t in groups[mode])
-                 for mode in MODES[1:]}
+                 for mode in modes[1:]}
         paired = {(t["seed"], t["repeat"], t["mode"]): t["seconds"] for t in rows}
-        ratios = [paired[s,r,"analyze"]/paired[s,r,"naive"] for s in SEEDS for r in range(6)]
-        summary.append(dict(dataset=dataset, train_rows=rows[0]["train_rows"], median_ms=med_ms,
+        ratios = [paired[s,r,"analyze"]/paired[s,r,"naive"] for s in SEEDS for r in range(repeats)]
+        summary.append(dict(dataset=dataset, train_rows=rows[0]["train_rows"],
+                            memory_capacity=rows[0].get("memory_capacity"), median_ms=med_ms,
                             mean_bytes=means, paired_time_ratio_median=statistics.median(ratios),
                             paired_time_ratio_quartiles=np.quantile(ratios,[0.25,0.75]).tolist()))
     return summary
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def provenance(paths):
+    """Fingerprints that bind these measurements to the exact code that ran."""
+    import pythia
+    package = Path(pythia.__file__).parent
+    return dict(programs={mode: sha256(path) for mode, path in paths.items()},
+                pythia_package=str(package),
+                pythia_files={name: sha256(package / name) for name in ("analysis.py", "ast_transform.py")},
+                image_id=os.environ.get("IMAGE_ID", "not given"),
+                source_commit=os.environ.get("SOURCE_COMMIT", "not given"))
 
 
 def main():
@@ -184,10 +224,12 @@ def main():
             records = recovery(model, paths, steps, root)
             print(model, len(records), "fresh-process recovery scenarios passed", flush=True)
             write_json(OUT/(model+"-kill.json"), recovery(model, paths, steps, root, abrupt=True))
+        summary = summarize(trials)
         write_json(OUT/(model+".json"), dict(model=model, steps=steps, selected=selected,
-                   summary=summarize(trials), quality=accuracies, recovery=records, trials=trials,
+                   summary=summary, quality=accuracies, recovery=records, trials=trials,
                    python=platform.python_version(), packages={p:importlib.metadata.version(p)
-                   for p in ("numpy","scipy","scikit-learn")}, pythia="7105170f6c35fb14ce2ec9806160c1ecb4b1c102"))
+                   for p in ("numpy","scipy","scikit-learn")}, pythia="7105170f6c35fb14ce2ec9806160c1ecb4b1c102",
+                   provenance=provenance(paths)))
 
 
 if __name__ == "__main__":

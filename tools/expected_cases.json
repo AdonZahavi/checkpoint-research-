@@ -1,0 +1,141 @@
+{
+  "_about": "The one list of cases and expected outcomes that every check script and tools/make_tables.js read. A check passes only if exactly these cases ran, each once, with these outcomes. 'baseline' is the pinned Pythia 7105170; 'fixed' is the copy patched by pythia-fixes/apply_fixes.py.",
+  "programs": ["forest", "gmm", "mlp", "tree", "tree_routed", "bayes", "logistic", "poly", "als", "hmm", "lora", "dqn"],
+  "hand_packed": ["tree", "tree_routed"],
+  "steps": {
+    "forest": 20,
+    "gmm": 15,
+    "mlp": 35,
+    "tree": 127,
+    "tree_routed": 127,
+    "bayes": 32,
+    "logistic": 35,
+    "poly": 35,
+    "als": 15,
+    "hmm": 15,
+    "lora": 35,
+    "dqn": 300
+  },
+  "datasets": ["256", "2048", "8192", "real"],
+  "seeds": [11, 29, 47],
+  "timed_repeats": {"default": 6, "tree": 24, "tree_routed": 24},
+  "recovery_scenarios": {"scheduled_per_mode": 24, "hard_kills_per_mode": 1},
+  "strict_last": {
+    "dataset": "2048",
+    "seed": 11,
+    "result_differs": {
+      "baseline": [
+        ["als", "analyze"]
+      ],
+      "fixed": []
+    }
+  },
+  "fix_tests": {
+    "programs": {
+      "exit_value": 4,
+      "upstream k_means": 1,
+      "shared_array": 3,
+      "shared_list": 3,
+      "branch_write": 3,
+      "view_write": 3,
+      "view_in_loop": 3,
+      "rebind_view": 3,
+      "param_alias": 3,
+      "param_write": 3,
+      "unbound_else": 3,
+      "unbound_if": 3
+    },
+    "modes": ["analyze", "naive"],
+    "kills": ["after the first save", "after the last save"],
+    "normal_run_not_same": {
+      "baseline": {"unbound_else|analyze": "crashed: UnboundLocalError"},
+      "fixed": {"unbound_else|analyze": "crashed: UnboundLocalError", "unbound_if|analyze": "crashed: UnboundLocalError"}
+    },
+    "result_differs": {
+      "baseline": [
+        ["exit_value", "analyze", "after the last save"],
+        ["upstream k_means", "analyze", "after the last save"],
+        ["branch_write", "analyze", "after the first save"],
+        ["branch_write", "analyze", "after the last save"],
+        ["view_write", "analyze", "after the first save"],
+        ["view_write", "analyze", "after the last save"],
+        ["view_write", "naive", "after the first save"],
+        ["view_in_loop", "analyze", "after the last save"],
+        ["rebind_view", "naive", "after the last save"],
+        ["param_alias", "naive", "after the last save"],
+        ["param_write", "analyze", "after the first save"],
+        ["param_write", "analyze", "after the last save"],
+        ["param_write", "naive", "after the first save"],
+        ["param_write", "naive", "after the last save"]
+      ],
+      "fixed": [
+        ["rebind_view", "analyze", "after the last save"],
+        ["param_alias", "analyze", "after the last save"],
+        ["view_write", "analyze", "after the first save"],
+        ["view_write", "analyze", "after the last save"],
+        ["view_write", "naive", "after the first save"],
+        ["view_in_loop", "analyze", "after the last save"],
+        ["rebind_view", "naive", "after the last save"],
+        ["param_alias", "naive", "after the last save"],
+        ["param_write", "analyze", "after the first save"],
+        ["param_write", "analyze", "after the last save"],
+        ["param_write", "naive", "after the first save"],
+        ["param_write", "naive", "after the last save"]
+      ]
+    },
+    "locals_init": {
+      "baseline": {"no_docstring": "crashed: TypeError", "with_docstring": "same", "overwritten_first": "same"},
+      "fixed": {"no_docstring": "same", "with_docstring": "same", "overwritten_first": "same"}
+    }
+  },
+  "targeted_kills": {
+    "tree_programs": ["tree", "tree_routed"],
+    "tree_plans": [
+      {
+        "dataset": "2048",
+        "seed": 11,
+        "active_updates": 45,
+        "kill_before": [1, 2, 22, 44, 45, 46]
+      },
+      {
+        "dataset": "real",
+        "seed": 11,
+        "active_updates": 27,
+        "kill_before": [1, 2, 13, 26, 27, 28]
+      },
+      {
+        "dataset": "root-only",
+        "seed": 11,
+        "active_updates": 1,
+        "kill_before": [1, 2]
+      }
+    ],
+    "tree_modes": ["analyze", "naive", "ideal"],
+    "dqn_plans": [
+      {
+        "dataset": "256",
+        "seed": 11,
+        "kill_before": [24, 25, 26, 149, 150, 151, 199, 200, 201, 255, 256, 257, 299]
+      },
+      {
+        "dataset": "256",
+        "seed": 29,
+        "kill_before": [24, 25, 26, 149, 150, 151, 199, 200, 201, 255, 256, 257, 299]
+      }
+    ],
+    "dqn_modes": ["analyze", "naive"],
+    "total": 136
+  },
+  "helper_contracts": {
+    "layouts": ["row-major", "column-major"],
+    "helpers": 56,
+    "never_called": ["dqn.q_values"]
+  },
+  "extra_reference_checks": ["poly features", "logistic update 21", "poly update 21", "lora update 6", "hmm likelihood", "als objective"],
+  "selections": {
+    "upstream": ["k_means", "omp", "omp_claud", "pivoter", "trivial", "worst"],
+    "cannot_analyse": {"upstream/omp_claud": "AssertionError: Expected Overloaded type, got BOT"},
+    "files": 35,
+    "different_with_patch": ["als/analyze.py", "upstream/k_means/analyze.py"]
+  }
+}

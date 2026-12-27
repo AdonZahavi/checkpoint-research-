@@ -1,0 +1,67 @@
+{
+  "model": "forest",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "trees"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "step",
+        "tree",
+        "trees"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}

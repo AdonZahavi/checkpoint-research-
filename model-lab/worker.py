@@ -15,9 +15,10 @@ def main():
     run = load_kernel(kernel)
     with np.load(inputs) as data:
         args = [a.item() if a.ndim == 0 else a for a in (data[k] for k in data.files)]
-    function = next(n for n in ast.parse(kernel.read_text()).body
+    function = next(n for n in ast.parse(kernel.read_text(), type_comments=True).body
                     if isinstance(n, ast.FunctionDef) and n.name == "run")
-    loop, = [n for n in ast.walk(function) if isinstance(n, ast.For)]
+    # The marked training loop (as in style_worker.py); run may contain other small loops.
+    loop, = [n for n in ast.walk(function) if isinstance(n, ast.For) and n.type_comment]
     first_line = loop.body[0].lineno
     steps = []
     kill_at = int(os.environ.get("BENCH_KILL_BEFORE_STEP", "-1"))

@@ -6,3 +6,6 @@ __pycache__/
 /model-lab/report/Pythia checkpointing results*.pptx
 /model-lab/report/build-audit.mjs
 ~$*.pptx
+
+# Scratch output of local tries (the campaign writes to results/)
+/out-local/

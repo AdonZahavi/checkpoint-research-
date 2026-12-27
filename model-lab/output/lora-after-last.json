@@ -1,0 +1,50 @@
+{
+  "model": "lora",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "query_down",
+        "query_up",
+        "value_down",
+        "value_up"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "error",
+        "keys",
+        "probability",
+        "queries",
+        "query_down",
+        "query_gradient",
+        "query_step",
+        "query_up",
+        "step",
+        "value_down",
+        "value_gradient",
+        "value_step",
+        "value_up",
+        "values",
+        "weights"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}

@@ -1,0 +1,5833 @@
+{
+  "model": "als",
+  "steps": 15,
+  "selected": {
+    "analyze": [
+      "items"
+    ],
+    "naive": [
+      "item_mask",
+      "item_ratings",
+      "items",
+      "step",
+      "users"
+    ]
+  },
+  "summary": [
+    {
+      "dataset": "256",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "median_ms": {
+        "original": 12.49307250009224,
+        "analyze": 196.8326769997475,
+        "naive": 213.78343150036017
+      },
+      "mean_bytes": {
+        "analyze": 1469,
+        "naive": 173606
+      },
+      "paired_time_ratio_median": 0.9376679034375655,
+      "paired_time_ratio_quartiles": [
+        0.8818153650861267,
+        0.996374572142074
+      ]
+    },
+    {
+      "dataset": "2048",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "median_ms": {
+        "original": 122.74048349991062,
+        "analyze": 307.41053199972157,
+        "naive": 326.56333449995145
+      },
+      "mean_bytes": {
+        "analyze": 1469,
+        "naive": 1377839
+      },
+      "paired_time_ratio_median": 0.9111393002635937,
+      "paired_time_ratio_quartiles": [
+        0.8949466088183173,
+        0.9343792959440332
+      ]
+    },
+    {
+      "dataset": "8192",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "median_ms": {
+        "original": 497.2713505003412,
+        "analyze": 677.3141835001297,
+        "naive": 837.5021834999643
+      },
+      "mean_bytes": {
+        "analyze": 1469,
+        "naive": 5506607
+      },
+      "paired_time_ratio_median": 0.8123517110018381,
+      "paired_time_ratio_quartiles": [
+        0.8029329363539,
+        0.8268199356652445
+      ]
+    },
+    {
+      "dataset": "real",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "median_ms": {
+        "original": 171.36725299997124,
+        "analyze": 353.11423899975125,
+        "naive": 396.28366199985976
+      },
+      "mean_bytes": {
+        "analyze": 2237,
+        "naive": 1899974
+      },
+      "paired_time_ratio_median": 0.8834692744002249,
+      "paired_time_ratio_quartiles": [
+        0.8572898401591604,
+        0.9037795404758178
+      ]
+    }
+  ],
+  "quality": [
+    {
+      "dataset": "256",
+      "seed": 11,
+      "heldout_rmse": 0.1185122043849645,
+      "heldout_r2": 0.9835763968111745,
+      "oracle_max_error": 8.881784197001252e-15,
+      "train_objective_first": 2841.946078786058,
+      "train_objective_last": 83.90056382892095
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "heldout_rmse": 0.1197163291176964,
+      "heldout_r2": 0.9841198163329069,
+      "oracle_max_error": 5.88418203051333e-15,
+      "train_objective_first": 2377.863292076509,
+      "train_objective_last": 84.23133913534642
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "heldout_rmse": 1.5914565296248753,
+      "heldout_r2": -1.6250997120407127,
+      "oracle_max_error": 3.907985046680551e-14,
+      "train_objective_first": 2158.883535850737,
+      "train_objective_last": 297.71658519881885
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "heldout_rmse": 0.11613870097522895,
+      "heldout_r2": 0.9869711738375888,
+      "oracle_max_error": 2.930988785010413e-14,
+      "train_objective_first": 21648.82213474141,
+      "train_objective_last": 725.5023882608598
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "heldout_rmse": 0.11585403612148268,
+      "heldout_r2": 0.9833496948206216,
+      "oracle_max_error": 1.5765166949677223e-14,
+      "train_objective_first": 15404.339895425395,
+      "train_objective_last": 606.1016275972011
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "heldout_rmse": 0.11635419612466678,
+      "heldout_r2": 0.983667391594475,
+      "oracle_max_error": 1.509903313490213e-14,
+      "train_objective_first": 16946.494955713948,
+      "train_objective_last": 625.5062679294749
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "heldout_rmse": 0.11765003559517744,
+      "heldout_r2": 0.9868445390784457,
+      "oracle_max_error": 4.1744385725905886e-14,
+      "train_objective_first": 73425.07881760826,
+      "train_objective_last": 2754.052676291199
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "heldout_rmse": 0.11711695364942964,
+      "heldout_r2": 0.9858430190969601,
+      "oracle_max_error": 2.6978419498391304e-14,
+      "train_objective_first": 89772.53969045314,
+      "train_objective_last": 2506.22672962216
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "heldout_rmse": 0.11481677785186127,
+      "heldout_r2": 0.9872172341642809,
+      "oracle_max_error": 1.687538997430238e-14,
+      "train_objective_first": 97355.90559569874,
+      "train_objective_last": 2511.877674113819
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "heldout_rmse": 0.2509656586101893,
+      "heldout_r2": 0.5578729203380182,
+      "oracle_max_error": 5.329070518200751e-15,
+      "train_objective_first": 5037.449600404712,
+      "train_objective_last": 1919.652061033851
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "heldout_rmse": 0.2500418374219389,
+      "heldout_r2": 0.559410784956627,
+      "oracle_max_error": 2.2537527399890678e-14,
+      "train_objective_first": 6275.531783205575,
+      "train_objective_last": 1906.6487579238847
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "heldout_rmse": 0.2472391730753587,
+      "heldout_r2": 0.5675221696946408,
+      "oracle_max_error": 1.2656542480726785e-14,
+      "train_objective_first": 7835.928891176747,
+      "train_objective_last": 1878.3986501163447
+    }
+  ],
+  "recovery": [
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.35462294399985694
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6607064039999386
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.4806384020002952
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5175029150004775
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6341455339997992
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.35723425000014686
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.42610802199942555
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.45963444800054276
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4927355179997903
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.3422622020007111
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.65250885200021
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.4976427390001845
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5069208089998938
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6368045959998199
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.31186954700024216
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.3422339500002636
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.3993196920000628
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4843638629999987
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.2966404099997817
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.5929616169996734
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.43430305599940766
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.45524487999955454
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.620228486999622
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.3146482960000867
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.3374107150002601
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.39917868100019405
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4511113739999928
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.28856604199972935
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6626030239995089
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.44875394199971197
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4679100869998365
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6399756020000495
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.3136723229999916
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.35123302699958003
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.4114272320002783
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5347536670005866
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.3120637980000538
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6504615049998392
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.5021050380000815
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.48951674300042214
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6028010390000418
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.3247156620000169
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.3378078800005824
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.40634336799939774
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5520113809998293
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.28746956800023327
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6608683929998733
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.45215107500007434
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4878662629998871
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6922015469999678
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.37453396399996564
+        }
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.34757164499933424
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.4584896710002795
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.48071654699924693
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.31088970200016774
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6507559399997263
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.47494360099972255
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4960923200005709
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.633216801999879
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.3110905030007416
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.34693333500035806
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.41717440299999
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.46353465500033053
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.2926715740004511
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.834833222999805
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.529709842999182
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5087221819994738
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6721406690003278
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.3188081770003919
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.3732454070004678
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.4388684829991689
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5211948529995425
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.3174146080000355
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6235804279995136
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.47063190700009727
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4754747449997012
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.63584763200015
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.30308909399991535
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.3932724739997866
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.45013205200029915
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5094533420005973
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.2865114950000134
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.7728616200001852
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.48630497500016645
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5224660690000746
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.7813079770003242
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.33117411799958063
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.3542763350005771
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.4489022070001738
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5138472930002536
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.3162022469996373
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6531306520000726
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.464997009000399
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4933005659995615
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.6655113220003841
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.30275667299974884
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "analyze",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.3494335349996618
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.42713058499975887
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.4863976209999237
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        0
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 0,
+          "restored": false,
+          "seconds": 0.2997216899993873
+        },
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.7002513139996154
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 7,
+          "restored": false,
+          "seconds": 0.5049835509998957
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5216290759999538
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        14
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 14,
+          "restored": false,
+          "seconds": 0.7176548769994042
+        },
+        {
+          "first": 14,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.31374691300061386
+        }
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "mode": "naive",
+      "durable_updates_at_interrupt": [
+        2,
+        7
+      ],
+      "attempts": [
+        {
+          "first": 0,
+          "last": 2,
+          "restored": false,
+          "seconds": 0.3638645729997734
+        },
+        {
+          "first": 2,
+          "last": 7,
+          "restored": true,
+          "seconds": 0.49584073100049864
+        },
+        {
+          "first": 7,
+          "last": 14,
+          "restored": true,
+          "seconds": 0.5629524490004769
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.18957059100011975,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.010264235999784432,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.22300283399999898,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.01288801299961051,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21386239299954468,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.22763749699970504,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.010757992999970156,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.2303418999999849,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.19398776900015946,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.18229010600043694,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.17089323199979845,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.010650301999703515,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21022310700027447,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.012404170000081649,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.1942472339997039,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21070039400001406,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.20651460899989615,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.01397552500020538,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.22093187400059833,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.2072023580003588,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.012979289000213612,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.01258197500010283,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.1829688179996083,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.16781352299949504,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.1675618539993593,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.16983402599998954,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.011749408000468975,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.16211663499962015,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.011725753000064287,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.18858517099943128,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.01042878499993094,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.1691074619993742,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.18215613099982875,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.19113049399948068,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.018466761999661685,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.1994181199997911,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21881559600024048,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.01122636399941257,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21873369100012496,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.013003404999835766,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.19692791500074236,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21285013699980482,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.25362647400015703,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.2206627590003336,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.013764275000539783,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21320590499999525,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.22136752699952922,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.014849316999971052,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.012831985000048007,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.16873716000009154,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.24148792599953595,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21944420199997694,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.012355955000202812,
+      "bytes": []
+    },
+    {
+      "dataset": "256",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 256,
+      "memory_capacity": null,
+      "seconds": 0.21734375600044586,
+      "bytes": [
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606,
+        173606
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.30314134299987927,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.13384070499978407,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.33541880099983246,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.11893043100008072,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.31229682299999695,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.3361159319993021,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.11560361099964211,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.3557653960006064,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.31578089899994666,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.3474038889999065,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.20133324099970196,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.13433745499969518,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.2371853619997637,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.1381961560000491,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.2052886919991579,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.2068213749998904,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.22093287799998507,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12836977300048602,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.23527520799962076,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.19760054200014565,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12110210599985294,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12385439300032886,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.23209987900008855,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.20981597999980295,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.22605030999966402,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.22476256800018746,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12261418999969464,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.20773735900002066,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.1228667770001266,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.22804360000009183,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12781594999978552,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.20217881000007765,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.2231944459999795,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.2785030650002227,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12223644599998806,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.3154077889994369,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.31770786800007045,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12213982899993425,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.3177272470002208,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12172507400009636,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.3481588649992773,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.31728554099936446,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.34463424399928044,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.3163460790001409,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12731882099978975,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.31167972099956387,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.34941453999999794,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.11955733499962662,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.12523440299992217,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.32209490800050844,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.346882700999231,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.3241183110003476,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.11918322400015313,
+      "bytes": []
+    },
+    {
+      "dataset": "2048",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 2048,
+      "memory_capacity": null,
+      "seconds": 0.340511150000566,
+      "bytes": [
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839,
+        1377839
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6538150490005137,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.5141560009997193,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.9022592710007302,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49218510300033813,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6865412010001819,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8253355669994562,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.5530851180001264,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8374198550000074,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6717004310003176,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8254022350001833,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6784745540007862,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49326106599983177,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8147912280001037,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49274300599972776,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6745382909994078,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6583142259996748,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.810505486000693,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49513059699984296,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8375845119999212,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.674599255999965,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49969544600025984,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49769259500044427,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8427947669997593,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.694193618999634,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6761538129994733,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.857664850999754,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.4838801030000468,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6864600549997704,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49376200099959533,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8253206330000467,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49078866399941035,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6790989119999722,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8580865160001849,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8266532719999304,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49685010600023816,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6753103360006207,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8241010930005359,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.49610697600019193,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6665429439999571,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.5096367879996251,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8503623219994552,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6855307180003365,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8429088989996671,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.7010001449998526,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.5168876679999812,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.7126623089998247,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8300918699997055,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.5174070540006142,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.5262606269998287,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6872024179992877,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8458118620001187,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.6712700660000337,
+      "bytes": [
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469,
+        1469
+      ]
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.5182539050001651,
+      "bytes": []
+    },
+    {
+      "dataset": "8192",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 8192,
+      "memory_capacity": null,
+      "seconds": 0.8508310919996802,
+      "bytes": [
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607,
+        5506607
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3507851059994209,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.17083380399981252,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3986391480002567,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.16507880700009991,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3645938869995007,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.39815197400002944,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.19055428699994081,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.40580073399996763,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.347141472999283,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3701444660000561,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.35426001899941184,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.16581127799963724,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3929589389999819,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.18056365800021013,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.33905087300081505,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.34735861199987994,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3898771600006512,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 11,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.16737325099984446,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.39012677399932727,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.33132022700010566,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.17851789199994528,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.1772700960000293,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3910476689998177,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.34685226600049646,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3520724239997435,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.41225206699982664,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.18211725800028944,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.35988763800014567,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.17190070200012997,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.4154446829998051,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.16889866599922243,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3563533050000842,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.44459758500033786,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.4149444490003589,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.16951207999954931,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 29,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.375153513999976,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.38458062300014717,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.1662887190004767,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 0,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3655150259992297,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.168797631000416,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3944153499996901,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 1,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3549870529996042,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.4049624130002485,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.354156053999759,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 2,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.1668704460007575,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3417060140000103,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.40119245699952444,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 3,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.17422438300036447,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.18886546999965503,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3394411269991906,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 4,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3759862440001598,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "analyze",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.36908184999992955,
+      "bytes": [
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237,
+        2237
+      ]
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "original",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.17740748500000336,
+      "bytes": []
+    },
+    {
+      "dataset": "real",
+      "seed": 47,
+      "repeat": 5,
+      "mode": "naive",
+      "train_rows": 1797,
+      "memory_capacity": null,
+      "seconds": 0.3815379679999751,
+      "bytes": [
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974,
+        1899974
+      ]
+    }
+  ],
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.5.0"
+  },
+  "pythia": "7105170f6c35fb14ce2ec9806160c1ecb4b1c102",
+  "provenance": {
+    "programs": {
+      "original": "e0c9a53db6dfaefa4fba7d0abd2be1e9310873b96897f8b7ace0ba62459c7b94",
+      "analyze": "ab21d7d44685a2eb0fe80d1b2d0a1066725fa1559da3ca16ba66f352166a9625",
+      "naive": "dda0fff1214f02e1ae0b764504176e28230bdb26f75ef54bc87b628e960576bd"
+    },
+    "pythia_package": "/opt/pythia/pythia",
+    "pythia_files": {
+      "analysis.py": "0b3c93322f6c7fa7bbd947b1986d70c99fcd5471a0d7e4f340c1da10c1335acf",
+      "ast_transform.py": "146709d44fbb22d81f25bc643021f0f69f3df4738ac7d129dceb8870398462e7"
+    },
+    "image_id": "sha256:63e3e9579fa093ff03a1c255f43156cdf685e6358ff283d55ea2a75044e6bf06",
+    "source_commit": "34c3182e48714a048510735bb2e3916c563abd4c"
+  }
+}

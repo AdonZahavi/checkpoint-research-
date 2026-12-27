@@ -1,0 +1,72 @@
+{
+  "model": "dqn",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "b1",
+        "b2",
+        "memory",
+        "situation",
+        "target_b1",
+        "target_b2",
+        "target_w1",
+        "target_w2",
+        "w1",
+        "w2"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "b1",
+        "b2",
+        "batch",
+        "error",
+        "goal",
+        "hidden",
+        "hidden_error",
+        "memory",
+        "noise",
+        "record",
+        "situation",
+        "slot",
+        "step",
+        "target_b1",
+        "target_b2",
+        "target_w1",
+        "target_w2",
+        "w1",
+        "w2"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}

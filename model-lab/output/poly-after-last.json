@@ -1,0 +1,35 @@
+{
+  "model": "poly",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "bias",
+        "weights"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "bias",
+        "error",
+        "features",
+        "prediction",
+        "step",
+        "weights"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}

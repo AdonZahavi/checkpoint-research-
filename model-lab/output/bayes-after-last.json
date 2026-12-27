@@ -1,0 +1,35 @@
+{
+  "model": "bayes",
+  "dataset": "2048",
+  "seed": 11,
+  "records": {
+    "analyze": {
+      "saved": [
+        "class_count",
+        "feature_count"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true
+      ],
+      "exact": true
+    },
+    "naive": {
+      "saved": [
+        "class_count",
+        "feature_count",
+        "result",
+        "rows",
+        "step",
+        "targets"
+      ],
+      "steps_rerun": [],
+      "result_parts_equal": [
+        true,
+        true
+      ],
+      "exact": true
+    }
+  }
+}
