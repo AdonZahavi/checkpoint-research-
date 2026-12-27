@@ -6,7 +6,8 @@ For every loop, up to `TRY` recorded calls are run, and the two with the most sa
 process is killed (SIGKILL) right after the first, the middle and the last save. A new process
 makes the same call again. It must continue from the save. Then the returned value, all arguments and NumPy's
 global random generator must be equal to those of the original function, byte for byte. A call that
-ends in an exception must end in the same one. Set PYTHIA15 to test another copy of Pythia 1.5.
+ends in an exception must end in the same one. Set PYTHIA15 to test another copy of Pythia 1.5, and VERSION to
+test "strict" (with ORIGINAL_PYTHIA) or "inputs" instead of "static".
 """
 import argparse
 from collections import Counter
@@ -17,6 +18,7 @@ import json
 import os
 from pathlib import Path
 import pickle
+import resource
 import random
 import signal
 import sys
@@ -27,6 +29,7 @@ import warnings
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+VERSION = os.environ.get("VERSION", "static")
 sys.path[:0] = [str(HERE), str(HERE.parent / "outside-loops"), os.environ.get("PYTHIA15", str(HERE.parent / "pythia-1.5"))]
 from forks import serve, servers                                           # noqa: E402
 from loops import all_loops                                                 # noqa: E402
@@ -131,21 +134,27 @@ def worker(module, name, line, call, mode, kill, folder):
             return pickle.loads(choice_file.read_bytes())
 
         transform.choose = remembered
+        if VERSION == "strict":               # the run-time code of the original, see pythia15/strict.py
+            resource.setrlimit(resource.RLIMIT_DATA, (2 << 30, 2 << 30))      # some loops use all memory otherwise
+            from pythia15.strict import original_persist
+            persist = original_persist()
+            tempfile.tempdir = folder
+            os.chdir(folder)
         commit, begin = persist.Loader.commit, persist.Loader.__init__
 
-        def counted(loader, values):
-            commit(loader, values)
-            report["sizes"].append(loader.last_size)
+        def counted(loader, *values):
+            commit(loader, *values)
+            report["sizes"].append(loader.filename.stat().st_size if VERSION == "strict" else loader.last_size)
             if len(report["sizes"]) == kill:
                 os.kill(os.getpid(), signal.SIGKILL)
 
         def noted(loader, *arguments):
             begin(loader, *arguments)
-            report["resumed"] += loader.saves
+            report["resumed"] += bool(loader) if VERSION == "strict" else loader.saves
 
         persist.Loader.commit, persist.Loader.__init__ = counted, noted
         import inspect
-        replacement, report["save"] = transform.checkpoint(module, name, line, folder)
+        replacement, report["save"] = transform.checkpoint(module, name, line, folder, version=VERSION)
         function = inspect.unwrap(replacement)
     recorded = pickle.loads(Path(call).read_bytes())
     np.random.set_state(recorded["random"])

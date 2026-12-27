@@ -1052,7 +1052,8 @@
    "self"
   ],
   "not_used": {
-   "original gives different results: [result]: float64 (2,) 337d40983981000a4c64a44d56ed532be5418437d9b13a7261ee5f65e416a774 / float64 (2,) b295991e89e60b5c1": 1
+   "original gives different results in some of 20 runs": 1,
+   "original gives different results: [result]: float64 (2,) b295991e89e60b5c111e173a7245335ce468106069da69983eb70ee1c97da1e3 / float64 (2,) 337d40983981000a4": 1
   },
   "crashes": [
    {
@@ -1068,13 +1069,13 @@
     "result": "correct"
    },
    {
-    "call": "sklearn.cluster._bisect_k_means:BisectingKMeans._inertia_per_cluster-3199-5.pickle",
+    "call": "sklearn.cluster._bisect_k_means:BisectingKMeans._inertia_per_cluster-3199-0.pickle",
     "saves": 2,
     "after_save": 1,
     "result": "correct"
    },
    {
-    "call": "sklearn.cluster._bisect_k_means:BisectingKMeans._inertia_per_cluster-3199-5.pickle",
+    "call": "sklearn.cluster._bisect_k_means:BisectingKMeans._inertia_per_cluster-3199-0.pickle",
     "saves": 2,
     "after_save": 2,
     "result": "correct"
@@ -1082,7 +1083,7 @@
   ],
   "bytes": [
    6720,
-   6756
+   6723
   ],
   "verdict": "correct"
  },
@@ -1550,7 +1551,7 @@
    }
   ],
   "bytes": [
-   278846,
+   278872,
    192996
   ],
   "verdict": "correct"
@@ -2867,7 +2868,7 @@
    }
   ],
   "bytes": [
-   88,
+   92,
    89
   ],
   "verdict": "correct"

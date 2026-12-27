@@ -57,7 +57,7 @@ def worker(number, mode, seed, full, kill, folder):
         save = None
         if mode == "no table":
             effects.SCIKIT_LEARN.clear()
-        elif mode != "pythia15":
+        elif mode not in ("pythia15", "strict", "inputs"):
             persist.Loader = plain_loader(persist.Loader)
             import inspect
             from pythia15.analysis import choose
@@ -69,20 +69,26 @@ def worker(number, mode, seed, full, kill, folder):
             else:
                 left_out = mode.removeprefix("without ")
                 save = [n for part in MANUAL[name].values() for n in part if n != left_out]
+        version = {"strict": "strict", "inputs": "inputs"}.get(mode, "static")
+        if version == "strict":               # the run-time code of the original, see pythia15/strict.py
+            from pythia15.strict import original_persist
+            persist = original_persist()
+            tempfile.tempdir = folder
+            os.chdir(folder)
         commit, begin = persist.Loader.commit, persist.Loader.__init__
 
-        def counted(loader, values):
-            commit(loader, values)
-            report["sizes"].append(loader.last_size)
+        def counted(loader, *values):
+            commit(loader, *values)
+            report["sizes"].append(loader.filename.stat().st_size if version == "strict" else loader.last_size)
             if len(report["sizes"]) == kill:
                 os.kill(os.getpid(), signal.SIGKILL)
 
         def noted(loader, *arguments):
             begin(loader, *arguments)
-            report["resumed"] += loader.saves
+            report["resumed"] += bool(loader) if version == "strict" else loader.saves
 
         persist.Loader.commit, persist.Loader.__init__ = counted, noted
-        report["save"] = transform.checkpoint(module, function, line, folder, save)[1]
+        report["save"] = transform.checkpoint(module, function, line, folder, save, version)[1]
     start = time.perf_counter()
     result = run(seed, full)
     report["seconds"] = time.perf_counter() - start
@@ -205,16 +211,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--loops", default=",".join(map(str, CASES)))
     parser.add_argument("--unseen", action="store_true")
+    parser.add_argument("--modes", help="for example strict,inputs. strict needs ORIGINAL_PYTHIA, see pythia15/strict.py")
     parser.add_argument("--out", type=Path, default=HERE / f"results/crash-test{'-unseen' if UNSEEN else ''}.json")
     args = parser.parse_args()
     tasks = []
     for number in map(int, args.loops.split(",")):
-        modes = ["pythia15", "no table", "locals", "locals and arguments"]
+        modes = ["pythia15", "inputs", *(["strict"] if "ORIGINAL_PYTHIA" in os.environ else []), "no table", "locals",
+                 "locals and arguments"]
         if UNSEEN:
             modes.remove("no table")          # these loops do not call scikit-learn
         if number in DRAWN:
             names = [n for part in MANUAL[CASES[number][0]].values() for n in part]
             modes += ["manual", *(f"without {n}" for n in names)]
+        if args.modes:
+            modes = args.modes.split(",")
         tasks += [(number, mode, full) for mode in modes for full in (False, True)]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         pairs = sorted({(number, full) for number, _, full in tasks})

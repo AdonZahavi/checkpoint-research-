@@ -51,6 +51,7 @@ def serve(worker, seconds):
         task = json.loads(line)
         child = os.fork()
         if child == 0:
+            os.setpgid(0, 0)
             folder = Path(task[-1])
             errors = os.open(folder / "errors.txt", os.O_WRONLY | os.O_CREAT | os.O_TRUNC)
             os.dup2(errors, 1)
@@ -65,4 +66,9 @@ def serve(worker, seconds):
                 traceback.print_exc()
                 sys.stderr.flush()
             os._exit(code)
-        print(os.waitstatus_to_exitcode(os.waitpid(child, 0)[1]), flush=True)
+        code = os.waitstatus_to_exitcode(os.waitpid(child, 0)[1])
+        try:
+            os.killpg(child, signal.SIGKILL)  # processes that the task started, for example joblib's
+        except ProcessLookupError:
+            pass
+        print(code, flush=True)

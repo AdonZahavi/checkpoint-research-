@@ -45,7 +45,7 @@ def one_run(number, mode, pythia15, scale, action, generated):
     if scale > 1:
         blobs = cases.blobs
         cases.blobs = lambda seed, samples=400, *others, **more: blobs(seed, samples * scale, *others, **more)
-    original = mode in ("selective", "locals")
+    original = mode in ("selective", "locals", "strict")
     persist = rebuilt_test.original_persist() if original else __import__("pythia15.persist").persist
     seconds, sizes, extra, start = [], [], [], [0]
     commit, begin, enter = persist.Loader.commit, persist.Loader.__init__, persist.Loader.__enter__
@@ -73,7 +73,7 @@ def one_run(number, mode, pythia15, scale, action, generated):
     persist.Loader.__init__, persist.Loader.__enter__ = timed(begin), timed(enter)
     if not original:
         persist.call = timed(persist.call)
-    module = rebuilt_test.load(generated / f"{number}-{'pythia 1.5' if not original else mode}.py")
+    module = rebuilt_test.load(generated / f"{number}-{mode}.py")
     adapters.install(number, cases.CASES[number][1], getattr(module, adapters.REBUILT[number][1]))
     if memory:
         tracemalloc.start()
@@ -98,7 +98,8 @@ def main():
         print(json.dumps(one_run(int(number), mode, folder, options.scale, action, Path(generated))), file=sys.__stdout__)
         return
     now = str(HERE.parent / "pythia-1.5")
-    versions = {"original": ("selective", now), "locals": ("locals", now), "pythia 1.5": ("pythia 1.5", now),
+    versions = {"original": ("selective", now), "locals": ("locals", now),
+                "strict": ("strict", now), "inputs": ("inputs", now), "pythia 1.5": ("pythia 1.5", now),
                 **{name: ("pythia 1.5", str(Path(folder).resolve()))
                    for name, folder in (text.split("=") for text in options.also)}}
     environment = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", ORIGINAL_PYTHIA=options.pythia)

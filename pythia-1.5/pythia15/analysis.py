@@ -25,7 +25,7 @@ import numpy as np
 
 from . import effects
 from .effects import Effect
-from .persist import NUMPY_RANDOM
+from .persist import ATOMS, NUMPY_RANDOM
 
 NOTHING = frozenset()
 GLOBAL_RANDOM = np.random.mtrand._rand
@@ -138,6 +138,8 @@ class Function:
     random: set = field(default_factory=set)       # where NumPy's global random generator may be used
     region: str = "outside"
     sees_locals: bool = False
+    given: dict | None = None          # version "inputs": name -> value that it has whenever it is read
+    kinds: dict = field(default_factory=dict)    # version "inputs": name -> type, where only that is known
 
     def __post_init__(self):
         arguments = self.node.args
@@ -145,6 +147,7 @@ class Function:
         everything += [a for a in (arguments.vararg, arguments.kwarg) if a]
         self.parameters = [a.arg for a in everything]
         self.points = {p: {"argument " + p} for p in self.parameters}
+        self.arrays |= {"argument " + p for p in self.parameters if self.is_plain_array(p)}
         self.locals = set(self.parameters)
         for node in ast.walk(self.node):
             if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
@@ -186,6 +189,44 @@ class Function:
             if name not in self.parameters and all(callable(f) for f in functions):
                 found[name] = functions
         return found
+
+    # ---- what is known about the inputs (version "inputs")
+
+    def is_plain_array(self, name):
+        value = (self.given or {}).get(name)
+        return type(value) is np.ndarray and value.dtype != object
+
+    def actual(self, e):
+        """The value of an expression, if it is a name with a known value."""
+        return self.given.get(e.id) if self.given and isinstance(e, ast.Name) else None
+
+    def own_method(self, function):
+        """The Python function behind `object.name`, if the type of the object is known."""
+        if self.given is None or not (isinstance(function, ast.Attribute) and isinstance(function.value, ast.Name)):
+            return None
+        name = function.value.id
+        kind = type(self.given[name]) if self.given.get(name) is not None else self.kinds.get(name)
+        found = inspect.getattr_static(kind, function.attr, None) if kind is not None else None
+        hidden = function.attr in getattr(self.given.get(name), "__dict__", ())
+        return found if isinstance(found, types.FunctionType) and not hidden else None
+
+    def told(self, function, e, shift=0):
+        """What the caller knows about the arguments of a function: types, and functions."""
+        try:
+            parameters = [p.name for p in inspect.signature(function).parameters.values()]
+        except (TypeError, ValueError):
+            return ()
+        found = []
+        for key, part in [*enumerate(e.args, shift), *((k.arg, k.value) for k in e.keywords)]:
+            if isinstance(part, ast.Starred):
+                break
+            name = parameters[key] if isinstance(key, int) and key < len(parameters) else key
+            value = self.actual(part)
+            if isinstance(value, types.FunctionType):
+                found.append((name, value))
+            elif value is not None or isinstance(part, ast.Name) and part.id in self.kinds:
+                found.append((name, type(value) if value is not None else self.kinds[part.id]))
+        return tuple(found)
 
     # ---- objects
 
@@ -328,6 +369,8 @@ class Function:
             case None | ast.Constant():
                 return set()
             case ast.Name(id=name):
+                if self.given and name in self.given and isinstance(self.given[name], ATOMS):
+                    return set()
                 if name in self.locals:
                     return set(self.points.get(name, ()))
                 self.may_use_random(e)
@@ -427,6 +470,18 @@ class Function:
         owner = None
         if isinstance(function, ast.Name) and function.id in self.calls:
             candidates = self.calls[function.id]
+        elif callable(self.actual(function)):
+            candidates = [self.actual(function)]
+            owner = self.value(function)
+        elif (method := self.own_method(function)) is not None:
+            owner = self.value(function.value)
+            effect = self.effect_of(method, constants, self.told(method, e, 1) + self.told_self(method, function))
+            if effect is not None:
+                if effect.random:
+                    self.random.add(self.region)
+                return self.apply(e, effect, [(0, owner), *((k + 1 if isinstance(k, int) else k, o) for k, o in given)],
+                                  spread, method)
+            candidates = [None]
         elif self.is_global(function):
             self.may_use_random(function)
             candidates = [self.look_up(function)]
@@ -436,26 +491,29 @@ class Function:
         if candidates in ([locals], [vars], [eval], [exec]):
             self.sees_locals = True
             return self.new(e, set().union(*self.points.values()))
-        if isinstance(function, ast.Attribute) and owner is not None:
+        if isinstance(function, ast.Attribute) and owner is not None and self.own_method(function) is None:
             return self.method(e, function.attr, owner, given)
         result = set()
         overwrites = []
         for candidate in candidates:
-            effect = None if candidate is None else self.effect_of(candidate, constants)
-            if spread and effect is not None and effect.changes:
+            told = self.told(candidate, e) if self.given is not None and candidate is not None else ()
+            effect = None if candidate is None else self.effect_of(candidate, constants, told)
+            if self.given is None and spread and effect is not None and effect.changes:
                 effect = None              # it is not visible which argument is which
             overwrites.append(effect.overwrites if effect else NOTHING)
             if effect is None or effect.random:
                 self.random.add(self.region)
             if effect is None:
                 self.unknown.add(ast.unparse(function))
+                if self.given is not None and isinstance(function, ast.Attribute) and self.is_global(function):
+                    self.change({"global " + ast.unparse(function.value)})     # `seen.append` changes `seen`
                 # Calling a lambda or a partial may change what it holds, but not the callable itself.
                 callables = {o for o in owner or () if o in self.callables}
                 everything = self.reach(set().union(owner or set(), *[o for _, o in given])) - callables
                 self.change(everything)
                 result |= everything | self.new(e, everything)
             else:
-                made = self.apply(e, effect, given)
+                made = self.apply(e, effect, given, spread and self.given is not None, candidate)
                 if candidate is functools.partial:
                     self.callables |= made
                 if (getattr(candidate, "__module__", "") == "numpy" and candidate.__name__ in effects.MAKES_ARRAY
@@ -468,8 +526,23 @@ class Function:
                     self.overwritten.add((argument.lineno, argument.col_offset))
         return result
 
-    def apply(self, e, effect, given):
+    def told_self(self, method, function):
+        """The type of the object that a method belongs to."""
+        name, first = function.value.id, next(iter(inspect.signature(method).parameters), None)
+        value = self.given.get(name)
+        return ((first, type(value) if value is not None else self.kinds[name]),)
+
+    def apply(self, e, effect, given, spread=False, function=None):
         shared = set()
+        if spread:                            # from the first `*x` on, a value may be for any parameter
+            first = next((k for k, a in enumerate(e.args) if isinstance(a, ast.Starred)), len(e.args))
+            later = {k for k in (*effect.changes, *(effect.shares or ())) if isinstance(k, str) or k >= first}
+            for key, objects in given:
+                if key is None or isinstance(key, int) and key >= first:
+                    if later & effect.changes:
+                        self.change(self.reach(objects))
+                    if effect.shares is None or later & effect.shares:
+                        shared |= self.reach(objects)
         for key, objects in given:
             if key in effect.changes:
                 self.change(objects if effect is effects.BUILTINS["next"] else self.reach(objects))
@@ -504,14 +577,32 @@ class Function:
         self.change(everything)
         return everything | self.new(e, everything)
 
-    def effect_of(self, function, constants):
+    def effect_of(self, function, constants, told=()):
         known = effects.known_effect(function, constants)
         if known is not None:
             return known
+        if self.given is not None:
+            if isinstance(function, functools.partial) or isinstance(function, types.MethodType):
+                return self.effect_of_wrapped(function, constants)
+            declared = effects.declared_effect(function) if "cython_function" in type(function).__name__ else None
+            if declared is not None:
+                return declared
         function = unwrap(function)
         if not isinstance(function, types.FunctionType) or function in self.active or len(self.active) > 12:
             return None
-        return summary(function, (*self.active, function))
+        return summary(function, (*self.active, function), self.given is not None, told)
+
+    def effect_of_wrapped(self, function, constants):
+        """The effect of a method or a partial, or None if it may change what it holds."""
+        partial = isinstance(function, functools.partial)
+        held = len(function.args) if partial else 1
+        effect = self.effect_of(function.func if partial else function.__func__, constants)
+        fixed = {*range(held), *(function.keywords if partial else ())}
+        if effect is None or fixed & effect.changes or effect.shares is None or fixed & effect.shares:
+            return None
+        def move(keys):
+            return frozenset(k - held if isinstance(k, int) else k for k in keys)
+        return Effect(move(effect.changes), move(effect.shares), random=effect.random)
 
 
 def stores_a_copy(target):
@@ -530,18 +621,53 @@ def unwrap(function):
     return function
 
 
-@functools.lru_cache(maxsize=None)
-def summary(function, active):
-    """Read a Python function and describe it as an Effect, or None if it can't be read."""
+def function_node(function):
+    """The source of a function as a tree. A lambda is found only if it is the only one in its statement."""
+    text = textwrap.dedent(inspect.getsource(function))
+    if function.__name__ != "<lambda>":
+        return ast.parse(text).body[0]
     try:
-        node = ast.parse(textwrap.dedent(inspect.getsource(function))).body[0]
+        tree = ast.parse(text)
+    except SyntaxError:                       # part of a longer statement: `f(x, lambda y: y + 1,`
+        tree = ast.parse(text[text.index("lambda"):].rstrip().rstrip(",)"))
+    found, = [n for n in ast.walk(tree) if isinstance(n, ast.Lambda)]
+    return ast.copy_location(ast.FunctionDef("lambda_", found.args, [ast.copy_location(ast.Return(found.body), found)],
+                                             [], type_params=[]), found)
+
+
+def known_inside(node, function, told):
+    """What is known inside a function: what its caller knows, and what its closure holds."""
+    stored = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load)}
+    given = {name: value for name, value in told if name not in stored and isinstance(value, types.FunctionType)}
+    return given, {name: value for name, value in told if name not in stored and isinstance(value, type)}
+
+
+@functools.lru_cache(maxsize=None)
+def summary(function, active, inputs=False, told=()):
+    """Read a Python function and describe it as an Effect, or None if it can't be read.
+
+    With `inputs`, `told` holds what the caller knows about the arguments."""
+    try:
+        node = function_node(function) if inputs else ast.parse(textwrap.dedent(inspect.getsource(function))).body[0]
         if any(isinstance(d, ast.Name) and d.id == "new" for d in getattr(node, "decorator_list", ())):
             return effects.FRESH               # Pythia's own declaration, trusted as in Pythia
-        read = Function(node, function.__globals__, active=active)
-    except (OSError, SyntaxError, TypeError, Unsupported):
+        names = function.__globals__
+        held = dict(zip(function.__code__.co_freevars, function.__closure__ or ())) if inputs else {}
+        if held:                              # names of the function around it are looked up like globals
+            names = {**names, **{name: cell.cell_contents for name, cell in held.items()}}
+        given, kinds = known_inside(node, function, told) if inputs else (None, {})
+        read = Function(node, names, active=active, given=given, kinds=kinds)
+    except (OSError, SyntaxError, TypeError, ValueError, Unsupported):
         return None
     if not isinstance(node, ast.FunctionDef) or node.args.vararg or node.args.kwarg:
         return None
+    if {"global " + name for name in held} & {o.split(".")[0] for o in {*read.changed, *read.returned}}:
+        return None                           # it may change or return an object that it holds
+    if inputs:                                # a list as a default value belongs to the function
+        kept = {p.name for p in inspect.signature(function).parameters.values()
+                if p.default is not p.empty and not isinstance(p.default, IMMUTABLE)}
+        if {"argument " + name for name in kept} & {*read.changed, *read.returned}:
+            return None
     changed, shared = set(), set()
     for position, name in enumerate(read.parameters):
         if "argument " + name in read.changed:
@@ -644,8 +770,35 @@ def compiled(module_code, function):
     return module_code
 
 
-def choose(source, names, function, line):
-    """What to save for the loop at `line` of `function`. `names` are the module's globals."""
+def always_the_same(node, loop, values):
+    """The names in `values` that have this value wherever they are read: arguments that are not assigned,
+    and names that are assigned only before the loop, outside of any other loop, and read only after that."""
+    places, reads = {}, {}
+    for n in ast.walk(node):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
+            reads.setdefault(n.id, []).append(n.lineno)
+        if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load):
+            places.setdefault(n.id, []).append(n)
+        elif isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n is not node:
+            places.setdefault(n.name, []).append(n)
+        elif isinstance(n, ast.ExceptHandler) and n.name:
+            places.setdefault(n.name, []).append(n)
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            for alias in n.names:
+                places.setdefault((alias.asname or alias.name).split(".")[0], []).append(n)
+    parameters = {a.arg for a in ast.walk(node.args) if isinstance(a, ast.arg)}
+    repeated = {id(n) for part in ast.walk(node)
+                if isinstance(part, (ast.For, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp))
+                for n in ast.walk(part)}
+    return {name: value for name, value in values.items()
+            if name in parameters and name not in places
+            or name not in parameters and name in places and not any(id(n) in repeated for n in places[name])
+            and max(n.end_lineno for n in places[name]) < min([loop.lineno, *reads.get(name, ())])}
+
+
+def choose(source, names, function, line, values=None):
+    """What to save for the loop at `line` of `function`. `names` are the module's globals. `values` are
+    the values of the local names when the loop starts, for the version "inputs"."""
     tree = ast.parse(source)
     node = definition(tree, function)
     loops = [n for n in ast.walk(node) if isinstance(n, ast.For) and n.lineno == line] if node else []
@@ -653,7 +806,7 @@ def choose(source, names, function, line):
         raise Unsupported(f"no `for` loop at line {line} of {function}")
     loop, = loops
     code = compiled(compile(source, "<source>", "exec", dont_inherit=True), function)
-    read = Function(node, names, loop)
+    read = Function(node, names, loop, given=None if values is None else always_the_same(node, loop, values))
     save, needed = names_to_save(code, loop, node, read, body_only=False)
     always, _ = names_to_save(code, loop, node, read, body_only=True)
     assigned = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}

@@ -918,7 +918,8 @@
    "x_squared_norms"
   ],
   "not_used": {
-   "original gives different results: [arguments][self][_bisecting_tree][left][score]: float64 28.100208282470703 / float64 28.10021209716797": 1
+   "original gives different results: [arguments][self][_bisecting_tree][right][score]: float64 2.8220184640374564 / float64 2.822018464037457": 1,
+   "original gives different results: [arguments][self][_bisecting_tree][left][score]: float64 28.100210189819336 / float64 28.10021209716797": 1
   },
   "crashes": [
    {
@@ -1019,7 +1020,7 @@
   ],
   "bytes": [
    3218,
-   44402
+   44416
   ],
   "verdict": "correct"
  },
@@ -1140,8 +1141,8 @@
    }
   ],
   "bytes": [
-   3869,
-   3697
+   3870,
+   3698
   ],
   "verdict": "correct"
  },
@@ -1534,7 +1535,7 @@
   ],
   "bytes": [
    651,
-   709
+   754
   ],
   "verdict": "correct"
  },

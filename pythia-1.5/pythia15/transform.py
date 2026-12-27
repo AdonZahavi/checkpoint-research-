@@ -4,7 +4,7 @@ import importlib
 import inspect
 from pathlib import Path
 
-from . import persist
+from . import inputs, persist, strict
 from .analysis import Unsupported, choose, compiled, definition
 
 PREFIX = "pythia_"
@@ -19,8 +19,14 @@ def marked_line(source, function):
     return lines[0]
 
 
-def instrument(source, function, line, names, changed=(), last=()):
-    """The source with the loop at `line` saving `names`, and the contents of the `changed` arguments."""
+def instrument(source, function, line, names, changed=(), last=(), version="static"):
+    """The source with the loop at `line` saving `names`, and the contents of the `changed` arguments.
+
+    `version` is "static"; "inputs", which reads the loop once more when it starts, with the functions
+    and types that it was given; or "strict", which saves what the original saves, with the original's code."""
+    if version == "strict":
+        return strict.instrument(source, function, line, [n for n in names if n not in last])
+    loader = f"{PREFIX}inputs.Loader({PREFIX}source, globals(), " if version == "inputs" else f"{PREFIX}persist.Loader("
     tree = ast.parse(source)
     node = definition(tree, function)
     arguments = node.args
@@ -31,7 +37,7 @@ def instrument(source, function, line, names, changed=(), last=()):
         def visit_For(self, loop):
             if loop.lineno != line:
                 return self.generic_visit(loop)
-            lines = [f"with {PREFIX}persist.Loader(__file__, {f'{function}:{line}'!r}, locals(), "
+            lines = [f"with {loader}__file__, {f'{function}:{line}'!r}, locals(), "
                      f"{tuple(parameters)!r}, {tuple(names)!r}, {tuple(changed)!r}, {tuple(last)!r}) as {PREFIX}saver:"]
             if names:
                 lines += [f"    if {PREFIX}saver:", f"        ({', '.join(names)},) = {PREFIX}saver.move()"]
@@ -53,6 +59,9 @@ def instrument(source, function, line, names, changed=(), last=()):
         if (k == 0 and ast.get_docstring(tree) is not None
                 or isinstance(statement, ast.ImportFrom) and statement.module == "__future__"):
             after = k + 1
+    if version == "inputs":
+        tree.body.insert(after, ast.parse(f"{PREFIX}source = {source!r}").body[0])
+        tree.body.insert(after, ast.parse(f"from pythia15 import inputs as {PREFIX}inputs").body[0])
     tree.body.insert(after, ast.parse(f"from pythia15 import persist as {PREFIX}persist").body[0])
     return ast.unparse(ast.fix_missing_locations(tree)) + "\n"
 
@@ -66,7 +75,7 @@ def find(module, function):
     return inspect.unwrap(owner)
 
 
-def checkpoint(module_name, function, line=None, folder=".", save=None):
+def checkpoint(module_name, function, line=None, folder=".", save=None, version="static"):
     """Make the installed library use a checkpointing version of `function`, in this process only.
 
     `function` is "name" or "Class.name". The library's files are not changed. The generated file is
@@ -81,11 +90,15 @@ def checkpoint(module_name, function, line=None, folder=".", save=None):
         choice = choose(source, vars(module), function, line)
         save, changed, last = choice.save, choice.changed, choice.last
     path = Path(folder) / f"{module_name}.{function}.py"
-    path.write_text(instrument(source, function, line, save, changed, last), encoding="utf-8")
+    path.write_text(instrument(source, function, line, save, changed, last, version), encoding="utf-8")
     code = compiled(compile(path.read_text(encoding="utf-8"), str(path), "exec", dont_inherit=True), function)
     target = find(module, function)
     if code.co_freevars != target.__code__.co_freevars:
         raise Unsupported(f"{function} uses other names from outside after the change")
     setattr(module, f"{PREFIX}persist", persist)
+    setattr(module, f"{PREFIX}inputs", inputs)
+    setattr(module, f"{PREFIX}source", source)
+    if version == "strict":
+        setattr(module, strict.PERSIST, strict.original_persist())
     target.__code__ = code
     return target, save

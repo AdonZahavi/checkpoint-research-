@@ -29,7 +29,8 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "outside-loops"), str(HERE.parent /
 from forks import serve, servers                                           # noqa: E402
 
 SEEDS = (11, 29, 47)
-MODES = ("selective", "locals", "pythia 1.5", "installed")
+MODES = ("selective", "locals", "strict", "pythia 1.5", "inputs", "installed")
+VERSIONS = {"strict": "strict", "pythia 1.5": "static", "inputs": "inputs"}
 
 
 def load(path):
@@ -59,7 +60,7 @@ def worker(number, mode, seed, full, kill, generated, folder):
     _, library, name, line, run = CASES[number]
     report = {"sizes": [], "resumed": 0}
     if mode not in ("scikit-learn", "rebuilt"):
-        persist = original_persist() if mode in ("selective", "locals") else importlib.import_module("pythia15.persist")
+        persist = original_persist() if mode in ("selective", "locals", "strict") else importlib.import_module("pythia15.persist")
         commit, enter = persist.Loader.commit, persist.Loader.__enter__
 
         def counted(loader, *values):
@@ -107,8 +108,11 @@ def generate(folder):
                                        and ast.unparse(n.func) == "transaction.commit")
         line = marked_line(source, function)
         choice = choose(source, vars(load(path)), function, line)
-        texts["pythia 1.5"] = instrument(source, function, line, choice.save, choice.changed, choice.last)
-        names[number, "pythia 1.5"] = [n for n in choice.save if n not in choice.last]
+        for mode, version in VERSIONS.items():
+            if version == "static" or "version" in instrument.__code__.co_varnames:      # earlier copies have only one
+                more = (version,) if version != "static" else ()
+                texts[mode] = instrument(source, function, line, choice.save, choice.changed, choice.last, *more)
+                names[number, mode] = [n for n in choice.save if n not in choice.last]
         names[number, "last update"] = choice.last
         for mode, text in texts.items():
             (folder / f"{number}-{mode}.py").write_text(text)
@@ -171,7 +175,7 @@ def main():
     for r in records:
         r["name"] = CASES[r["loop"]][0]
         r["saved_names"] = names.get((r["loop"], r["mode"]))
-        if r["mode"] == "pythia 1.5":
+        if r["mode"] in ("pythia 1.5", "inputs"):
             r["saved_at_last_update"] = names[r["loop"], "last update"]
         print(r["loop"], r["name"], r["mode"], r["setting"], r.get("error") or r["same_as_scikit_learn"], r.get("bytes_per_save"),
               [(c["after_save"], c["outcome"][:90]) for c in r.get("crashes", [])], r["saved_names"] or "")

@@ -5,7 +5,11 @@ with. Everything not listed here is UNKNOWN: it may change every argument and re
 A missing entry therefore makes checkpoints larger. A wrong entry can make recovery wrong.
 """
 from dataclasses import dataclass, replace
+import functools
 import inspect
+from pathlib import Path
+import re
+import sys
 
 import numpy as np
 
@@ -122,7 +126,7 @@ def known_effect(function, keywords):
     if module.split(".")[0] in PURE_MODULES:
         if name in ("errstate", "warn", "finfo", "iinfo"):
             return FRESH
-        changed = {"out"} | {k for k in keywords if k.startswith("overwrite_") and keywords[k]}
+        changed = {"out", "output"} | {k for k in keywords if k.startswith("overwrite_") and keywords[k]}
         if any(k.startswith("overwrite_") for k in changed):
             return None
         if name in CHANGES_FIRST:
@@ -136,9 +140,41 @@ def known_effect(function, keywords):
     return None
 
 
+NUMBER = re.compile(r"(unsigned )?(int|long|float|double|bint|bool|str|size_t|Py_ssize_t|SIZE_t|DTYPE_t|floating|Y_DTYPE_C|"
+                    r"(np\.|cnp\.)?\w*(int|uint|float|intp)\d*_t)( \w+)?( not None)?")
+
+
+@functools.lru_cache(maxsize=None)
+def declared_effect(function):
+    """What the source of a compiled (Cython) function declares: it can't change a `const` array or a number.
+    None if the library doesn't come with this source."""
+    module = sys.modules.get(getattr(function, "__module__", None) or "")
+    if not getattr(module, "__file__", None):
+        return None
+    path = Path(module.__file__).with_name(module.__name__.split(".")[-1] + ".pyx")
+    if not path.exists():
+        return None
+    text = re.sub(r"#.*", "", path.read_text(encoding="utf-8"))
+    found = re.findall(rf"^(?:cp)?def (?:[\w.\[\]:, ]+ )?{function.__name__}\(([^()]*(?:\([^()]*\)[^()]*)*)\)", text, re.M)
+    if len(found) != 1:
+        return None
+    parts, depth = [""], 0
+    for letter in found[0]:
+        depth += (letter in "[(") - (letter in "])")
+        if letter == "," and not depth:
+            parts.append("")
+        else:
+            parts[-1] += letter
+    changed = set()
+    for position, part in enumerate(p for p in (" ".join(p.split("=")[0].split()) for p in parts) if p):
+        if not part.startswith("const ") and not NUMBER.fullmatch(part):
+            changed |= {position, part.removesuffix(" not None").split()[-1]}
+    return Effect(frozenset(changed), None, random="random" in text)
+
+
 def _out_position(function):
     try:
         names = list(inspect.signature(function).parameters)
     except (TypeError, ValueError):
         return 2 if getattr(function, "__name__", "") == "dot" else None
-    return names.index("out") if "out" in names else None
+    return next((names.index(name) for name in ("out", "output") if name in names), None)

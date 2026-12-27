@@ -101,6 +101,10 @@ A process is killed with SIGKILL right after a save. A new process runs the same
 - **The earlier version was smaller but not static.** Up to commit 928e5dd, Pythia 1.5 chose the names before the loop, and then
   compared the contents of arguments at every save and wrote only what had changed. This version decides everything before
   the first update, as the original does. The earlier results are in the files `*-comparing.json`.
+- **A repair:** the first static version (commit 7519e2c) restored a method or a `functools.partial` that was given as an argument without
+  the object inside it, and could then continue with a wrong result. None of the loops here showed it. It is repaired, and
+  `test_given_functions.py` tests it.
+- **Other versions:** the result files also hold the strict version and the one that reads its inputs, see [the comparison](../pythia-1.5/VERSIONS.md).
 - **A correction:** our test used to save NumPy's random generator for Locals too, which the paper's Locals does not. Loops 5 and 7
   are about 2,600 bytes smaller for Locals now. The earlier version was therefore smaller than Locals for 11 of 14 loops, not 12.
 - **Against the manual list:** about equal for loops 1, 3 and 11, 1.1 to 1.8 times as large for 5, 10, 13 and 16, and 5.5 times for 8.

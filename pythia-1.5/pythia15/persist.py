@@ -300,6 +300,10 @@ class Existing:
         elif isinstance(value, types.FunctionType):
             inside = (code_parts(value.__code__), value.__defaults__, tuple((value.__kwdefaults__ or {}).items()),
                       tuple(cell_contents(cell) for cell in value.__closure__ or ()))
+        elif isinstance(value, types.MethodType):
+            inside = value.__func__, value.__self__
+        elif isinstance(value, functools.partial):
+            inside = value.func, value.args, value.keywords
         elif is_function(value):
             inside = getattr(value, "__name__", "")
         else:
@@ -495,12 +499,13 @@ NUMPY_RANDOM = "numpy's global random generator"
 
 
 class Loader:
-    def __init__(self, source_file, place, values, arguments, names, changed=(), last=()):
+    def __init__(self, source_file, place, values, arguments, names, changed=(), last=(), unused=()):
         """`place` names the loop. `values` are all local names, with the result of `call` as `CALL`.
         `names` are saved. `changed` are the names whose object exists before the loop and may be
         changed in it. The names in `last` are needed only after the loop: a `range` loop saves
-        them once, at its last update."""
-        self.last = {name: values.get(name, UNBOUND) for name in last}
+        them once, at its last update. The names in `unused` are never saved."""
+        self.unused = {name for name in names if name in unused}
+        self.last = {name: values.get(name, UNBOUND) for name in {*last, *self.unused}}
         existing = {name: values.get(name, UNBOUND) for name in arguments}
         for name in changed:                  # an object of another kind is written in full every time
             if name not in existing and (can_put_back(values.get(name)) or is_function(values.get(name))):
@@ -556,7 +561,7 @@ class Loader:
 
     def commit(self, values):
         more = isinstance(self.iterator, RANGES) and self.iterator.__length_hint__() > 0
-        state = tuple(NOT_SAVED if more and name in self.last else values.get(name, UNBOUND) for name in self.names)
+        state = tuple(NOT_SAVED if name in self.unused or more and name in self.last else values.get(name, UNBOUND) for name in self.names)
         values.clear()                        # do not keep temporary arrays alive until the next save
         data = self.encode((self.existing.now(), self.iterator, state))
         if self.saves == 0:

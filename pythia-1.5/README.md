@@ -9,6 +9,9 @@ In a [test across scikit-learn](../sklearn-wide/README.md) it was right for 92 o
 This is a separate program. It does not change or import the original Pythia, which stays as it is
 for all earlier results. Pythia 2.0 is a separate project.
 
+There are three versions: the default, a **strict** one that behaves exactly like the original, and one that also reads the functions
+it is given. [VERSIONS.md](VERSIONS.md) compares them in one table.
+
 ## Use
 
 ```python
@@ -104,7 +107,10 @@ because of a start time or a random generator object.
 | `pythia15/effects.py` | the table of what library calls change |
 | `pythia15/transform.py` | writes the checkpointing version |
 | `pythia15/persist.py` | saves and restores |
+| `pythia15/strict.py` | the strict version, which uses the original's own run-time file |
+| `pythia15/inputs.py` | the version that also reads the functions it is given |
 | `tests/test_pythia15.py` | small programs, each stopped after every save |
+| `tests/test_given_functions.py` | the same for loops that call a function or object they were given |
 | `tests/same_as_pythia.py` | compares the chosen names with the original's |
 | `tests/paper_programs.py` | crashes the paper's four programs with both versions |
 

@@ -2382,7 +2382,7 @@
    "suff_stats"
   ],
   "verdict": "refused",
-  "detail": "with checkpoints raises str 'PicklingError' str \"Can't pickle <cyfunction _dirichlet_expectation_1d at 0x7f65b48b2880>: it's not the same object as sklearn.decomposition._online_lda_fast._dirichlet_expectation_1d\"",
+  "detail": "with checkpoints raises str 'PicklingError' str \"Can't pickle <cyfunction _dirichlet_expectation_1d at 0x7fb1ad562880>: it's not the same object as sklearn.decomposition._online_lda_fast._dirichlet_expectation_1d\"",
   "call": "sklearn.decomposition._lda:_update_doc_distribution-4647-0.pickle"
  },
  {
@@ -4092,7 +4092,7 @@
    }
   ],
   "bytes": [
-   5035
+   5053
   ],
   "verdict": "correct"
  },
@@ -4930,8 +4930,8 @@
    "y"
   ],
   "not_used": {
-   "original gives different results: [result][fit_time]: float64 (2,) 38a7b4b36d84a2a839176394bc7dc0f15d7028cac8fd27cff45db982607d809c / float64 (2,) 3e48275": 1,
-   "original gives different results: [result][fit_time]: float64 (2,) a8132a27c71a4faad210fd12a4b49b8510b33b57aed0bdf5448b8f2b785416ad / float64 (2,) 5b0d815": 1
+   "original gives different results: [result][fit_time]: float64 (2,) 502754434f0af64582bc177230ad30a77ed738fad98884ac85a13973ec0a48fc / float64 (2,) 07a6a29": 1,
+   "original gives different results: [result][fit_time]: float64 (2,) bfed7ef442d140953c88492abcd814f1b6a37090ecc916ff5e4609bc63c21daf / float64 (2,) 669c82f": 1
   },
   "verdict": "loop not reached"
  },
@@ -5005,10 +5005,10 @@
   "kind": "for",
   "recorded_calls": 83,
   "not_used": {
-   "original gives different results: [result][fit_time]: float 0.0025093555450439453 / float 0.002498149871826172": 1,
-   "original gives different results: [result][fit_time]: float 0.009252309799194336 / float 0.009019851684570312": 1,
-   "original gives different results: [result][fit_time]: float 0.00203704833984375 / float 0.0019931793212890625": 1,
-   "original gives different results: [result][fit_time]: float 0.0006756782531738281 / float 0.0007050037384033203": 1
+   "original gives different results: [result][fit_time]: float 0.0024912357330322266 / float 0.0026171207427978516": 1,
+   "original gives different results: [result][fit_time]: float 0.011317729949951172 / float 0.009070634841918945": 1,
+   "original gives different results: [result][fit_time]: float 0.002080678939819336 / float 0.0021262168884277344": 1,
+   "original gives different results: [result][fit_time]: float 0.0009927749633789062 / float 0.0006330013275146484": 1
   },
   "verdict": "no repeatable call"
  },
@@ -5120,7 +5120,7 @@
    "y"
   ],
   "not_used": {
-   "original gives different results: [result][3]: float64 (10, 3) f67c72c4bf36793b009771cceff04c2dd8d1aa445d7bbeeac89d677a05e57468 / float64 (10, 3) d64bd276": 1
+   "original gives different results: [result][3]: float64 (10, 3) 05ca2ce2a397929b896fb8f7bf992f7db8c4f53d8e5e47a7b82b0231e76f3e04 / float64 (10, 3) b709ae12": 1
   },
   "verdict": "loop not reached"
  },
@@ -6024,25 +6024,25 @@
     "call": "sklearn.utils._pprint:_safe_repr-14409-0.pickle",
     "saves": 4,
     "after_save": 1,
-    "result": "wrong: with checkpoints raises str 'KeyError' str '140503939889680'"
+    "result": "wrong: with checkpoints raises str 'KeyError' str '139699571048128'"
    },
    {
     "call": "sklearn.utils._pprint:_safe_repr-14409-0.pickle",
     "saves": 4,
     "after_save": 2,
-    "result": "wrong: with checkpoints raises str 'KeyError' str '140503939889680'"
+    "result": "wrong: with checkpoints raises str 'KeyError' str '139699571048128'"
    },
    {
     "call": "sklearn.utils._pprint:_safe_repr-14409-0.pickle",
     "saves": 4,
     "after_save": 4,
-    "result": "wrong: with checkpoints raises str 'KeyError' str '140503939889680'"
+    "result": "wrong: with checkpoints raises str 'KeyError' str '139699571048128'"
    },
    {
     "call": "sklearn.utils._pprint:_safe_repr-30082-0.pickle",
     "saves": 1,
     "after_save": 1,
-    "result": "wrong: with checkpoints raises str 'KeyError' str '140503939889680'"
+    "result": "wrong: with checkpoints raises str 'KeyError' str '139699571048128'"
    }
   ],
   "bytes": [

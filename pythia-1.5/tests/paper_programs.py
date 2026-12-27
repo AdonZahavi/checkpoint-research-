@@ -21,7 +21,8 @@ import tempfile
 import types
 
 HERE = Path(__file__).resolve()
-MODES = ("selective", "locals", "pythia 1.5")
+MODES = ("selective", "locals", "strict", "pythia 1.5", "inputs")
+OWN = {"strict": "strict", "pythia 1.5": "static", "inputs": "inputs"}
 CASES = {
     "k_means, converges": ("k_means", 1000),
     "k_means, reaches its maximum": ("k_means", 6),
@@ -58,7 +59,7 @@ def worker(pythia, folder, mode, case, kill):
     program, setting = CASES[case]
     path = folder / program / f"{mode.replace(' ', '_').replace('.', '')}.py"
     sizes, started = [], [0]
-    if mode == "pythia 1.5":
+    if mode in ("pythia 1.5", "inputs"):
         from pythia15 import persist
         size = lambda loader: loader.last_size                                       # noqa: E731
     elif mode != "original":
@@ -91,7 +92,8 @@ def worker(pythia, folder, mode, case, kill):
 
 def call(pythia, folder, mode, case, kill=0):
     """The worker's answer, or None if it was killed. `folder` also holds the checkpoints."""
-    environment = os.environ | {"TMPDIR": str(folder), "PYTHIA_CHECKPOINTS": str(folder), "OPENBLAS_NUM_THREADS": "1"}
+    environment = os.environ | {"TMPDIR": str(folder), "PYTHIA_CHECKPOINTS": str(folder),
+                                "ORIGINAL_PYTHIA": str(pythia), "OPENBLAS_NUM_THREADS": "1"}
     answer = folder / "answer.pickle"
     answer.unlink(missing_ok=True)
     done = subprocess.run([sys.executable, HERE, pythia, "--worker", folder, mode, case, str(kill)],
@@ -125,7 +127,9 @@ def write_programs(pythia, folder):
         spec.loader.exec_module(module)
         line = marked_line(source, "run")
         choice = choose(source, vars(module), "run", line)
-        (place / "pythia_15.py").write_text(instrument(source, "run", line, choice.save, choice.changed, choice.last))
+        for mode, version in OWN.items():
+            (place / f"{mode.replace(' ', '_').replace('.', '')}.py").write_text(
+                instrument(source, "run", line, choice.save, choice.changed, choice.last, version))
 
 
 def try_mode(pythia, programs, case, mode, expected):

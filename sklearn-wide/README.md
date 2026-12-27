@@ -16,6 +16,9 @@ other 17 with an error message.
 The correct loops include the training loops of gradient boosting, AdaBoost, multilayer perceptrons, Gaussian mixtures,
 mini-batch K-means, Bayesian ridge, factor analysis, the restricted Boltzmann machine and BIRCH.
 
+These are the numbers of the default version. The version that reads its inputs gives the same ones. The strict version, which behaves
+like the original, is right for 124 of the 400 ([comparison](../pythia-1.5/VERSIONS.md)).
+
 ## What was not tested
 
 Scikit-learn has 707 outermost loops outside its tests. This is where they went:

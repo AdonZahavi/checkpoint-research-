@@ -487,7 +487,7 @@ def same(a, b):
     return len(a) == len(b) and all(np.asarray(x).tobytes() == np.asarray(y).tobytes() for x, y in zip(a, b))
 
 
-def try_program(name, body, folder):
+def try_program(name, body, folder, version="static"):
     source = HEADER + body.strip("\n") + "\n"
     arguments = ARGUMENTS.get(name, VECTOR)
     original = module(source, folder / "original.py")
@@ -497,7 +497,7 @@ def try_program(name, body, folder):
     line = marked_line(source, "run")
     choice = choose(source, vars(original), "run", line)
     save = choice.save
-    code = instrument(source, "run", line, save, choice.changed, choice.last)
+    code = instrument(source, "run", line, save, choice.changed, choice.last, version)
     commit = persist.Loader.commit
     own = arguments()
     assert same(module(code, folder / "saved.py").run(*own), expected), "normal run differs"
@@ -562,26 +562,27 @@ def main():
         except Exception as error:
             failed += 1
             print("FAILED  the same objects are written after every update", type(error).__name__, error)
-    for name, body in PROGRAMS.items():
-        with tempfile.TemporaryDirectory() as folder:
-            os.environ["PYTHIA_CHECKPOINTS"] = folder
-            try:
-                save, saves = try_program(name, body, Path(folder))
-                assert save == SAVES.get(name, save), f"saves {save}"
-                assert saves >= 3, saves
-                print("ok     ", name, save)
-            except Exception as error:
-                failed += 1
-                print("FAILED ", name, type(error).__name__, error)
-    for name, body in REFUSED.items():
-        with tempfile.TemporaryDirectory() as folder:
-            os.environ["PYTHIA_CHECKPOINTS"] = folder
-            try:
-                try_program(name, body, Path(folder))
-                failed += 1
-                print("FAILED ", name, "was not refused")
-            except (ValueError, TypeError) as error:
-                print("ok      refused:", name, "-", error)
+    for version in ("static", "inputs"):
+        for name, body in PROGRAMS.items():
+            with tempfile.TemporaryDirectory() as folder:
+                os.environ["PYTHIA_CHECKPOINTS"] = folder
+                try:
+                    save, saves = try_program(name, body, Path(folder), version)
+                    assert save == SAVES.get(name, save), f"saves {save}"
+                    assert saves >= 3, saves
+                    print("ok     ", version, name, save)
+                except Exception as error:
+                    failed += 1
+                    print("FAILED ", version, name, type(error).__name__, error)
+        for name, body in REFUSED.items():
+            with tempfile.TemporaryDirectory() as folder:
+                os.environ["PYTHIA_CHECKPOINTS"] = folder
+                try:
+                    try_program(name, body, Path(folder), version)
+                    failed += 1
+                    print("FAILED ", version, name, "was not refused")
+                except (ValueError, TypeError) as error:
+                    print("ok      refused:", version, name, "-", error)
     sys.exit(f"{failed} failed" if failed else 0)
 
 

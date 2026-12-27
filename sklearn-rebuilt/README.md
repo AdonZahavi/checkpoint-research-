@@ -20,6 +20,8 @@ give scikit-learn's results, and do the original Pythia and Pythia 1.5 agree on 
 - **Locals**, the paper's simple baseline, does not save arguments. In both NMF loops and SMACOF an argument is
   changed, and the result is silently wrong.
 
+The original and the strict version of Pythia 1.5 give identical results here, see [the comparison of versions](../pythia-1.5/VERSIONS.md).
+
 ## Size
 
 Mean bytes per save over three seeds, for training that stops by itself.
@@ -59,13 +61,14 @@ the original on the same loop, and the table gives the median and the range over
 
 | Compared with the original Pythia | Time per save | Extra memory per save |
 |---|---:|---:|
-| Pythia 1.5 | 2.2 times (1.7 to 3.6) | 1.3 times (1.1 to 1.8) |
-| Earlier Pythia 1.5, which compared arguments while running | 4.4 times (2.9 to 7.7) | 1.6 times (1.4 to 2.6) |
+| Pythia 1.5, strict version | 1.0 times (0.9 to 1.0) | 1.0 times (1.0 to 1.0) |
+| Pythia 1.5, and the version that reads its inputs | 2.2 times (1.7 to 3.4) | 1.3 times (1.1 to 1.8) |
+| Earlier Pythia 1.5, which compared arguments while running | 4.5 times (2.8 to 7.6) | 1.6 times (1.4 to 2.6) |
 | Locals | 1.1 times (0.9 to 1.5) | 1.0 times (0.5 to 18) |
 
 - **Deciding before the loop halved the time.** On these small loops a save takes 0.03 to 0.24 ms with the original and 0.08 to 0.78 ms with
   Pythia 1.5.
-- **With 20 times more rows** (loops 3, 4, 7 and 14) Pythia 1.5 takes 1.3 to 1.9 times as long as the original, and the comparing version 1.9 to 3.9 times.
+- **With 20 times more rows** (loops 3, 4, 7 and 14) Pythia 1.5 takes 1.3 to 1.8 times as long as the original, and the comparing version 1.8 to 3.8 times.
 - **The rest of the difference is not the choice of what to save.** Pythia 1.5 copies arrays once more while writing, and it
   checks which arrays share memory. Both could be made cheaper.
 - **Before the first update** Pythia 1.5 reads all inputs once, to recognise the same call after a crash. With large inputs this takes longer

@@ -85,6 +85,154 @@
   },
   {
    "loop": 1,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "E",
+    "R",
+    "e",
+    "it"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378366.0,
+    378366.0,
+    378366.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 23,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 24,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "E",
+    "R",
+    "e",
+    "it"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378366.0,
+    378366.0,
+    378366.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "A",
+    "E",
+    "R",
+    "e",
+    "it"
+   ],
+   "saves": 24,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378261.0,
+    378261.0,
+    378261.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 12,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 23,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 24,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 1,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "A",
+    "E",
+    "R",
+    "e",
+    "it"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    378261.0,
+    378261.0,
+    378261.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 6,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 11,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 12,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 1,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -793,6 +941,138 @@
   },
   {
    "loop": 2,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "X_scaled"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19430.0,
+    19430.0,
+    19430.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 2,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "X_scaled"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19429.0,
+    19429.0,
+    19429.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 2,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "X_scaled"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19390.0,
+    19390.0,
+    19390.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 2,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "X_scaled"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19389.0,
+    19389.0,
+    19389.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 2,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -1090,6 +1370,178 @@
     {
      "after_save": 5,
      "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "center_half_distances",
+    "center_shift",
+    "centers",
+    "centers_new",
+    "distance_next_center",
+    "i",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "upper_bounds",
+    "weight_in_clusters"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    124935.0,
+    124935.0,
+    124935.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "center_half_distances",
+    "center_shift",
+    "centers",
+    "centers_new",
+    "distance_next_center",
+    "i",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "upper_bounds",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    124931.6,
+    124931.6,
+    124931.6
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "center_half_distances",
+    "center_shift",
+    "centers",
+    "centers_new",
+    "distance_next_center",
+    "i",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "upper_bounds",
+    "weight_in_clusters"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    122019.0,
+    122019.0,
+    122019.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 6,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 11,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 12,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "center_half_distances",
+    "center_shift",
+    "centers",
+    "centers_new",
+    "distance_next_center",
+    "i",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "upper_bounds",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    122018.0,
+    122018.0,
+    122018.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 2,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 4,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 5,
+     "outcome": "did not continue from the save"
     }
    ]
   },
@@ -2028,6 +2480,162 @@
   },
   {
    "loop": 4,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "center_shift",
+    "centers",
+    "centers_new",
+    "i",
+    "labels",
+    "labels_old",
+    "weight_in_clusters"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    13634.0,
+    13634.0,
+    13634.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 4,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "center_shift",
+    "centers",
+    "centers_new",
+    "i",
+    "labels",
+    "labels_old",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    13630.6,
+    13630.6,
+    13630.6
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 4,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "center_shift",
+    "centers",
+    "centers_new",
+    "i",
+    "labels",
+    "labels_old",
+    "weight_in_clusters"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    13328.0,
+    13328.0,
+    13328.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 6,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 11,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 12,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 4,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "center_shift",
+    "centers",
+    "centers_new",
+    "i",
+    "labels",
+    "labels_old",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    13327.0,
+    13327.0,
+    13327.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 2,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 4,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 5,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 4,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -2379,6 +2987,162 @@
     {
      "after_save": 4,
      "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "coefs",
+    "costs",
+    "covariance_",
+    "d_gap",
+    "i",
+    "precision_",
+    "sub_covariance"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    9380.877551020409,
+    9237.190476190477,
+    10331.96875
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 26,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 52,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 53,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "coefs",
+    "costs",
+    "covariance_",
+    "d_gap",
+    "i",
+    "precision_",
+    "sub_covariance"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    8382.75,
+    8382.75,
+    8382.75
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "coefs",
+    "costs",
+    "covariance_",
+    "d_gap",
+    "i",
+    "precision_",
+    "sub_covariance"
+   ],
+   "saves": 53,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6666.0,
+    6526.0,
+    7606.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 26,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 52,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 53,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 5,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "coefs",
+    "costs",
+    "covariance_",
+    "d_gap",
+    "i",
+    "precision_",
+    "sub_covariance"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5685.75,
+    5685.75,
+    5685.75
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "silently wrong"
     }
    ]
   },
@@ -3088,6 +3852,155 @@
   },
   {
    "loop": 6,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "i",
+    "x_weights",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    1187.0,
+    1187.0,
+    1187.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 6,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "i",
+    "x_weights",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    1194.0,
+    1194.0,
+    1194.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 6,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "i",
+    "x_weights",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    1109.0,
+    1109.0,
+    1109.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 6,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "i",
+    "x_weights",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    1108.0,
+    1108.0,
+    1108.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+    }
+   ]
+  },
+  {
+   "loop": 6,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -3461,6 +4374,134 @@
      "outcome": "recovers correctly"
     }
    ]
+  },
+  {
+   "loop": 7,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "S",
+    "X",
+    "alpha",
+    "callback",
+    "code",
+    "code_init",
+    "current_cost",
+    "dE",
+    "dict_init",
+    "dictionary",
+    "dt",
+    "errors",
+    "ii",
+    "max_iter",
+    "method",
+    "method_max_iter",
+    "n_components",
+    "n_jobs",
+    "positive_code",
+    "positive_dict",
+    "random_state",
+    "return_n_iter",
+    "t0",
+    "tol",
+    "verbose"
+   ],
+   "saves": 40,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19682.083333333332,
+    19615.58620689655,
+    19682.083333333332
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 39,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 40,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 7,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "S",
+    "X",
+    "alpha",
+    "callback",
+    "code",
+    "code_init",
+    "current_cost",
+    "dE",
+    "dict_init",
+    "dictionary",
+    "dt",
+    "errors",
+    "ii",
+    "max_iter",
+    "method",
+    "method_max_iter",
+    "n_components",
+    "n_jobs",
+    "positive_code",
+    "positive_dict",
+    "random_state",
+    "return_n_iter",
+    "t0",
+    "tol",
+    "verbose"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    19347.8,
+    19347.8,
+    19347.8
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 7,
+   "mode": "strict",
+   "setting": "stops",
+   "normal_run": "UnboundLocalError: cannot access local variable 'dE' where it is not associated with a value",
+   "crashes": []
+  },
+  {
+   "loop": 7,
+   "mode": "strict",
+   "setting": "full",
+   "normal_run": "UnboundLocalError: cannot access local variable 'dE' where it is not associated with a value",
+   "crashes": []
   },
   {
    "loop": 7,
@@ -3848,6 +4889,146 @@
   },
   {
    "loop": 8,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "rotation_matrix",
+    "tmp",
+    "var"
+   ],
+   "saves": 41,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5908.0,
+    5908.0,
+    5908.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 40,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 41,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "rotation_matrix",
+    "tmp",
+    "var"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5908.0,
+    5908.0,
+    5908.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "rotation_matrix",
+    "tmp",
+    "var"
+   ],
+   "saves": 41,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5868.0,
+    5868.0,
+    5868.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 20,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 40,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 41,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "rotation_matrix",
+    "tmp",
+    "var"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    5868.0,
+    5868.0,
+    5868.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 8,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -4325,6 +5506,150 @@
     {
      "after_save": 4,
      "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 9,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "fun_args",
+    "g",
+    "ii"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    555.0,
+    555.0,
+    555.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 9,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "fun_args",
+    "g",
+    "ii"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    555.0,
+    555.0,
+    555.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 9,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "fun_args",
+    "g",
+    "ii"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    525.0,
+    525.0,
+    525.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 6,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 11,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 12,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 9,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "fun_args",
+    "g",
+    "ii"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    525.0,
+    525.0,
+    525.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 2,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 3,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 4,
+     "outcome": "did not continue from the save"
     }
    ]
   },
@@ -4639,6 +5964,154 @@
     {
      "after_save": 12,
      "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "Ht",
+    "W",
+    "n_iter",
+    "rng",
+    "violation_init"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12549.455657492355,
+    12549.0,
+    12549.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 165,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 330,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 331,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "Ht",
+    "W",
+    "n_iter",
+    "rng",
+    "violation_init"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12548.0,
+    12548.0,
+    12548.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "Ht",
+    "W",
+    "n_iter",
+    "rng",
+    "violation_init"
+   ],
+   "saves": 331,
+   "normal_run": "same",
+   "bytes_per_save": [
+    10639.45259938838,
+    10639.0,
+    10639.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 165,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 330,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 331,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "Ht",
+    "W",
+    "n_iter",
+    "rng",
+    "violation_init"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    10638.0,
+    10638.0,
+    10638.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 6,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 11,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 12,
+     "outcome": "did not continue from the save"
     }
    ]
   },
@@ -5241,6 +6714,162 @@
     {
      "after_save": 12,
      "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "H",
+    "HHt",
+    "H_sum",
+    "W",
+    "XHt",
+    "n_iter",
+    "previous_error"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    8055.0,
+    8055.0,
+    8055.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 64,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 128,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 129,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "H",
+    "HHt",
+    "H_sum",
+    "W",
+    "XHt",
+    "n_iter",
+    "previous_error"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    8054.0,
+    8054.0,
+    8054.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "H",
+    "HHt",
+    "H_sum",
+    "W",
+    "XHt",
+    "n_iter",
+    "previous_error"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7953.0,
+    7953.0,
+    7953.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 64,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 128,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 129,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "H",
+    "HHt",
+    "H_sum",
+    "W",
+    "XHt",
+    "n_iter",
+    "previous_error"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7952.0,
+    7952.0,
+    7952.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 6,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 11,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 12,
+     "outcome": "did not continue from the save"
     }
    ]
   },
@@ -5881,6 +7510,182 @@
   },
   {
    "loop": 12,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "X",
+    "bootstrap",
+    "bootstrap_features",
+    "check_input",
+    "ensemble",
+    "estimators",
+    "estimators_features",
+    "max_features",
+    "max_samples",
+    "requires_feature_indexing",
+    "seeds",
+    "y"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    26196.75,
+    43556.75,
+    40256.75
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 12,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "bootstrap",
+    "bootstrap_features",
+    "check_input",
+    "ensemble",
+    "estimators",
+    "estimators_features",
+    "max_features",
+    "max_samples",
+    "requires_feature_indexing",
+    "seeds",
+    "y"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    26196.75,
+    43556.75,
+    40256.75
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 12,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "X",
+    "bootstrap",
+    "bootstrap_features",
+    "check_input",
+    "ensemble",
+    "estimators",
+    "estimators_features",
+    "max_features",
+    "max_samples",
+    "requires_feature_indexing",
+    "seeds",
+    "y"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    23443.0,
+    40803.0,
+    37503.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 12,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "bootstrap",
+    "bootstrap_features",
+    "check_input",
+    "ensemble",
+    "estimators",
+    "estimators_features",
+    "max_features",
+    "max_samples",
+    "requires_feature_indexing",
+    "seeds",
+    "y"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    23443.0,
+    40803.0,
+    37503.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 12,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -6280,6 +8085,147 @@
     {
      "after_save": 4,
      "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    303.0,
+    303.0,
+    303.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    293.5,
+    293.5,
+    293.5
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old"
+   ],
+   "saves": 14,
+   "normal_run": "same",
+   "bytes_per_save": [
+    228.0,
+    228.0,
+    228.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    227.0,
+    227.0,
+    227.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 2,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "stops with an error",
+     "detail": "UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
     }
    ]
   },
@@ -6797,6 +8743,166 @@
   },
   {
    "loop": 14,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "X",
+    "dissimilarities",
+    "ir",
+    "it",
+    "old_stress",
+    "sim_flat",
+    "sim_flat_w",
+    "stress"
+   ],
+   "saves": 93,
+   "normal_run": "same",
+   "bytes_per_save": [
+    78402.0,
+    78402.0,
+    78402.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 46,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 92,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 93,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 14,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "dissimilarities",
+    "ir",
+    "it",
+    "old_stress",
+    "sim_flat",
+    "sim_flat_w",
+    "stress"
+   ],
+   "saves": 6,
+   "normal_run": "same",
+   "bytes_per_save": [
+    78401.5,
+    78401.5,
+    78401.5
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 3,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 5,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 14,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "X",
+    "dissimilarities",
+    "ir",
+    "it",
+    "old_stress",
+    "sim_flat",
+    "sim_flat_w",
+    "stress"
+   ],
+   "saves": 93,
+   "normal_run": "same",
+   "bytes_per_save": [
+    73182.0,
+    73182.0,
+    73182.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 46,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 92,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 93,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 14,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "dissimilarities",
+    "ir",
+    "it",
+    "old_stress",
+    "sim_flat",
+    "sim_flat_w",
+    "stress"
+   ],
+   "saves": 6,
+   "normal_run": "same",
+   "bytes_per_save": [
+    73181.0,
+    73181.0,
+    73181.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 3,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 5,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 6,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 14,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -7169,6 +9275,178 @@
   },
   {
    "loop": 15,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "args",
+    "best_error",
+    "best_iter",
+    "error",
+    "gains",
+    "i",
+    "kwargs",
+    "objective",
+    "p",
+    "tic",
+    "update"
+   ],
+   "saves": 300,
+   "normal_run": "same",
+   "bytes_per_save": [
+    29536.131756756757,
+    30040.131756756757,
+    28648.131756756757
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 150,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 299,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 300,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 15,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "args",
+    "best_error",
+    "best_iter",
+    "error",
+    "gains",
+    "i",
+    "kwargs",
+    "objective",
+    "p",
+    "tic",
+    "update"
+   ],
+   "saves": 260,
+   "normal_run": "same",
+   "bytes_per_save": [
+    29531.30859375,
+    30035.30859375,
+    28643.30859375
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 130,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 259,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 260,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 15,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "args",
+    "best_error",
+    "best_iter",
+    "error",
+    "gains",
+    "i",
+    "kwargs",
+    "objective",
+    "p",
+    "tic",
+    "update"
+   ],
+   "saves": 300,
+   "normal_run": "same",
+   "bytes_per_save": [
+    29462.108108108107,
+    29966.108108108107,
+    28574.108108108107
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 150,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 299,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 300,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 15,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "args",
+    "best_error",
+    "best_iter",
+    "error",
+    "gains",
+    "i",
+    "kwargs",
+    "objective",
+    "p",
+    "tic",
+    "update"
+   ],
+   "saves": 260,
+   "normal_run": "same",
+   "bytes_per_save": [
+    29457.28125,
+    29961.28125,
+    28569.28125
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 130,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 259,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 260,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 15,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -7535,6 +9813,138 @@
   },
   {
    "loop": 16,
+   "mode": "inputs",
+   "setting": "stops",
+   "saved_names": [
+    "Q"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    15613.0,
+    15613.0,
+    15613.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "inputs",
+   "setting": "full",
+   "saved_names": [
+    "Q"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    15613.0,
+    15613.0,
+    15613.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "strict",
+   "setting": "stops",
+   "saved_names": [
+    "Q"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12989.0,
+    12989.0,
+    12989.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 4,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 7,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 8,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 16,
+   "mode": "strict",
+   "setting": "full",
+   "saved_names": [
+    "Q"
+   ],
+   "saves": 8,
+   "normal_run": "same",
+   "bytes_per_save": [
+    12989.0,
+    12989.0,
+    12989.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 4,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 7,
+     "outcome": "did not continue from the save"
+    },
+    {
+     "after_save": 8,
+     "outcome": "did not continue from the save"
+    }
+   ]
+  },
+  {
+   "loop": 16,
    "mode": "no table",
    "setting": "stops",
    "saved_names": [
@@ -7620,9 +10030,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    16485.0,
-    16485.0,
-    16485.0
+    16483.0,
+    16483.0,
+    16483.0
    ],
    "crashes": [
     {
@@ -7658,9 +10068,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    16485.0,
-    16485.0,
-    16485.0
+    16483.0,
+    16483.0,
+    16483.0
    ],
    "crashes": [
     {
@@ -7701,9 +10111,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    147271.0,
-    147271.0,
-    147271.0
+    147269.0,
+    147269.0,
+    147269.0
    ],
    "crashes": [
     {
@@ -7744,9 +10154,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    147271.0,
-    147271.0,
-    147271.0
+    147269.0,
+    147269.0,
+    147269.0
    ],
    "crashes": [
     {
