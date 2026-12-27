@@ -29,7 +29,7 @@ It needs Python 3.12, like Pythia. Set `PYTHIA_CHECKPOINTS` to choose the folder
 ## The same rule as Pythia
 
 **Pythia 1.5 decides what to save by the rule in the paper: a name is saved if the loop may change it
-and it is still needed.** The marker, saving after every update, and running the code before the loop
+and it is still needed. Like Pythia, it decides this by reading the code, before the first update.** The marker, saving after every update, and running the code before the loop
 again are also the same. Pythia's own `@new` declarations are followed.
 
 We ran the original, unchanged, and Pythia 1.5 on 30 programs with type notes: the four of the paper
@@ -54,13 +54,13 @@ We killed the paper's four programs after up to 11 different saves (`tests/paper
 
 | Program | Original: mean bytes, correct | Locals | Pythia 1.5 |
 |---|---:|---:|---:|
-| K-means, stops by itself | 270, 10 of 10 | 1,036, 10 of 10 | 345, 10 of 10 |
-| K-means, uses all updates | 269, **5 of 6** | 1,035, 6 of 6 | 450, 6 of 6 |
-| OMP | 756, 6 of 6 | 3,809, 6 of 6 | 798, 6 of 6 |
-| Pivoter | 173, 11 of 11 | 198, 11 of 11 | 228, 11 of 11 |
-| Noploop | 72, 11 of 11 | 75, 11 of 11 | 111, 11 of 11 |
+| K-means, stops by itself | 270, 10 of 10 | 1,036, 10 of 10 | 343, 10 of 10 |
+| K-means, uses all updates | 269, **5 of 6** | 1,035, 6 of 6 | 448, 6 of 6 |
+| OMP | 756, 6 of 6 | 3,809, 6 of 6 | 796, 6 of 6 |
+| Pivoter | 173, 11 of 11 | 198, 11 of 11 | 285, 11 of 11 |
+| Noploop | 72, 11 of 11 | 75, 11 of 11 | 109, 11 of 11 |
 
-Before the last update Pythia 1.5 writes 39 to 75 bytes more per save, for its own bookkeeping. The five early
+Pythia 1.5 writes 37 to 112 bytes more per save, apart from the last save of K-means, for its own bookkeeping. The five early
 drafts are not stored in this repository.
 
 ## What is different
@@ -72,7 +72,27 @@ checkpoint larger. To avoid saving too much, it
 1. reads the Python functions that the loop calls, and works out which arguments they change;
 2. uses a table for NumPy, SciPy and the compiled functions of scikit-learn (`effects.py`);
 3. leaves out work arrays that are always filled again before they are read;
-4. compares an argument that might change, and every object inside it, with its old contents, and writes only what did change.
+4. saves an argument that may change with everything inside it, and restores it in the caller's own object.
+
+**Nothing is compared or measured while the loop runs to decide what to save.** Up to commit 928e5dd it was different: arguments were
+compared with their old contents at every save. That gave smaller checkpoints for library code, but it was not a static method any more.
+What replaced each decision:
+
+| Decided while running, before | Decided before the loop, now |
+|---|---|
+| Which arguments, and which objects inside them, had changed | All objects inside every argument that the loop may change |
+| Whether an object that a saved name refers to had changed | It is always written, as in the original |
+| Whether NumPy's global random generator had changed | Saved if the code uses it or calls something that can't be read |
+| Whether a function given as an argument had changed its own numbers | Refused before the loop if its code gives them new values |
+| Whether an object that can't be restored had changed | Refused before the loop if the loop may change it |
+
+Two things still happen during the run, and neither chooses what may be saved. The names needed only after the loop are chosen before it, but
+they are written at the last update, so the program asks the loop's `range` whether updates are left. And a save is refused if the
+arrays share memory in a way that can't be restored.
+
+The price is size. On programs with type notes the checkpoints are as small as before. On unchanged library code they grow when the
+loop calls something that can't be read, such as a function given as an argument
+([sizes](../outside-loops/README.md#crash-tests-with-pythia-15)).
 
 It also repairs problems we found in Pythia: loop bodies that end in `if/else`, arguments changed in
 place, two names for one object, names without a value yet, and restarts that were not recognised
@@ -92,7 +112,7 @@ because of a start time or a random generator object.
 
 - **The table was written by hand** while looking at these 16 loops. A wrong entry could cause a wrong
   recovery. A missing one only makes checkpoints larger. Without its scikit-learn part all 16 loops still
-  recover correctly, and no checkpoint grows by more than 2%.
+  recover correctly, but K-means and the range finder then save their input data too.
 - Code before the loop must give the same values when it runs again.
 - Global variables and class variables are not saved. The one exception is NumPy's global random generator.
 - An argument that the loop changes is restored inside the caller's own object for arrays, lists, dicts, sets,

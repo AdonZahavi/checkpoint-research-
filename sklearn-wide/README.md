@@ -8,10 +8,10 @@ other 17 with an error message.
 
 | Loops | Tested | Correct | Refused with an error | Started again | Wrong | Crashes |
 |---|---:|---:|---:|---:|---:|---:|
-| In classes, kept aside | 109 | **92** | 17 | 0 | 0 | 374 |
-| In classes, used while repairing | 121 | 106 | 15 | 0 | 0 | 479 |
-| In functions, used while repairing | 170 | 155 | 12 | 1 | 2 | 726 |
-| Together | 400 | 353 | 44 | 1 | 2 | 1,579 |
+| In classes, kept aside | 109 | **92** | 17 | 0 | 0 | 372 |
+| In classes, used while repairing | 121 | 105 | 16 | 0 | 0 | 473 |
+| In functions, used while repairing | 170 | 155 | 12 | 0 | 3 | 726 |
+| Together | 400 | 352 | 45 | 0 | 3 | 1,571 |
 
 The correct loops include the training loops of gradient boosting, AdaBoost, multilayer perceptrons, Gaussian mixtures,
 mini-batch K-means, Bayesian ridge, factor analysis, the restricted Boltzmann machine and BIRCH.
@@ -32,13 +32,12 @@ So this is not proof for all of scikit-learn. It covers 416 of the 610 loops of 
 
 ## What fails, and why
 
-- **Refused, 44 loops.** In most cases the loop goes over a Python generator, or holds one. Python can't write a generator to a file.
+- **Refused, 45 loops.** In most cases the loop goes over a Python generator, or holds one. Python can't write a generator to a file.
   This matters for training: `MiniBatchNMF`, `MiniBatchDictionaryLearning` and `IncrementalPCA` take their batches
   from a generator. The other cases are compiled objects that a loop changes, such as `Tree` in gradient boosting's `_update_terminal_regions`.
-- **Wrong, 2 loops, both in helper code.** One counts HTML elements in a global variable, and Pythia 1.5 does not save
+- **Wrong, 3 loops, all in helper code.** One counts HTML elements in a global variable, and Pythia 1.5 does not save
   global variables. The other checks that a number is the same Python *object* (`is`), and a restored number is an equal copy.
-- **Started again, 1 loop.** `_safe_repr` keeps memory addresses, which differ in every process. The save was not
-  used, and the result was correct.
+  The third, `_safe_repr`, keeps memory addresses, which differ in every process. The restarted run stops with a `KeyError`.
 
 ## How the test works
 
@@ -51,8 +50,12 @@ So this is not proof for all of scikit-learn. It covers 416 of the 610 loops of 
 
 The rules for the two halves were committed (1f161a9) before Pythia 1.5 had read a loop inside a class. The half that was
 kept aside first ran with the version in commit c9d40bd (`results/methods-b-first.json`). Repeating the tests on the
-three other libraries then showed problems with statsmodels and scikit-image, and led to three small repairs. With the final version
-(bb9e2a2), the half that was kept aside gave the same result again, and the table shows the final version everywhere.
+three other libraries then showed problems with statsmodels and scikit-image, and led to three small repairs. With version bb9e2a2
+the half that was kept aside gave the same result again.
+
+**The table shows the present version, which decides everything before the loop starts.** For it this test is a repetition, not a test
+on unseen code. Compared with bb9e2a2 (`results/*-comparing.json`), two of the 400 loops changed: `DictVectorizer._transform`
+is now refused, because the loop may change an iterator that the caller gave it, and `_safe_repr` used to start again from the beginning.
 
 ## What the test repaired
 
@@ -69,7 +72,7 @@ The version before this test (65441bf) supported only functions. It was right fo
 - The inputs are those of unit tests, so most are small.
 - At most two calls per loop were crashed, at up to three points each.
 - A result that scikit-learn itself does not repeat exactly, for example with several threads, was left out.
-- Time and size were not studied here.
+- Time and size were not studied here. See [sklearn-rebuilt](../sklearn-rebuilt/README.md).
 
 ```
 CAPTURE_FOLDER=calls python -m pytest -p record_calls --pyargs sklearn

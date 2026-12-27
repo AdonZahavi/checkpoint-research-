@@ -21,10 +21,14 @@ import inspect
 import textwrap
 import types
 
+import numpy as np
+
 from . import effects
 from .effects import Effect
+from .persist import NUMPY_RANDOM
 
 NOTHING = frozenset()
+GLOBAL_RANDOM = np.random.mtrand._rand
 IMMUTABLE = (int, float, complex, str, bytes, bool, type(None), type, types.ModuleType,
              types.FunctionType, types.BuiltinFunctionType)
 
@@ -131,6 +135,7 @@ class Function:
     closures: set = field(default_factory=set)   # only those made by lambda or def
     arrays: set = field(default_factory=set)       # objects that are certainly arrays of numbers
     overwritten: set = field(default_factory=set)  # places where a name's contents are fully replaced
+    random: set = field(default_factory=set)       # where NumPy's global random generator may be used
     region: str = "outside"
     sees_locals: bool = False
 
@@ -310,6 +315,12 @@ class Function:
             case _:
                 raise Unsupported(f"assignment to {type(target).__name__}")
 
+    def may_use_random(self, e):
+        """Note a direct use of the global generator, such as `np.random.rand` or `np.random.mtrand._rand`."""
+        found = self.look_up(e)
+        if GLOBAL_RANDOM in (found, getattr(found, "__self__", None)):
+            self.random.add(self.region)
+
     # ---- expressions: each returns the objects its value may be, and records changes
 
     def value(self, e):
@@ -319,6 +330,7 @@ class Function:
             case ast.Name(id=name):
                 if name in self.locals:
                     return set(self.points.get(name, ()))
+                self.may_use_random(e)
                 return set() if isinstance(self.look_up(e), IMMUTABLE) else {"global " + name}
             case ast.BinOp(left=left, right=right):
                 a, b = self.value(left), self.value(right)
@@ -347,6 +359,7 @@ class Function:
                 return set()
             case ast.Attribute(value=base, attr=attribute):
                 if self.is_global(e):
+                    self.may_use_random(e)
                     return set() if isinstance(self.look_up(e), IMMUTABLE) else {"global " + ast.unparse(e)}
                 objects = self.value(base)
                 return set() if attribute in effects.PLAIN_ATTRIBUTES else self.reach(objects)
@@ -415,6 +428,7 @@ class Function:
         if isinstance(function, ast.Name) and function.id in self.calls:
             candidates = self.calls[function.id]
         elif self.is_global(function):
+            self.may_use_random(function)
             candidates = [self.look_up(function)]
         else:
             candidates = [None]
@@ -431,6 +445,8 @@ class Function:
             if spread and effect is not None and effect.changes:
                 effect = None              # it is not visible which argument is which
             overwrites.append(effect.overwrites if effect else NOTHING)
+            if effect is None or effect.random:
+                self.random.add(self.region)
             if effect is None:
                 self.unknown.add(ast.unparse(function))
                 # Calling a lambda or a partial may change what it holds, but not the callable itself.
@@ -482,6 +498,8 @@ class Function:
             self.change(owner)
             return self.reach(owner)
         self.unknown.add("." + name)
+        if name not in effects.GENERATOR_METHODS:
+            self.random.add(self.region)
         everything = self.reach(owner | arguments)
         self.change(everything)
         return everything | self.new(e, everything)
@@ -530,7 +548,7 @@ def summary(function, active):
             changed |= {position, name}
         if "argument " + name in read.returned:
             shared |= {position, name}
-    return Effect(frozenset(changed), frozenset(shared))
+    return Effect(frozenset(changed), frozenset(shared), random=bool(read.random))
 
 
 # ---------------------------------------------------------------- the choice
@@ -540,7 +558,8 @@ class Choice:
     save: list          # what Pythia 1.5 saves
     last: list          # the part of `save` that is needed only when no updates are left
     locals: list        # what the paper's Locals baseline saves: every assigned local, no arguments
-    changed: list       # arguments, and names made before the loop, whose contents the loop may change
+    changed: list       # arguments, and names made before the loop, whose contents the loop may change.
+                        # NUMPY_RANDOM stands for NumPy's global random generator
     needed: list
     unknown_calls: list
 
@@ -639,13 +658,13 @@ def choose(source, names, function, line):
     always, _ = names_to_save(code, loop, node, read, body_only=True)
     assigned = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
     save |= always
-    # Names that the loop only changes in place are compared with their contents before the loop.
+    # Names that the loop only changes in place are restored into the object from before the loop.
     in_loop = {n.id for part in [loop.target, *loop.body] for n in ast.walk(part)
                if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del))}
     made_before = save - in_loop - set(read.parameters)
     changed = [p for p in read.parameters if "argument " + p in in_loop_changes(read)]
-    return Choice(sorted(save), sorted(save - always), sorted(assigned - set(read.parameters)),
-                  changed + sorted(made_before), sorted(needed), sorted(read.unknown))
+    changed += sorted(made_before) + [NUMPY_RANDOM] * ("loop" in read.random)
+    return Choice(sorted(save), sorted(save - always), sorted(assigned - set(read.parameters)), changed, sorted(needed), sorted(read.unknown))
 
 
 def in_loop_changes(read):

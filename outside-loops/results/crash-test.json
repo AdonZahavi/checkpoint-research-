@@ -23,9 +23,9 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    378371.0,
-    378371.0,
-    378371.0
+    378366.0,
+    378366.0,
+    378366.0
    ],
    "crashes": [
     {
@@ -60,9 +60,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    378371.0,
-    378371.0,
-    378371.0
+    378366.0,
+    378366.0,
+    378366.0
    ],
    "crashes": [
     {
@@ -97,9 +97,9 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    378371.0,
-    378371.0,
-    378371.0
+    378366.0,
+    378366.0,
+    378366.0
    ],
    "crashes": [
     {
@@ -134,9 +134,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    378371.0,
-    378371.0,
-    378371.0
+    378366.0,
+    378366.0,
+    378366.0
    ],
    "crashes": [
     {
@@ -188,9 +188,9 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    565253.55,
-    565112.1176470588,
-    565253.55
+    565251.55,
+    565110.1176470588,
+    565251.55
    ],
    "crashes": [
     {
@@ -242,9 +242,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    564822.0,
-    564822.0,
-    564822.0
+    564820.0,
+    564820.0,
+    564820.0
    ],
    "crashes": [
     {
@@ -304,9 +304,9 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    748066.55,
-    747925.1176470588,
-    748065.55
+    748064.55,
+    747923.1176470588,
+    748063.55
    ],
    "crashes": [
     {
@@ -366,9 +366,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    747635.0,
-    747635.0,
-    747634.0
+    747633.0,
+    747633.0,
+    747632.0
    ],
    "crashes": [
     {
@@ -403,9 +403,9 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    378526.0,
-    378526.0,
-    378526.0
+    378524.0,
+    378524.0,
+    378524.0
    ],
    "crashes": [
     {
@@ -440,9 +440,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    378526.0,
-    378526.0,
-    378526.0
+    378524.0,
+    378524.0,
+    378524.0
    ],
    "crashes": [
     {
@@ -476,7 +476,7 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    198490.0
+    198488.0
    ],
    "crashes": [
     {
@@ -502,7 +502,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    198490.0
+    198488.0
    ],
    "crashes": [
     {
@@ -528,7 +528,7 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    198490.0
+    198488.0
    ],
    "crashes": [
     {
@@ -554,7 +554,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    198490.0
+    198488.0
    ],
    "crashes": [
     {
@@ -580,7 +580,7 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    360499.0
+    360497.0
    ],
    "crashes": [
     {
@@ -606,7 +606,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    360499.0
+    360497.0
    ],
    "crashes": [
     {
@@ -632,7 +632,7 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    378315.0
+    378313.0
    ],
    "crashes": [
     {
@@ -658,7 +658,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    378315.0
+    378313.0
    ],
    "crashes": [
     {
@@ -685,7 +685,7 @@
    "saves": 24,
    "normal_run": "same",
    "bytes_per_save": [
-    378524.0
+    378522.0
    ],
    "crashes": [
     {
@@ -711,7 +711,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    378524.0
+    378522.0
    ],
    "crashes": [
     {
@@ -735,9 +735,9 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    19432.0,
-    19432.0,
-    19432.0
+    19430.0,
+    19430.0,
+    19430.0
    ],
    "crashes": [
     {
@@ -768,9 +768,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    19431.0,
-    19431.0,
-    19431.0
+    19429.0,
+    19429.0,
+    19429.0
    ],
    "crashes": [
     {
@@ -801,9 +801,9 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    19432.0,
-    19432.0,
-    19432.0
+    19430.0,
+    19430.0,
+    19430.0
    ],
    "crashes": [
     {
@@ -834,9 +834,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    19431.0,
-    19431.0,
-    19431.0
+    19429.0,
+    19429.0,
+    19429.0
    ],
    "crashes": [
     {
@@ -870,9 +870,9 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    19832.0,
-    19832.0,
-    19832.0
+    19830.0,
+    19830.0,
+    19830.0
    ],
    "crashes": [
     {
@@ -906,9 +906,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    19831.0,
-    19831.0,
-    19831.0
+    19829.0,
+    19829.0,
+    19829.0
    ],
    "crashes": [
     {
@@ -943,45 +943,6 @@
     "tol"
    ],
    "saves": 14,
-   "normal_run": "same",
-   "bytes_per_save": [
-    39071.0,
-    39071.0,
-    39071.0
-   ],
-   "crashes": [
-    {
-     "after_save": 1,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 7,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 13,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 14,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 2,
-   "mode": "locals and arguments",
-   "setting": "full",
-   "saved_names": [
-    "X",
-    "X_new",
-    "X_scaled",
-    "_",
-    "dist",
-    "max_iter",
-    "tol"
-   ],
-   "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
     39069.0,
@@ -994,6 +955,45 @@
      "outcome": "recovers correctly"
     },
     {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 2,
+   "mode": "locals and arguments",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "X_new",
+    "X_scaled",
+    "_",
+    "dist",
+    "max_iter",
+    "tol"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    39067.0,
+    39067.0,
+    39067.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
      "after_save": 2,
      "outcome": "recovers correctly"
     },
@@ -1027,9 +1027,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    122370.0,
-    122370.0,
-    122370.0
+    124935.0,
+    124935.0,
+    124935.0
    ],
    "crashes": [
     {
@@ -1070,9 +1070,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    122257.2,
-    122257.2,
-    122257.2
+    124931.6,
+    124931.6,
+    124931.6
    ],
    "crashes": [
     {
@@ -1116,9 +1116,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    122380.0,
-    122380.0,
-    122380.0
+    233020.0,
+    233020.0,
+    233020.0
    ],
    "crashes": [
     {
@@ -1162,9 +1162,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    122266.8,
-    122266.8,
-    122266.8
+    233016.2,
+    233016.2,
+    233016.2
    ],
    "crashes": [
     {
@@ -1213,9 +1213,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    122478.0,
-    122478.0,
-    122478.0
+    122476.0,
+    122476.0,
+    122476.0
    ],
    "crashes": [
     {
@@ -1264,9 +1264,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    122477.0,
-    122477.0,
-    122477.0
+    122475.0,
+    122475.0,
+    122475.0
    ],
    "crashes": [
     {
@@ -1320,64 +1320,6 @@
     "weight_in_clusters"
    ],
    "saves": 12,
-   "normal_run": "same",
-   "bytes_per_save": [
-    230569.0,
-    230569.0,
-    230569.0
-   ],
-   "crashes": [
-    {
-     "after_save": 1,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 6,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 11,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 12,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 3,
-   "mode": "locals and arguments",
-   "setting": "full",
-   "saved_names": [
-    "X",
-    "_inertia",
-    "center_half_distances",
-    "center_shift",
-    "center_shift_tot",
-    "centers",
-    "centers_init",
-    "centers_new",
-    "distance_next_center",
-    "elkan_iter",
-    "i",
-    "inertia",
-    "init_bounds",
-    "labels",
-    "labels_old",
-    "lower_bounds",
-    "max_iter",
-    "n_clusters",
-    "n_samples",
-    "n_threads",
-    "sample_weight",
-    "strict_convergence",
-    "tol",
-    "upper_bounds",
-    "verbose",
-    "weight_in_clusters"
-   ],
-   "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
     230567.0,
@@ -1390,6 +1332,64 @@
      "outcome": "recovers correctly"
     },
     {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 3,
+   "mode": "locals and arguments",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "_inertia",
+    "center_half_distances",
+    "center_shift",
+    "center_shift_tot",
+    "centers",
+    "centers_init",
+    "centers_new",
+    "distance_next_center",
+    "elkan_iter",
+    "i",
+    "inertia",
+    "init_bounds",
+    "labels",
+    "labels_old",
+    "lower_bounds",
+    "max_iter",
+    "n_clusters",
+    "n_samples",
+    "n_threads",
+    "sample_weight",
+    "strict_convergence",
+    "tol",
+    "upper_bounds",
+    "verbose",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    230565.0,
+    230565.0,
+    230565.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
      "after_save": 2,
      "outcome": "recovers correctly"
     },
@@ -1420,9 +1420,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    121533.0,
-    121533.0,
-    121533.0
+    121531.0,
+    121531.0,
+    121531.0
    ],
    "crashes": [
     {
@@ -1460,9 +1460,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    121532.0,
-    121532.0,
-    121532.0
+    121530.0,
+    121530.0,
+    121530.0
    ],
    "crashes": [
     {
@@ -1499,7 +1499,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    120994.0
+    120992.0
    ],
    "crashes": [
     {
@@ -1528,7 +1528,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    120993.0
+    120991.0
    ],
    "crashes": [
     {
@@ -1557,7 +1557,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    115507.0
+    115505.0
    ],
    "crashes": [
     {
@@ -1586,7 +1586,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    115506.0
+    115504.0
    ],
    "crashes": [
     {
@@ -1615,7 +1615,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    115507.0
+    115505.0
    ],
    "crashes": [
     {
@@ -1644,7 +1644,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    115506.0
+    115504.0
    ],
    "crashes": [
     {
@@ -1673,7 +1673,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    109507.0
+    109505.0
    ],
    "crashes": [
     {
@@ -1702,7 +1702,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    109506.0
+    109504.0
    ],
    "crashes": [
     {
@@ -1731,7 +1731,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    25487.0
+    25485.0
    ],
    "crashes": [
     {
@@ -1760,7 +1760,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    25486.0
+    25484.0
    ],
    "crashes": [
     {
@@ -1789,7 +1789,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    120994.0
+    120992.0
    ],
    "crashes": [
     {
@@ -1818,7 +1818,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    120993.0
+    120991.0
    ],
    "crashes": [
     {
@@ -1847,7 +1847,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    121444.0
+    121442.0
    ],
    "crashes": [
     {
@@ -1876,7 +1876,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    121443.0
+    121441.0
    ],
    "crashes": [
     {
@@ -1905,7 +1905,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    121531.0
+    121529.0
    ],
    "crashes": [
     {
@@ -1934,7 +1934,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    121530.0
+    121528.0
    ],
    "crashes": [
     {
@@ -1964,9 +1964,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    13648.0,
-    13648.0,
-    13648.0
+    13634.0,
+    13634.0,
+    13634.0
    ],
    "crashes": [
     {
@@ -2003,9 +2003,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    13535.2,
-    13535.2,
-    13535.2
+    13630.6,
+    13630.6,
+    13630.6
    ],
    "crashes": [
     {
@@ -2045,9 +2045,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    13658.0,
-    13658.0,
-    13658.0
+    124311.0,
+    124311.0,
+    124311.0
    ],
    "crashes": [
     {
@@ -2087,9 +2087,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    13544.8,
-    13544.8,
-    13544.8
+    124307.2,
+    124307.2,
+    124307.2
    ],
    "crashes": [
     {
@@ -2132,9 +2132,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    13751.0,
-    13751.0,
-    13751.0
+    13749.0,
+    13749.0,
+    13749.0
    ],
    "crashes": [
     {
@@ -2177,9 +2177,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    13750.0,
-    13750.0,
-    13750.0
+    13748.0,
+    13748.0,
+    13748.0
    ],
    "crashes": [
     {
@@ -2227,58 +2227,6 @@
     "weight_in_clusters"
    ],
    "saves": 12,
-   "normal_run": "same",
-   "bytes_per_save": [
-    121851.0,
-    121851.0,
-    121851.0
-   ],
-   "crashes": [
-    {
-     "after_save": 1,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 6,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 11,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 12,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 4,
-   "mode": "locals and arguments",
-   "setting": "full",
-   "saved_names": [
-    "X",
-    "_inertia",
-    "center_shift",
-    "center_shift_tot",
-    "centers",
-    "centers_init",
-    "centers_new",
-    "i",
-    "inertia",
-    "labels",
-    "labels_old",
-    "lloyd_iter",
-    "max_iter",
-    "n_clusters",
-    "n_threads",
-    "sample_weight",
-    "strict_convergence",
-    "tol",
-    "verbose",
-    "weight_in_clusters"
-   ],
-   "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
     121849.0,
@@ -2291,6 +2239,58 @@
      "outcome": "recovers correctly"
     },
     {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 4,
+   "mode": "locals and arguments",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "_inertia",
+    "center_shift",
+    "center_shift_tot",
+    "centers",
+    "centers_init",
+    "centers_new",
+    "i",
+    "inertia",
+    "labels",
+    "labels_old",
+    "lloyd_iter",
+    "max_iter",
+    "n_clusters",
+    "n_threads",
+    "sample_weight",
+    "strict_convergence",
+    "tol",
+    "verbose",
+    "weight_in_clusters"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    121847.0,
+    121847.0,
+    121847.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
      "after_save": 2,
      "outcome": "recovers correctly"
     },
@@ -2320,9 +2320,9 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    9394.816326530612,
-    9251.119047619048,
-    10345.9375
+    9380.877551020409,
+    9237.190476190477,
+    10331.96875
    ],
    "crashes": [
     {
@@ -2359,9 +2359,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    8396.75,
-    8396.75,
-    8396.75
+    8382.75,
+    8382.75,
+    8382.75
    ],
    "crashes": [
     {
@@ -2402,9 +2402,9 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    9417.816326530612,
-    9274.119047619048,
-    10368.9375
+    11225.0,
+    11084.833333333334,
+    12165.75
    ],
    "crashes": [
     {
@@ -2445,9 +2445,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    8419.75,
-    8419.75,
-    8419.75
+    10238.75,
+    10238.75,
+    10238.75
    ],
    "crashes": [
     {
@@ -2493,9 +2493,9 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    9808.65306122449,
-    9668.42857142857,
-    10749.572916666666
+    7220.163265306122,
+    7079.857142857143,
+    8161.0625
    ],
    "crashes": [
     {
@@ -2541,9 +2541,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    8826.75,
-    8826.75,
-    8826.75
+    6238.75,
+    6238.75,
+    6238.75
    ],
    "crashes": [
     {
@@ -2598,9 +2598,9 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    11690.65306122449,
-    11550.42857142857,
-    12631.572916666666
+    9102.163265306122,
+    8961.857142857143,
+    10043.0625
    ],
    "crashes": [
     {
@@ -2655,9 +2655,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    10708.75,
-    10708.75,
-    10708.75
+    8120.75,
+    8120.75,
+    8120.75
    ],
    "crashes": [
     {
@@ -2692,9 +2692,9 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    7567.714285714285,
-    7427.5,
-    8508.604166666666
+    4979.224489795918,
+    4838.928571428572,
+    5920.09375
    ],
    "crashes": [
     {
@@ -2729,9 +2729,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    6585.75,
-    6585.75,
-    6585.75
+    3997.75,
+    3997.75,
+    3997.75
    ],
    "crashes": [
     {
@@ -2765,7 +2765,7 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    5740.65306122449
+    3152.1632653061224
    ],
    "crashes": [
     {
@@ -2791,7 +2791,7 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    4758.75
+    2170.75
    ],
    "crashes": [
     {
@@ -2817,7 +2817,7 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    5740.65306122449
+    3152.1632653061224
    ],
    "crashes": [
     {
@@ -2843,7 +2843,7 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    4758.75
+    2170.75
    ],
    "crashes": [
     {
@@ -2869,7 +2869,7 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    6499.489795918367
+    3911.0
    ],
    "crashes": [
     {
@@ -2895,7 +2895,7 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    6499.0
+    3911.0
    ],
    "crashes": [
     {
@@ -2921,7 +2921,7 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    7564.489795918367
+    4976.0
    ],
    "crashes": [
     {
@@ -2947,7 +2947,7 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    6583.75
+    3995.75
    ],
    "crashes": [
     {
@@ -2973,7 +2973,7 @@
    "saves": 53,
    "normal_run": "same",
    "bytes_per_save": [
-    7565.714285714285
+    4977.224489795918
    ],
    "crashes": [
     {
@@ -2999,7 +2999,7 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    6583.75
+    3995.75
    ],
    "crashes": [
     {
@@ -3026,9 +3026,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    1189.0,
-    1189.0,
-    1189.0
+    1187.0,
+    1187.0,
+    1187.0
    ],
    "crashes": [
     {
@@ -3063,9 +3063,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    1196.0,
-    1196.0,
-    1196.0
+    1194.0,
+    1194.0,
+    1194.0
    ],
    "crashes": [
     {
@@ -3100,9 +3100,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    1189.0,
-    1189.0,
-    1189.0
+    1187.0,
+    1187.0,
+    1187.0
    ],
    "crashes": [
     {
@@ -3137,9 +3137,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    1196.0,
-    1196.0,
-    1196.0
+    1194.0,
+    1194.0,
+    1194.0
    ],
    "crashes": [
     {
@@ -3181,9 +3181,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    2264.0,
-    2264.0,
-    2264.0
+    2262.0,
+    2262.0,
+    2262.0
    ],
    "crashes": [
     {
@@ -3225,9 +3225,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    2263.0,
-    2263.0,
-    2263.0
+    2261.0,
+    2261.0,
+    2261.0
    ],
    "crashes": [
     {
@@ -3273,56 +3273,6 @@
     "y_weights"
    ],
    "saves": 8,
-   "normal_run": "same",
-   "bytes_per_save": [
-    16735.0,
-    16735.0,
-    16735.0
-   ],
-   "crashes": [
-    {
-     "after_save": 1,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 4,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 7,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 8,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 6,
-   "mode": "locals and arguments",
-   "setting": "full",
-   "saved_names": [
-    "X",
-    "X_pinv",
-    "Y",
-    "Y_pinv",
-    "col",
-    "eps",
-    "i",
-    "max_iter",
-    "mode",
-    "n_iter",
-    "norm_y_weights",
-    "tol",
-    "x_score",
-    "x_weights",
-    "x_weights_diff",
-    "x_weights_old",
-    "y_score",
-    "y_weights"
-   ],
-   "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
     16733.0,
@@ -3335,6 +3285,56 @@
      "outcome": "recovers correctly"
     },
     {
+     "after_save": 4,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 8,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 6,
+   "mode": "locals and arguments",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "X_pinv",
+    "Y",
+    "Y_pinv",
+    "col",
+    "eps",
+    "i",
+    "max_iter",
+    "mode",
+    "n_iter",
+    "norm_y_weights",
+    "tol",
+    "x_score",
+    "x_weights",
+    "x_weights_diff",
+    "x_weights_old",
+    "y_score",
+    "y_weights"
+   ],
+   "saves": 5,
+   "normal_run": "same",
+   "bytes_per_save": [
+    16731.0,
+    16731.0,
+    16731.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
      "after_save": 2,
      "outcome": "recovers correctly"
     },
@@ -3382,9 +3382,9 @@
    "saves": 40,
    "normal_run": "same",
    "bytes_per_save": [
-    9432.083333333334,
-    9365.586206896553,
-    9432.083333333334
+    19682.083333333332,
+    19615.58620689655,
+    19682.083333333332
    ],
    "crashes": [
     {
@@ -3439,9 +3439,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    9097.8,
-    9097.8,
-    9097.8
+    19347.8,
+    19347.8,
+    19347.8
    ],
    "crashes": [
     {
@@ -3496,9 +3496,9 @@
    "saves": 40,
    "normal_run": "same",
    "bytes_per_save": [
-    9432.083333333334,
-    9365.586206896553,
-    9432.083333333334
+    19682.083333333332,
+    19615.58620689655,
+    19682.083333333332
    ],
    "crashes": [
     {
@@ -3553,9 +3553,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    9097.8,
-    9097.8,
-    9097.8
+    19347.8,
+    19347.8,
+    19347.8
    ],
    "crashes": [
     {
@@ -3595,9 +3595,9 @@
    "saves": 40,
    "normal_run": "same",
    "bytes_per_save": [
-    9326.111111111111,
-    9259.620689655172,
-    9326.111111111111
+    6737.5,
+    6671.0,
+    6737.5
    ],
    "crashes": [
     {
@@ -3637,9 +3637,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    8995.6,
-    8995.6,
-    8995.6
+    6407.2,
+    6407.2,
+    6407.2
    ],
    "crashes": [
     {
@@ -3695,9 +3695,9 @@
    "saves": 40,
    "normal_run": "same",
    "bytes_per_save": [
-    19775.11111111111,
-    19708.620689655174,
-    19775.11111111111
+    17220.5,
+    17154.0,
+    17220.5
    ],
    "crashes": [
     {
@@ -3753,9 +3753,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    19444.6,
-    19444.6,
-    19444.6
+    16890.2,
+    16890.2,
+    16890.2
    ],
    "crashes": [
     {
@@ -3788,9 +3788,9 @@
    "saves": 41,
    "normal_run": "same",
    "bytes_per_save": [
-    5910.0,
-    5910.0,
-    5910.0
+    5908.0,
+    5908.0,
+    5908.0
    ],
    "crashes": [
     {
@@ -3823,9 +3823,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    5910.0,
-    5910.0,
-    5910.0
+    5908.0,
+    5908.0,
+    5908.0
    ],
    "crashes": [
     {
@@ -3858,9 +3858,9 @@
    "saves": 41,
    "normal_run": "same",
    "bytes_per_save": [
-    5910.0,
-    5910.0,
-    5910.0
+    5908.0,
+    5908.0,
+    5908.0
    ],
    "crashes": [
     {
@@ -3893,9 +3893,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    5910.0,
-    5910.0,
-    5910.0
+    5908.0,
+    5908.0,
+    5908.0
    ],
    "crashes": [
     {
@@ -3936,9 +3936,9 @@
    "saves": 41,
    "normal_run": "same",
    "bytes_per_save": [
-    12505.0,
-    12505.0,
-    12505.0
+    12503.0,
+    12503.0,
+    12503.0
    ],
    "crashes": [
     {
@@ -3979,9 +3979,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    12505.0,
-    12505.0,
-    12505.0
+    12503.0,
+    12503.0,
+    12503.0
    ],
    "crashes": [
     {
@@ -4026,9 +4026,9 @@
    "saves": 41,
    "normal_run": "same",
    "bytes_per_save": [
-    17353.0,
-    17353.0,
-    17353.0
+    17351.0,
+    17351.0,
+    17351.0
    ],
    "crashes": [
     {
@@ -4073,9 +4073,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    17353.0,
-    17353.0,
-    17353.0
+    17351.0,
+    17351.0,
+    17351.0
    ],
    "crashes": [
     {
@@ -4107,9 +4107,9 @@
    "saves": 41,
    "normal_run": "same",
    "bytes_per_save": [
-    1083.0,
-    1083.0,
-    1083.0
+    1081.0,
+    1081.0,
+    1081.0
    ],
    "crashes": [
     {
@@ -4141,9 +4141,9 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    1083.0,
-    1083.0,
-    1083.0
+    1081.0,
+    1081.0,
+    1081.0
    ],
    "crashes": [
     {
@@ -4174,7 +4174,7 @@
    "saves": 41,
    "normal_run": "same",
    "bytes_per_save": [
-    216.0
+    214.0
    ],
    "crashes": [
     {
@@ -4197,7 +4197,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    216.0
+    214.0
    ],
    "crashes": [
     {
@@ -4220,7 +4220,7 @@
    "saves": 41,
    "normal_run": "same",
    "bytes_per_save": [
-    1031.0
+    1029.0
    ],
    "crashes": [
     {
@@ -4243,7 +4243,7 @@
    "saves": 5,
    "normal_run": "same",
    "bytes_per_save": [
-    1031.0
+    1029.0
    ],
    "crashes": [
     {
@@ -4269,9 +4269,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    602.0,
-    602.0,
-    602.0
+    3188.0,
+    3188.0,
+    3188.0
    ],
    "crashes": [
     {
@@ -4305,9 +4305,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    594.25,
-    594.25,
-    594.25
+    3180.25,
+    3180.25,
+    3180.25
    ],
    "crashes": [
     {
@@ -4341,9 +4341,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    602.0,
-    602.0,
-    602.0
+    3188.0,
+    3188.0,
+    3188.0
    ],
    "crashes": [
     {
@@ -4377,9 +4377,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    594.25,
-    594.25,
-    594.25
+    3180.25,
+    3180.25,
+    3180.25
    ],
    "crashes": [
     {
@@ -4416,9 +4416,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    618.0,
-    618.0,
-    618.0
+    616.0,
+    616.0,
+    616.0
    ],
    "crashes": [
     {
@@ -4455,9 +4455,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    618.0,
-    618.0,
-    618.0
+    616.0,
+    616.0,
+    616.0
    ],
    "crashes": [
     {
@@ -4500,9 +4500,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    29507.0,
-    29507.0,
-    29507.0
+    29505.0,
+    29505.0,
+    29505.0
    ],
    "crashes": [
     {
@@ -4545,9 +4545,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    29507.0,
-    29507.0,
-    29507.0
+    29505.0,
+    29505.0,
+    29505.0
    ],
    "crashes": [
     {
@@ -4582,9 +4582,9 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    8019.4556574923545,
-    8019.0,
-    8019.0
+    12549.455657492355,
+    12549.0,
+    12549.0
    ],
    "crashes": [
     {
@@ -4619,9 +4619,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    8018.0,
-    8018.0,
-    8018.0
+    12548.0,
+    12548.0,
+    12548.0
    ],
    "crashes": [
     {
@@ -4656,9 +4656,9 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    8019.4556574923545,
-    8019.0,
-    8019.0
+    15098.455657492355,
+    15098.0,
+    15098.0
    ],
    "crashes": [
     {
@@ -4693,9 +4693,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    8018.0,
-    8018.0,
-    8018.0
+    15097.0,
+    15097.0,
+    15097.0
    ],
    "crashes": [
     {
@@ -4730,9 +4730,9 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    4905.681957186544,
-    4905.0,
-    4905.0
+    4903.681957186544,
+    4903.0,
+    4903.0
    ],
    "crashes": [
     {
@@ -4767,9 +4767,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    4904.0,
-    4904.0,
-    4904.0
+    4902.0,
+    4902.0,
+    4902.0
    ],
    "crashes": [
     {
@@ -4817,57 +4817,7 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    51120.68195718654,
-    51120.0,
-    51120.0
-   ],
-   "crashes": [
-    {
-     "after_save": 1,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 165,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 330,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 331,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 10,
-   "mode": "locals and arguments",
-   "setting": "full",
-   "saved_names": [
-    "H",
-    "Ht",
-    "W",
-    "X",
-    "l1_reg_H",
-    "l1_reg_W",
-    "l2_reg_H",
-    "l2_reg_W",
-    "max_iter",
-    "n_iter",
-    "random_state",
-    "rng",
-    "shuffle",
-    "tol",
-    "update_H",
-    "verbose",
-    "violation",
-    "violation_init"
-   ],
-   "saves": 12,
-   "normal_run": "same",
-   "bytes_per_save": [
-    51118.0,
+    51118.68195718654,
     51118.0,
     51118.0
    ],
@@ -4877,6 +4827,56 @@
      "outcome": "recovers correctly"
     },
     {
+     "after_save": 165,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 330,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 331,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 10,
+   "mode": "locals and arguments",
+   "setting": "full",
+   "saved_names": [
+    "H",
+    "Ht",
+    "W",
+    "X",
+    "l1_reg_H",
+    "l1_reg_W",
+    "l2_reg_H",
+    "l2_reg_W",
+    "max_iter",
+    "n_iter",
+    "random_state",
+    "rng",
+    "shuffle",
+    "tol",
+    "update_H",
+    "verbose",
+    "violation",
+    "violation_init"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    51116.0,
+    51116.0,
+    51116.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
      "after_save": 6,
      "outcome": "recovers correctly"
     },
@@ -4903,9 +4903,9 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    7951.681957186544,
-    7951.0,
-    7951.0
+    7949.681957186544,
+    7949.0,
+    7949.0
    ],
    "crashes": [
     {
@@ -4939,9 +4939,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    7950.0,
-    7950.0,
-    7950.0
+    7948.0,
+    7948.0,
+    7948.0
    ],
    "crashes": [
     {
@@ -4974,7 +4974,7 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    2163.6819571865444
+    2161.6819571865444
    ],
    "crashes": [
     {
@@ -4999,7 +4999,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    2162.0
+    2160.0
    ],
    "crashes": [
     {
@@ -5024,7 +5024,7 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    6003.681957186544
+    6001.681957186544
    ],
    "crashes": [
     {
@@ -5049,7 +5049,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    6002.0
+    6000.0
    ],
    "crashes": [
     {
@@ -5074,7 +5074,7 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    7941.681957186544
+    7939.681957186544
    ],
    "crashes": [
     {
@@ -5101,7 +5101,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    7940.0
+    7938.0
    ],
    "crashes": [
     {
@@ -5127,7 +5127,7 @@
    "saves": 331,
    "normal_run": "same",
    "bytes_per_save": [
-    7948.4556574923545
+    7946.4556574923545
    ],
    "crashes": [
     {
@@ -5152,7 +5152,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    7947.0
+    7945.0
    ],
    "crashes": [
     {
@@ -5182,9 +5182,9 @@
    "saves": 129,
    "normal_run": "same",
    "bytes_per_save": [
-    8062.0,
-    8062.0,
-    8062.0
+    8055.0,
+    8055.0,
+    8055.0
    ],
    "crashes": [
     {
@@ -5221,9 +5221,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    8061.0,
-    8061.0,
-    8061.0
+    8054.0,
+    8054.0,
+    8054.0
    ],
    "crashes": [
     {
@@ -5260,9 +5260,9 @@
    "saves": 129,
    "normal_run": "same",
    "bytes_per_save": [
-    8062.0,
-    8062.0,
-    8062.0
+    8055.0,
+    8055.0,
+    8055.0
    ],
    "crashes": [
     {
@@ -5299,9 +5299,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    8061.0,
-    8061.0,
-    8061.0
+    8054.0,
+    8054.0,
+    8054.0
    ],
    "crashes": [
     {
@@ -5342,9 +5342,9 @@
    "saves": 129,
    "normal_run": "same",
    "bytes_per_save": [
-    294.048,
-    293.96521739130435,
-    293.8666666666667
+    292.048,
+    291.96521739130435,
+    291.8666666666667
    ],
    "crashes": [
     {
@@ -5385,9 +5385,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    279.125,
-    279.125,
-    279.125
+    277.125,
+    277.125,
+    277.125
    ],
    "crashes": [
     {
@@ -5440,9 +5440,9 @@
    "saves": 129,
    "normal_run": "same",
    "bytes_per_save": [
-    46548.048,
-    46547.965217391305,
-    46547.86666666667
+    46546.048,
+    46545.965217391305,
+    46545.86666666667
    ],
    "crashes": [
     {
@@ -5495,9 +5495,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    46532.125,
-    46532.125,
-    46532.125
+    46530.125,
+    46530.125,
+    46530.125
    ],
    "crashes": [
     {
@@ -5531,9 +5531,9 @@
    "saves": 129,
    "normal_run": "same",
    "bytes_per_save": [
-    7994.0,
-    7994.0,
-    7994.0
+    7992.0,
+    7992.0,
+    7992.0
    ],
    "crashes": [
     {
@@ -5567,195 +5567,195 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    7993.0,
-    7993.0,
-    7993.0
-   ],
-   "crashes": [
-    {
-     "after_save": 1,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 6,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 11,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 12,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 11,
-   "mode": "without W",
-   "setting": "stops",
-   "saved_names": [
-    "H",
-    "previous_error",
-    "n_iter"
-   ],
-   "saves": 129,
-   "normal_run": "same",
-   "bytes_per_save": [
-    2206.0
-   ],
-   "crashes": [
-    {
-     "after_save": 64,
-     "outcome": "silently wrong"
-    },
-    {
-     "after_save": 129,
-     "outcome": "silently wrong"
-    }
-   ]
-  },
-  {
-   "loop": 11,
-   "mode": "without W",
-   "setting": "full",
-   "saved_names": [
-    "H",
-    "previous_error",
-    "n_iter"
-   ],
-   "saves": 12,
-   "normal_run": "same",
-   "bytes_per_save": [
-    2205.0
-   ],
-   "crashes": [
-    {
-     "after_save": 6,
-     "outcome": "silently wrong"
-    },
-    {
-     "after_save": 12,
-     "outcome": "silently wrong"
-    }
-   ]
-  },
-  {
-   "loop": 11,
-   "mode": "without H",
-   "setting": "stops",
-   "saved_names": [
-    "W",
-    "previous_error",
-    "n_iter"
-   ],
-   "saves": 129,
-   "normal_run": "same",
-   "bytes_per_save": [
-    6046.0
-   ],
-   "crashes": [
-    {
-     "after_save": 64,
-     "outcome": "silently wrong"
-    },
-    {
-     "after_save": 129,
-     "outcome": "silently wrong"
-    }
-   ]
-  },
-  {
-   "loop": 11,
-   "mode": "without H",
-   "setting": "full",
-   "saved_names": [
-    "W",
-    "previous_error",
-    "n_iter"
-   ],
-   "saves": 12,
-   "normal_run": "same",
-   "bytes_per_save": [
-    6045.0
-   ],
-   "crashes": [
-    {
-     "after_save": 6,
-     "outcome": "silently wrong"
-    },
-    {
-     "after_save": 12,
-     "outcome": "silently wrong"
-    }
-   ]
-  },
-  {
-   "loop": 11,
-   "mode": "without previous_error",
-   "setting": "stops",
-   "saved_names": [
-    "W",
-    "H",
-    "n_iter"
-   ],
-   "saves": 129,
-   "normal_run": "same",
-   "bytes_per_save": [
-    7941.0
-   ],
-   "crashes": [
-    {
-     "after_save": 64,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 129,
-     "outcome": "silently wrong"
-    }
-   ]
-  },
-  {
-   "loop": 11,
-   "mode": "without previous_error",
-   "setting": "full",
-   "saved_names": [
-    "W",
-    "H",
-    "n_iter"
-   ],
-   "saves": 12,
-   "normal_run": "same",
-   "bytes_per_save": [
-    7940.0
-   ],
-   "crashes": [
-    {
-     "after_save": 6,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 12,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 11,
-   "mode": "without n_iter",
-   "setting": "stops",
-   "saved_names": [
-    "W",
-    "H",
-    "previous_error"
-   ],
-   "saves": 129,
-   "normal_run": "same",
-   "bytes_per_save": [
+    7991.0,
+    7991.0,
     7991.0
    ],
    "crashes": [
     {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 11,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without W",
+   "setting": "stops",
+   "saved_names": [
+    "H",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2204.0
+   ],
+   "crashes": [
+    {
+     "after_save": 64,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 129,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without W",
+   "setting": "full",
+   "saved_names": [
+    "H",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    2203.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without H",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6044.0
+   ],
+   "crashes": [
+    {
+     "after_save": 64,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 129,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without H",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "previous_error",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    6043.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "silently wrong"
+    },
+    {
+     "after_save": 12,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without previous_error",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "H",
+    "n_iter"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7939.0
+   ],
+   "crashes": [
+    {
+     "after_save": 64,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 129,
+     "outcome": "silently wrong"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without previous_error",
+   "setting": "full",
+   "saved_names": [
+    "W",
+    "H",
+    "n_iter"
+   ],
+   "saves": 12,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7938.0
+   ],
+   "crashes": [
+    {
+     "after_save": 6,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 12,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 11,
+   "mode": "without n_iter",
+   "setting": "stops",
+   "saved_names": [
+    "W",
+    "H",
+    "previous_error"
+   ],
+   "saves": 129,
+   "normal_run": "same",
+   "bytes_per_save": [
+    7989.0
+   ],
+   "crashes": [
+    {
      "after_save": 64,
      "outcome": "recovers correctly"
     },
@@ -5777,7 +5777,7 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    7990.0
+    7988.0
    ],
    "crashes": [
     {
@@ -5812,9 +5812,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    8339.75,
-    25699.75,
-    22399.75
+    26177.75,
+    43537.75,
+    40237.75
    ],
    "crashes": [
     {
@@ -5856,9 +5856,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    8339.75,
-    25699.75,
-    22399.75
+    26177.75,
+    43537.75,
+    40237.75
    ],
    "crashes": [
     {
@@ -5900,9 +5900,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    8339.75,
-    25699.75,
-    22399.75
+    26177.75,
+    43537.75,
+    40237.75
    ],
    "crashes": [
     {
@@ -5944,9 +5944,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    8339.75,
-    25699.75,
-    22399.75
+    26177.75,
+    43537.75,
+    40237.75
    ],
    "crashes": [
     {
@@ -6001,9 +6001,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    21388.625,
-    38748.625,
-    35448.625
+    21387.375,
+    38747.375,
+    35447.375
    ],
    "crashes": [
     {
@@ -6058,9 +6058,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    21388.625,
-    38748.625,
-    35448.625
+    21387.375,
+    38747.375,
+    35447.375
    ],
    "crashes": [
     {
@@ -6124,9 +6124,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    36572.875,
-    53935.125,
-    50632.875
+    36570.875,
+    53933.125,
+    50630.875
    ],
    "crashes": [
     {
@@ -6190,9 +6190,9 @@
    "saves": 12,
    "normal_run": "same",
    "bytes_per_save": [
-    36572.875,
-    53935.125,
-    50632.875
+    36570.875,
+    53933.125,
+    50630.875
    ],
    "crashes": [
     {
@@ -6225,9 +6225,9 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    305.0,
-    305.0,
-    305.0
+    303.0,
+    303.0,
+    303.0
    ],
    "crashes": [
     {
@@ -6260,9 +6260,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    295.5,
-    295.5,
-    295.5
+    293.5,
+    293.5,
+    293.5
    ],
    "crashes": [
     {
@@ -6295,9 +6295,9 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    305.0,
-    305.0,
-    305.0
+    303.0,
+    303.0,
+    303.0
    ],
    "crashes": [
     {
@@ -6330,9 +6330,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    295.5,
-    295.5,
-    295.5
+    293.5,
+    293.5,
+    293.5
    ],
    "crashes": [
     {
@@ -6365,9 +6365,9 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    271.0,
-    271.0,
-    271.0
+    269.0,
+    269.0,
+    269.0
    ],
    "crashes": [
     {
@@ -6400,9 +6400,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    270.0,
-    270.0,
-    270.0
+    268.0,
+    268.0,
+    268.0
    ],
    "crashes": [
     {
@@ -6436,44 +6436,6 @@
     "tol"
    ],
    "saves": 14,
-   "normal_run": "same",
-   "bytes_per_save": [
-    20315.0,
-    20315.0,
-    20315.0
-   ],
-   "crashes": [
-    {
-     "after_save": 1,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 7,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 13,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 14,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 13,
-   "mode": "locals and arguments",
-   "setting": "full",
-   "saved_names": [
-    "X",
-    "max_iter",
-    "n_iter",
-    "spatial_median",
-    "spatial_median_old",
-    "tol"
-   ],
-   "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
     20313.0,
@@ -6486,6 +6448,44 @@
      "outcome": "recovers correctly"
     },
     {
+     "after_save": 7,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 13,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 14,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 13,
+   "mode": "locals and arguments",
+   "setting": "full",
+   "saved_names": [
+    "X",
+    "max_iter",
+    "n_iter",
+    "spatial_median",
+    "spatial_median_old",
+    "tol"
+   ],
+   "saves": 4,
+   "normal_run": "same",
+   "bytes_per_save": [
+    20311.0,
+    20311.0,
+    20311.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
      "after_save": 2,
      "outcome": "recovers correctly"
     },
@@ -6511,9 +6511,9 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    271.0,
-    271.0,
-    271.0
+    269.0,
+    269.0,
+    269.0
    ],
    "crashes": [
     {
@@ -6546,9 +6546,9 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    270.0,
-    270.0,
-    270.0
+    268.0,
+    268.0,
+    268.0
    ],
    "crashes": [
     {
@@ -6580,7 +6580,7 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    269.0
+    267.0
    ],
    "crashes": [
     {
@@ -6604,7 +6604,7 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    268.0
+    266.0
    ],
    "crashes": [
     {
@@ -6628,7 +6628,7 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    269.0
+    267.0
    ],
    "crashes": [
     {
@@ -6652,7 +6652,7 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    268.0
+    266.0
    ],
    "crashes": [
     {
@@ -6677,7 +6677,7 @@
    "saves": 14,
    "normal_run": "same",
    "bytes_per_save": [
-    269.0
+    267.0
    ],
    "crashes": [
     {
@@ -6701,7 +6701,7 @@
    "saves": 4,
    "normal_run": "same",
    "bytes_per_save": [
-    268.0
+    266.0
    ],
    "crashes": [
     {
@@ -6732,9 +6732,9 @@
    "saves": 93,
    "normal_run": "same",
    "bytes_per_save": [
-    44332.0,
-    44332.0,
-    44332.0
+    78402.0,
+    78402.0,
+    78402.0
    ],
    "crashes": [
     {
@@ -6772,9 +6772,9 @@
    "saves": 6,
    "normal_run": "same",
    "bytes_per_save": [
-    44331.5,
-    44331.5,
-    44331.5
+    78401.5,
+    78401.5,
+    78401.5
    ],
    "crashes": [
     {
@@ -6812,9 +6812,9 @@
    "saves": 93,
    "normal_run": "same",
    "bytes_per_save": [
-    44332.0,
-    44332.0,
-    44332.0
+    78402.0,
+    78402.0,
+    78402.0
    ],
    "crashes": [
     {
@@ -6852,9 +6852,9 @@
    "saves": 6,
    "normal_run": "same",
    "bytes_per_save": [
-    44331.5,
-    44331.5,
-    44331.5
+    78401.5,
+    78401.5,
+    78401.5
    ],
    "crashes": [
     {
@@ -6899,9 +6899,9 @@
    "saves": 93,
    "normal_run": "same",
    "bytes_per_save": [
-    130964.0,
-    130964.0,
-    130964.0
+    130962.0,
+    130962.0,
+    130962.0
    ],
    "crashes": [
     {
@@ -6946,9 +6946,9 @@
    "saves": 6,
    "normal_run": "same",
    "bytes_per_save": [
-    130963.0,
-    130963.0,
-    130963.0
+    130961.0,
+    130961.0,
+    130961.0
    ],
    "crashes": [
     {
@@ -7000,62 +7000,6 @@
     "verbose"
    ],
    "saves": 93,
-   "normal_run": "same",
-   "bytes_per_save": [
-    133716.0,
-    133716.0,
-    133716.0
-   ],
-   "crashes": [
-    {
-     "after_save": 1,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 46,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 92,
-     "outcome": "recovers correctly"
-    },
-    {
-     "after_save": 93,
-     "outcome": "recovers correctly"
-    }
-   ]
-  },
-  {
-   "loop": 14,
-   "mode": "locals and arguments",
-   "setting": "full",
-   "saved_names": [
-    "B",
-    "X",
-    "dis",
-    "dis_flat",
-    "dis_flat_w",
-    "disparities",
-    "disparities_flat",
-    "dissimilarities",
-    "eps",
-    "init",
-    "ir",
-    "it",
-    "max_iter",
-    "metric",
-    "n_components",
-    "n_samples",
-    "normalized_stress",
-    "old_stress",
-    "random_state",
-    "ratio",
-    "sim_flat",
-    "sim_flat_w",
-    "stress",
-    "verbose"
-   ],
-   "saves": 6,
    "normal_run": "same",
    "bytes_per_save": [
     133714.0,
@@ -7068,6 +7012,62 @@
      "outcome": "recovers correctly"
     },
     {
+     "after_save": 46,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 92,
+     "outcome": "recovers correctly"
+    },
+    {
+     "after_save": 93,
+     "outcome": "recovers correctly"
+    }
+   ]
+  },
+  {
+   "loop": 14,
+   "mode": "locals and arguments",
+   "setting": "full",
+   "saved_names": [
+    "B",
+    "X",
+    "dis",
+    "dis_flat",
+    "dis_flat_w",
+    "disparities",
+    "disparities_flat",
+    "dissimilarities",
+    "eps",
+    "init",
+    "ir",
+    "it",
+    "max_iter",
+    "metric",
+    "n_components",
+    "n_samples",
+    "normalized_stress",
+    "old_stress",
+    "random_state",
+    "ratio",
+    "sim_flat",
+    "sim_flat_w",
+    "stress",
+    "verbose"
+   ],
+   "saves": 6,
+   "normal_run": "same",
+   "bytes_per_save": [
+    133712.0,
+    133712.0,
+    133712.0
+   ],
+   "crashes": [
+    {
+     "after_save": 1,
+     "outcome": "recovers correctly"
+    },
+    {
      "after_save": 3,
      "outcome": "recovers correctly"
     },
@@ -7101,9 +7101,9 @@
    "saves": 300,
    "normal_run": "same",
    "bytes_per_save": [
-    1976.9966216216217,
-    1976.9966216216217,
-    1976.9966216216217
+    32165.08445945946,
+    32669.08445945946,
+    31277.08445945946
    ],
    "crashes": [
     {
@@ -7144,9 +7144,9 @@
    "saves": 260,
    "normal_run": "same",
    "bytes_per_save": [
-    1968.55859375,
-    1968.55859375,
-    1968.55859375
+    32160.25390625,
+    32664.25390625,
+    31272.25390625
    ],
    "crashes": [
     {
@@ -7187,9 +7187,9 @@
    "saves": 300,
    "normal_run": "same",
    "bytes_per_save": [
-    1976.9966216216217,
-    1976.9966216216217,
-    1976.9966216216217
+    32165.08445945946,
+    32669.08445945946,
+    31277.08445945946
    ],
    "crashes": [
     {
@@ -7230,9 +7230,9 @@
    "saves": 260,
    "normal_run": "same",
    "bytes_per_save": [
-    1968.55859375,
-    1968.55859375,
-    1968.55859375
+    32160.25390625,
+    32664.25390625,
+    31272.25390625
    ],
    "crashes": [
     {
@@ -7277,9 +7277,9 @@
    "saves": 300,
    "normal_run": "same",
    "bytes_per_save": [
-    2637.7297297297296,
-    2637.7297297297296,
-    2637.7297297297296
+    2635.7297297297296,
+    2635.7297297297296,
+    2635.7297297297296
    ],
    "crashes": [
     {
@@ -7324,9 +7324,9 @@
    "saves": 260,
    "normal_run": "same",
    "bytes_per_save": [
-    2628.3125,
-    2628.3125,
-    2628.3125
+    2626.3125,
+    2626.3125,
+    2626.3125
    ],
    "crashes": [
     {
@@ -7384,9 +7384,9 @@
    "saves": 300,
    "normal_run": "same",
    "bytes_per_save": [
-    30960.550675675677,
-    31464.550675675677,
-    30072.550675675677
+    30958.550675675677,
+    31462.550675675677,
+    30070.550675675677
    ],
    "crashes": [
     {
@@ -7444,9 +7444,9 @@
    "saves": 260,
    "normal_run": "same",
    "bytes_per_save": [
-    30957.98046875,
-    31461.98046875,
-    30069.98046875
+    30955.98046875,
+    31459.98046875,
+    30067.98046875
    ],
    "crashes": [
     {
@@ -7477,9 +7477,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    13031.0,
-    13031.0,
-    13031.0
+    15613.0,
+    15613.0,
+    15613.0
    ],
    "crashes": [
     {
@@ -7510,9 +7510,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    13031.0,
-    13031.0,
-    13031.0
+    15613.0,
+    15613.0,
+    15613.0
    ],
    "crashes": [
     {
@@ -7546,9 +7546,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    13211.0,
-    13211.0,
-    13211.0
+    143871.0,
+    143871.0,
+    143871.0
    ],
    "crashes": [
     {
@@ -7582,9 +7582,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    13211.0,
-    13211.0,
-    13211.0
+    143871.0,
+    143871.0,
+    143871.0
    ],
    "crashes": [
     {
@@ -7620,9 +7620,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    16487.0,
-    16487.0,
-    16487.0
+    16485.0,
+    16485.0,
+    16485.0
    ],
    "crashes": [
     {
@@ -7658,9 +7658,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    16487.0,
-    16487.0,
-    16487.0
+    16485.0,
+    16485.0,
+    16485.0
    ],
    "crashes": [
     {
@@ -7701,9 +7701,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    147273.0,
-    147273.0,
-    147273.0
+    147271.0,
+    147271.0,
+    147271.0
    ],
    "crashes": [
     {
@@ -7744,9 +7744,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    147273.0,
-    147273.0,
-    147273.0
+    147271.0,
+    147271.0,
+    147271.0
    ],
    "crashes": [
     {
@@ -7777,9 +7777,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    13031.0,
-    13031.0,
-    13031.0
+    13029.0,
+    13029.0,
+    13029.0
    ],
    "crashes": [
     {
@@ -7810,9 +7810,9 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    13031.0,
-    13031.0,
-    13031.0
+    13029.0,
+    13029.0,
+    13029.0
    ],
    "crashes": [
     {
@@ -7841,7 +7841,7 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    111.0
+    109.0
    ],
    "crashes": [
     {
@@ -7862,7 +7862,7 @@
    "saves": 8,
    "normal_run": "same",
    "bytes_per_save": [
-    111.0
+    109.0
    ],
    "crashes": [
     {

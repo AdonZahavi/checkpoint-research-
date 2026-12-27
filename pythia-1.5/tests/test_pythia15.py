@@ -527,8 +527,41 @@ def try_program(name, body, folder):
         assert not list(folder.glob("*.pickle")), "the checkpoint was not used"
 
 
+def check_decided_before(folder):
+    """What is written does not depend on what happens in the loop. `x` may change, and changes once."""
+    source = HEADER + """
+def run(x, y, n):
+    for i in range(n):  # type: int
+        if i == 3:
+            x[0] += y[0]
+    return x
+"""
+    choice = choose(source, vars(module(source, folder / "original.py")), "run", marked_line(source, "run"))
+    code = instrument(source, "run", marked_line(source, "run"), choice.save, choice.changed, choice.last)
+    commit, sizes = persist.Loader.commit, []
+
+    def noted(loader, values):
+        commit(loader, values)
+        sizes.append(loader.last_size)
+
+    persist.Loader.commit = noted
+    try:
+        module(code, folder / "saved.py").run(np.arange(500.0), np.ones(700), 8)
+    finally:
+        persist.Loader.commit = commit
+    assert len(sizes) == 8 and len(set(sizes)) == 1 and 4000 < sizes[0] < 5000, sizes
+
+
 def main():
     failed = 0
+    with tempfile.TemporaryDirectory() as folder:
+        os.environ["PYTHIA_CHECKPOINTS"] = folder
+        try:
+            check_decided_before(Path(folder))
+            print("ok      the same objects are written after every update")
+        except Exception as error:
+            failed += 1
+            print("FAILED  the same objects are written after every update", type(error).__name__, error)
     for name, body in PROGRAMS.items():
         with tempfile.TemporaryDirectory() as folder:
             os.environ["PYTHIA_CHECKPOINTS"] = folder

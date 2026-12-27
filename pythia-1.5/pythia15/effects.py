@@ -16,6 +16,7 @@ class Effect:
     shares: frozenset | None = None    # arguments the result may share with. None: any of them
     holds: bool = False                # the result is a new container that holds its arguments
     overwrites: frozenset = frozenset()   # changed arguments whose old contents are never read
+    random: bool = False               # it may use NumPy's global random generator
     plain: bool = False                # the result can never be changed (a number, text, a module)
 
 
@@ -69,6 +70,9 @@ PURE_METHODS = {
 ADDING_METHODS = {"append", "extend", "insert", "add", "update"}   # change the object, keep the arguments
 # These change the object, leave the arguments alone, and may return something the object held.
 REMOVING_METHODS = {"pop", "popitem", "remove", "discard", "clear", "intersection_update", "difference_update"}
+# Methods of a random generator. They change the generator they belong to, not the global one.
+GENERATOR_METHODS = {name for kind in (np.random.RandomState, np.random.Generator)
+                     for name in dir(kind) if not name.startswith("_")}
 PLAIN_ATTRIBUTES = {"shape", "size", "ndim", "dtype", "nnz", "itemsize", "nbytes"}
 
 # scikit-learn 1.5.0 functions, read by hand. All but the last two are compiled (.pyx files).

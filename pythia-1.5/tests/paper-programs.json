@@ -22,7 +22,7 @@
   "mode": "pythia 1.5",
   "saves": 12,
   "same result without a crash": true,
-  "mean bytes": 345,
+  "mean bytes": 343,
   "crashes": 10,
   "wrong after save": []
  },
@@ -51,7 +51,7 @@
   "mode": "pythia 1.5",
   "saves": 6,
   "same result without a crash": true,
-  "mean bytes": 450,
+  "mean bytes": 448,
   "crashes": 6,
   "wrong after save": []
  },
@@ -78,7 +78,7 @@
   "mode": "pythia 1.5",
   "saves": 6,
   "same result without a crash": true,
-  "mean bytes": 798,
+  "mean bytes": 796,
   "crashes": 6,
   "wrong after save": []
  },
@@ -105,7 +105,7 @@
   "mode": "pythia 1.5",
   "saves": 77,
   "same result without a crash": true,
-  "mean bytes": 228,
+  "mean bytes": 285,
   "crashes": 11,
   "wrong after save": []
  },
@@ -132,7 +132,7 @@
   "mode": "pythia 1.5",
   "saves": 20,
   "same result without a crash": true,
-  "mean bytes": 111,
+  "mean bytes": 109,
   "crashes": 11,
   "wrong after save": []
  }

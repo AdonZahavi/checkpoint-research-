@@ -35,8 +35,8 @@
    }
   ],
   "bytes": [
-   164,
-   174
+   4286,
+   4286
   ],
   "verdict": "correct"
  },
@@ -92,8 +92,8 @@
    }
   ],
   "bytes": [
-   17902,
-   27115
+   29554,
+   75954
   ],
   "verdict": "correct"
  },
@@ -156,8 +156,8 @@
    }
   ],
   "bytes": [
-   219692,
-   219692
+   292874,
+   292874
   ],
   "verdict": "correct"
  },
@@ -198,8 +198,8 @@
    }
   ],
   "bytes": [
-   377,
-   425
+   372,
+   420
   ],
   "verdict": "correct"
  },
@@ -235,8 +235,8 @@
    }
   ],
   "bytes": [
-   282,
-   282
+   2987,
+   2981
   ],
   "verdict": "correct"
  },
@@ -289,8 +289,8 @@
    }
   ],
   "bytes": [
-   667,
-   1155
+   475078,
+   1267324
   ],
   "verdict": "correct"
  },
@@ -328,8 +328,8 @@
    }
   ],
   "bytes": [
-   6422,
-   6377
+   20093,
+   21562
   ],
   "verdict": "correct"
  },
@@ -401,8 +401,8 @@
    }
   ],
   "bytes": [
-   507,
-   253
+   3141,
+   2887
   ],
   "verdict": "correct"
  },
@@ -476,8 +476,8 @@
    }
   ],
   "bytes": [
-   504,
-   504
+   499,
+   499
   ],
   "verdict": "correct"
  },
@@ -510,8 +510,8 @@
    }
   ],
   "bytes": [
-   77297,
-   77297
+   236918,
+   236918
   ],
   "verdict": "correct"
  },
@@ -563,8 +563,8 @@
    }
   ],
   "bytes": [
-   402,
-   402
+   1113,
+   1936
   ],
   "verdict": "correct"
  },
@@ -634,8 +634,8 @@
    }
   ],
   "bytes": [
-   158,
-   158
+   606,
+   1136
   ],
   "verdict": "correct"
  },
@@ -687,8 +687,8 @@
    }
   ],
   "bytes": [
-   707,
-   708
+   3517,
+   3523
   ],
   "verdict": "correct"
  },
@@ -741,8 +741,8 @@
    }
   ],
   "bytes": [
-   714,
-   842
+   985,
+   1527
   ],
   "verdict": "correct"
  },
@@ -787,8 +787,8 @@
    }
   ],
   "bytes": [
-   239,
-   237
+   4583,
+   4927
   ],
   "verdict": "correct"
  },
@@ -815,8 +815,8 @@
    }
   ],
   "bytes": [
-   274,
-   274
+   269,
+   269
   ],
   "verdict": "correct"
  },
@@ -864,8 +864,8 @@
    }
   ],
   "bytes": [
-   350,
-   336
+   5380,
+   4464
   ],
   "verdict": "correct"
  },
@@ -920,8 +920,8 @@
    }
   ],
   "bytes": [
-   496,
-   496
+   3394,
+   3392
   ],
   "verdict": "correct"
  },
@@ -981,8 +981,8 @@
    }
   ],
   "bytes": [
-   11245,
-   11245
+   21604,
+   21604
   ],
   "verdict": "correct"
  },
@@ -1033,8 +1033,8 @@
    }
   ],
   "bytes": [
-   23723,
-   6589
+   24532,
+   13499
   ],
   "verdict": "correct"
  },
@@ -1081,8 +1081,8 @@
    }
   ],
   "bytes": [
-   354,
-   354
+   6720,
+   6756
   ],
   "verdict": "correct"
  },
@@ -1123,8 +1123,8 @@
    }
   ],
   "bytes": [
-   218,
-   215
+   3322,
+   3020
   ],
   "verdict": "correct"
  },
@@ -1176,8 +1176,8 @@
    }
   ],
   "bytes": [
-   362,
-   362
+   356,
+   356
   ],
   "verdict": "correct"
  },
@@ -1249,8 +1249,8 @@
    }
   ],
   "bytes": [
-   414,
-   414
+   3909,
+   3909
   ],
   "verdict": "correct"
  },
@@ -1287,7 +1287,7 @@
    }
   ],
   "bytes": [
-   334
+   11400
   ],
   "verdict": "correct"
  },
@@ -1339,8 +1339,8 @@
    }
   ],
   "bytes": [
-   150,
-   148
+   4476,
+   2987
   ],
   "verdict": "correct"
  },
@@ -1421,7 +1421,7 @@
    }
   ],
   "bytes": [
-   139397
+   1663234
   ],
   "verdict": "correct"
  },
@@ -1473,8 +1473,8 @@
    }
   ],
   "bytes": [
-   7204,
-   671
+   25047,
+   1967
   ],
   "verdict": "correct"
  },
@@ -1550,8 +1550,8 @@
    }
   ],
   "bytes": [
-   227870,
-   25601
+   278846,
+   192996
   ],
   "verdict": "correct"
  },
@@ -1606,8 +1606,8 @@
    }
   ],
   "bytes": [
-   666,
-   525
+   4271,
+   6461
   ],
   "verdict": "correct"
  },
@@ -1668,8 +1668,8 @@
    }
   ],
   "bytes": [
-   136,
-   142
+   4072,
+   4040
   ],
   "verdict": "correct"
  },
@@ -1726,8 +1726,8 @@
    }
   ],
   "bytes": [
-   8361,
-   25949
+   30028,
+   353683
   ],
   "verdict": "correct"
  },
@@ -1783,8 +1783,8 @@
    }
   ],
   "bytes": [
-   597,
-   597
+   12428,
+   12428
   ],
   "verdict": "correct"
  },
@@ -1842,8 +1842,8 @@
    }
   ],
   "bytes": [
-   3896,
-   3896
+   7518,
+   7518
   ],
   "verdict": "correct"
  },
@@ -1919,8 +1919,8 @@
    }
   ],
   "bytes": [
-   10695,
-   7336
+   42618,
+   20897
   ],
   "verdict": "correct"
  },
@@ -1971,8 +1971,8 @@
    }
   ],
   "bytes": [
-   275,
-   264
+   270,
+   259
   ],
   "verdict": "correct"
  },
@@ -2047,8 +2047,8 @@
    }
   ],
   "bytes": [
-   1869,
-   1869
+   1864,
+   1864
   ],
   "verdict": "correct"
  },
@@ -2099,8 +2099,8 @@
    }
   ],
   "bytes": [
-   2637,
-   1301
+   2632,
+   1296
   ],
   "verdict": "correct"
  },
@@ -2153,8 +2153,8 @@
    }
   ],
   "bytes": [
-   24279,
-   24279
+   90988,
+   76717
   ],
   "verdict": "correct"
  },
@@ -2198,8 +2198,8 @@
    }
   ],
   "bytes": [
-   183,
-   181
+   3926,
+   3664
   ],
   "verdict": "correct"
  },
@@ -2268,8 +2268,8 @@
    }
   ],
   "bytes": [
-   301,
-   262
+   3181,
+   3090
   ],
   "verdict": "correct"
  },
@@ -2320,8 +2320,8 @@
    }
   ],
   "bytes": [
-   216,
-   216
+   214,
+   214
   ],
   "verdict": "correct"
  },
@@ -2384,8 +2384,8 @@
    }
   ],
   "bytes": [
-   320289,
-   320289
+   320284,
+   320284
   ],
   "verdict": "correct"
  },
@@ -2410,8 +2410,8 @@
    }
   ],
   "bytes": [
-   133,
-   130
+   4452,
+   856
   ],
   "verdict": "correct"
  },
@@ -2462,8 +2462,8 @@
    }
   ],
   "bytes": [
-   572,
-   471
+   567,
+   466
   ],
   "verdict": "correct"
  },
@@ -2499,8 +2499,8 @@
    }
   ],
   "bytes": [
-   88,
-   88
+   252,
+   173
   ],
   "verdict": "correct"
  },
@@ -2557,8 +2557,8 @@
    }
   ],
   "bytes": [
-   383,
-   383
+   12187,
+   12188
   ],
   "verdict": "correct"
  },
@@ -2603,8 +2603,8 @@
    }
   ],
   "bytes": [
-   97,
-   154
+   130,
+   297
   ],
   "verdict": "correct"
  },
@@ -2656,8 +2656,8 @@
    }
   ],
   "bytes": [
-   395,
-   682
+   390,
+   677
   ],
   "verdict": "correct"
  },
@@ -2702,8 +2702,8 @@
    }
   ],
   "bytes": [
-   4538,
-   678
+   55953,
+   188358
   ],
   "verdict": "correct"
  },
@@ -2731,8 +2731,8 @@
    }
   ],
   "bytes": [
-   205,
-   205
+   12886,
+   12886
   ],
   "verdict": "correct"
  },
@@ -2774,8 +2774,8 @@
    }
   ],
   "bytes": [
-   153,
-   143
+   3805,
+   3098
   ],
   "verdict": "correct"
  },
@@ -2816,8 +2816,8 @@
    }
   ],
   "bytes": [
-   576,
-   434
+   4098,
+   3733
   ],
   "verdict": "correct"
  },
@@ -2867,8 +2867,8 @@
    }
   ],
   "bytes": [
-   94,
-   91
+   88,
+   89
   ],
   "verdict": "correct"
  },
@@ -2914,7 +2914,7 @@
    }
   ],
   "bytes": [
-   341
+   605
   ],
   "verdict": "correct"
  },
@@ -2968,8 +2968,8 @@
    }
   ],
   "bytes": [
-   2524,
-   2822
+   7808,
+   7379
   ],
   "verdict": "correct"
  },
@@ -3030,8 +3030,8 @@
    }
   ],
   "bytes": [
-   345,
-   1073
+   1480,
+   3047
   ],
   "verdict": "correct"
  },
@@ -3058,8 +3058,8 @@
    }
   ],
   "bytes": [
-   807,
-   1143
+   4498,
+   5306
   ],
   "verdict": "correct"
  },
@@ -3100,8 +3100,8 @@
    }
   ],
   "bytes": [
-   61226,
-   61226
+   75872,
+   75872
   ],
   "verdict": "correct"
  },
@@ -3128,7 +3128,7 @@
    }
   ],
   "bytes": [
-   488
+   483
   ],
   "verdict": "correct"
  },
@@ -3188,8 +3188,8 @@
    }
   ],
   "bytes": [
-   223,
-   244
+   3338,
+   3746
   ],
   "verdict": "correct"
  },
@@ -3220,8 +3220,8 @@
    }
   ],
   "bytes": [
-   152,
-   142
+   349,
+   521
   ],
   "verdict": "correct"
  },
@@ -3251,8 +3251,8 @@
    }
   ],
   "bytes": [
-   1861,
-   2123
+   6280,
+   6969
   ],
   "verdict": "correct"
  },
@@ -3281,7 +3281,7 @@
    }
   ],
   "bytes": [
-   212
+   3503
   ],
   "verdict": "correct"
  },
@@ -3320,8 +3320,8 @@
    }
   ],
   "bytes": [
-   1030,
-   1074
+   4666,
+   5071
   ],
   "verdict": "correct"
  },
@@ -3377,8 +3377,8 @@
    }
   ],
   "bytes": [
-   21891,
-   835288
+   45246,
+   1670591
   ],
   "verdict": "correct"
  },
@@ -3428,8 +3428,8 @@
    }
   ],
   "bytes": [
-   220,
-   220
+   3867,
+   4152
   ],
   "verdict": "correct"
  },
@@ -3479,8 +3479,8 @@
    }
   ],
   "bytes": [
-   9350,
-   427
+   37721,
+   8066
   ],
   "verdict": "correct"
  },
@@ -3550,8 +3550,8 @@
    }
   ],
   "bytes": [
-   479,
-   436
+   4384,
+   8355
   ],
   "verdict": "correct"
  },
@@ -3594,8 +3594,8 @@
    }
   ],
   "bytes": [
-   164,
-   504
+   2996,
+   3709
   ],
   "verdict": "correct"
  },
@@ -3660,8 +3660,8 @@
    }
   ],
   "bytes": [
-   8820,
-   8827
+   16500,
+   18163
   ],
   "verdict": "correct"
  },
@@ -3750,8 +3750,8 @@
    }
   ],
   "bytes": [
-   599,
-   643
+   3483,
+   3526
   ],
   "verdict": "correct"
  },
@@ -3790,8 +3790,8 @@
    }
   ],
   "bytes": [
-   343,
-   343
+   1163,
+   3915
   ],
   "verdict": "correct"
  },
@@ -3897,8 +3897,8 @@
    }
   ],
   "bytes": [
-   488,
-   487
+   3121,
+   3120
   ],
   "verdict": "correct"
  },
@@ -3938,8 +3938,8 @@
    }
   ],
   "bytes": [
-   263,
-   263
+   56907,
+   58549
   ],
   "verdict": "correct"
  },
@@ -3992,8 +3992,8 @@
    }
   ],
   "bytes": [
-   686,
-   718
+   1096,
+   1128
   ],
   "verdict": "correct"
  },
@@ -4039,8 +4039,8 @@
    }
   ],
   "bytes": [
-   169,
-   163
+   210,
+   198
   ],
   "verdict": "correct"
  },
@@ -4108,8 +4108,8 @@
    }
   ],
   "bytes": [
-   1051,
-   801
+   5042,
+   4712
   ],
   "verdict": "correct"
  },
@@ -4134,8 +4134,8 @@
    }
   ],
   "bytes": [
-   86,
-   86
+   348,
+   351
   ],
   "verdict": "correct"
  },
@@ -4172,8 +4172,8 @@
    }
   ],
   "bytes": [
-   104,
-   104
+   2757,
+   2757
   ],
   "verdict": "correct"
  },
@@ -4228,8 +4228,8 @@
    }
   ],
   "bytes": [
-   868,
-   660
+   4468,
+   3828
   ],
   "verdict": "correct"
  },
@@ -4268,8 +4268,8 @@
    }
   ],
   "bytes": [
-   206,
-   200
+   201,
+   195
   ],
   "verdict": "correct"
  },
@@ -4322,8 +4322,8 @@
    }
   ],
   "bytes": [
-   95140,
-   2144
+   238795,
+   14366
   ],
   "verdict": "correct"
  },
@@ -4364,8 +4364,8 @@
    }
   ],
   "bytes": [
-   3848,
-   84146
+   7353,
+   87398
   ],
   "verdict": "correct"
  },
@@ -4416,8 +4416,8 @@
    }
   ],
   "bytes": [
-   2892,
-   6084
+   3503,
+   6775
   ],
   "verdict": "correct"
  },
@@ -4471,8 +4471,8 @@
    }
   ],
   "bytes": [
-   1189,
-   576
+   11694,
+   3884
   ],
   "verdict": "correct"
  },
@@ -4499,8 +4499,8 @@
    }
   ],
   "bytes": [
-   116,
-   116
+   2763,
+   2763
   ],
   "verdict": "correct"
  },
@@ -4588,7 +4588,7 @@
    }
   ],
   "bytes": [
-   231
+   780
   ],
   "verdict": "correct"
  },
@@ -4615,8 +4615,8 @@
    }
   ],
   "bytes": [
-   137,
-   134
+   3614,
+   3330
   ],
   "verdict": "correct"
  },
@@ -4691,8 +4691,8 @@
    }
   ],
   "bytes": [
-   169,
-   169
+   134056,
+   159705
   ],
   "verdict": "correct"
  },
@@ -4789,8 +4789,8 @@
    }
   ],
   "bytes": [
-   3931,
-   3931
+   93724,
+   106528
   ],
   "verdict": "correct"
  },
@@ -4845,8 +4845,8 @@
    }
   ],
   "bytes": [
-   288,
-   288
+   349,
+   337
   ],
   "verdict": "correct"
  },
@@ -4899,8 +4899,8 @@
    }
   ],
   "bytes": [
-   1751,
-   805
+   2736,
+   1145
   ],
   "verdict": "correct"
  },
@@ -4956,8 +4956,8 @@
    }
   ],
   "bytes": [
-   1183,
-   1183
+   67898,
+   67898
   ],
   "verdict": "correct"
  },
@@ -5009,8 +5009,8 @@
    }
   ],
   "bytes": [
-   109,
-   106
+   2902,
+   2874
   ],
   "verdict": "correct"
  },
@@ -5055,8 +5055,8 @@
    }
   ],
   "bytes": [
-   586,
-   446
+   581,
+   440
   ],
   "verdict": "correct"
  },
@@ -5123,8 +5123,8 @@
    }
   ],
   "bytes": [
-   502,
-   309
+   4002,
+   4334
   ],
   "verdict": "correct"
  },
@@ -5173,8 +5173,8 @@
    }
   ],
   "bytes": [
-   496,
-   413
+   9932,
+   9908
   ],
   "verdict": "correct"
  },
@@ -5214,8 +5214,8 @@
    }
   ],
   "bytes": [
-   108,
-   110
+   3410,
+   4104
   ],
   "verdict": "correct"
  },
@@ -5244,8 +5244,8 @@
    }
   ],
   "bytes": [
-   664,
-   3544
+   88384,
+   67710
   ],
   "verdict": "correct"
  },
@@ -5303,8 +5303,8 @@
    }
   ],
   "bytes": [
-   6836,
-   5648
+   15571,
+   12626
   ],
   "verdict": "correct"
  },
@@ -5351,8 +5351,8 @@
    }
   ],
   "bytes": [
-   7356,
-   342
+   19468,
+   3861
   ],
   "verdict": "correct"
  },
@@ -5404,8 +5404,8 @@
    }
   ],
   "bytes": [
-   1665,
-   1675
+   4381,
+   4391
   ],
   "verdict": "correct"
  },
@@ -5433,50 +5433,9 @@
    "self",
    "vocab"
   ],
-  "not_used": {},
-  "crashes": [
-   {
-    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-0.pickle",
-    "saves": 5,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-0.pickle",
-    "saves": 5,
-    "after_save": 3,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-0.pickle",
-    "saves": 5,
-    "after_save": 5,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-5.pickle",
-    "saves": 5,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-5.pickle",
-    "saves": 5,
-    "after_save": 3,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-5.pickle",
-    "saves": 5,
-    "after_save": 5,
-    "result": "correct"
-   }
-  ],
-  "bytes": [
-   604,
-   562
-  ],
-  "verdict": "correct"
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'ValueError' str 'Pythia 1.5 cannot restore X: the loop may change an object of type list_iterator'",
+  "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-0.pickle"
  },
  {
   "loop": "sklearn.linear_model._coordinate_descent:LinearModelCV.fit:1711",
@@ -5507,7 +5466,7 @@
    }
   ],
   "bytes": [
-   190
+   3824
   ],
   "verdict": "correct"
  },
@@ -5543,8 +5502,8 @@
    }
   ],
   "bytes": [
-   3496,
-   3451
+   6947,
+   4444
   ],
   "verdict": "correct"
  }
