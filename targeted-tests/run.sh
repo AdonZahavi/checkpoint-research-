@@ -27,5 +27,6 @@ if [ "$failed" = 1 ]; then cat "$out"/*.err >&2; exit 1; fi
 rm -f "${out:?}"/*.err
 if [ "${1:-}" != quick ]; then
   tools/in_image.sh "$out" baseline "$script" table /out /out/TABLES.md 2> /dev/null
+  tools/in_image.sh "$out" baseline "$script" tamper /out 2> /dev/null
   echo "wrote $out/TABLES.md"
 fi
