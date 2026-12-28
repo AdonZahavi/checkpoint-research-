@@ -11,6 +11,8 @@ import hashlib
 import socket
 import struct
 
+from checkpoint.fixes import FIXES
+
 
 FUEL = "FUEL"
 STEP = "STEP"
@@ -81,6 +83,40 @@ def atomic_write_file(filename: pathlib.Path, data: bytes) -> None:
         os.close(dir_fd)
 
 
+# Iterators that know how many items are left.
+COUNTED = tuple(type(iter(x)) for x in (range(0), range(2**100), [], ()))
+
+
+class Lookahead:
+    """An iterator that can tell whether another item exists, by fetching it early.
+
+    A fetched item is part of the checkpoint, so a restart does not lose it.
+    """
+
+    def __init__(self, iterator: typing.Iterator) -> None:
+        self.iterator = iterator
+        self.fetched: list = []
+
+    def __iter__(self) -> "Lookahead":
+        return self
+
+    def __next__(self):
+        return self.fetched.pop() if self.fetched else next(self.iterator)
+
+    def has_next(self) -> bool:
+        if not self.fetched:
+            for item in self.iterator:
+                self.fetched.append(item)
+                break
+        return bool(self.fetched)
+
+
+def has_next(iterator) -> bool:
+    if isinstance(iterator, Lookahead):
+        return iterator.has_next()
+    return iterator.__length_hint__() > 0
+
+
 class Loader:
     fuel: int
 
@@ -127,11 +163,14 @@ class Loader:
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         if exc_type is None:
             print("Finished successfully", file=sys.stderr)
-            self.filename.unlink()
+            # With fix 1, a loop with fewer than two updates never saves.
+            self.filename.unlink(missing_ok=1 in FIXES)
 
     def iterate(self, iterable) -> typing.Iterable:
         if self.iterator is None:
             self.iterator = iter(iterable)
+            if 1 in FIXES and not isinstance(self.iterator, COUNTED):
+                self.iterator = Lookahead(self.iterator)
         return self.iterator
 
     def commit(self, *args) -> None:
@@ -140,6 +179,12 @@ class Loader:
             self.fuel -= 1
             if self.fuel <= 0:
                 raise KeyboardInterrupt("Out of fuel")
+
+            # Fix 1: the saved variables are enough to run another update, but not to
+            # skip the loop. After the last update the previous checkpoint stays, and a
+            # restart repeats that update.
+            if 1 in FIXES and not has_next(self.iterator):
+                return
 
             data = pickle.dumps((self.i, args, self.iterator), protocol=5)
             atomic_write_file(self.filename, data)
