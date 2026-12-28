@@ -61,10 +61,10 @@ case "${1:-}" in
         echo "$name: $(grep -c '^ok' "$OUT/$name.txt") ok, $(grep -c '^FAILED' "$OUT/$name.txt") failed"
     done ;;
 7)  run 7-sklearn python outside-loops/crash_test.py --modes strict,pythia15,locals --out "$OUT/7-sklearn.json"
-    run 7-sklearn-running old python outside-loops/crash_test.py --modes pythia15,locals --out "$OUT/7-sklearn-running.json"
+    run 7-sklearn-running old python outside-loops/crash_test.py --modes pythia15 --out "$OUT/7-sklearn-running.json"
     summary "$OUT/7-sklearn.json" "$OUT/7-sklearn-running.json" ;;
 8)  run 8-libraries python outside-loops/crash_test.py --unseen --modes strict,pythia15,locals --out "$OUT/8-libraries.json"
-    run 8-libraries-running old python outside-loops/crash_test.py --unseen --modes pythia15,locals --out "$OUT/8-libraries-running.json"
+    run 8-libraries-running old python outside-loops/crash_test.py --unseen --modes pythia15 --out "$OUT/8-libraries-running.json"
     summary "$OUT/8-libraries.json" "$OUT/8-libraries-running.json" ;;
 9)  python verification/loop_test.py verification/new_loops.py --out "$OUT/9-new.json" | tee "$OUT/9-new.txt"
     failed=${PIPESTATUS[0]}

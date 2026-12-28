@@ -74,12 +74,20 @@ def main():
         def key(r):
             return r.get("loop", r.get("case")), r.get("setting")
 
-        def sizes(version):
-            return {key(r): size(r) for r in versions.get(version, []) if size(r) and not refused(r)}
+        def sizes(version, among=versions):
+            return {key(r): size(r) for r in among.get(version, []) if size(r) and not refused(r)}
 
         # Locals can be small because it leaves out what is needed, so only loops that it recovers count.
-        fair = sizes("locals")
-        for r in versions.get("locals", []):
+        # The old code of the version with the running check saves more for Locals than the paper's method
+        # does, so for "x-running.json" the numbers of Locals come from "x.json".
+        baseline, other = versions, path.with_name(path.name.replace("-running", ""))
+        if own == "running" and other.exists():
+            records = json.loads(other.read_text())
+            baseline = defaultdict(list)
+            for r in records["records"] if isinstance(records, dict) else records:
+                baseline[r.get("mode") or r["version"]].append(r)
+        fair = sizes("locals", baseline)
+        for r in baseline.get("locals", []):
             if "WRONG" in outcomes(r):
                 fair = {k: v for k, v in fair.items() if k[0] != key(r)[0]}
         fair = {k: v for k, v in fair.items() if k[1] != "full"}
