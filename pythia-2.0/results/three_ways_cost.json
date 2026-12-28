@@ -1,0 +1,632 @@
+[
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "No checkpoints",
+  "seconds": 0.0015000203841056333,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Locals",
+  "seconds": 0.005740336880597541,
+  "bytes_per_checkpoint": 1350366.4533333334
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Original Pythia",
+  "seconds": 0.004434764597014615,
+  "bytes_per_checkpoint": 632462.3033333333
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Original, every 10th",
+  "seconds": 0.0021723109999998293,
+  "bytes_per_checkpoint": 632462.275862069
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Pythia 2.0",
+  "seconds": 0.002696306855721478,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Locals",
+  "seconds": 0.005970697885571221,
+  "bytes_per_checkpoint": 1350366.4533333334
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Original Pythia",
+  "seconds": 0.004786319074627052,
+  "bytes_per_checkpoint": 632462.3033333333
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Original, every 10th",
+  "seconds": 0.002101488582090284,
+  "bytes_per_checkpoint": 632462.275862069
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Pythia 2.0",
+  "seconds": 0.002784465781094433,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "No checkpoints",
+  "seconds": 0.002064021850993859,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Original Pythia",
+  "seconds": 0.004704699179104122,
+  "bytes_per_checkpoint": 632462.3033333333
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Original, every 10th",
+  "seconds": 0.0020152554129346744,
+  "bytes_per_checkpoint": 632462.275862069
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Pythia 2.0",
+  "seconds": 0.002895743910448348,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "No checkpoints",
+  "seconds": 0.0018792855364239923,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "small",
+  "method": "Locals",
+  "seconds": 0.005747144228856163,
+  "bytes_per_checkpoint": 1350366.4533333334
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "No checkpoints",
+  "seconds": 0.005828599923840755,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Locals",
+  "seconds": 0.01146937592537355,
+  "bytes_per_checkpoint": 2108913.453333333
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Original Pythia",
+  "seconds": 0.009622929646766849,
+  "bytes_per_checkpoint": 914135.3033333333
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Original, every 10th",
+  "seconds": 0.006888237457711123,
+  "bytes_per_checkpoint": 914135.275862069
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Pythia 2.0",
+  "seconds": 0.007524638149254035,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Locals",
+  "seconds": 0.012094113189054928,
+  "bytes_per_checkpoint": 2108913.453333333
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Original Pythia",
+  "seconds": 0.009530763950248744,
+  "bytes_per_checkpoint": 914135.3033333333
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Original, every 10th",
+  "seconds": 0.006374861601990002,
+  "bytes_per_checkpoint": 914135.275862069
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Pythia 2.0",
+  "seconds": 0.0074617674825873765,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "No checkpoints",
+  "seconds": 0.005780737672185203,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Original Pythia",
+  "seconds": 0.010080283855721073,
+  "bytes_per_checkpoint": 914135.3033333333
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Original, every 10th",
+  "seconds": 0.006316103218904713,
+  "bytes_per_checkpoint": 914135.275862069
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Pythia 2.0",
+  "seconds": 0.008193539686567306,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "No checkpoints",
+  "seconds": 0.006780864470198856,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "small",
+  "method": "Locals",
+  "seconds": 0.012688067238805976,
+  "bytes_per_checkpoint": 2108913.453333333
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "No checkpoints",
+  "seconds": 0.006084850284768562,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Locals",
+  "seconds": 0.016190513651740707,
+  "bytes_per_checkpoint": 4565300.453333333
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Original Pythia",
+  "seconds": 0.01253179056218878,
+  "bytes_per_checkpoint": 2822450.303333333
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Original, every 10th",
+  "seconds": 0.006939032039800753,
+  "bytes_per_checkpoint": 2822450.275862069
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Pythia 2.0",
+  "seconds": 0.007626153776119277,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Locals",
+  "seconds": 0.01681178026368101,
+  "bytes_per_checkpoint": 4565300.453333333
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Original Pythia",
+  "seconds": 0.013919998835820646,
+  "bytes_per_checkpoint": 2822450.303333333
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Original, every 10th",
+  "seconds": 0.007185706572138983,
+  "bytes_per_checkpoint": 2822450.275862069
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Pythia 2.0",
+  "seconds": 0.007996689248756326,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "No checkpoints",
+  "seconds": 0.005977943066225195,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Original Pythia",
+  "seconds": 0.013363455646765996,
+  "bytes_per_checkpoint": 2822450.303333333
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Original, every 10th",
+  "seconds": 0.007014881373133994,
+  "bytes_per_checkpoint": 2822450.275862069
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Pythia 2.0",
+  "seconds": 0.008366237761194172,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "No checkpoints",
+  "seconds": 0.007895014334436708,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "medium",
+  "method": "Locals",
+  "seconds": 0.015984791144278664,
+  "bytes_per_checkpoint": 4565300.453333333
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "No checkpoints",
+  "seconds": 0.022875926473509344,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Locals",
+  "seconds": 0.03273771148756123,
+  "bytes_per_checkpoint": 6446627.453333333
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Original Pythia",
+  "seconds": 0.030974713681592027,
+  "bytes_per_checkpoint": 3577595.303333333
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Original, every 10th",
+  "seconds": 0.021827027054726146,
+  "bytes_per_checkpoint": 3577595.275862069
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Pythia 2.0",
+  "seconds": 0.0248475962587066,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Locals",
+  "seconds": 0.037597239900498465,
+  "bytes_per_checkpoint": 6446627.453333333
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Original Pythia",
+  "seconds": 0.030304781134329224,
+  "bytes_per_checkpoint": 3577595.303333333
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Original, every 10th",
+  "seconds": 0.02238656840298479,
+  "bytes_per_checkpoint": 3577595.275862069
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Pythia 2.0",
+  "seconds": 0.02357574802985101,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "No checkpoints",
+  "seconds": 0.01949837939735107,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Original Pythia",
+  "seconds": 0.029176136243781393,
+  "bytes_per_checkpoint": 3577595.303333333
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Original, every 10th",
+  "seconds": 0.021094999288556238,
+  "bytes_per_checkpoint": 3577595.275862069
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Pythia 2.0",
+  "seconds": 0.022858260427860096,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "No checkpoints",
+  "seconds": 0.019358291748344164,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "medium",
+  "method": "Locals",
+  "seconds": 0.03321324774626771,
+  "bytes_per_checkpoint": 6446627.453333333
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "No checkpoints",
+  "seconds": 0.04328740288079397,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Locals",
+  "seconds": 0.08140313786567159,
+  "bytes_per_checkpoint": 23322946.453333333
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Original Pythia",
+  "seconds": 0.06766019340795935,
+  "bytes_per_checkpoint": 16005947.303333333
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Original, every 10th",
+  "seconds": 0.04839683912935321,
+  "bytes_per_checkpoint": 16005947.27586207
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Pythia 2.0",
+  "seconds": 0.046274944348258046,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Locals",
+  "seconds": 0.08391345169154116,
+  "bytes_per_checkpoint": 23322946.453333333
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Original Pythia",
+  "seconds": 0.07046531207960068,
+  "bytes_per_checkpoint": 16005947.303333333
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Original, every 10th",
+  "seconds": 0.04755378556716385,
+  "bytes_per_checkpoint": 16005947.27586207
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Pythia 2.0",
+  "seconds": 0.0481738922288566,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "No checkpoints",
+  "seconds": 0.04916212531125797,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Original Pythia",
+  "seconds": 0.06364252402487472,
+  "bytes_per_checkpoint": 16005947.303333333
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Original, every 10th",
+  "seconds": 0.04335870684577114,
+  "bytes_per_checkpoint": 16005947.27586207
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Pythia 2.0",
+  "seconds": 0.045051034651742476,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "No checkpoints",
+  "seconds": 0.045096616258278543,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "digits",
+  "size": "large",
+  "method": "Locals",
+  "seconds": 0.08425498732835808,
+  "bytes_per_checkpoint": 23322946.453333333
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "No checkpoints",
+  "seconds": 0.0801088357549668,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Locals",
+  "seconds": 0.12393959710447804,
+  "bytes_per_checkpoint": 23797283.453333333
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Original Pythia",
+  "seconds": 0.09913183095024795,
+  "bytes_per_checkpoint": 14231291.303333333
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Original, every 10th",
+  "seconds": 0.07674844222885521,
+  "bytes_per_checkpoint": 14231291.27586207
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Pythia 2.0",
+  "seconds": 0.08195360646268726,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Locals",
+  "seconds": 0.11694481854228843,
+  "bytes_per_checkpoint": 23797283.453333333
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Original Pythia",
+  "seconds": 0.09774141375124483,
+  "bytes_per_checkpoint": 14231291.303333333
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Original, every 10th",
+  "seconds": 0.08141985523880564,
+  "bytes_per_checkpoint": 14231291.27586207
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Pythia 2.0",
+  "seconds": 0.08701182290547171,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "No checkpoints",
+  "seconds": 0.08143761908940364,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Original Pythia",
+  "seconds": 0.09975767458706572,
+  "bytes_per_checkpoint": 14231291.303333333
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Original, every 10th",
+  "seconds": 0.07867013351243887,
+  "bytes_per_checkpoint": 14231291.27586207
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Pythia 2.0",
+  "seconds": 0.08248194950248663,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "No checkpoints",
+  "seconds": 0.07569800269867535,
+  "bytes_per_checkpoint": null
+ },
+ {
+  "task": "text",
+  "size": "large",
+  "method": "Locals",
+  "seconds": 0.11442763800497499,
+  "bytes_per_checkpoint": 23797283.453333333
+ }
+]

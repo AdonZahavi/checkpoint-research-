@@ -12,6 +12,9 @@ SOURCES = {"mnist.npz": "https://storage.googleapis.com/tensorflow/tf-keras-data
            "shakespeare.txt": "https://storage.googleapis.com/download.tensorflow.org/data/shakespeare.txt"}
 WEIGHTS = {"digits": ("w1", "b1", "w2", "b2", "w3", "b3"), "text": ("table", "w1", "b1", "w2", "b2")}
 STEPS = {"digits": 1400, "text": 2000}
+HIDDEN = {"digits": (256, 128), "text": (512,)}  # units in the hidden layers
+SIZES = {"small": {"digits": (64, 32), "text": (128,)}, "medium": dict(HIDDEN),
+         "large": {"digits": (1024, 512), "text": (2048,)}}
 
 
 def marks(task):
@@ -45,7 +48,8 @@ def load(task, seed):
         with np.load(DATA / "mnist.npz") as d:
             x, xt = (d[k].reshape(-1, 784).astype(np.float32) / 255 for k in ("x_train", "x_test"))
             y, yt = d["y_train"].astype(np.int64), d["y_test"].astype(np.int64)
-        args = (x, y, *start(rng, 784, 256), *start(rng, 256, 128), *start(rng, 128, 10),
+        one, two = HIDDEN[task]
+        args = (x, y, *start(rng, 784, one), *start(rng, one, two), *start(rng, two, 10),
                 len(x), 128, seed, STEPS[task], 0.001)
 
         def scores(weights, inputs):
@@ -58,7 +62,8 @@ def load(task, seed):
         text = np.array([code[c] for c in letters], dtype=np.int64)
         cut = int(0.9 * len(text))
         table = rng.normal(0, 1, (len(code), 32)).astype(np.float32)
-        args = (text[:cut], table, *start(rng, 512, 512), *start(rng, 512, len(code)),
+        units, = HIDDEN[task]
+        args = (text[:cut], table, *start(rng, 512, units), *start(rng, units, len(code)),
                 cut - 16, 256, seed, STEPS[task], 0.001)
 
         def scores(weights, inputs):
