@@ -342,6 +342,32 @@ def find_loop_entry[T](cfg: Cfg[T], loop_label: Label) -> Optional[Label]:
         return None
 
 
+def find_loop_ends[T](cfg: Cfg[T], loop_label: Label) -> set[Label]:
+    """All blocks that jump back to the loop head: the end of the body, the ends of its
+    last branches, and `continue`."""
+    without_head = cfg.graph.copy()
+    without_head.remove_node(loop_label)
+    outside = {cfg.entry_label} | nx.descendants(without_head, cfg.entry_label)
+    return {
+        label
+        for label in cfg.predecessors(loop_label)
+        if label not in outside and nx.has_path(cfg.graph, loop_label, label)
+    }
+
+
+def find_body_entry[T](cfg: Cfg[T], loop_label: Label) -> Label:
+    """The successor of the loop head from which the head can be reached again without
+    leaving the loop. The other successor is the exit."""
+    without_head = cfg.graph.copy()
+    without_head.remove_node(loop_label)
+    inside = set(find_loop_ends(cfg, loop_label))
+    for label in tuple(inside):
+        if label != loop_label:
+            inside |= nx.ancestors(without_head, label)
+    [entry] = {label for label in cfg.successors(loop_label) if label in inside}
+    return entry
+
+
 def find_loops[T](cfg: Cfg[T], is_loop: Callable[[T], bool]) -> frozenset[Location]:
     return frozenset(
         (label, i)

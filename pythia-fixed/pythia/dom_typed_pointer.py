@@ -1570,3 +1570,21 @@ def find_dirty_roots(tp: TypedPointer, liveness: Liveness) -> typing.Iterator[st
         reachable = set(find_reachable(tp.pointers, alive, set(), target.as_set()))
         if any(tp.dirty[obj] for obj in reachable):
             yield var.name
+
+
+def find_sharing(tp: TypedPointer, liveness: Liveness, names: set[str]) -> set[str]:
+    """The live locals that may reach an object that one of `names` reaches too.
+    Parameters are not followed: they are never saved."""
+    alive = liveness.as_set()
+    reach = {
+        var.name: set(find_reachable(tp.pointers, alive, set(), target.as_set()))
+        for var, target in tp.pointers[LOCALS].items()
+        if var in alive and not var.is_stackvar and var.name != "return"
+    }
+    found = set(names)
+    while True:
+        objects = set().union(*(reach.get(name, set()) for name in found))
+        more = {name for name in reach if reach[name] & objects} - found
+        if not more:
+            return found
+        found |= more

@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import typing
+import enum
 import pickle
 import pathlib
 import hashlib
@@ -12,7 +13,6 @@ import socket
 import struct
 
 from checkpoint.fixes import FIXES
-
 
 FUEL = "FUEL"
 STEP = "STEP"
@@ -82,6 +82,14 @@ def atomic_write_file(filename: pathlib.Path, data: bytes) -> None:
     finally:
         os.close(dir_fd)
 
+
+class Missing(enum.Enum):
+    """Saved in place of a variable that has no value yet."""
+
+    UNBOUND = "unbound"
+
+
+UNBOUND = Missing.UNBOUND
 
 # Iterators that know how many items are left.
 COUNTED = tuple(type(iter(x)) for x in (range(0), range(2**100), [], ()))

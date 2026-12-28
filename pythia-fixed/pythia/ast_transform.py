@@ -7,6 +7,8 @@ from typing import Callable
 
 import black
 
+from checkpoint.fixes import FIXES
+
 
 def annotated_for_labels(node: ast.FunctionDef) -> frozenset[int]:
     return frozenset(
@@ -59,9 +61,66 @@ def make_assign(variables: typing.Iterable[str], value: ast.expr):
     )
 
 
-def make_for(for_loop: ast.For, filename: pathlib.Path, _dirty: set[str]) -> ast.With:
+def names_with_value(function: ast.FunctionDef) -> dict[int, set[str]]:
+    """For every loop, by line: the variables that surely have a value at the end of its
+    body. Anything this simple check does not understand counts as "maybe not"."""
+    at_end: dict[int, set[str]] = {}
+
+    def targets(node: ast.AST) -> set[str]:
+        return {
+            n.id
+            for n in ast.walk(node)
+            if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)
+        }
+
+    def after(body: list[ast.stmt], known: set[str]) -> typing.Optional[set[str]]:
+        """The variables with a value after `body`; None if its end is never reached."""
+        for stmt in body:
+            match stmt:
+                case ast.Assign():
+                    known = known.union(*(targets(t) for t in stmt.targets))
+                case ast.AnnAssign(value=ast.expr()):
+                    known = known | targets(stmt.target)
+                case ast.If():
+                    ends = [after(stmt.body, known), after(stmt.orelse, known)]
+                    ends = [end for end in ends if end is not None]
+                    if not ends:
+                        return None
+                    known = set.intersection(*ends)
+                case ast.For():
+                    end = after(stmt.body, known | targets(stmt.target))
+                    at_end[stmt.lineno] = end or set()
+                case ast.While():
+                    after(stmt.body, known)
+                case ast.Return() | ast.Raise() | ast.Break() | ast.Continue():
+                    return None
+        return known
+
+    after(
+        function.body,
+        {node.arg for node in ast.walk(function.args) if isinstance(node, ast.arg)},
+    )
+    deleted = {
+        n.id
+        for n in ast.walk(function)
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Del)
+    }
+    return {line: names - deleted for line, names in at_end.items()}
+
+
+def make_for(
+    for_loop: ast.For,
+    filename: pathlib.Path,
+    _dirty: set[str],
+    maybe_unbound: typing.Container[str] = (),
+) -> ast.With:
     dirty = tuple(sorted(_dirty))
     parse_expression = Parser(filename).parse_expression
+    parse_statement = Parser(filename).parse_statement
+    saved = [
+        f'locals().get("{x}", persist.UNBOUND)' if x in maybe_unbound else x
+        for x in dirty
+    ]
     iter = ast.Call(
         func=ast.Attribute(
             value=ast.Name(id="transaction", ctx=ast.Load()),
@@ -77,7 +136,7 @@ def make_for(for_loop: ast.For, filename: pathlib.Path, _dirty: set[str]) -> ast
         iter=iter,
         body=[
             *for_loop.body,
-            ast.Expr(parse_expression(f'transaction.commit({", ".join(dirty)})')),
+            ast.Expr(parse_expression(f'transaction.commit({", ".join(saved)})')),
         ],
         orelse=for_loop.orelse,
         type_comment=for_loop.type_comment,
@@ -95,7 +154,14 @@ def make_for(for_loop: ast.For, filename: pathlib.Path, _dirty: set[str]) -> ast
         body=[
             ast.If(
                 test=parse_expression("transaction"),
-                body=[make_assign(dirty, parse_expression("transaction.move()"))],
+                body=[
+                    make_assign(dirty, parse_expression("transaction.move()")),
+                    *(
+                        parse_statement(f"if {x} is persist.UNBOUND:\n    del {x}")
+                        for x in dirty
+                        if x in maybe_unbound
+                    ),
+                ],
                 orelse=[],
             ),
             for_loop,
@@ -129,17 +195,27 @@ class VariableFinder(ast.NodeVisitor):
 
 class DirtyTransformer(ast.NodeTransformer):
     def __init__(
-        self, filename: pathlib.Path, dirty_per_line: dict[int, set[str]]
+        self,
+        filename: pathlib.Path,
+        dirty_per_line: dict[int, set[str]],
+        with_value: typing.Optional[dict[int, set[str]]] = None,
     ) -> None:
         self.filename = filename
         self.dirty_per_line = dirty_per_line
+        self.with_value = with_value
 
     def visit_For(self, for_loop: ast.For) -> ast.With | ast.For:
         for_loop = typing.cast(ast.For, self.generic_visit(for_loop))
         assert isinstance(for_loop, ast.For)
         if not for_loop.type_comment:
             return for_loop
-        return make_for(for_loop, self.filename, self.dirty_per_line[for_loop.lineno])
+        dirty = self.dirty_per_line[for_loop.lineno]
+        maybe_unbound = (
+            set()
+            if self.with_value is None
+            else dirty - self.with_value.get(for_loop.lineno, set())
+        )
+        return make_for(for_loop, self.filename, dirty, maybe_unbound)
 
 
 class Compiler(ast.NodeTransformer):
@@ -165,7 +241,11 @@ class Compiler(ast.NodeTransformer):
         dirty = self.dirty_map.get(function.name)
         if not dirty:
             return function
-        res = DirtyTransformer(self.filename, dirty).visit(function)
+        # Fixes 2 and 3 can save a variable that has no value yet at the first saves.
+        with_value = (
+            names_with_value(function) if {2, 3} & FIXES and not self.naive else None
+        )
+        res = DirtyTransformer(self.filename, dirty, with_value).visit(function)
         assert isinstance(res, ast.FunctionDef)
         if self.naive:
             locals = tuple(sorted(set.union(*dirty.values())))

@@ -10,8 +10,13 @@ from pythia import graph_utils as gu
 from pythia import type_system as ts
 from pythia import tac
 from pythia import disassemble, ast_transform, validate
+from checkpoint.fixes import FIXES
 from pythia.domains import InvariantMap
-from pythia.dom_typed_pointer import TypedPointerLattice, find_dirty_roots
+from pythia.dom_typed_pointer import (
+    TypedPointerLattice,
+    find_dirty_roots,
+    find_sharing,
+)
 from pythia.dom_liveness import LivenessVarLattice
 
 type Cfg = gu.Cfg[tac.Tac]
@@ -135,12 +140,24 @@ def run(
     dirty_map = {}
     for loop_start, i in for_locations:
         loc = (loop_start, i)
-        loop_entry = gu.find_loop_entry(cfg, loop_start)
+        loop_entry = original_entry = gu.find_loop_entry(cfg, loop_start)
+        if 2 in FIXES and gu.find_loop_ends(cfg, loop_start):
+            # Fix 2: find_loop_entry returns the smallest label. In a loop inside another
+            # loop that can be the exit.
+            loop_entry = gu.find_body_entry(cfg, loop_start)
         loop_end = gu.find_loop_end(cfg, loop_start)
         post_end_invariant = typed_pointer_invariants.post[loop_end]
         pre_start_liveness_invariant = liveness_invariants.pre[loop_entry]
-        dirty_map[loc] = set(
-            find_dirty_roots(post_end_invariant, pre_start_liveness_invariant)
+        original = set(
+            find_dirty_roots(
+                post_end_invariant, liveness_invariants.pre[original_entry]
+            )
+        )
+        names = set(find_dirty_roots(post_end_invariant, pre_start_liveness_invariant))
+        # A restored name gets a new object. If a fix saves a name that the original
+        # does not, save the names that share its object too, so they stay shared.
+        dirty_map[loc] = names | find_sharing(
+            post_end_invariant, pre_start_liveness_invariant, names - original
         )
 
     invariants: dict[str, InvariantTriple] = {
