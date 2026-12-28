@@ -1,0 +1,14 @@
+.claude
+.idea
+.pytest_cache
+.mypy_cache
+__pycache__
+*.img
+*.iso
+*.log
+*.out
+*.qcow2
+**/cache
+venv*
+**/dumps
+criu_images
