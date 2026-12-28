@@ -116,3 +116,19 @@ def test_find_loop_ends():
     cfg, [head] = loop_heads(branches)
     assert len(gu.find_loop_ends(cfg, head)) > 1
     assert gu.find_loop_end(cfg, head) in gu.find_loop_ends(cfg, head)
+
+
+def test_the_next_item_is_not_saved(tmp_path, monkeypatch):
+    monkeypatch.setattr(persist, "FIXES", frozenset({1}))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(persist.tempfile, "tempdir", str(tmp_path))
+    program = tmp_path / "program.py"
+    program.write_text("")
+    transaction = persist.Loader(program, {}).__enter__()
+    for item in transaction.iterate(map(bytes, [10, 100_000, 10])):
+        transaction.commit(len(item))
+        if len(item) == 10:
+            break
+    assert transaction.filename.stat().st_size < 1000
+    restarted = persist.Loader(program, {}).__enter__()
+    assert [len(item) for item in restarted.iterate(())] == [100_000, 10]

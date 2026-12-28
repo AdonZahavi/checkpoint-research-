@@ -6,10 +6,10 @@
   "updates": 24,
   "saves": 24,
   "bytes": 9078264,
-  "analysis seconds": 1.393,
-  "ms per save call": 0.2357,
-  "ms for all save calls": 6.253,
-  "ms for the run": 16.833
+  "analysis seconds": 1.43,
+  "ms per save call": 0.2762,
+  "ms for all save calls": 7.155,
+  "ms for the run": 18.586
  },
  {
   "program": "affinity_propagation, stops by itself",
@@ -18,10 +18,10 @@
   "updates": 24,
   "saves": 24,
   "bytes": 9078264,
-  "analysis seconds": 1.186,
-  "ms per save call": 0.2423,
-  "ms for all save calls": 6.443,
-  "ms for the run": 16.98
+  "analysis seconds": 1.927,
+  "ms per save call": 0.2888,
+  "ms for all save calls": 7.193,
+  "ms for the run": 18.675
  },
  {
   "program": "affinity_propagation, stops by itself",
@@ -30,10 +30,10 @@
   "updates": 24,
   "saves": 24,
   "bytes": 13553763,
-  "analysis seconds": 0.062,
-  "ms per save call": 0.5169,
-  "ms for all save calls": 11.828,
-  "ms for the run": 22.102
+  "analysis seconds": 0.111,
+  "ms per save call": 0.5592,
+  "ms for all save calls": 12.78,
+  "ms for the run": 24.612
  },
  {
   "program": "affinity_propagation, uses all updates",
@@ -42,10 +42,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 4539132,
-  "analysis seconds": 1.201,
-  "ms per save call": 0.247,
-  "ms for all save calls": 3.209,
-  "ms for the run": 9.958
+  "analysis seconds": 1.417,
+  "ms per save call": 0.2829,
+  "ms for all save calls": 3.899,
+  "ms for the run": 10.825
  },
  {
   "program": "affinity_propagation, uses all updates",
@@ -54,10 +54,10 @@
   "updates": 12,
   "saves": 11,
   "bytes": 4160871,
-  "analysis seconds": 1.181,
-  "ms per save call": 0.2437,
-  "ms for all save calls": 3.157,
-  "ms for the run": 10.035
+  "analysis seconds": 1.459,
+  "ms per save call": 0.2698,
+  "ms for all save calls": 3.575,
+  "ms for the run": 10.99
  },
  {
   "program": "affinity_propagation, uses all updates",
@@ -66,10 +66,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 6776832,
-  "analysis seconds": 0.049,
-  "ms per save call": 0.5913,
-  "ms for all save calls": 6.815,
-  "ms for the run": 14.288
+  "analysis seconds": 0.091,
+  "ms per save call": 0.5799,
+  "ms for all save calls": 6.414,
+  "ms for the run": 13.25
  },
  {
   "program": "bistochastic, stops by itself",
@@ -78,10 +78,10 @@
   "updates": 14,
   "saves": 14,
   "bytes": 271460,
-  "analysis seconds": 0.077,
-  "ms per save call": 0.055,
-  "ms for all save calls": 1.086,
-  "ms for the run": 3.904
+  "analysis seconds": 0.09,
+  "ms per save call": 0.0953,
+  "ms for all save calls": 1.71,
+  "ms for the run": 5.642
  },
  {
   "program": "bistochastic, stops by itself",
@@ -90,10 +90,10 @@
   "updates": 14,
   "saves": 14,
   "bytes": 271460,
-  "analysis seconds": 0.078,
-  "ms per save call": 0.0531,
-  "ms for all save calls": 1.004,
-  "ms for the run": 3.887
+  "analysis seconds": 0.079,
+  "ms per save call": 0.1005,
+  "ms for all save calls": 1.517,
+  "ms for the run": 4.743
  },
  {
   "program": "bistochastic, stops by itself",
@@ -102,10 +102,10 @@
   "updates": 14,
   "saves": 14,
   "bytes": 284214,
-  "analysis seconds": 0.012,
-  "ms per save call": 0.0597,
-  "ms for all save calls": 1.129,
-  "ms for the run": 3.723
+  "analysis seconds": 0.022,
+  "ms per save call": 0.0632,
+  "ms for all save calls": 1.429,
+  "ms for the run": 4.608
  },
  {
   "program": "bistochastic, uses all updates",
@@ -114,10 +114,10 @@
   "updates": 4,
   "saves": 4,
   "bytes": 77556,
-  "analysis seconds": 0.078,
-  "ms per save call": 0.087,
-  "ms for all save calls": 0.462,
-  "ms for the run": 2.693
+  "analysis seconds": 0.091,
+  "ms per save call": 0.1079,
+  "ms for all save calls": 0.523,
+  "ms for the run": 2.94
  },
  {
   "program": "bistochastic, uses all updates",
@@ -126,10 +126,10 @@
   "updates": 4,
   "saves": 3,
   "bytes": 58167,
-  "analysis seconds": 0.079,
-  "ms per save call": 0.0871,
-  "ms for all save calls": 0.443,
-  "ms for the run": 2.989
+  "analysis seconds": 0.078,
+  "ms per save call": 0.079,
+  "ms for all save calls": 0.423,
+  "ms for the run": 2.861
  },
  {
   "program": "bistochastic, uses all updates",
@@ -138,10 +138,10 @@
   "updates": 4,
   "saves": 4,
   "bytes": 81200,
-  "analysis seconds": 0.012,
-  "ms per save call": 0.123,
-  "ms for all save calls": 0.64,
-  "ms for the run": 3.133
+  "analysis seconds": 0.021,
+  "ms per save call": 0.1066,
+  "ms for all save calls": 0.607,
+  "ms for the run": 3.179
  },
  {
   "program": "kmeans_elkan, stops by itself",
@@ -150,10 +150,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 1466772,
-  "analysis seconds": 1.217,
-  "ms per save call": 0.1618,
-  "ms for all save calls": 2.17,
-  "ms for the run": 11.515
+  "analysis seconds": 1.435,
+  "ms per save call": 0.1799,
+  "ms for all save calls": 2.377,
+  "ms for the run": 12.95
  },
  {
   "program": "kmeans_elkan, stops by itself",
@@ -162,10 +162,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 1466772,
-  "analysis seconds": 1.328,
-  "ms per save call": 0.1809,
-  "ms for all save calls": 2.31,
-  "ms for the run": 12.827
+  "analysis seconds": 1.246,
+  "ms per save call": 0.2112,
+  "ms for all save calls": 2.801,
+  "ms for the run": 13.892
  },
  {
   "program": "kmeans_elkan, stops by itself",
@@ -174,10 +174,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 1467708,
-  "analysis seconds": 0.046,
-  "ms per save call": 0.1929,
-  "ms for all save calls": 2.57,
-  "ms for the run": 13.045
+  "analysis seconds": 0.087,
+  "ms per save call": 0.1973,
+  "ms for all save calls": 2.538,
+  "ms for the run": 14.072
  },
  {
   "program": "kmeans_elkan, uses all updates",
@@ -186,10 +186,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 611150,
-  "analysis seconds": 1.125,
-  "ms per save call": 0.2128,
-  "ms for all save calls": 1.175,
-  "ms for the run": 9.286
+  "analysis seconds": 1.393,
+  "ms per save call": 0.1818,
+  "ms for all save calls": 1.102,
+  "ms for the run": 8.834
  },
  {
   "program": "kmeans_elkan, uses all updates",
@@ -198,10 +198,10 @@
   "updates": 5,
   "saves": 4,
   "bytes": 488920,
-  "analysis seconds": 1.245,
-  "ms per save call": 0.1942,
-  "ms for all save calls": 0.947,
-  "ms for the run": 8.765
+  "analysis seconds": 1.259,
+  "ms per save call": 0.2321,
+  "ms for all save calls": 1.14,
+  "ms for the run": 9.326
  },
  {
   "program": "kmeans_elkan, uses all updates",
@@ -210,10 +210,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 611540,
-  "analysis seconds": 0.048,
-  "ms per save call": 0.2018,
-  "ms for all save calls": 1.173,
-  "ms for the run": 8.766
+  "analysis seconds": 0.087,
+  "ms per save call": 0.2264,
+  "ms for all save calls": 1.259,
+  "ms for the run": 9.182
  },
  {
   "program": "kmeans_lloyd, stops by itself",
@@ -222,10 +222,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 162480,
-  "analysis seconds": 0.703,
-  "ms per save call": 0.0849,
-  "ms for all save calls": 1.314,
-  "ms for the run": 7.139
+  "analysis seconds": 0.911,
+  "ms per save call": 0.1003,
+  "ms for all save calls": 1.496,
+  "ms for the run": 8.105
  },
  {
   "program": "kmeans_lloyd, stops by itself",
@@ -234,10 +234,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 162480,
-  "analysis seconds": 0.711,
-  "ms per save call": 0.0918,
-  "ms for all save calls": 1.401,
-  "ms for the run": 6.887
+  "analysis seconds": 0.723,
+  "ms per save call": 0.0732,
+  "ms for all save calls": 1.208,
+  "ms for the run": 6.28
  },
  {
   "program": "kmeans_lloyd, stops by itself",
@@ -246,10 +246,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 163332,
-  "analysis seconds": 0.034,
-  "ms per save call": 0.0938,
-  "ms for all save calls": 1.361,
-  "ms for the run": 6.921
+  "analysis seconds": 0.061,
+  "ms per save call": 0.1121,
+  "ms for all save calls": 1.529,
+  "ms for the run": 7.289
  },
  {
   "program": "kmeans_lloyd, uses all updates",
@@ -258,10 +258,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 67695,
-  "analysis seconds": 0.707,
-  "ms per save call": 0.1239,
-  "ms for all save calls": 0.776,
-  "ms for the run": 5.348
+  "analysis seconds": 0.989,
+  "ms per save call": 0.0996,
+  "ms for all save calls": 0.751,
+  "ms for the run": 5.439
  },
  {
   "program": "kmeans_lloyd, uses all updates",
@@ -270,10 +270,10 @@
   "updates": 5,
   "saves": 4,
   "bytes": 54156,
-  "analysis seconds": 0.784,
-  "ms per save call": 0.0973,
-  "ms for all save calls": 0.645,
-  "ms for the run": 5.517
+  "analysis seconds": 0.835,
+  "ms per save call": 0.0933,
+  "ms for all save calls": 0.589,
+  "ms for the run": 4.813
  },
  {
   "program": "kmeans_lloyd, uses all updates",
@@ -282,10 +282,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 68050,
-  "analysis seconds": 0.066,
-  "ms per save call": 0.1202,
-  "ms for all save calls": 0.73,
-  "ms for the run": 5.29
+  "analysis seconds": 0.116,
+  "ms per save call": 0.1163,
+  "ms for all save calls": 0.77,
+  "ms for the run": 4.802
  },
  {
   "program": "graphical_lasso, stops by itself",
@@ -294,10 +294,10 @@
   "updates": 42,
   "saves": 42,
   "bytes": 197776,
-  "analysis seconds": 0.389,
-  "ms per save call": 0.1507,
-  "ms for all save calls": 6.576,
-  "ms for the run": 42.421
+  "analysis seconds": 0.51,
+  "ms per save call": 0.2528,
+  "ms for all save calls": 10.266,
+  "ms for the run": 57.468
  },
  {
   "program": "graphical_lasso, stops by itself",
@@ -306,10 +306,10 @@
   "updates": 42,
   "saves": 42,
   "bytes": 197776,
-  "analysis seconds": 0.366,
-  "ms per save call": 0.1552,
-  "ms for all save calls": 6.81,
-  "ms for the run": 42.889
+  "analysis seconds": 0.41,
+  "ms per save call": 0.1844,
+  "ms for all save calls": 7.934,
+  "ms for the run": 49.547
  },
  {
   "program": "graphical_lasso, stops by itself",
@@ -318,10 +318,10 @@
   "updates": 42,
   "saves": 42,
   "bytes": 198295,
-  "analysis seconds": 0.04,
-  "ms per save call": 0.1502,
-  "ms for all save calls": 6.637,
-  "ms for the run": 41.12
+  "analysis seconds": 0.071,
+  "ms per save call": 0.1797,
+  "ms for all save calls": 7.889,
+  "ms for the run": 48.073
  },
  {
   "program": "graphical_lasso, uses all updates",
@@ -330,10 +330,10 @@
   "updates": 4,
   "saves": 4,
   "bytes": 15946,
-  "analysis seconds": 0.386,
-  "ms per save call": 0.1569,
-  "ms for all save calls": 0.694,
-  "ms for the run": 10.31
+  "analysis seconds": 0.501,
+  "ms per save call": 0.1402,
+  "ms for all save calls": 0.626,
+  "ms for the run": 10.249
  },
  {
   "program": "graphical_lasso, uses all updates",
@@ -342,10 +342,10 @@
   "updates": 4,
   "saves": 3,
   "bytes": 11902,
-  "analysis seconds": 0.423,
-  "ms per save call": 0.1449,
-  "ms for all save calls": 0.552,
-  "ms for the run": 9.879
+  "analysis seconds": 0.365,
+  "ms per save call": 0.1239,
+  "ms for all save calls": 0.576,
+  "ms for the run": 9.855
  },
  {
   "program": "graphical_lasso, uses all updates",
@@ -354,10 +354,10 @@
   "updates": 4,
   "saves": 4,
   "bytes": 15994,
-  "analysis seconds": 0.041,
-  "ms per save call": 0.1392,
-  "ms for all save calls": 0.63,
-  "ms for the run": 9.917
+  "analysis seconds": 0.071,
+  "ms per save call": 0.1741,
+  "ms for all save calls": 0.781,
+  "ms for the run": 10.764
  },
  {
   "program": "pls_power, stops by itself",
@@ -366,10 +366,10 @@
   "updates": 8,
   "saves": 8,
   "bytes": 8872,
-  "analysis seconds": 0.749,
-  "ms per save call": 0.0476,
-  "ms for all save calls": 0.583,
-  "ms for the run": 6.041
+  "analysis seconds": 0.639,
+  "ms per save call": 0.0508,
+  "ms for all save calls": 0.628,
+  "ms for the run": 6.784
  },
  {
   "program": "pls_power, stops by itself",
@@ -378,10 +378,10 @@
   "updates": 8,
   "saves": 8,
   "bytes": 8872,
-  "analysis seconds": 0.676,
-  "ms per save call": 0.0579,
-  "ms for all save calls": 0.64,
-  "ms for the run": 6.65
+  "analysis seconds": 0.813,
+  "ms per save call": 0.0501,
+  "ms for all save calls": 0.606,
+  "ms for the run": 6.187
  },
  {
   "program": "pls_power, stops by itself",
@@ -390,10 +390,10 @@
   "updates": 8,
   "saves": 8,
   "bytes": 133392,
-  "analysis seconds": 0.031,
-  "ms per save call": 0.069,
-  "ms for all save calls": 0.839,
-  "ms for the run": 6.824
+  "analysis seconds": 0.053,
+  "ms per save call": 0.0629,
+  "ms for all save calls": 0.748,
+  "ms for the run": 6.296
  },
  {
   "program": "pls_power, uses all updates",
@@ -402,10 +402,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 5540,
-  "analysis seconds": 0.845,
-  "ms per save call": 0.049,
-  "ms for all save calls": 0.472,
-  "ms for the run": 6.009
+  "analysis seconds": 0.666,
+  "ms per save call": 0.0692,
+  "ms for all save calls": 0.668,
+  "ms for the run": 7.969
  },
  {
   "program": "pls_power, uses all updates",
@@ -414,10 +414,10 @@
   "updates": 5,
   "saves": 4,
   "bytes": 4432,
-  "analysis seconds": 0.76,
-  "ms per save call": 0.0629,
-  "ms for all save calls": 0.456,
-  "ms for the run": 6.779
+  "analysis seconds": 0.759,
+  "ms per save call": 0.0584,
+  "ms for all save calls": 0.473,
+  "ms for the run": 7.419
  },
  {
   "program": "pls_power, uses all updates",
@@ -426,10 +426,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 83365,
-  "analysis seconds": 0.031,
-  "ms per save call": 0.0863,
-  "ms for all save calls": 0.677,
-  "ms for the run": 6.52
+  "analysis seconds": 0.054,
+  "ms per save call": 0.1073,
+  "ms for all save calls": 0.665,
+  "ms for the run": 7.187
  },
  {
   "program": "dictionary_learning, stops by itself",
@@ -438,10 +438,10 @@
   "updates": 40,
   "saves": 40,
   "bytes": 364739,
-  "analysis seconds": 0.402,
-  "ms per save call": 0.185,
-  "ms for all save calls": 7.576,
-  "ms for the run": 108.106
+  "analysis seconds": 0.411,
+  "ms per save call": 0.1777,
+  "ms for all save calls": 7.546,
+  "ms for the run": 109.49
  },
  {
   "program": "dictionary_learning, stops by itself",
@@ -450,10 +450,10 @@
   "updates": 40,
   "saves": 39,
   "bytes": 355250,
-  "analysis seconds": 0.487,
-  "ms per save call": 0.195,
-  "ms for all save calls": 7.806,
-  "ms for the run": 111.071
+  "analysis seconds": 0.475,
+  "ms per save call": 0.1765,
+  "ms for all save calls": 7.17,
+  "ms for the run": 92.516
  },
  {
   "program": "dictionary_learning, stops by itself",
@@ -462,10 +462,10 @@
   "updates": 40,
   "saves": 40,
   "bytes": 365881,
-  "analysis seconds": 0.034,
-  "ms per save call": 0.197,
-  "ms for all save calls": 8.094,
-  "ms for the run": 115.986
+  "analysis seconds": 0.06,
+  "ms per save call": 0.1778,
+  "ms for all save calls": 7.404,
+  "ms for the run": 103.565
  },
  {
   "program": "dictionary_learning, uses all updates",
@@ -474,10 +474,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 43929,
-  "analysis seconds": 0.414,
-  "ms per save call": 0.1775,
-  "ms for all save calls": 0.956,
-  "ms for the run": 26.198
+  "analysis seconds": 0.339,
+  "ms per save call": 0.1747,
+  "ms for all save calls": 1.011,
+  "ms for the run": 26.256
  },
  {
   "program": "dictionary_learning, uses all updates",
@@ -486,10 +486,10 @@
   "updates": 5,
   "saves": 4,
   "bytes": 35105,
-  "analysis seconds": 0.431,
-  "ms per save call": 0.1638,
-  "ms for all save calls": 0.793,
-  "ms for the run": 25.047
+  "analysis seconds": 0.485,
+  "ms per save call": 0.1629,
+  "ms for all save calls": 0.829,
+  "ms for the run": 24.36
  },
  {
   "program": "dictionary_learning, uses all updates",
@@ -498,10 +498,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 44056,
-  "analysis seconds": 0.034,
-  "ms per save call": 0.1669,
-  "ms for all save calls": 0.969,
-  "ms for the run": 26.305
+  "analysis seconds": 0.061,
+  "ms per save call": 0.1751,
+  "ms for all save calls": 1.0,
+  "ms for the run": 27.157
  },
  {
   "program": "ortho_rotation, stops by itself",
@@ -510,10 +510,10 @@
   "updates": 41,
   "saves": 41,
   "bytes": 240588,
-  "analysis seconds": 1.284,
-  "ms per save call": 0.0523,
-  "ms for all save calls": 2.613,
-  "ms for the run": 10.953
+  "analysis seconds": 1.36,
+  "ms per save call": 0.0626,
+  "ms for all save calls": 2.998,
+  "ms for the run": 11.391
  },
  {
   "program": "ortho_rotation, stops by itself",
@@ -522,10 +522,10 @@
   "updates": 41,
   "saves": 41,
   "bytes": 240588,
-  "analysis seconds": 1.519,
-  "ms per save call": 0.0562,
-  "ms for all save calls": 2.945,
-  "ms for the run": 11.275
+  "analysis seconds": 1.309,
+  "ms per save call": 0.0884,
+  "ms for all save calls": 4.167,
+  "ms for the run": 13.782
  },
  {
   "program": "ortho_rotation, stops by itself",
@@ -534,10 +534,10 @@
   "updates": 41,
   "saves": 41,
   "bytes": 512869,
-  "analysis seconds": 0.019,
-  "ms per save call": 0.0674,
-  "ms for all save calls": 3.233,
-  "ms for the run": 12.862
+  "analysis seconds": 0.033,
+  "ms per save call": 0.0726,
+  "ms for all save calls": 3.891,
+  "ms for the run": 12.783
  },
  {
   "program": "ortho_rotation, uses all updates",
@@ -546,10 +546,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 29340,
-  "analysis seconds": 1.368,
-  "ms per save call": 0.1003,
-  "ms for all save calls": 0.655,
-  "ms for the run": 5.695
+  "analysis seconds": 1.886,
+  "ms per save call": 0.1007,
+  "ms for all save calls": 0.599,
+  "ms for the run": 5.188
  },
  {
   "program": "ortho_rotation, uses all updates",
@@ -558,10 +558,10 @@
   "updates": 5,
   "saves": 4,
   "bytes": 23472,
-  "analysis seconds": 1.471,
-  "ms per save call": 0.1025,
-  "ms for all save calls": 0.603,
-  "ms for the run": 5.233
+  "analysis seconds": 1.439,
+  "ms per save call": 0.0714,
+  "ms for all save calls": 0.496,
+  "ms for the run": 4.773
  },
  {
   "program": "ortho_rotation, uses all updates",
@@ -570,10 +570,10 @@
   "updates": 5,
   "saves": 5,
   "bytes": 62545,
-  "analysis seconds": 0.018,
-  "ms per save call": 0.1277,
-  "ms for all save calls": 0.735,
-  "ms for the run": 5.32
+  "analysis seconds": 0.032,
+  "ms per save call": 0.1176,
+  "ms for all save calls": 0.781,
+  "ms for the run": 5.642
  },
  {
   "program": "fast_ica, stops by itself",
@@ -582,10 +582,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 5724,
-  "analysis seconds": 0.526,
-  "ms per save call": 0.0966,
-  "ms for all save calls": 1.346,
-  "ms for the run": 8.038
+  "analysis seconds": 0.543,
+  "ms per save call": 0.0779,
+  "ms for all save calls": 1.127,
+  "ms for the run": 6.997
  },
  {
   "program": "fast_ica, stops by itself",
@@ -594,10 +594,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 5724,
-  "analysis seconds": 0.537,
-  "ms per save call": 0.0949,
-  "ms for all save calls": 1.424,
-  "ms for the run": 7.614
+  "analysis seconds": 0.592,
+  "ms per save call": 0.0872,
+  "ms for all save calls": 1.238,
+  "ms for the run": 7.626
  },
  {
   "program": "fast_ica, stops by itself",
@@ -606,10 +606,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 353400,
-  "analysis seconds": 0.078,
-  "ms per save call": 0.093,
-  "ms for all save calls": 1.457,
-  "ms for the run": 7.731
+  "analysis seconds": 0.126,
+  "ms per save call": 0.1183,
+  "ms for all save calls": 1.529,
+  "ms for the run": 7.21
  },
  {
   "program": "fast_ica, uses all updates",
@@ -618,10 +618,10 @@
   "updates": 4,
   "saves": 4,
   "bytes": 1908,
-  "analysis seconds": 0.452,
-  "ms per save call": 0.1143,
-  "ms for all save calls": 0.531,
-  "ms for the run": 5.379
+  "analysis seconds": 0.604,
+  "ms per save call": 0.122,
+  "ms for all save calls": 0.589,
+  "ms for the run": 4.47
  },
  {
   "program": "fast_ica, uses all updates",
@@ -630,10 +630,10 @@
   "updates": 4,
   "saves": 3,
   "bytes": 1431,
-  "analysis seconds": 0.598,
-  "ms per save call": 0.0993,
-  "ms for all save calls": 0.427,
-  "ms for the run": 4.8
+  "analysis seconds": 0.602,
+  "ms per save call": 0.0901,
+  "ms for all save calls": 0.478,
+  "ms for the run": 4.622
  },
  {
   "program": "fast_ica, uses all updates",
@@ -642,10 +642,10 @@
   "updates": 4,
   "saves": 4,
   "bytes": 117800,
-  "analysis seconds": 0.022,
-  "ms per save call": 0.1219,
-  "ms for all save calls": 0.582,
-  "ms for the run": 5.077
+  "analysis seconds": 0.037,
+  "ms per save call": 0.126,
+  "ms for all save calls": 0.534,
+  "ms for the run": 4.531
  },
  {
   "program": "nmf_coordinate_descent, stops by itself",
@@ -654,10 +654,10 @@
   "updates": 331,
   "saves": 331,
   "bytes": 2617038,
-  "analysis seconds": 0.386,
-  "ms per save call": 0.0372,
-  "ms for all save calls": 14.321,
-  "ms for the run": 31.625
+  "analysis seconds": 0.371,
+  "ms per save call": 0.035,
+  "ms for all save calls": 13.813,
+  "ms for the run": 30.238
  },
  {
   "program": "nmf_coordinate_descent, stops by itself",
@@ -667,9 +667,9 @@
   "saves": 331,
   "bytes": 2617038,
   "analysis seconds": 0.364,
-  "ms per save call": 0.0385,
-  "ms for all save calls": 15.06,
-  "ms for the run": 33.51
+  "ms per save call": 0.0386,
+  "ms for all save calls": 14.515,
+  "ms for the run": 31.758
  },
  {
   "program": "nmf_coordinate_descent, stops by itself",
@@ -678,10 +678,10 @@
   "updates": 331,
   "saves": 331,
   "bytes": 709892,
-  "analysis seconds": 0.024,
-  "ms per save call": 0.0339,
-  "ms for all save calls": 12.868,
-  "ms for the run": 29.436
+  "analysis seconds": 0.039,
+  "ms per save call": 0.0288,
+  "ms for all save calls": 11.067,
+  "ms for the run": 25.403
  },
  {
   "program": "nmf_coordinate_descent, uses all updates",
@@ -690,10 +690,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 94860,
-  "analysis seconds": 0.344,
-  "ms per save call": 0.0492,
-  "ms for all save calls": 0.819,
-  "ms for the run": 7.336
+  "analysis seconds": 0.441,
+  "ms per save call": 0.053,
+  "ms for all save calls": 0.883,
+  "ms for the run": 7.375
  },
  {
   "program": "nmf_coordinate_descent, uses all updates",
@@ -702,10 +702,10 @@
   "updates": 12,
   "saves": 11,
   "bytes": 86955,
-  "analysis seconds": 0.422,
-  "ms per save call": 0.0542,
-  "ms for all save calls": 0.905,
-  "ms for the run": 7.393
+  "analysis seconds": 0.433,
+  "ms per save call": 0.0567,
+  "ms for all save calls": 0.855,
+  "ms for the run": 7.56
  },
  {
   "program": "nmf_coordinate_descent, uses all updates",
@@ -714,10 +714,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 25716,
-  "analysis seconds": 0.023,
-  "ms per save call": 0.0485,
-  "ms for all save calls": 0.859,
-  "ms for the run": 7.558
+  "analysis seconds": 0.038,
+  "ms per save call": 0.0475,
+  "ms for all save calls": 0.776,
+  "ms for the run": 7.563
  },
  {
   "program": "nmf_multiplicative, stops by itself",
@@ -726,10 +726,10 @@
   "updates": 129,
   "saves": 129,
   "bytes": 1030323,
-  "analysis seconds": 0.934,
-  "ms per save call": 0.0492,
-  "ms for all save calls": 7.422,
-  "ms for the run": 17.55
+  "analysis seconds": 0.758,
+  "ms per save call": 0.051,
+  "ms for all save calls": 8.022,
+  "ms for the run": 20.233
  },
  {
   "program": "nmf_multiplicative, stops by itself",
@@ -738,10 +738,10 @@
   "updates": 129,
   "saves": 129,
   "bytes": 1030323,
-  "analysis seconds": 0.861,
-  "ms per save call": 0.0468,
-  "ms for all save calls": 6.98,
-  "ms for the run": 16.852
+  "analysis seconds": 0.871,
+  "ms per save call": 0.0478,
+  "ms for all save calls": 6.983,
+  "ms for the run": 17.486
  },
  {
   "program": "nmf_multiplicative, stops by itself",
@@ -750,10 +750,10 @@
   "updates": 129,
   "saves": 129,
   "bytes": 1570800,
-  "analysis seconds": 0.042,
-  "ms per save call": 0.049,
-  "ms for all save calls": 7.555,
-  "ms for the run": 17.107
+  "analysis seconds": 0.065,
+  "ms per save call": 0.0654,
+  "ms for all save calls": 9.48,
+  "ms for the run": 21.827
  },
  {
   "program": "nmf_multiplicative, uses all updates",
@@ -762,10 +762,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 95832,
-  "analysis seconds": 0.878,
-  "ms per save call": 0.0539,
-  "ms for all save calls": 0.801,
-  "ms for the run": 6.725
+  "analysis seconds": 0.929,
+  "ms per save call": 0.06,
+  "ms for all save calls": 1.053,
+  "ms for the run": 6.748
  },
  {
   "program": "nmf_multiplicative, uses all updates",
@@ -774,10 +774,10 @@
   "updates": 12,
   "saves": 11,
   "bytes": 87846,
-  "analysis seconds": 0.824,
-  "ms per save call": 0.0688,
-  "ms for all save calls": 0.959,
-  "ms for the run": 6.774
+  "analysis seconds": 0.942,
+  "ms per save call": 0.0693,
+  "ms for all save calls": 1.143,
+  "ms for the run": 7.549
  },
  {
   "program": "nmf_multiplicative, uses all updates",
@@ -786,10 +786,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 145962,
-  "analysis seconds": 0.038,
-  "ms per save call": 0.062,
-  "ms for all save calls": 1.09,
-  "ms for the run": 6.992
+  "analysis seconds": 0.065,
+  "ms per save call": 0.0739,
+  "ms for all save calls": 1.052,
+  "ms for the run": 6.466
  },
  {
   "program": "bagging, stops by itself",
@@ -798,10 +798,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 100458,
-  "analysis seconds": 0.367,
-  "ms per save call": 0.3885,
-  "ms for all save calls": 4.448,
-  "ms for the run": 28.416
+  "analysis seconds": 0.362,
+  "ms per save call": 0.3673,
+  "ms for all save calls": 4.249,
+  "ms for the run": 26.757
  },
  {
   "program": "bagging, stops by itself",
@@ -810,10 +810,10 @@
   "updates": 12,
   "saves": 11,
   "bytes": 84992,
-  "analysis seconds": 0.316,
-  "ms per save call": 0.3147,
-  "ms for all save calls": 3.445,
-  "ms for the run": 24.497
+  "analysis seconds": 0.291,
+  "ms per save call": 0.3798,
+  "ms for all save calls": 4.427,
+  "ms for the run": 28.986
  },
  {
   "program": "bagging, stops by itself",
@@ -822,10 +822,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 100602,
-  "analysis seconds": 0.015,
-  "ms per save call": 0.3496,
-  "ms for all save calls": 4.379,
-  "ms for the run": 28.371
+  "analysis seconds": 0.025,
+  "ms per save call": 0.3598,
+  "ms for all save calls": 4.291,
+  "ms for the run": 27.315
  },
  {
   "program": "bagging, uses all updates",
@@ -834,10 +834,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 100458,
-  "analysis seconds": 0.359,
-  "ms per save call": 0.3867,
-  "ms for all save calls": 4.618,
-  "ms for the run": 29.271
+  "analysis seconds": 0.238,
+  "ms per save call": 0.332,
+  "ms for all save calls": 4.032,
+  "ms for the run": 25.492
  },
  {
   "program": "bagging, uses all updates",
@@ -846,10 +846,10 @@
   "updates": 12,
   "saves": 11,
   "bytes": 84992,
-  "analysis seconds": 0.233,
-  "ms per save call": 0.3691,
-  "ms for all save calls": 4.38,
-  "ms for the run": 30.179
+  "analysis seconds": 0.363,
+  "ms per save call": 0.3425,
+  "ms for all save calls": 3.886,
+  "ms for the run": 25.681
  },
  {
   "program": "bagging, uses all updates",
@@ -858,10 +858,10 @@
   "updates": 12,
   "saves": 12,
   "bytes": 100602,
-  "analysis seconds": 0.016,
-  "ms per save call": 0.3625,
-  "ms for all save calls": 4.491,
-  "ms for the run": 29.402
+  "analysis seconds": 0.026,
+  "ms per save call": 0.3305,
+  "ms for all save calls": 3.857,
+  "ms for the run": 25.303
  },
  {
   "program": "spatial_median, stops by itself",
@@ -870,10 +870,10 @@
   "updates": 14,
   "saves": 14,
   "bytes": 3192,
-  "analysis seconds": 0.33,
-  "ms per save call": 0.0799,
-  "ms for all save calls": 1.412,
-  "ms for the run": 5.584
+  "analysis seconds": 0.289,
+  "ms per save call": 0.0646,
+  "ms for all save calls": 1.176,
+  "ms for the run": 4.833
  },
  {
   "program": "spatial_median, stops by itself",
@@ -882,10 +882,10 @@
   "updates": 14,
   "saves": 14,
   "bytes": 3192,
-  "analysis seconds": 0.299,
-  "ms per save call": 0.0495,
-  "ms for all save calls": 0.899,
-  "ms for the run": 4.188
+  "analysis seconds": 0.34,
+  "ms per save call": 0.0687,
+  "ms for all save calls": 1.187,
+  "ms for the run": 4.956
  },
  {
   "program": "spatial_median, stops by itself",
@@ -894,10 +894,10 @@
   "updates": 14,
   "saves": 14,
   "bytes": 3248,
-  "analysis seconds": 0.016,
-  "ms per save call": 0.0581,
-  "ms for all save calls": 1.062,
-  "ms for the run": 4.366
+  "analysis seconds": 0.025,
+  "ms per save call": 0.0576,
+  "ms for all save calls": 1.074,
+  "ms for the run": 4.652
  },
  {
   "program": "spatial_median, uses all updates",
@@ -906,10 +906,10 @@
   "updates": 4,
   "saves": 4,
   "bytes": 908,
-  "analysis seconds": 0.317,
-  "ms per save call": 0.1379,
-  "ms for all save calls": 0.578,
-  "ms for the run": 3.145
+  "analysis seconds": 0.315,
+  "ms per save call": 0.1197,
+  "ms for all save calls": 0.551,
+  "ms for the run": 3.217
  },
  {
   "program": "spatial_median, uses all updates",
@@ -918,10 +918,10 @@
   "updates": 4,
   "saves": 3,
   "bytes": 681,
-  "analysis seconds": 0.294,
-  "ms per save call": 0.0915,
-  "ms for all save calls": 0.525,
-  "ms for the run": 3.091
+  "analysis seconds": 0.329,
+  "ms per save call": 0.0835,
+  "ms for all save calls": 0.458,
+  "ms for the run": 3.188
  },
  {
   "program": "spatial_median, uses all updates",
@@ -930,10 +930,10 @@
   "updates": 4,
   "saves": 4,
   "bytes": 924,
-  "analysis seconds": 0.016,
-  "ms per save call": 0.0685,
-  "ms for all save calls": 0.441,
-  "ms for the run": 3.037
+  "analysis seconds": 0.026,
+  "ms per save call": 0.0853,
+  "ms for all save calls": 0.462,
+  "ms for the run": 2.757
  },
  {
   "program": "mds, stops by itself",
@@ -942,10 +942,10 @@
   "updates": 93,
   "saves": 93,
   "bytes": 111786,
-  "analysis seconds": 0.419,
-  "ms per save call": 0.087,
-  "ms for all save calls": 9.674,
-  "ms for the run": 37.88
+  "analysis seconds": 0.416,
+  "ms per save call": 0.0818,
+  "ms for all save calls": 8.804,
+  "ms for the run": 34.513
  },
  {
   "program": "mds, stops by itself",
@@ -954,10 +954,10 @@
   "updates": 93,
   "saves": 93,
   "bytes": 111786,
-  "analysis seconds": 0.4,
-  "ms per save call": 0.0875,
-  "ms for all save calls": 9.171,
-  "ms for the run": 36.937
+  "analysis seconds": 0.452,
+  "ms per save call": 0.0806,
+  "ms for all save calls": 8.375,
+  "ms for the run": 33.209
  },
  {
   "program": "mds, stops by itself",
@@ -966,10 +966,10 @@
   "updates": 93,
   "saves": 93,
   "bytes": 8070726,
-  "analysis seconds": 0.032,
-  "ms per save call": 0.1387,
-  "ms for all save calls": 13.973,
-  "ms for the run": 44.456
+  "analysis seconds": 0.051,
+  "ms per save call": 0.1183,
+  "ms for all save calls": 12.152,
+  "ms for the run": 39.063
  },
  {
   "program": "mds, uses all updates",
@@ -978,10 +978,10 @@
   "updates": 6,
   "saves": 6,
   "bytes": 7206,
-  "analysis seconds": 0.483,
-  "ms per save call": 0.1103,
-  "ms for all save calls": 0.814,
-  "ms for the run": 6.117
+  "analysis seconds": 0.472,
+  "ms per save call": 0.1075,
+  "ms for all save calls": 0.743,
+  "ms for the run": 5.659
  },
  {
   "program": "mds, uses all updates",
@@ -990,10 +990,10 @@
   "updates": 6,
   "saves": 5,
   "bytes": 6005,
-  "analysis seconds": 0.394,
-  "ms per save call": 0.1124,
-  "ms for all save calls": 0.789,
-  "ms for the run": 6.599
+  "analysis seconds": 0.486,
+  "ms per save call": 0.1062,
+  "ms for all save calls": 0.659,
+  "ms for the run": 5.605
  },
  {
   "program": "mds, uses all updates",
@@ -1002,10 +1002,10 @@
   "updates": 6,
   "saves": 6,
   "bytes": 520686,
-  "analysis seconds": 0.116,
-  "ms per save call": 0.1692,
-  "ms for all save calls": 1.124,
-  "ms for the run": 7.146
+  "analysis seconds": 0.186,
+  "ms per save call": 0.1359,
+  "ms for all save calls": 1.039,
+  "ms for the run": 5.841
  },
  {
   "program": "tsne, stops by itself",
@@ -1014,10 +1014,10 @@
   "updates": 250,
   "saves": 250,
   "bytes": 430750,
-  "analysis seconds": 1.132,
-  "ms per save call": 0.0585,
-  "ms for all save calls": 16.986,
-  "ms for the run": 60.187
+  "analysis seconds": 1.273,
+  "ms per save call": 0.056,
+  "ms for all save calls": 16.002,
+  "ms for the run": 56.446
  },
  {
   "program": "tsne, stops by itself",
@@ -1026,10 +1026,10 @@
   "updates": 250,
   "saves": 249,
   "bytes": 429027,
-  "analysis seconds": 0.913,
-  "ms per save call": 0.0587,
-  "ms for all save calls": 16.199,
-  "ms for the run": 56.8
+  "analysis seconds": 1.149,
+  "ms per save call": 0.0574,
+  "ms for all save calls": 15.756,
+  "ms for the run": 55.896
  },
  {
   "program": "tsne, stops by itself",
@@ -1038,10 +1038,10 @@
   "updates": 250,
   "saves": 250,
   "bytes": 690858,
-  "analysis seconds": 0.035,
-  "ms per save call": 0.0621,
-  "ms for all save calls": 17.396,
-  "ms for the run": 59.863
+  "analysis seconds": 0.057,
+  "ms per save call": 0.0577,
+  "ms for all save calls": 17.278,
+  "ms for the run": 57.095
  },
  {
   "program": "tsne, uses all updates",
@@ -1050,10 +1050,10 @@
   "updates": 250,
   "saves": 250,
   "bytes": 430750,
-  "analysis seconds": 1.104,
-  "ms per save call": 0.0572,
-  "ms for all save calls": 18.431,
-  "ms for the run": 63.279
+  "analysis seconds": 1.191,
+  "ms per save call": 0.0597,
+  "ms for all save calls": 17.222,
+  "ms for the run": 60.732
  },
  {
   "program": "tsne, uses all updates",
@@ -1062,10 +1062,10 @@
   "updates": 250,
   "saves": 249,
   "bytes": 429027,
-  "analysis seconds": 1.105,
-  "ms per save call": 0.0596,
-  "ms for all save calls": 17.934,
-  "ms for the run": 61.188
+  "analysis seconds": 1.236,
+  "ms per save call": 0.0523,
+  "ms for all save calls": 16.337,
+  "ms for the run": 57.053
  },
  {
   "program": "tsne, uses all updates",
@@ -1074,46 +1074,46 @@
   "updates": 250,
   "saves": 250,
   "bytes": 690858,
+  "analysis seconds": 0.057,
+  "ms per save call": 0.0682,
+  "ms for all save calls": 20.857,
+  "ms for the run": 66.825
+ },
+ {
+  "program": "range_finder, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 103912,
+  "analysis seconds": 0.193,
+  "ms per save call": 0.0858,
+  "ms for all save calls": 0.803,
+  "ms for the run": 6.642
+ },
+ {
+  "program": "range_finder, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "updates": 8,
+  "saves": 7,
+  "bytes": 90923,
+  "analysis seconds": 0.144,
+  "ms per save call": 0.0708,
+  "ms for all save calls": 0.751,
+  "ms for the run": 6.118
+ },
+ {
+  "program": "range_finder, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 129776,
   "analysis seconds": 0.034,
-  "ms per save call": 0.0599,
-  "ms for all save calls": 17.389,
-  "ms for the run": 58.109
- },
- {
-  "program": "range_finder, stops by itself",
-  "group": "scikit-learn",
-  "version": "original",
-  "updates": 8,
-  "saves": 8,
-  "bytes": 103912,
-  "analysis seconds": 0.206,
-  "ms per save call": 0.0647,
-  "ms for all save calls": 0.798,
-  "ms for the run": 6.063
- },
- {
-  "program": "range_finder, stops by itself",
-  "group": "scikit-learn",
-  "version": "fixed",
-  "updates": 8,
-  "saves": 7,
-  "bytes": 90923,
-  "analysis seconds": 0.118,
-  "ms per save call": 0.0836,
-  "ms for all save calls": 0.767,
-  "ms for the run": 6.252
- },
- {
-  "program": "range_finder, stops by itself",
-  "group": "scikit-learn",
-  "version": "locals",
-  "updates": 8,
-  "saves": 8,
-  "bytes": 129776,
-  "analysis seconds": 0.021,
-  "ms per save call": 0.1284,
-  "ms for all save calls": 1.189,
-  "ms for the run": 7.855
+  "ms per save call": 0.0799,
+  "ms for all save calls": 0.881,
+  "ms for the run": 6.296
  },
  {
   "program": "range_finder, uses all updates",
@@ -1122,10 +1122,10 @@
   "updates": 8,
   "saves": 8,
   "bytes": 103912,
-  "analysis seconds": 0.131,
-  "ms per save call": 0.1049,
-  "ms for all save calls": 0.924,
-  "ms for the run": 7.192
+  "analysis seconds": 0.228,
+  "ms per save call": 0.0636,
+  "ms for all save calls": 0.824,
+  "ms for the run": 6.393
  },
  {
   "program": "range_finder, uses all updates",
@@ -1134,10 +1134,10 @@
   "updates": 8,
   "saves": 7,
   "bytes": 90923,
-  "analysis seconds": 0.12,
-  "ms per save call": 0.0792,
-  "ms for all save calls": 0.747,
-  "ms for the run": 6.232
+  "analysis seconds": 0.136,
+  "ms per save call": 0.0555,
+  "ms for all save calls": 0.618,
+  "ms for the run": 5.17
  },
  {
   "program": "range_finder, uses all updates",
@@ -1146,9 +1146,9 @@
   "updates": 8,
   "saves": 8,
   "bytes": 129776,
-  "analysis seconds": 0.021,
-  "ms per save call": 0.073,
-  "ms for all save calls": 0.793,
-  "ms for the run": 6.239
+  "analysis seconds": 0.035,
+  "ms per save call": 0.0865,
+  "ms for all save calls": 0.923,
+  "ms for the run": 6.301
  }
 ]

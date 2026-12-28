@@ -98,7 +98,7 @@ COUNTED = tuple(type(iter(x)) for x in (range(0), range(2**100), [], ()))
 class Lookahead:
     """An iterator that can tell whether another item exists, by fetching it early.
 
-    A fetched item is part of the checkpoint, so a restart does not lose it.
+    A fetched item is kept, also if the iterator is pickled.
     """
 
     def __init__(self, iterator: typing.Iterator) -> None:
@@ -190,11 +190,11 @@ class Loader:
 
             # Fix 1: the saved variables are enough to run another update, but not to
             # skip the loop. After the last update the previous checkpoint stays, and a
-            # restart repeats that update.
+            # restart repeats that update. `has_next` may fetch an item, so it comes after
+            # `dumps`: the item is not saved, and a restart fetches it again.
+            data = pickle.dumps((self.i, args, self.iterator), protocol=5)
             if 1 in FIXES and not has_next(self.iterator):
                 return
-
-            data = pickle.dumps((self.i, args, self.iterator), protocol=5)
             atomic_write_file(self.filename, data)
             size = len(data)
 

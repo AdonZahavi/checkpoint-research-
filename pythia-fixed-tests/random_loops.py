@@ -93,6 +93,7 @@ def main():
     parser.add_argument("--fixes", default="1,2,3")
     parser.add_argument("--same-address", action="store_true", help="leave memory addresses out of the restart key")
     parser.add_argument("--out", type=lambda p: str(Path(p).resolve()), help="one record for every program")
+    parser.add_argument("--dict", action="store_true", help="the marked loop goes over a dict, whose iterator cannot tell what is left")
     parser.add_argument("--show", action="store_true", help="print the programs with a wrong restart")
     options = parser.parse_args()
     os.environ["PYTHIA_FIXES"] = options.fixes
@@ -150,6 +151,9 @@ def main():
                 continue
             finally:
                 os.chdir(root)
+            if options.dict:
+                code = re.sub(r"iterate\((range\(\d\))\)", r"iterate(dict.fromkeys(\1))", code)
+                assert "iterate(dict" in code
             path.write_text(code)
             count["programs"] += 1
             wrong = 0
@@ -172,6 +176,7 @@ def main():
             folder = tempfile.mkdtemp(dir=root)
             wrong += not attempt(folder)
             calls, size = state["calls"], state["bytes"]
+            wrong_stops = []
             for k in range(1, calls + 1):
                 folder = tempfile.mkdtemp(dir=root)
                 try:
@@ -184,13 +189,16 @@ def main():
                 good = attempt(folder)
                 wrong += not good
                 count["wrong"] += not good
+                if not good:
+                    wrong_stops.append(k)
                 shutil.rmtree(folder)
             if wrong and options.show:
                 print(f"program {n}, {wrong} wrong of {calls} stops\n{text}\n{code}", file=sys.stderr)
             count["programs_with_wrong"] += bool(wrong)
             [saved] = re.findall(r"transaction\.commit\((.*?)\)\n", code, re.DOTALL)
             records.append({"seed": options.seed, "program": n, "names": sorted(set(re.findall(r"\b[a-dijpqr]\b", saved))),
-                            "bytes": size, "stops": calls, "wrong": wrong})
+                            "bytes": size, "stops": calls, "wrong": wrong,
+                            "wrong after stop": wrong_stops})
         os.chdir("/")
     if options.out:
         Path(options.out).write_text("[\n" + ",\n".join(map(json.dumps, records)) + "\n]\n")

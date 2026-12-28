@@ -27,6 +27,20 @@ same variables as the original. It writes the same bytes, or less, because the s
 gone. More is saved only where the original missed a variable: `early_stopping` writes 19% to 25% more in
 total, `nested_momentum` 19% more in total and 43% more for each save. Time differences are within the noise.
 
+## Does fix 1 cause new problems?
+
+`risks.py` tries situations that the other programs do not contain. After a crash behind the last save, fix 1
+gives what the original gives after a crash just before that save. So a result can only get worse where the
+original is already wrong one moment earlier. This was seen in three situations:
+
+* The loop writes outside its variables, for example adds a line to a file: the last line is written twice.
+* The loop uses numpy's global random numbers: the original is wrong after every save except the last one,
+  and with fix 1 also after the last one. A generator kept in a variable (`default_rng`) is right.
+* Fix 1 without fix 2, for a marked loop inside another loop. Use the two together.
+
+In 373 random programs (seed 6) with fix 1 alone, and with all fixes, no crash gave a wrong result where the
+original was right. The same holds when the marked loop goes over a dict.
+
 ## Known limits
 
 * `branch_param`: the original is right and the fixed copy is wrong. A second name for an argument is set in a
@@ -45,4 +59,5 @@ Pythia at revision 7105170. FOLDER is a checkout of pull request 2 of this repos
 
     python check.py crashes ORIGINAL --size 256 [--rebuilt FOLDER]
     python check.py times ORIGINAL [--rebuilt FOLDER]
+    python risks.py ORIGINAL
     python random_loops.py ../pythia-fixed --programs 400 --seed 4 --same-address
