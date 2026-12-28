@@ -153,11 +153,24 @@ def run(
                 post_end_invariant, liveness_invariants.pre[original_entry]
             )
         )
-        names = set(find_dirty_roots(post_end_invariant, pre_start_liveness_invariant))
+        ends = [post_end_invariant]
+        if 3 in FIXES:
+            # Fix 3: find_loop_end returns one block that jumps back to the loop head. A
+            # body that ends in if/else, or has a `continue`, has several.
+            blocks = gu.find_loop_ends(cfg, loop_start)
+            ends = [typed_pointer_invariants.post[b] for b in sorted(blocks)] or ends
+        names = {
+            name
+            for end in ends
+            for name in find_dirty_roots(end, pre_start_liveness_invariant)
+        }
         # A restored name gets a new object. If a fix saves a name that the original
         # does not, save the names that share its object too, so they stay shared.
-        dirty_map[loc] = names | find_sharing(
-            post_end_invariant, pre_start_liveness_invariant, names - original
+        dirty_map[loc] = names.union(
+            *(
+                find_sharing(end, pre_start_liveness_invariant, names - original)
+                for end in ends
+            )
         )
 
     invariants: dict[str, InvariantTriple] = {
