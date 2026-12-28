@@ -1,0 +1,2312 @@
+[
+ {
+  "program": "affinity_propagation, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "A",
+   "R",
+   "e"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 24,
+  "saves": 24,
+  "bytes": 9078264,
+  "largest": 378261,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "affinity_propagation, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "A",
+   "E",
+   "I",
+   "K",
+   "R",
+   "Y",
+   "Y2",
+   "dA",
+   "e",
+   "found",
+   "ind",
+   "it",
+   "keep",
+   "n_samples",
+   "never_converged",
+   "tmp",
+   "unconverged"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 24,
+  "saves": 24,
+  "bytes": 13553763,
+  "largest": 564747,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "affinity_propagation, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "A",
+   "R",
+   "e"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 24,
+  "saves": 24,
+  "bytes": 9078264,
+  "largest": 378261,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "affinity_propagation, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "A",
+   "R",
+   "e"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 4539132,
+  "largest": 378261,
+  "crashes": 10,
+  "wrong after update": [
+   12
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'E' where it is not associated with a value"
+  ],
+  "continued from a save": 9
+ },
+ {
+  "program": "affinity_propagation, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "A",
+   "E",
+   "I",
+   "K",
+   "R",
+   "Y",
+   "Y2",
+   "dA",
+   "e",
+   "found",
+   "ind",
+   "it",
+   "keep",
+   "n_samples",
+   "never_converged",
+   "tmp",
+   "unconverged"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 6776832,
+  "largest": 564736,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "affinity_propagation, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "A",
+   "R",
+   "e"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 11,
+  "bytes": 4160871,
+  "largest": 378261,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "bistochastic, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "X_scaled"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 14,
+  "saves": 14,
+  "bytes": 271460,
+  "largest": 19390,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "bistochastic, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "X_new",
+   "X_scaled",
+   "_",
+   "dist",
+   "parts"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 14,
+  "saves": 14,
+  "bytes": 284214,
+  "largest": 20301,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "bistochastic, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "X_scaled"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 14,
+  "saves": 14,
+  "bytes": 271460,
+  "largest": 19390,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "bistochastic, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "X_scaled"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 77556,
+  "largest": 19389,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "bistochastic, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "X_new",
+   "X_scaled",
+   "_",
+   "dist",
+   "parts"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 81200,
+  "largest": 20300,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "bistochastic, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "X_scaled"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 3,
+  "bytes": 58167,
+  "largest": 19389,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "kmeans_elkan, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 1466772,
+  "largest": 122231,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "kmeans_elkan, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "center_half_distances",
+   "center_shift",
+   "center_shift_tot",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "i",
+   "inertia",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "n_clusters",
+   "n_samples",
+   "parts",
+   "previous",
+   "strict_convergence",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 1467708,
+  "largest": 122309,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "kmeans_elkan, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 1466772,
+  "largest": 122231,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "kmeans_elkan, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 611150,
+  "largest": 122230,
+  "crashes": 5,
+  "wrong after update": [
+   5
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+  ],
+  "continued from a save": 4
+ },
+ {
+  "program": "kmeans_elkan, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "center_half_distances",
+   "center_shift",
+   "center_shift_tot",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "i",
+   "inertia",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "n_clusters",
+   "n_samples",
+   "parts",
+   "previous",
+   "strict_convergence",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 611540,
+  "largest": 122308,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "kmeans_elkan, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 4,
+  "bytes": 488920,
+  "largest": 122230,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "kmeans_lloyd, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 162480,
+  "largest": 13540,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "kmeans_lloyd, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "center_shift",
+   "center_shift_tot",
+   "centers",
+   "centers_new",
+   "i",
+   "inertia",
+   "labels",
+   "labels_old",
+   "n_clusters",
+   "parts",
+   "previous",
+   "strict_convergence",
+   "weight_in_clusters"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 163332,
+  "largest": 13611,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "kmeans_lloyd, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 162480,
+  "largest": 13540,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "kmeans_lloyd, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 67695,
+  "largest": 13539,
+  "crashes": 5,
+  "wrong after update": [
+   5
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+  ],
+  "continued from a save": 4
+ },
+ {
+  "program": "kmeans_lloyd, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "center_shift",
+   "center_shift_tot",
+   "centers",
+   "centers_new",
+   "i",
+   "inertia",
+   "labels",
+   "labels_old",
+   "n_clusters",
+   "parts",
+   "previous",
+   "strict_convergence",
+   "weight_in_clusters"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 68050,
+  "largest": 13610,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "kmeans_lloyd, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 4,
+  "bytes": 54156,
+  "largest": 13539,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "graphical_lasso, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 42,
+  "saves": 42,
+  "bytes": 197776,
+  "largest": 5488,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "graphical_lasso, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "cost",
+   "costs",
+   "covariance_",
+   "d_gap",
+   "gaps",
+   "i",
+   "parts",
+   "precision_"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 42,
+  "saves": 42,
+  "bytes": 198295,
+  "largest": 5503,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "graphical_lasso, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 42,
+  "saves": 42,
+  "bytes": 197776,
+  "largest": 5488,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "graphical_lasso, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 15946,
+  "largest": 4044,
+  "crashes": 4,
+  "wrong after update": [
+   4
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+  ],
+  "continued from a save": 3
+ },
+ {
+  "program": "graphical_lasso, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "cost",
+   "costs",
+   "covariance_",
+   "d_gap",
+   "gaps",
+   "i",
+   "parts",
+   "precision_"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 15994,
+  "largest": 4056,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "graphical_lasso, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 3,
+  "bytes": 11902,
+  "largest": 4006,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "pls_power, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "x_weights_old",
+   "y_score"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 8872,
+  "largest": 1109,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "pls_power, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "X_pinv",
+   "Y_pinv",
+   "eps",
+   "i",
+   "n_iter",
+   "x_score",
+   "x_weights",
+   "x_weights_diff",
+   "x_weights_old",
+   "y_score",
+   "y_weights"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 133392,
+  "largest": 16674,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "pls_power, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "x_weights_old",
+   "y_score"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 8872,
+  "largest": 1109,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "pls_power, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "x_weights_old",
+   "y_score"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 5540,
+  "largest": 1108,
+  "crashes": 5,
+  "wrong after update": [
+   5
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+  ],
+  "continued from a save": 4
+ },
+ {
+  "program": "pls_power, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "X_pinv",
+   "Y_pinv",
+   "eps",
+   "i",
+   "n_iter",
+   "x_score",
+   "x_weights",
+   "x_weights_diff",
+   "x_weights_old",
+   "y_score",
+   "y_weights"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 83365,
+  "largest": 16673,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "pls_power, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "x_weights_old",
+   "y_score"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 4,
+  "bytes": 4432,
+  "largest": 1108,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "dictionary_learning, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 40,
+  "saves": 40,
+  "bytes": 364739,
+  "largest": 9489,
+  "crashes": 11,
+  "wrong after update": [
+   40
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+  ],
+  "continued from a save": 10
+ },
+ {
+  "program": "dictionary_learning, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "code",
+   "current_cost",
+   "dE",
+   "dictionary",
+   "errors",
+   "ii",
+   "parts",
+   "previous_cost"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 40,
+  "saves": 40,
+  "bytes": 365881,
+  "largest": 9518,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "dictionary_learning, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 40,
+  "saves": 39,
+  "bytes": 355250,
+  "largest": 9470,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "dictionary_learning, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 43929,
+  "largest": 8824,
+  "crashes": 5,
+  "wrong after update": [
+   5
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+  ],
+  "continued from a save": 4
+ },
+ {
+  "program": "dictionary_learning, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "code",
+   "current_cost",
+   "dE",
+   "dictionary",
+   "errors",
+   "ii",
+   "parts",
+   "previous_cost"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 44056,
+  "largest": 8853,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "dictionary_learning, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 4,
+  "bytes": 35105,
+  "largest": 8805,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "ortho_rotation, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 41,
+  "saves": 41,
+  "bytes": 240588,
+  "largest": 5868,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "ortho_rotation, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "_",
+   "comp_rot",
+   "ncol",
+   "nrow",
+   "rotation_matrix",
+   "s",
+   "tmp",
+   "u",
+   "usv",
+   "v",
+   "var",
+   "var_new"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 41,
+  "saves": 41,
+  "bytes": 512869,
+  "largest": 12509,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "ortho_rotation, stops by itself",
+  "group": "scikit-learn",
+  "version": "fix 2",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 41,
+  "saves": 41,
+  "bytes": 240588,
+  "largest": 5868,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "ortho_rotation, stops by itself",
+  "group": "scikit-learn",
+  "version": "fix 3",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 41,
+  "saves": 41,
+  "bytes": 240588,
+  "largest": 5868,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "ortho_rotation, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixes 1+2",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 41,
+  "saves": 41,
+  "bytes": 240588,
+  "largest": 5868,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "ortho_rotation, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 41,
+  "saves": 41,
+  "bytes": 240588,
+  "largest": 5868,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "ortho_rotation, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 29340,
+  "largest": 5868,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "ortho_rotation, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "_",
+   "comp_rot",
+   "ncol",
+   "nrow",
+   "rotation_matrix",
+   "s",
+   "tmp",
+   "u",
+   "usv",
+   "v",
+   "var",
+   "var_new"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 62545,
+  "largest": 12509,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "ortho_rotation, uses all updates",
+  "group": "scikit-learn",
+  "version": "fix 2",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 29340,
+  "largest": 5868,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "ortho_rotation, uses all updates",
+  "group": "scikit-learn",
+  "version": "fix 3",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 5,
+  "bytes": 29340,
+  "largest": 5868,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "ortho_rotation, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixes 1+2",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 4,
+  "bytes": 23472,
+  "largest": 5868,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "ortho_rotation, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 5,
+  "saves": 4,
+  "bytes": 23472,
+  "largest": 5868,
+  "crashes": 5,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "fast_ica, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "W"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 5724,
+  "largest": 477,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "fast_ica, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "W",
+   "W1",
+   "g_wtx",
+   "gwtx",
+   "ii",
+   "lim",
+   "p_",
+   "parts"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 353400,
+  "largest": 29450,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "fast_ica, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "W"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 5724,
+  "largest": 477,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "fast_ica, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "W"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 1908,
+  "largest": 477,
+  "crashes": 4,
+  "wrong after update": [
+   4
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+  ],
+  "continued from a save": 3
+ },
+ {
+  "program": "fast_ica, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "W",
+   "W1",
+   "g_wtx",
+   "gwtx",
+   "ii",
+   "lim",
+   "p_",
+   "parts"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 117800,
+  "largest": 29450,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "fast_ica, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "W"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 3,
+  "bytes": 1431,
+  "largest": 477,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "nmf_coordinate_descent, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 331,
+  "saves": 331,
+  "bytes": 2617038,
+  "largest": 7908,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "nmf_coordinate_descent, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "Ht",
+   "n_iter",
+   "parts",
+   "violation",
+   "violation_init"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 331,
+  "saves": 331,
+  "bytes": 709892,
+  "largest": 2147,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "nmf_coordinate_descent, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 331,
+  "saves": 331,
+  "bytes": 2617038,
+  "largest": 7908,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "nmf_coordinate_descent, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 94860,
+  "largest": 7905,
+  "crashes": 10,
+  "wrong after update": [
+   12
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+  ],
+  "continued from a save": 9
+ },
+ {
+  "program": "nmf_coordinate_descent, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "Ht",
+   "n_iter",
+   "parts",
+   "violation",
+   "violation_init"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 25716,
+  "largest": 2143,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "nmf_coordinate_descent, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 11,
+  "bytes": 86955,
+  "largest": 7905,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "nmf_multiplicative, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 129,
+  "saves": 129,
+  "bytes": 1030323,
+  "largest": 7987,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "nmf_multiplicative, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "HHt",
+   "H_sum",
+   "XHt",
+   "error",
+   "error_at_init",
+   "gamma",
+   "n_iter",
+   "parts",
+   "previous_error"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 129,
+  "saves": 129,
+  "bytes": 1570800,
+  "largest": 12178,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "nmf_multiplicative, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 129,
+  "saves": 129,
+  "bytes": 1030323,
+  "largest": 7987,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "nmf_multiplicative, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 95832,
+  "largest": 7986,
+  "crashes": 10,
+  "wrong after update": [
+   12
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+  ],
+  "continued from a save": 9
+ },
+ {
+  "program": "nmf_multiplicative, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "HHt",
+   "H_sum",
+   "XHt",
+   "error",
+   "error_at_init",
+   "gamma",
+   "n_iter",
+   "parts",
+   "previous_error"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 145962,
+  "largest": 12177,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "nmf_multiplicative, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 11,
+  "bytes": 87846,
+  "largest": 7986,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "bagging, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "estimators",
+   "estimators_features"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 100458,
+  "largest": 15466,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "bagging, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "estimators",
+   "estimators_features",
+   "i",
+   "parts"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 100602,
+  "largest": 15481,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "bagging, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "estimators",
+   "estimators_features"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 11,
+  "bytes": 84992,
+  "largest": 14564,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "bagging, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "estimators",
+   "estimators_features"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 100458,
+  "largest": 15466,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "bagging, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "estimators",
+   "estimators_features",
+   "i",
+   "parts"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 100602,
+  "largest": 15481,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "bagging, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "estimators",
+   "estimators_features"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 11,
+  "bytes": 84992,
+  "largest": 14564,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "spatial_median, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "spatial_median_old"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 14,
+  "saves": 14,
+  "bytes": 3192,
+  "largest": 228,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "spatial_median, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "n_iter",
+   "spatial_median",
+   "spatial_median_old"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 14,
+  "saves": 14,
+  "bytes": 3248,
+  "largest": 232,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "spatial_median, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "spatial_median_old"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 14,
+  "saves": 14,
+  "bytes": 3192,
+  "largest": 228,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "spatial_median, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "spatial_median_old"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 908,
+  "largest": 227,
+  "crashes": 4,
+  "wrong after update": [
+   4
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+  ],
+  "continued from a save": 3
+ },
+ {
+  "program": "spatial_median, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "n_iter",
+   "spatial_median",
+   "spatial_median_old"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 924,
+  "largest": 231,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "spatial_median, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "spatial_median_old"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 3,
+  "bytes": 681,
+  "largest": 227,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "mds, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "X",
+   "old_stress"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 93,
+  "saves": 93,
+  "bytes": 111786,
+  "largest": 1202,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "mds, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "dis",
+   "disparities",
+   "it",
+   "n_samples",
+   "old_stress",
+   "ratio",
+   "size",
+   "stress"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 93,
+  "saves": 93,
+  "bytes": 8070726,
+  "largest": 86782,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "mds, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "X",
+   "old_stress"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 93,
+  "saves": 93,
+  "bytes": 111786,
+  "largest": 1202,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "mds, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "X",
+   "old_stress"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 6,
+  "bytes": 7206,
+  "largest": 1201,
+  "crashes": 6,
+  "wrong after update": [
+   6
+  ],
+  "errors": [
+   "UnboundLocalError: cannot access local variable 'stress' where it is not associated with a value"
+  ],
+  "continued from a save": 5
+ },
+ {
+  "program": "mds, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "dis",
+   "disparities",
+   "it",
+   "n_samples",
+   "old_stress",
+   "ratio",
+   "size",
+   "stress"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 6,
+  "bytes": 520686,
+  "largest": 86781,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "mds, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "X",
+   "old_stress"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 5,
+  "bytes": 6005,
+  "largest": 1201,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "tsne, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 250,
+  "saves": 250,
+  "bytes": 430750,
+  "largest": 1723,
+  "crashes": 11,
+  "wrong after update": [
+   250
+  ],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "tsne, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "best_error",
+   "best_iter",
+   "check_convergence",
+   "error",
+   "gains",
+   "grad",
+   "grad_norm",
+   "i",
+   "p",
+   "parts",
+   "update"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 250,
+  "saves": 250,
+  "bytes": 690858,
+  "largest": 2765,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "tsne, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 250,
+  "saves": 249,
+  "bytes": 429027,
+  "largest": 1723,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "tsne, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 250,
+  "saves": 250,
+  "bytes": 430750,
+  "largest": 1723,
+  "crashes": 11,
+  "wrong after update": [
+   250
+  ],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "tsne, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "best_error",
+   "best_iter",
+   "check_convergence",
+   "error",
+   "gains",
+   "grad",
+   "grad_norm",
+   "i",
+   "p",
+   "parts",
+   "update"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 250,
+  "saves": 250,
+  "bytes": 690858,
+  "largest": 2765,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "tsne, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 250,
+  "saves": 249,
+  "bytes": 429027,
+  "largest": 1723,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "range_finder, stops by itself",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "Q"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 103912,
+  "largest": 12989,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "range_finder, stops by itself",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "Q",
+   "_",
+   "both"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 129776,
+  "largest": 16222,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "range_finder, stops by itself",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "Q"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 7,
+  "bytes": 90923,
+  "largest": 12989,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "range_finder, uses all updates",
+  "group": "scikit-learn",
+  "version": "original",
+  "names": [
+   "Q"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 103912,
+  "largest": 12989,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "range_finder, uses all updates",
+  "group": "scikit-learn",
+  "version": "locals",
+  "names": [
+   "Q",
+   "_",
+   "both"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 129776,
+  "largest": 16222,
+  "crashes": 0,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 0
+ },
+ {
+  "program": "range_finder, uses all updates",
+  "group": "scikit-learn",
+  "version": "fixed",
+  "names": [
+   "Q"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 7,
+  "bytes": 90923,
+  "largest": 12989,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ }
+]
