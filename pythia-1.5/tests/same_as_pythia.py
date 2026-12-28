@@ -14,7 +14,7 @@ from pathlib import Path
 import sys
 import warnings
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, os.environ.get("PYTHIA15", str(Path(__file__).resolve().parents[1])))
 from pythia15.analysis import choose                                       # noqa: E402
 from pythia15.transform import marked_line                                 # noqa: E402
 

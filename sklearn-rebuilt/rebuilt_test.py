@@ -25,12 +25,14 @@ import warnings
 
 HERE = Path(__file__).resolve().parent
 PYTHIA = Path(os.environ.get("ORIGINAL_PYTHIA", "."))
-sys.path[:0] = [str(HERE), str(HERE.parent / "outside-loops"), str(HERE.parent / "pythia-1.5")]
+sys.path[:0] = [str(HERE), str(HERE.parent / "outside-loops"), os.environ.get("PYTHIA15", str(HERE.parent / "pythia-1.5"))]
 from forks import serve, servers                                           # noqa: E402
 
 SEEDS = (11, 29, 47)
 MODES = ("selective", "locals", "strict", "pythia 1.5", "inputs", "installed")
 VERSIONS = {"strict": "strict", "pythia 1.5": "static", "inputs": "inputs"}
+if "PYTHIA15" in os.environ and not (Path(os.environ["PYTHIA15"]) / "pythia15/strict.py").exists():
+    MODES = ("selective", "locals", "pythia 1.5", "installed")      # an earlier copy has only one version
 
 
 def load(path):

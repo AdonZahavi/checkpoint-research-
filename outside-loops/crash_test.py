@@ -31,7 +31,7 @@ import time
 import traceback
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / "pythia-1.5")]
+sys.path[:0] = [str(HERE), os.environ.get("PYTHIA15", str(HERE.parent / "pythia-1.5"))]
 SEEDS = (11, 29, 47)
 UNSEEN = "--unseen" in sys.argv          # the loops of cases_unseen.py instead of scikit-learn's
 
@@ -88,7 +88,8 @@ def worker(number, mode, seed, full, kill, folder):
             report["resumed"] += bool(loader) if version == "strict" else loader.saves
 
         persist.Loader.commit, persist.Loader.__init__ = counted, noted
-        report["save"] = transform.checkpoint(module, function, line, folder, save, version)[1]
+        report["save"] = transform.checkpoint(module, function, line, folder, save,
+                                              *(() if version == "static" else (version,)))[1]
     start = time.perf_counter()
     result = run(seed, full)
     report["seconds"] = time.perf_counter() - start

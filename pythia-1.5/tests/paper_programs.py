@@ -21,8 +21,11 @@ import tempfile
 import types
 
 HERE = Path(__file__).resolve()
+PYTHIA15 = os.environ.get("PYTHIA15", str(HERE.parents[1]))      # another copy, with only the version "pythia 1.5"
 MODES = ("selective", "locals", "strict", "pythia 1.5", "inputs")
 OWN = {"strict": "strict", "pythia 1.5": "static", "inputs": "inputs"}
+if not (Path(PYTHIA15) / "pythia15/strict.py").exists():
+    MODES, OWN = ("selective", "locals", "pythia 1.5"), {"pythia 1.5": "static"}
 CASES = {
     "k_means, converges": ("k_means", 1000),
     "k_means, reaches its maximum": ("k_means", 6),
@@ -54,7 +57,7 @@ def arguments(program, setting):
 
 def worker(pythia, folder, mode, case, kill):
     """Run one call in `folder` and print the sizes of the saves and the result."""
-    sys.path[:0] = [str(HERE.parents[1]), str(pythia)]
+    sys.path[:0] = [PYTHIA15, str(pythia)]
     import importlib.util
     program, setting = CASES[case]
     path = folder / program / f"{mode.replace(' ', '_').replace('.', '')}.py"
@@ -107,7 +110,7 @@ def call(pythia, folder, mode, case, kill=0):
 
 def write_programs(pythia, folder):
     """The original program and its three checkpointing versions, in `folder`/PROGRAM."""
-    sys.path[:0] = [str(HERE.parents[1]), str(pythia)]
+    sys.path[:0] = [PYTHIA15, str(pythia)]
     os.chdir(pythia)                      # the original looks for its type notes here
     import importlib.util
     from pythia import ast_transform
@@ -129,7 +132,7 @@ def write_programs(pythia, folder):
         choice = choose(source, vars(module), "run", line)
         for mode, version in OWN.items():
             (place / f"{mode.replace(' ', '_').replace('.', '')}.py").write_text(
-                instrument(source, "run", line, choice.save, choice.changed, choice.last, version))
+                instrument(source, "run", line, choice.save, choice.changed, choice.last, *(() if version == "static" else (version,))))
 
 
 def try_mode(pythia, programs, case, mode, expected):
