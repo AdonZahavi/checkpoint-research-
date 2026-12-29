@@ -586,19 +586,27 @@ def changed_by_own_class(checks, values):
     random generators that may be used there. This is found out once, before the first update."""
     found, generators, inside = {}, set(), {}
 
+    def ask(value, method=None):
+        """Python's random generator is saved if this method, or an object that it may use, can reach it."""
+        parts = everything_inside(value)
+        if any(map(uses_python_random, {method or type(value), *(p if isinstance(p, types.FunctionType) else type(p) for p in parts)})):
+            generators.add(PYTHON_RANDOM)
+
     def note(name, value, method):
         if method is not None:
             found[id(value)] = name, value
             if isinstance(method, types.FunctionType):
                 generators.add(NUMPY_RANDOM)
-                if uses_python_random(method):
-                    generators.add(PYTHON_RANDOM)
+                ask(value, method)
 
     for place, operation in sorted(checks):
         name, *parts = place.split(".")
         value = values.get(name, UNBOUND)
         for part in parts:                    # a property would run code here, and has its own check
             value = getattr(value, "__dict__", {}).get(part, UNBOUND)
+        if operation == "inside call":        # it was already assumed to change everything that it can reach
+            ask(value)
+            continue
         if operation.startswith("inside "):
             if name not in inside:
                 inside[name] = everything_inside(value)
@@ -611,17 +619,39 @@ def changed_by_own_class(checks, values):
         if operation.startswith("call"):      # it was already assumed to change everything that it can reach
             method = getattr(type(value), operation.removeprefix("call ") if " " in operation else "__call__", None)
             method = value if isinstance(value, types.FunctionType) else method
-            if isinstance(method, types.FunctionType) and uses_python_random(method):
-                generators.add(PYTHON_RANDOM)
+            if isinstance(method, types.FunctionType):
+                ask(value, method)
             continue
         note(name, value, may_change(value, operation))
     return [*found.values()], sorted(generators)
 
 
+NO_PYTHON_RANDOM = {"numpy", "scipy", "pandas", "sklearn", "joblib", "threadpoolctl", "matplotlib", *sys.stdlib_module_names} - {"__main__"}
+
+
 def uses_python_random(function):
-    """True if the module of a function has Python's own `random`, or something of it, among its names."""
-    return any(value is random or getattr(value, "__self__", None) is random._inst
-               for value in getattr(function, "__globals__", {}).values())
+    """True if Python's own `random`, or something of it, is among the names of the module of a function or class,
+    or of the modules that it gets names from. NumPy, SciPy, scikit-learn and Python's library are not searched."""
+    names = (function.__globals__ if isinstance(function, types.FunctionType)
+             else getattr(sys.modules.get(getattr(function, "__module__", None)), "__dict__", {}))
+    seen, todo = set(), [names] if names.get("__name__", "").split(".")[0] not in NO_PYTHON_RANDOM else []
+    while todo:
+        names = todo.pop()
+        if id(names) in seen:
+            continue
+        seen.add(id(names))
+        for value in [*names.values()]:
+            if value is random or getattr(value, "__self__", None) is random._inst:
+                return True
+            if isinstance(value, types.ModuleType):
+                module = value
+            elif isinstance(value, (type, types.FunctionType)):
+                module = sys.modules.get(value.__module__)
+            else:
+                continue
+            if module is not None and module.__name__.split(".")[0] not in NO_PYTHON_RANDOM:
+                todo.append(vars(module))
+    return False
 
 
 class Loader:

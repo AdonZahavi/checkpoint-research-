@@ -356,6 +356,7 @@ class Function:
                 elif item not in self.streams and self.check(place, "__iter__"):
                     continue
                 elif unknown or kind is not None:
+                    self.look_inside({item}, "call")
                     self.change(self.reach({item}))
                     self.random.add(self.region)
 
@@ -433,6 +434,7 @@ class Function:
                     entering = item.context_expr             # entering and leaving may change it
                     if id(entering) not in self.unread_calls and not (
                             self.check(entering, "__enter__") and self.check(entering, "__exit__")):
+                        self.look_inside(objects, "call")
                         self.change(self.reach(objects))
                         if not isinstance(item.context_expr, ast.Call):
                             self.random.add(self.region)
@@ -692,7 +694,7 @@ class Function:
                 everything = self.reach(set().union(owner or set(), *[o for _, o in given])) - callables
                 self.change(everything)
                 self.unread_calls.add(id(e))
-                self.ask_python_random(function, "call", candidate)
+                self.ask_python_random(function, "call", candidate, everything)
                 made = self.new(e, everything)
                 if (getattr(candidate, "__module__", None) or "").strip("_") in ("itertools", "csv", "io"):
                     self.streams |= made
@@ -768,12 +770,13 @@ class Function:
                     return False
         return True
 
-    def ask_python_random(self, e, operation, function=None):
+    def ask_python_random(self, e, operation, function=None, objects=NOTHING):
         """Python's own random generator is saved only if a function that can't be read may use it."""
         if self.nested_random or function is not None and uses_python_random(function):
             self.python_random.add(self.region)
         else:
             self.check(e, operation)
+            self.look_inside(objects, "call")
 
     def note(self, effect):
         """What a function that was read does to Python's random generator and to global variables."""
@@ -843,7 +846,7 @@ class Function:
             return self.reach(owner)
         self.unknown.add("." + name)
         self.unread_calls.add(id(e))
-        self.ask_python_random(e.func.value, "call " + name)
+        self.ask_python_random(e.func.value, "call " + name, objects=self.reach(owner | arguments))
         if name not in effects.GENERATOR_METHODS:
             self.random.add(self.region)
         everything = self.reach(owner | arguments)
