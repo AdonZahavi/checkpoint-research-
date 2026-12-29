@@ -47,7 +47,7 @@ kinds of objects that Python can't write to a file.
 
 - **On the 16 [rebuilt loops](../../sklearn-rebuilt/README.md), which the original accepts, and on the paper's four programs, the checkpoints have exactly the same size as
   before the repairs.** The time per save (2.3 times the original in the same measurement) and the extra memory (1.3 times) are also the same. The start of
-  a loop takes about 0.005 seconds longer, once.
+  a loop takes about 0.005 seconds longer, once. With 20 times more rows (4 loops) the time per save did not change by more than the measurements differ among themselves.
 - The 16 scikit-learn loops recover after 128 of 128 crashes, the 16 loops of other libraries after 124 of 124, and in the
   [test across scikit-learn](../../sklearn-wide/README.md) 352 loops are right, all as before. The three wrong ones there were wrong before too.
 - Some checkpoints of library code are larger, most of them by 2,600 bytes for a random generator that is now saved. In the test across
