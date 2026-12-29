@@ -145,6 +145,7 @@ class Function:
     lazy: dict = field(default_factory=dict)       # iterator made here -> the expressions it reads from, and their objects
     checks: set = field(default_factory=set)       # (expression, operation): harmless unless its class does it in Python
     made_by: dict = field(default_factory=dict)    # object -> its class, if that is written in Python
+    streams: set = field(default_factory=set)      # certainly iterators: saved by value, they can't be filled again
     unread_calls: set = field(default_factory=set)    # calls that were assumed to change everything
     python_random: set = field(default_factory=set)   # where Python's own random generator is used
     global_names: set = field(default_factory=set)    # names declared with `global`
@@ -337,7 +338,7 @@ class Function:
                     continue
                 elif kind is not None and self.quiet_method(kind, "__iter__"):
                     continue
-                elif (kind is not None or item.startswith("argument ")) and self.check(place, "__iter__"):
+                elif item not in self.streams and self.check(place, "__iter__"):
                     continue
                 elif unknown or kind is not None:
                     self.change(self.reach({item}))
@@ -671,6 +672,8 @@ class Function:
                 self.unread_calls.add(id(e))
                 self.ask_python_random(function, "call", candidate)
                 made = self.new(e, everything)
+                if (getattr(candidate, "__module__", None) or "").strip("_") in ("itertools", "csv", "io"):
+                    self.streams |= made
                 if isinstance(candidate, type) and not candidate.__flags__ & 256:    # not built into Python
                     self.made_by.update(dict.fromkeys(made, candidate))
                 result |= everything | made
