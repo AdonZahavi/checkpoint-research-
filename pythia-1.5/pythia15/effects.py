@@ -4,9 +4,12 @@ An Effect says which arguments a call may change and which arguments its result 
 with. Everything not listed here is UNKNOWN: it may change every argument and return any of them.
 A missing entry therefore makes checkpoints larger. A wrong entry can make recovery wrong.
 """
+import ast
+import collections
 from dataclasses import dataclass, replace
 import functools
 import inspect
+import itertools
 from pathlib import Path
 import re
 import sys
@@ -38,10 +41,26 @@ BUILTINS = {
     **dict.fromkeys("bool callable complex float format hasattr hash id int isinstance issubclass len "
                     "ord chr print range repr slice str type".split(), PLAIN),
     **dict.fromkeys("abs all any divmod pow round".split(), FRESH),
-    **dict.fromkeys("enumerate zip list tuple dict set frozenset sorted reversed filter map".split(), HOLDS),
-    **dict.fromkeys("min max sum getattr iter".split(), SHARES),
+    **dict.fromkeys("enumerate zip list tuple dict set frozenset sorted reversed filter map iter".split(), HOLDS),
+    **dict.fromkeys("min max sum getattr".split(), SHARES),
     "next": changes(0, shares=None),       # moves the iterator, not the objects it gives (see Function.apply)
 }
+
+NOT_KNOWN = object()                   # stands for the value of an argument that is not written as a constant
+
+# These return an iterator, which reads from their arguments later.
+ITERTOOLS = (itertools.chain, itertools.combinations, itertools.count, itertools.cycle, itertools.islice,
+             itertools.permutations, itertools.product, itertools.repeat)
+LAZY = {enumerate, zip, map, filter, reversed, iter, *ITERTOOLS}
+# These read all of their arguments from start to end.
+READS_ALL = {list, tuple, dict, set, frozenset, sorted, sum, min, max, any, all}
+CALLS_BACK = {map, filter, sorted, min, max}           # they may call a function that they receive
+CALLBACK_NAMES = {"callback", "func", "fun", "function", "f", "func1d", "pyfunc", "key", "jac", "hess", "hessp",
+                  "fprime", "matvec", "rmatvec", "funclist", "statistic", "metric"}
+# Going through one of these does not change it.
+HARMLESS = (list, tuple, dict, set, frozenset, str, bytes, range, np.ndarray, collections.OrderedDict,
+            collections.Counter, collections.defaultdict, collections.deque)
+HARMLESS_NOTES = {"np.ndarray", "numpy.ndarray", "ndarray", "int", "float", "bool", "str", "range"}
 
 # Modules whose functions leave their arguments alone, except for `out=`, `overwrite_...=True`,
 # the extra positional arguments of a ufunc, and the functions listed next.
@@ -62,12 +81,12 @@ MAKES_ARRAY = {"zeros", "ones", "empty", "zeros_like", "ones_like", "empty_like"
 # Methods are recognised by name, because the type of the object is not known.
 # The number is the position of `out`, for array methods that have one.
 PURE_METHODS = {
-    **dict.fromkeys("copy flatten tolist item tobytes nonzero argsort dot searchsorted repeat round "
+    **dict.fromkeys("copy flatten tolist item tobytes nonzero argsort searchsorted repeat "
                     "toarray todense format join startswith endswith lower upper strip split "
                     "replace index count".split(), (FRESH, None)),
     **{name: (FRESH, position) for name, position in
        dict(sum=2, mean=2, std=2, var=2, prod=2, cumsum=2, max=1, min=1, argmax=1, argmin=1,
-            any=1, all=1, clip=2).items()},
+            any=1, all=1, clip=2, dot=1, round=1).items()},
     **dict.fromkeys("reshape ravel transpose squeeze view astype diagonal swapaxes get keys values "
                     "items tocsr tocsc tocoo".split(), (SHARES, None)),
 }
@@ -121,7 +140,7 @@ def known_effect(function, keywords):
         return HOLDS
     if module == "collections" and name in ("Counter", "deque", "OrderedDict", "defaultdict"):
         return HOLDS
-    if module == "functools" and name == "partial":
+    if module == "functools" and name == "partial" or function in ITERTOOLS:
         return HOLDS
     if module.split(".")[0] in PURE_MODULES:
         if name in ("errstate", "warn", "finfo", "iinfo"):
@@ -136,7 +155,17 @@ def known_effect(function, keywords):
         if position is not None:
             changed.add(position)
         new = name in NEW_RESULT
-        return Effect(frozenset(changed), frozenset(changed) if new else None)
+        if keywords.get("copy", True) is not True:       # `copy=False` gives the same memory
+            new = False
+            if name == "nan_to_num":
+                changed.add(0)
+        random = False
+        if module.split(".")[0] == "scipy":   # it draws from the generator that it is given, or from NumPy's own
+            names = parameter_names(function)
+            changed |= {*GENERATOR_NAMES, *(k for k, n in enumerate(names) if n in GENERATOR_NAMES)}
+            random = ((name == "rvs" or bool(GENERATOR_NAMES & {*names}))
+                      and all(keywords.get(n) is None for n in GENERATOR_NAMES))
+        return Effect(frozenset(changed), frozenset(changed) if new else None, random=random)
     return None
 
 
@@ -170,6 +199,38 @@ def declared_effect(function):
         if not part.startswith("const ") and not NUMBER.fullmatch(part):
             changed |= {position, part.removesuffix(" not None").split()[-1]}
     return Effect(frozenset(changed), None, random="random" in text)
+
+
+GENERATOR_NAMES = {"random_state", "rng", "seed"}
+
+
+@functools.lru_cache(maxsize=None)
+def parameter_names(function):
+    try:
+        return tuple(inspect.signature(function).parameters)
+    except (TypeError, ValueError):
+        return ()
+
+
+def by_place(function, e):
+    """The constants that a call of NumPy or SciPy gives by position, under the names of the parameters."""
+    if (getattr(function, "__module__", None) or "").split(".")[0] not in ("numpy", "scipy"):
+        return {}
+    if isinstance(function, np.ufunc) or any(isinstance(a, ast.Starred) for a in e.args):
+        return {}
+    return {name: a.value if isinstance(a, ast.Constant) else NOT_KNOWN
+            for name, a in zip(parameter_names(function), e.args)}
+
+
+def makes_array(function):
+    """True for a function of NumPy or SciPy, if it is not a class: its result can be read again and again."""
+    return ((getattr(function, "__module__", None) or "").split(".")[0] in ("numpy", "scipy")
+            and not isinstance(function, type))
+
+
+def draws(e):
+    """True for a call such as `random.permutation(n)`."""
+    return isinstance(e, ast.Call) and isinstance(e.func, ast.Attribute) and e.func.attr in GENERATOR_METHODS
 
 
 def _out_position(function):

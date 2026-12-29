@@ -496,6 +496,14 @@ def call(values, strict=False):
 
 
 NUMPY_RANDOM = "numpy's global random generator"
+CALLS = collections.Counter()                 # how often each call was made in this process
+
+
+def numbered(key):
+    """The key of a call, different for the second and later calls that look the same. Without this, a program
+    that trains twice would continue its first training from the checkpoint of the second one."""
+    CALLS[key] += 1
+    return key if CALLS[key] == 1 else digest(key + str(CALLS[key]).encode())
 
 
 class Loader:
@@ -514,15 +522,15 @@ class Loader:
             existing[NUMPY_RANDOM] = np.random.mtrand._rand
         self.existing = Existing(existing, [name for name in changed if name in existing])
         source = Path(source_file).read_bytes() + place.encode()
-        key = digest(source + values.pop(CALL)).hex()
-        same_start = call(values, strict=True) or os.urandom(32)
+        self.calls = digest(source + values.pop(CALL)), digest(source + (call(values, strict=True) or os.urandom(32)))
+        key, same_start = map(numbered, self.calls)
         values.clear()
         self.names = names
         root = Path(os.environ.get("PYTHIA_CHECKPOINTS", tempfile.gettempdir()))
-        self.file = root / f"pythia15-{key[:32]}.pickle"
+        self.file = root / f"pythia15-{key.hex()[:32]}.pickle"
         # The arguments may differ after a restart because one of them is an array without contents yet
         # (`np.empty`). The checkpoint fits too if all local names are equal when the loop starts.
-        self.link = root / f"pythia15-{digest(source + same_start).hex()[:32]}.link"
+        self.link = root / f"pythia15-{same_start.hex()[:32]}.link"
         if self.link.exists() and not self.file.exists():
             self.file = root / self.link.read_text()
         self.rest = self.existing.rest()
@@ -546,6 +554,8 @@ class Loader:
         if kind is None:
             self.file.unlink(missing_ok=True)
             self.link.unlink(missing_ok=True)
+        else:                                 # calling again after an error continues from the checkpoint
+            CALLS.subtract(self.calls)
 
     def __bool__(self):
         return self.state is not None
