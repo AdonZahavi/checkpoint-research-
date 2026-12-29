@@ -13,18 +13,21 @@ is compared bit by bit with a run without checkpoints.
 | 2 | many ways to write a training loop | 50 | 7 |
 | 3 | the same, less common | 39 | 2 |
 | 4 | realistic training scripts | 33 | 1 |
-| 5 | iterators, properties, text buffers, functions made inside a function | 48 | 5 |
+| 5 | iterators, properties, text buffers, functions made inside a function | 49 | 5 |
 | 6 | objects inside lists and dicts, operators of own classes | 40 | 6 |
-| 7 | ordinary training of many models | 38 | 0 |
+| 7 | ordinary training of many models | 33 | 0 |
 | 8 | data loaders, metrics, pandas, sparse matrices | 48 | 3 |
 | 9 | data kept in very unusual places | 55 | 18 |
 | 10 | typical course projects and code of papers | 35 | 0 |
-| 11 | the loop inside a method of a trainer, an agent or an own scikit-learn model | 19 | 0 |
+| 11 | the loop inside a method of a trainer, an agent or an own scikit-learn model | 21 | 0 |
 
-    python verification/repair-rounds/check.py            # all rounds, about 6 minutes
+    python verification/repair-rounds/check.py            # all rounds, about 6 minutes (faster with --parts 4 --part 0 to 3)
     python verification/repair-rounds/check.py 10 11      # two of them
 
-It needs the packages of `outside-loops/requirements.txt` and pandas. `results.txt` is the output with the repaired version.
+It needs Python 3.12, `pip install numpy==1.26.4 scipy==1.17.1 scikit-learn==1.5.0 pandas==3.0.6`, and Linux or macOS. `results.txt` is the output with the repaired version.
+
+**With the repaired version, 380 of the 403 programs of rounds 2 to 11 are right after every kill, 16 are refused with an error, and 7 are wrong.** Of Alon's 25
+programs 22 are right and 3 are wrong. All ten wrong ones are of the two kinds below.
 
 ## What is still wrong
 
@@ -39,3 +42,14 @@ In two of Alon's programs `@new` stands on a function that does change something
 Some programs stop with an error before the first update or at the first save. Nothing wrong is written, but there is no checkpoint either: a
 Python generator that lives through the loop, `match`, a class made inside the function, a nested function with `nonlocal`, and a few
 kinds of objects that Python can't write to a file.
+
+## What the repairs changed elsewhere
+
+- **On the 16 [rebuilt loops](../../sklearn-rebuilt/README.md), which the original accepts, and on the paper's four programs, the checkpoints have exactly the same size as
+  before the repairs.** The time per save (2.3 times the original in the same measurement) and the extra memory (1.3 times) are also the same. The start of
+  a loop takes about 0.005 seconds longer, once.
+- The 16 scikit-learn loops recover after 128 of 128 crashes, the 16 loops of other libraries after 124 of 124, and in the
+  [test across scikit-learn](../../sklearn-wide/README.md) 352 loops are right, all as before. The three wrong ones there were wrong before too.
+- Some checkpoints of library code are larger, most of them by 2,600 bytes for a random generator that is now saved. In the test across
+  scikit-learn 47 of 355 loops grew by more than 10%.
+- Python 3.12.16 works. Before, every loop was refused there.
