@@ -1,0 +1,92 @@
+[
+ {
+  "loop": "early_stop_check_in_else",
+  "version": "original",
+  "saves": 14,
+  "bytes": 285,
+  "milliseconds": 0.135,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "7": "correct",
+   "13": "WRONG",
+   "14": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "early_stop_check_in_else",
+  "version": "strict",
+  "saves": 14,
+  "bytes": 340,
+  "milliseconds": 0.153,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "7": "correct",
+   "13": "correct",
+   "14": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "early_stop_check_in_else",
+  "version": "static",
+  "saves": 14,
+  "bytes": 380,
+  "milliseconds": 0.259,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "7": "correct",
+   "13": "correct",
+   "14": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "early_stop_check_in_else",
+  "version": "running",
+  "saves": 14,
+  "bytes": 382,
+  "milliseconds": 0.517,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "7": "correct",
+   "13": "correct",
+   "14": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "early_stop_check_in_else",
+  "version": "locals",
+  "saves": 14,
+  "bytes": 390,
+  "milliseconds": 0.106,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "7": "correct",
+   "13": "correct",
+   "14": "correct"
+  },
+  "verdict": "correct"
+ }
+]

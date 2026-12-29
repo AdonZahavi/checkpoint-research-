@@ -1,0 +1,74 @@
+[
+ {
+  "loop": "5 mlxtend, softmax",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 315813,
+  "milliseconds": 3.027,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5 mlxtend, softmax",
+  "version": "static",
+  "saves": 12,
+  "bytes": 318308,
+  "milliseconds": 1.429,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5 mlxtend, softmax",
+  "version": "running",
+  "saves": 12,
+  "bytes": 99410,
+  "milliseconds": 2.783,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5 mlxtend, softmax",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 224580,
+  "milliseconds": 0.969,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ }
+]

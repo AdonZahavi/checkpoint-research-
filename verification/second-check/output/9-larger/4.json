@@ -1,0 +1,74 @@
+[
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 219290,
+  "milliseconds": 1.023,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "static",
+  "saves": 12,
+  "bytes": 221783,
+  "milliseconds": 9.399,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "running",
+  "saves": 12,
+  "bytes": 26986,
+  "milliseconds": 2.68,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 27064,
+  "milliseconds": 0.793,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ }
+]

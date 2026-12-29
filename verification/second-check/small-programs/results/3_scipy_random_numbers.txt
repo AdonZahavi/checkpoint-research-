@@ -1,0 +1,5 @@
+3_scipy_random_numbers original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@location 19=Set(TOP), @scope locals=Set($2, step))
+3_scipy_random_numbers strict    saves   12  bytes       283  ms per save   0.141  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+3_scipy_random_numbers static    saves   12  bytes       323  ms per save   0.231  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+3_scipy_random_numbers running   saves   12  bytes      2911  ms per save   0.718  correct 8 of 8  
+3_scipy_random_numbers locals    saves   12  bytes       448  ms per save   0.141  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}

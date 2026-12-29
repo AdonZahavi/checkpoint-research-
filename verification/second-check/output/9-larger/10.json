@@ -1,0 +1,74 @@
+[
+ {
+  "loop": "10 TensorLy, regression",
+  "version": "strict",
+  "saves": 20,
+  "bytes": 995,
+  "milliseconds": 0.33,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "10": "started again",
+   "19": "started again",
+   "20": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "10 TensorLy, regression",
+  "version": "static",
+  "saves": 20,
+  "bytes": 4108,
+  "milliseconds": 1.077,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "10 TensorLy, regression",
+  "version": "running",
+  "saves": 20,
+  "bytes": 1439,
+  "milliseconds": 6.44,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "10 TensorLy, regression",
+  "version": "locals",
+  "saves": 20,
+  "bytes": 346401,
+  "milliseconds": 1.407,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ }
+]

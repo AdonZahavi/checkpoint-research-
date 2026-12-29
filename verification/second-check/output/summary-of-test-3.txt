@@ -1,0 +1,8 @@
+running 3-own ...
+3-own.json
+  original   correct 36 of 36
+  strict     correct 36 of 36; size 1.00 times the original, equal in 5 of 5
+  static     correct 36 of 36; size 1.06 times the original, equal in 0 of 5
+  running    correct 36 of 36; size 1.06 times the original, equal in 0 of 5
+  locals     correct 36 of 36; size 17.83 times the original, equal in 0 of 5
+took 93 seconds

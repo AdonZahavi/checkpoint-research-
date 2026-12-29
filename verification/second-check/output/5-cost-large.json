@@ -1,0 +1,242 @@
+[
+ {
+  "loop": 3,
+  "version": "original",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 1.556,
+  "milliseconds_at_start": 2.379,
+  "bytes_per_update": 2402224,
+  "extra_memory": 3247882
+ },
+ {
+  "loop": 3,
+  "version": "locals",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 1.552,
+  "milliseconds_at_start": 2.354,
+  "bytes_per_update": 2402302,
+  "extra_memory": 3248517
+ },
+ {
+  "loop": 3,
+  "version": "strict",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 1.507,
+  "milliseconds_at_start": 2.313,
+  "bytes_per_update": 2402224,
+  "extra_memory": 3247988
+ },
+ {
+  "loop": 3,
+  "version": "inputs",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 1.901,
+  "milliseconds_at_start": 11.454,
+  "bytes_per_update": 2402341,
+  "extra_memory": 6006098
+ },
+ {
+  "loop": 3,
+  "version": "pythia 1.5",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 1.92,
+  "milliseconds_at_start": 10.978,
+  "bytes_per_update": 2402341,
+  "extra_memory": 6006737
+ },
+ {
+  "loop": 3,
+  "version": "running",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 3.841,
+  "milliseconds_at_start": 11.14,
+  "bytes_per_update": 2402331,
+  "extra_memory": 6007614
+ },
+ {
+  "loop": 4,
+  "version": "original",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 0.158,
+  "milliseconds_at_start": 1.619,
+  "bytes_per_update": 241524,
+  "extra_memory": 366040
+ },
+ {
+  "loop": 4,
+  "version": "locals",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 0.164,
+  "milliseconds_at_start": 1.59,
+  "bytes_per_update": 241595,
+  "extra_memory": 366332
+ },
+ {
+  "loop": 4,
+  "version": "strict",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 0.156,
+  "milliseconds_at_start": 1.597,
+  "bytes_per_update": 241524,
+  "extra_memory": 366164
+ },
+ {
+  "loop": 4,
+  "version": "inputs",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 0.294,
+  "milliseconds_at_start": 8.848,
+  "bytes_per_update": 241641,
+  "extra_memory": 604510
+ },
+ {
+  "loop": 4,
+  "version": "pythia 1.5",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 0.288,
+  "milliseconds_at_start": 8.369,
+  "bytes_per_update": 241641,
+  "extra_memory": 604848
+ },
+ {
+  "loop": 4,
+  "version": "running",
+  "scale": 20,
+  "updates": 24,
+  "milliseconds_per_update": 0.603,
+  "milliseconds_at_start": 8.235,
+  "bytes_per_update": 241631,
+  "extra_memory": 605876
+ },
+ {
+  "loop": 7,
+  "version": "original",
+  "scale": 20,
+  "updates": 40,
+  "milliseconds_per_update": 0.209,
+  "milliseconds_at_start": 2.17,
+  "bytes_per_update": 106408,
+  "extra_memory": 166267
+ },
+ {
+  "loop": 7,
+  "version": "locals",
+  "scale": 20,
+  "updates": 40,
+  "milliseconds_per_update": 0.216,
+  "milliseconds_at_start": 2.16,
+  "bytes_per_update": 106438,
+  "extra_memory": 166948
+ },
+ {
+  "loop": 7,
+  "version": "strict",
+  "scale": 20,
+  "updates": 40,
+  "milliseconds_per_update": 0.224,
+  "milliseconds_at_start": 2.146,
+  "bytes_per_update": 106408,
+  "extra_memory": 166292
+ },
+ {
+  "loop": 7,
+  "version": "inputs",
+  "scale": 20,
+  "updates": 40,
+  "milliseconds_per_update": 0.436,
+  "milliseconds_at_start": 1.304,
+  "bytes_per_update": 106496,
+  "extra_memory": 267686
+ },
+ {
+  "loop": 7,
+  "version": "pythia 1.5",
+  "scale": 20,
+  "updates": 40,
+  "milliseconds_per_update": 0.409,
+  "milliseconds_at_start": 1.307,
+  "bytes_per_update": 106496,
+  "extra_memory": 267612
+ },
+ {
+  "loop": 7,
+  "version": "running",
+  "scale": 20,
+  "updates": 40,
+  "milliseconds_per_update": 0.76,
+  "milliseconds_at_start": 1.517,
+  "bytes_per_update": 109052,
+  "extra_memory": 278406
+ },
+ {
+  "loop": 14,
+  "version": "original",
+  "scale": 20,
+  "updates": 144,
+  "milliseconds_per_update": 0.248,
+  "milliseconds_at_start": 0.791,
+  "bytes_per_update": 19443,
+  "extra_memory": 32206
+ },
+ {
+  "loop": 14,
+  "version": "locals",
+  "scale": 20,
+  "updates": 144,
+  "milliseconds_per_update": 24.174,
+  "milliseconds_at_start": 0.811,
+  "bytes_per_update": 34560373,
+  "extra_memory": 51844334
+ },
+ {
+  "loop": 14,
+  "version": "strict",
+  "scale": 20,
+  "updates": 144,
+  "milliseconds_per_update": 0.248,
+  "milliseconds_at_start": 0.836,
+  "bytes_per_update": 19443,
+  "extra_memory": 32297
+ },
+ {
+  "loop": 14,
+  "version": "inputs",
+  "scale": 20,
+  "updates": 144,
+  "milliseconds_per_update": 0.318,
+  "milliseconds_at_start": 47.044,
+  "bytes_per_update": 19519,
+  "extra_memory": 49328
+ },
+ {
+  "loop": 14,
+  "version": "pythia 1.5",
+  "scale": 20,
+  "updates": 144,
+  "milliseconds_per_update": 0.319,
+  "milliseconds_at_start": 46.822,
+  "bytes_per_update": 19519,
+  "extra_memory": 49338
+ },
+ {
+  "loop": 14,
+  "version": "running",
+  "scale": 20,
+  "updates": 144,
+  "milliseconds_per_update": 0.457,
+  "milliseconds_at_start": 46.341,
+  "bytes_per_update": 19521,
+  "extra_memory": 49858
+ }
+]

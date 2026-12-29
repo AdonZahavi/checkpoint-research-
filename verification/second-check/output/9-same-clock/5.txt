@@ -1,0 +1,2 @@
+5 mlxtend, softmax     static    saves   12  bytes     37481  ms per save   0.991  correct 8 of 8  
+5 mlxtend, softmax     running   saves   12  bytes     12992  ms per save   2.387  correct 8 of 8  

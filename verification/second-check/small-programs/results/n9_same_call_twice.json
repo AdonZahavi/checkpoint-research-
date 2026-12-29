@@ -1,0 +1,80 @@
+[
+ {
+  "loop": "n9_same_call_twice",
+  "version": "original",
+  "verdict": "refused",
+  "detail": "    Dirty: Map(@location 13=Set(TOP), @scope locals=Set($2, $3, $4, $5, $6, $7, $8, rows, step))"
+ },
+ {
+  "loop": "n9_same_call_twice",
+  "version": "strict",
+  "saves": 24,
+  "bytes": 285,
+  "milliseconds": 0.132,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "12": "WRONG",
+   "23": "WRONG",
+   "24": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "n9_same_call_twice",
+  "version": "static",
+  "saves": 24,
+  "bytes": 2908,
+  "milliseconds": 0.443,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "12": "correct",
+   "23": "WRONG",
+   "24": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "n9_same_call_twice",
+  "version": "running",
+  "saves": 24,
+  "bytes": 2913,
+  "milliseconds": 0.682,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "12": "correct",
+   "23": "WRONG",
+   "24": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "n9_same_call_twice",
+  "version": "locals",
+  "saves": 24,
+  "bytes": 448,
+  "milliseconds": 0.113,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "12": "WRONG",
+   "23": "WRONG",
+   "24": "WRONG"
+  },
+  "verdict": "see crashes"
+ }
+]

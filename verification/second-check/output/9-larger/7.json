@@ -1,0 +1,74 @@
+[
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "strict",
+  "saves": 27,
+  "bytes": 201604,
+  "milliseconds": 0.57,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "14": "started again",
+   "26": "started again",
+   "27": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "static",
+  "saves": 27,
+  "bytes": 204673,
+  "milliseconds": 6.287,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "14": "started again",
+   "26": "started again",
+   "27": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "running",
+  "saves": 27,
+  "bytes": 9598,
+  "milliseconds": 16.626,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "14": "started again",
+   "26": "started again",
+   "27": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "locals",
+  "saves": 27,
+  "bytes": 3545,
+  "milliseconds": 0.715,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "14": "started again",
+   "26": "started again",
+   "27": "started again"
+  },
+  "verdict": "see crashes"
+ }
+]

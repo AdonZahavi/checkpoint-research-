@@ -1,0 +1,5 @@
+g_module_variable      original  saves   12  bytes       283  ms per save   0.115  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+g_module_variable      strict    saves   12  bytes       283  ms per save   0.151  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+g_module_variable      static    saves   12  bytes       323  ms per save   0.226  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+g_module_variable      running   saves   12  bytes       325  ms per save   0.498  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+g_module_variable      locals    saves   12  bytes       325  ms per save   0.127  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}

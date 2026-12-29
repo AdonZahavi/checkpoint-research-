@@ -1,0 +1,80 @@
+[
+ {
+  "loop": "1_dot_with_output",
+  "version": "original",
+  "verdict": "refused",
+  "detail": "    Dirty: Map(@location 28=Set(TOP), @scope locals=Set($2, $3, $4, $5, $6, step))"
+ },
+ {
+  "loop": "1_dot_with_output",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 283,
+  "milliseconds": 0.129,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "1_dot_with_output",
+  "version": "static",
+  "saves": 12,
+  "bytes": 323,
+  "milliseconds": 0.211,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "1_dot_with_output",
+  "version": "running",
+  "saves": 12,
+  "bytes": 325,
+  "milliseconds": 0.53,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "1_dot_with_output",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 734,
+  "milliseconds": 0.11,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ }
+]

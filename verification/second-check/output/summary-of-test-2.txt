@@ -1,0 +1,12 @@
+running 2-paper ...
+running 2-paper-running ...
+2-paper.json
+  original   correct 43 of 44, WRONG 1
+  locals     correct 44 of 44; size 3.84 times the original, equal in 0 of 5
+  strict     correct 43 of 44, WRONG 1; size 1.00 times the original, equal in 5 of 5
+  static     correct 44 of 44; size 1.51 times the original, equal in 0 of 5
+2-paper-running.json
+  original   correct 43 of 44, WRONG 1
+  locals     correct 44 of 44; size 3.84 times the original, equal in 0 of 5
+  running    correct 44 of 44; size 1.32 times the original, equal in 0 of 5
+took 466 seconds

@@ -1,0 +1,92 @@
+[
+ {
+  "loop": "b_no_mark",
+  "version": "original",
+  "saves": 12,
+  "bytes": 283,
+  "milliseconds": 0.118,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "b_no_mark",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 285,
+  "milliseconds": 0.133,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "b_no_mark",
+  "version": "static",
+  "saves": 12,
+  "bytes": 2908,
+  "milliseconds": 0.425,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "b_no_mark",
+  "version": "running",
+  "saves": 12,
+  "bytes": 2913,
+  "milliseconds": 0.957,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "b_no_mark",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 325,
+  "milliseconds": 0.115,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ }
+]

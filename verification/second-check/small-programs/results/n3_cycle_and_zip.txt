@@ -1,0 +1,5 @@
+n3_cycle_and_zip       original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@scope locals=Set($1, $2, $3, $4, $5, $6, $7, $8, weights))
+n3_cycle_and_zip       strict    saves   12  bytes       283  ms per save   0.134  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+n3_cycle_and_zip       static    saves   12  bytes       323  ms per save   0.246  correct 2 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 11: 'WRONG'}
+n3_cycle_and_zip       running   saves   12  bytes       325  ms per save   0.505  correct 2 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 11: 'WRONG'}
+n3_cycle_and_zip       locals    saves   12  bytes       504  ms per save   0.159  correct 8 of 8  

@@ -1,0 +1,74 @@
+[
+ {
+  "loop": "1 hmmlearn, HMM",
+  "version": "strict",
+  "saves": 11,
+  "bytes": 193586,
+  "milliseconds": 0.536,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "10": "correct",
+   "11": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "1 hmmlearn, HMM",
+  "version": "static",
+  "saves": 11,
+  "bytes": 197024,
+  "milliseconds": 1.894,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "10": "correct",
+   "11": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "1 hmmlearn, HMM",
+  "version": "running",
+  "saves": 11,
+  "bytes": 1557,
+  "milliseconds": 2.834,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "10": "correct",
+   "11": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "1 hmmlearn, HMM",
+  "version": "locals",
+  "saves": 11,
+  "bytes": 1109,
+  "milliseconds": 0.302,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "10": "WRONG",
+   "11": "WRONG"
+  },
+  "verdict": "see crashes"
+ }
+]

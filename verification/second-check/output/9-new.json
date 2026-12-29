@@ -1,0 +1,698 @@
+[
+ {
+  "loop": "1 hmmlearn, HMM",
+  "version": "strict",
+  "saves": 9,
+  "bytes": 20766,
+  "milliseconds": 0.288,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "8": "correct",
+   "9": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "1 hmmlearn, HMM",
+  "version": "static",
+  "saves": 9,
+  "bytes": 24195,
+  "milliseconds": 1.413,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "8": "correct",
+   "9": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "1 hmmlearn, HMM",
+  "version": "running",
+  "saves": 9,
+  "bytes": 1548,
+  "milliseconds": 2.301,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "8": "correct",
+   "9": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "1 hmmlearn, HMM",
+  "version": "locals",
+  "saves": 9,
+  "bytes": 1109,
+  "milliseconds": 0.288,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "8": "correct",
+   "9": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "2 MiniSom, one row",
+  "version": "strict",
+  "saves": 100,
+  "bytes": 26792,
+  "milliseconds": 0.623,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "50": "started again",
+   "99": "started again",
+   "100": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "2 MiniSom, one row",
+  "version": "static",
+  "saves": 100,
+  "bytes": 29654,
+  "milliseconds": 1.414,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "50": "correct",
+   "99": "correct",
+   "100": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "2 MiniSom, one row",
+  "version": "running",
+  "saves": 100,
+  "bytes": 4078,
+  "milliseconds": 3.69,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "50": "correct",
+   "99": "correct",
+   "100": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "2 MiniSom, one row",
+  "version": "locals",
+  "saves": 100,
+  "bytes": 3820,
+  "milliseconds": 0.5,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "50": "WRONG",
+   "99": "WRONG",
+   "100": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "3 MiniSom, all rows",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 25962,
+  "milliseconds": 0.77,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "3 MiniSom, all rows",
+  "version": "static",
+  "saves": 12,
+  "bytes": 28819,
+  "milliseconds": 1.568,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "3 MiniSom, all rows",
+  "version": "running",
+  "saves": 12,
+  "bytes": 3212,
+  "milliseconds": 1.219,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "3 MiniSom, all rows",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 6462,
+  "milliseconds": 0.19,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 24882,
+  "milliseconds": 0.323,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "static",
+  "saves": 12,
+  "bytes": 27365,
+  "milliseconds": 0.46,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "running",
+  "saves": 12,
+  "bytes": 5386,
+  "milliseconds": 0.877,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 5465,
+  "milliseconds": 0.261,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5 mlxtend, softmax",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 34995,
+  "milliseconds": 0.26,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5 mlxtend, softmax",
+  "version": "static",
+  "saves": 12,
+  "bytes": 37481,
+  "milliseconds": 0.496,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5 mlxtend, softmax",
+  "version": "running",
+  "saves": 12,
+  "bytes": 12992,
+  "milliseconds": 0.941,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5 mlxtend, softmax",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 25833,
+  "milliseconds": 0.251,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "6 mlxtend, network",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 38534,
+  "milliseconds": 0.298,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "6 mlxtend, network",
+  "version": "static",
+  "saves": 12,
+  "bytes": 41118,
+  "milliseconds": 0.763,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "6 mlxtend, network",
+  "version": "running",
+  "saves": 12,
+  "bytes": 16268,
+  "milliseconds": 1.623,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "6 mlxtend, network",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 132681,
+  "milliseconds": 0.327,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "strict",
+  "saves": 6,
+  "bytes": 20693,
+  "milliseconds": 0.12,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "static",
+  "saves": 6,
+  "bytes": 23753,
+  "milliseconds": 0.374,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "running",
+  "saves": 6,
+  "bytes": 1496,
+  "milliseconds": 0.703,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "locals",
+  "saves": 6,
+  "bytes": 3546,
+  "milliseconds": 0.255,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "8 TensorLy, CP",
+  "version": "strict",
+  "verdict": "refused",
+  "detail": "UnboundLocalError: cannot access local variable 'acc_fail' where it is not associated with a value"
+ },
+ {
+  "loop": "8 TensorLy, CP",
+  "version": "static",
+  "saves": 20,
+  "bytes": 34133,
+  "milliseconds": 0.444,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "8 TensorLy, CP",
+  "version": "running",
+  "saves": 20,
+  "bytes": 2694,
+  "milliseconds": 0.653,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "8 TensorLy, CP",
+  "version": "locals",
+  "saves": 20,
+  "bytes": 2939,
+  "milliseconds": 0.102,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "9 TensorLy, robust PCA",
+  "version": "strict",
+  "saves": 20,
+  "bytes": 288984,
+  "milliseconds": 0.308,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "9 TensorLy, robust PCA",
+  "version": "static",
+  "saves": 20,
+  "bytes": 378213,
+  "milliseconds": 1.235,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "9 TensorLy, robust PCA",
+  "version": "running",
+  "saves": 20,
+  "bytes": 346803,
+  "milliseconds": 2.248,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "9 TensorLy, robust PCA",
+  "version": "locals",
+  "saves": 20,
+  "bytes": 260241,
+  "milliseconds": 0.271,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "10 TensorLy, regression",
+  "version": "strict",
+  "saves": 20,
+  "bytes": 995,
+  "milliseconds": 0.185,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "10": "started again",
+   "19": "started again",
+   "20": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "10 TensorLy, regression",
+  "version": "static",
+  "saves": 20,
+  "bytes": 4108,
+  "milliseconds": 0.404,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "10 TensorLy, regression",
+  "version": "running",
+  "saves": 20,
+  "bytes": 1439,
+  "milliseconds": 0.88,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "10 TensorLy, regression",
+  "version": "locals",
+  "saves": 20,
+  "bytes": 41820,
+  "milliseconds": 0.302,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ }
+]

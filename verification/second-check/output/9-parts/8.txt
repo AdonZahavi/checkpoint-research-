@@ -1,0 +1,4 @@
+8 TensorLy, CP         strict    saves    -  bytes         -  ms per save       -  correct 0 of 0  UnboundLocalError: cannot access local variable 'acc_fail' where it is not associated with a value
+8 TensorLy, CP         static    saves   20  bytes     34133  ms per save   1.136  correct 8 of 8  
+8 TensorLy, CP         running   saves   20  bytes      2694  ms per save   5.425  correct 8 of 8  
+8 TensorLy, CP         locals    saves   20  bytes      2939  ms per save   0.267  correct 8 of 8  

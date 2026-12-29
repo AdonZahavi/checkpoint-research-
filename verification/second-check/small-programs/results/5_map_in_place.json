@@ -1,0 +1,80 @@
+[
+ {
+  "loop": "5_map_in_place",
+  "version": "original",
+  "verdict": "refused",
+  "detail": "    Dirty: Map(@location 22=Set(TOP), @scope locals=Set($10, $11, $12, $2, $3, $5, $6, $7, $8, step))"
+ },
+ {
+  "loop": "5_map_in_place",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 72,
+  "milliseconds": 0.089,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5_map_in_place",
+  "version": "static",
+  "saves": 12,
+  "bytes": 109,
+  "milliseconds": 0.134,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5_map_in_place",
+  "version": "running",
+  "saves": 12,
+  "bytes": 111,
+  "milliseconds": 0.392,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "5_map_in_place",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 330,
+  "milliseconds": 0.115,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ }
+]

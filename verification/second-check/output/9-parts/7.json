@@ -1,0 +1,66 @@
+[
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "strict",
+  "saves": 6,
+  "bytes": 20693,
+  "milliseconds": 0.359,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "static",
+  "saves": 6,
+  "bytes": 23753,
+  "milliseconds": 1.055,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "running",
+  "saves": 6,
+  "bytes": 1496,
+  "milliseconds": 1.604,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "locals",
+  "saves": 6,
+  "bytes": 3546,
+  "milliseconds": 0.619,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again"
+  },
+  "verdict": "see crashes"
+ }
+]

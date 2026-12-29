@@ -1,0 +1,74 @@
+[
+ {
+  "loop": "2 MiniSom, one row",
+  "version": "strict",
+  "saves": 100,
+  "bytes": 26792,
+  "milliseconds": 0.603,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "50": "started again",
+   "99": "started again",
+   "100": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "2 MiniSom, one row",
+  "version": "static",
+  "saves": 100,
+  "bytes": 29654,
+  "milliseconds": 1.311,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "50": "correct",
+   "99": "correct",
+   "100": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "2 MiniSom, one row",
+  "version": "running",
+  "saves": 100,
+  "bytes": 4078,
+  "milliseconds": 6.737,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "50": "correct",
+   "99": "correct",
+   "100": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "2 MiniSom, one row",
+  "version": "locals",
+  "saves": 100,
+  "bytes": 3820,
+  "milliseconds": 0.481,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "50": "WRONG",
+   "99": "WRONG",
+   "100": "WRONG"
+  },
+  "verdict": "see crashes"
+ }
+]

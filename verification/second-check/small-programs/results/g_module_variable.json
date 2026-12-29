@@ -1,0 +1,92 @@
+[
+ {
+  "loop": "g_module_variable",
+  "version": "original",
+  "saves": 12,
+  "bytes": 283,
+  "milliseconds": 0.115,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "g_module_variable",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 283,
+  "milliseconds": 0.151,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "g_module_variable",
+  "version": "static",
+  "saves": 12,
+  "bytes": 323,
+  "milliseconds": 0.226,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "g_module_variable",
+  "version": "running",
+  "saves": 12,
+  "bytes": 325,
+  "milliseconds": 0.498,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "g_module_variable",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 325,
+  "milliseconds": 0.127,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ }
+]

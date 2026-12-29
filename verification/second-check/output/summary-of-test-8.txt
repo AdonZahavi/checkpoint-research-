@@ -1,0 +1,9 @@
+running 8-libraries ...
+running 8-libraries-running ...
+8-libraries.json
+  strict     correct 15 of 109, started again 94, refused loops [14, 4]; smaller than Locals in 8 of 13
+  static     correct 124 of 124; smaller than Locals in 6 of 15
+  locals     correct 116 of 124, WRONG 8
+8-libraries-running.json
+  running    correct 124 of 124; smaller than Locals in 15 of 15
+took 507 seconds

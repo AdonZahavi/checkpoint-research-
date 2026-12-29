@@ -1,0 +1,38 @@
+[
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "static",
+  "saves": 12,
+  "bytes": 27365,
+  "milliseconds": 1.079,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "4 mlxtend, perceptron",
+  "version": "running",
+  "saves": 12,
+  "bytes": 5386,
+  "milliseconds": 1.91,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ }
+]

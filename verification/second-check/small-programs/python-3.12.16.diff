@@ -1,0 +1,13 @@
+diff -r -u --strip-trailing-cr pythia-1.5/pythia15/analysis.py pythia-1.5-patched/pythia15/analysis.py
+--- pythia-1.5/pythia15/analysis.py	2026-12-27 21:54:54.318275500 +0200
++++ pythia-1.5-patched/pythia15/analysis.py	2026-12-27 21:55:41.640815600 +0200
+@@ -83,7 +83,8 @@
+                 after.add(position[entry.target])
+         following.append(after)
+     heads = [k for k, i in enumerate(instructions) if i.opname == "FOR_ITER"
+-             and (i.positions.lineno, i.positions.col_offset) == (loop.lineno, loop.col_offset)]
++             and (i.positions.lineno, i.positions.col_offset) in
++             {(loop.lineno, loop.col_offset), (loop.iter.lineno, loop.iter.col_offset)}]      # REVIEW PATCH: Python 3.12.16
+     if len(heads) != 1:
+         raise Unsupported(f"found {len(heads)} loop heads in the bytecode")
+     return Flow(instructions, following, heads[0])
