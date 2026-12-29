@@ -89,6 +89,13 @@ What replaced each decision:
 | Whether a function given as an argument had changed its own numbers | Refused before the loop if its code gives them new values |
 | Whether an object that can't be restored had changed | Refused before the loop if the loop may change it |
 
+**One question waits until the loop starts, before the first update.** The analysis takes it for granted that reading an object leaves it as
+it is: `x[k]`, `x + y`, `x.rate`, `for a in x`. That is true for arrays, lists and dicts. A class written in Python can do
+anything there, for example shuffle its data. The source code of the loop doesn't say of which class an object is, so Pythia 1.5 notes the question while it
+reads the code, and answers it once, when the loop starts, by reading the code of the class. If the class may change itself, its
+objects are saved too, with the random generators that it may use. On the programs that we compared with the original,
+the answer never changes what is saved. The alternative is to assume the worst for every object. That made Pivoter's checkpoint grow from 285 to 2,926 bytes.
+
 Two things still happen during the run, and neither chooses what may be saved. The names needed only after the loop are chosen before it, but
 they are written at the last update, so the program asks the loop's `range` whether updates are left. And a save is refused if the
 arrays share memory in a way that can't be restored.
@@ -96,6 +103,9 @@ arrays share memory in a way that can't be restored.
 The price is size. On programs with type notes the checkpoints are as small as before. On unchanged library code they grow when the
 loop calls something that can't be read, such as a function given as an argument
 ([sizes](../outside-loops/README.md#crash-tests-with-pythia-15)).
+
+After [Alon's second check](../verification/second-check/README.md) we wrote about 400 more small programs in
+[eleven rounds](../verification/repair-rounds/README.md), and repaired every silent wrong result that is not under Limits below.
 
 It also repairs problems we found in Pythia: loop bodies that end in `if/else`, arguments changed in
 place, two names for one object, names without a value yet, and restarts that were not recognised
@@ -120,7 +130,10 @@ because of a start time or a random generator object.
   recovery. A missing one only makes checkpoints larger. Without its scikit-learn part all 16 loops still
   recover correctly, but K-means and the range finder then save their input data too.
 - Code before the loop must give the same values when it runs again.
-- Global variables and class variables are not saved. The one exception is NumPy's global random generator.
+- **Data kept outside the variables of the function is not saved, and the result can be wrong without an error**: global variables, class
+  attributes, attributes of functions, default values that change, and functions with a cache. The original has the same limit. If the loop changes a
+  global variable in plain sight, there is a warning. The exceptions are the global random generators of NumPy and of Python.
+- `@new` is trusted, as in the original. On a function that does change something the result can be wrong.
 - An argument that the loop changes is restored inside the caller's own object for arrays, lists, dicts, sets,
   random generators, files in memory and plain Python objects. Other kinds are refused with an error.
 - **A loop over a Python generator is refused with an error**, because Python can't write a generator to a file. Some
@@ -131,4 +144,4 @@ because of a start time or a random generator object.
 - A restored number or string is an equal copy. Code that compares them with `is` can notice.
 - If the values before the loop differ after a restart, for example because they contain memory addresses, the save is
   not used and the loop starts again.
-- `while` loops, generator functions and nested functions that rebind outer names are not supported.
+- `while` loops, `match`, generator functions, classes made inside the function and nested functions that rebind outer names are refused.

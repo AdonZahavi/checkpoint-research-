@@ -735,7 +735,7 @@ class Function:
                 if candidate in effects.LAZY:
                     self.lazy.update(dict.fromkeys(fresh, {
                         id(part): (part, o) for part, (_, o) in zip([*e.args, *(k.value for k in e.keywords)], given)}))
-                elif effects.makes_array(candidate) or candidate in effects.HARMLESS or candidate in effects.READS_ALL or effect.harmless:
+                elif effects.makes_array(candidate) or candidate in effects.HARMLESS or candidate in effects.READS_ALL or candidate in effects.ARITHMETIC or effect.harmless:
                     self.plain(fresh)
                 if candidate is functools.partial:
                     self.callables |= made

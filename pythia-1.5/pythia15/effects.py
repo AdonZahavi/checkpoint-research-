@@ -66,6 +66,7 @@ ITERTOOLS = (itertools.chain, itertools.combinations, itertools.count, itertools
 LAZY = {enumerate, zip, map, filter, reversed, iter, *ITERTOOLS}
 # These read all of their arguments from start to end.
 READS_ALL = {list, tuple, dict, set, frozenset, sorted, sum, min, max, any, all}
+ARITHMETIC = {abs, divmod, pow, round}                   # like operators
 CALLS_BACK = {map, filter, sorted, min, max}           # they may call a function that they receive
 CALLBACK_NAMES = {"callback", "func", "fun", "function", "f", "func1d", "pyfunc", "key", "jac", "hess", "hessp",
                   "fprime", "matvec", "rmatvec", "funclist", "statistic", "metric"}
@@ -77,7 +78,7 @@ OPERATORS = [f"__{side}{name}__" for side in ("", "r") for name in
 OPERATORS += [f"__{name}__" for name in "neg pos abs invert eq ne lt le gt ge".split()]
 # What Python or NumPy may call by itself when a value is tested, used as an index, written as text or given to a
 # function such as `len`, `float` or `np.sum`.
-SPECIAL = [f"__{name}__" for name in "bool len hash eq lt gt le ge float int index complex round trunc floor ceil format "
+SPECIAL = [f"__{name}__" for name in "bool len hash abs pow divmod eq lt gt le ge float int index complex round trunc floor ceil format "
            "array array_ufunc array_function reversed contains".split()]
 HARMLESS_NOTES = {"np", "numpy", "ndarray", "int", "float", "bool", "str", "bytes", "None", "range", "list", "tuple", "dict", "set",
                   "frozenset", "Counter", "collections"}
