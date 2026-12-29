@@ -18,11 +18,13 @@ import dis
 import functools
 import hashlib
 import importlib
+import inspect
 import io
 import itertools
 import os
 from pathlib import Path
 import pickle
+import random
 import re
 import sys
 import tempfile
@@ -130,7 +132,7 @@ def plain_object(value):
 
 def can_put_back(value):
     return (isinstance(value, (np.ndarray, list, dict, set, collections.deque, io.BytesIO, io.StringIO,
-                               np.random.RandomState, np.random.Generator)) or plain_object(value))
+                               np.random.RandomState, np.random.Generator, random.Random)) or plain_object(value))
 
 
 def own_pickling(value):
@@ -166,6 +168,8 @@ def contents(value, compare=False):
         return tuple(sorted(value, key=repr) if compare else value), more
     if isinstance(value, np.random.RandomState):
         return value.get_state()
+    if isinstance(value, random.Random):
+        return value.getstate()
     if isinstance(value, np.random.Generator):
         return value.bit_generator.state
     if isinstance(value, (io.BytesIO, io.StringIO)):
@@ -191,6 +195,8 @@ def put_back(own, saved):
             raise ValueError("Pythia 1.5 cannot restore an array that is read-only")
     elif isinstance(own, np.random.RandomState):
         own.set_state(saved)
+    elif isinstance(own, random.Random):
+        own.setstate(saved)
     elif isinstance(own, np.random.Generator):
         own.bit_generator.state = saved
     elif isinstance(own, (io.BytesIO, io.StringIO)):
@@ -227,7 +233,7 @@ class Existing:
     An object of any other kind, such as scikit-learn's compiled `Tree`, can't be filled again. It
     counts as part of the object that holds it and is written with it."""
 
-    def __init__(self, values, changed=()):
+    def __init__(self, values, changed=(), more=()):
         self.objects = {}                     # key -> object
         self.keys = {}                        # id of the object -> key
         self.number = {}                      # key -> number, which is what a checkpoint contains
@@ -251,11 +257,12 @@ class Existing:
                 self.start[name] = self._find(name)
         self.arrays = [(key, a) for key, a in self.objects.items() if isinstance(a, np.ndarray) and a.dtype != object]
         self.shapes = {key: (a.shape, a.dtype) for key, a in self.objects.items() if isinstance(a, np.ndarray)}
-        self.cover(changed)
+        self.cover(changed, more)
 
-    def cover(self, names):
+    def cover(self, names, more=()):
         """Fix, before the first update, which objects every checkpoint holds."""
         covered, todo = set(), [self.key_of(self.objects[name, 0]) for name in names if (name, 0) in self.objects]
+        todo += [self.key_of(value) for value in more]
         while todo:
             key = todo.pop()
             if key not in covered:
@@ -376,7 +383,7 @@ class Existing:
     def rest(self):
         """Identifies the contents before the loop of all objects that no checkpoint holds."""
         parts = [repr((key, type(value).__qualname__, None if key in self.covered else self.before.get(key)))
-                 for key, value in self.objects.items() if key[0] != NUMPY_RANDOM]
+                 for key, value in self.objects.items() if key[0] not in (NUMPY_RANDOM, PYTHON_RANDOM)]
         return digest("".join(parts).encode())[:16]
 
     def now(self):
@@ -496,6 +503,7 @@ def call(values, strict=False):
 
 
 NUMPY_RANDOM = "numpy's global random generator"
+PYTHON_RANDOM = "Python's random generator"
 CALLS = collections.Counter()                 # how often each call was made in this process
 
 
@@ -506,21 +514,83 @@ def numbered(key):
     return key if CALLS[key] == 1 else digest(key + str(CALLS[key]).encode())
 
 
+def may_change(value, operation):
+    """The method of the object's own class that runs for this operation and may change something, or None.
+
+    The analysis takes it for granted that `x[k]`, `x + y`, `x.rate` or going through `x` leave `x` as it is. That is true
+    for arrays, lists and dicts. A class written in Python can do anything there, for example shuffle its data.
+    The operation is the name of a method, "." and an attribute, or "operators"."""
+    from . import analysis, effects
+    kind = type(value)
+    if operation == "__iter__" and hasattr(kind, "__next__"):
+        return kind.__next__
+    if kind.__module__.split(".")[0] in ("builtins", "numpy", "scipy", "pandas") or isinstance(value, (type, ATOMS)):
+        return None
+    names = {"operators": effects.OPERATORS, "__iter__": ["__iter__", "__getitem__"]}.get(operation, [operation.removeprefix(".")])
+    for name in names:
+        found = inspect.getattr_static(kind, name, None)
+        if operation.startswith("."):         # reading an attribute runs code only for a property
+            if found is None and name not in getattr(value, "__dict__", ()):
+                found = inspect.getattr_static(kind, "__getattr__", None)
+            else:
+                found = getattr(found, "fget", None)
+        found = getattr(found, "__func__", found)
+        if isinstance(found, types.FunctionType):
+            effect = analysis.summary(analysis.unwrap(found), ())
+            if effect is None or not effects.nothing(effect):
+                return found
+            if operation == "__iter__":
+                break
+    return None
+
+
+def changed_by_own_class(checks, values):
+    """The objects that the loop may change through their own class, as (name, object), and the global
+    random generators that may be used there. This is found out once, before the first update."""
+    found, generators = {}, set()
+    for place, operation in checks:
+        name, *parts = place.split(".")
+        value = values.get(name, UNBOUND)
+        for part in parts:                    # a property would run code here, and has its own check
+            value = getattr(value, "__dict__", {}).get(part, UNBOUND)
+        method = may_change(value, operation)
+        if method is not None:
+            found[id(value)] = name, value
+            if isinstance(method, types.FunctionType):
+                generators.add(NUMPY_RANDOM)
+                if uses_python_random(method):
+                    generators.add(PYTHON_RANDOM)
+    return [*found.values()], sorted(generators)
+
+
+def uses_python_random(function):
+    """True if the module of a function has Python's own `random`, or something of it, among its names."""
+    return any(value is random or getattr(value, "__self__", None) is random._inst
+               for value in getattr(function, "__globals__", {}).values())
+
+
 class Loader:
     def __init__(self, source_file, place, values, arguments, names, changed=(), last=(), unused=()):
         """`place` names the loop. `values` are all local names, with the result of `call` as `CALL`.
         `names` are saved. `changed` are the names whose object exists before the loop and may be
         changed in it. The names in `last` are needed only after the loop: a `range` loop saves
         them once, at its last update. The names in `unused` are never saved."""
+        checks = [part for part in changed if isinstance(part, tuple)]
+        changed = [name for name in changed if not isinstance(name, tuple)]
+        found, generators = changed_by_own_class(checks, values)
+        changed += [name for name in generators if name not in changed]
         self.unused = {name for name in names if name in unused}
         self.last = {name: values.get(name, UNBOUND) for name in {*last, *self.unused}}
         existing = {name: values.get(name, UNBOUND) for name in arguments}
         for name in changed:                  # an object of another kind is written in full every time
             if name not in existing and (can_put_back(values.get(name)) or is_function(values.get(name))):
                 existing[name] = values[name]
+        existing |= {name: values[name] for name, _ in found if name not in existing}
         if NUMPY_RANDOM in changed:
             existing[NUMPY_RANDOM] = np.random.mtrand._rand
-        self.existing = Existing(existing, [name for name in changed if name in existing])
+        if PYTHON_RANDOM in changed:
+            existing[PYTHON_RANDOM] = random._inst
+        self.existing = Existing(existing, [name for name in changed if name in existing], [value for _, value in found])
         source = Path(source_file).read_bytes() + place.encode()
         self.calls = digest(source + values.pop(CALL)), digest(source + (call(values, strict=True) or os.urandom(32)))
         key, same_start = map(numbered, self.calls)

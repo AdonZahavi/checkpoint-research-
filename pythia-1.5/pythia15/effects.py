@@ -24,7 +24,14 @@ class Effect:
     holds: bool = False                # the result is a new container that holds its arguments
     overwrites: frozenset = frozenset()   # changed arguments whose old contents are never read
     random: bool = False               # it may use NumPy's global random generator
+    python_random: bool = False        # it uses Python's own random generator
+    global_names: frozenset = frozenset()   # global variables that it changes
     plain: bool = False                # the result can never be changed (a number, text, a module)
+
+
+def nothing(effect):
+    """True if a call changes nothing at all."""
+    return not (effect.changes or effect.random or effect.python_random or effect.global_names)
 
 
 FRESH = Effect(shares=frozenset())
@@ -60,6 +67,9 @@ CALLBACK_NAMES = {"callback", "func", "fun", "function", "f", "func1d", "pyfunc"
 # Going through one of these does not change it.
 HARMLESS = (list, tuple, dict, set, frozenset, str, bytes, range, np.ndarray, collections.OrderedDict,
             collections.Counter, collections.defaultdict, collections.deque)
+OPERATORS = [f"__{side}{name}__" for side in ("", "r") for name in
+             "add sub mul matmul truediv floordiv mod pow and or xor lshift rshift".split()]
+OPERATORS += [f"__{name}__" for name in "neg pos abs invert eq ne lt le gt ge".split()]
 HARMLESS_NOTES = {"np.ndarray", "numpy.ndarray", "ndarray", "int", "float", "bool", "str", "range"}
 
 # Modules whose functions leave their arguments alone, except for `out=`, `overwrite_...=True`,
