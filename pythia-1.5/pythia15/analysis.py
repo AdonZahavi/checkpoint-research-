@@ -19,6 +19,7 @@ import functools
 import importlib
 import random as python_random
 import inspect
+import sys
 import textwrap
 import types
 import warnings
@@ -27,7 +28,7 @@ import numpy as np
 
 from . import effects
 from .effects import Effect
-from .persist import ATOMS, NUMPY_RANDOM, PYTHON_RANDOM, uses_python_random
+from .persist import ATOMS, LIBRARIES, NUMPY_RANDOM, PYTHON_RANDOM, uses_python_random
 
 NOTHING = frozenset()
 GLOBAL_RANDOM = np.random.mtrand._rand
@@ -324,7 +325,10 @@ class Function:
             return
         self.look_inside(objects, operation)
         operation = operation.removeprefix("inside ")
-        names = effects.OPERATORS if operation == "operators" else [operation.removeprefix(".")]
+        names = {"operators": effects.OPERATORS, "special": effects.SPECIAL}.get(operation, [operation.removeprefix(".")])
+        if operation == "special":            # the classes of these libraries change nothing there
+            objects = {o for o in objects if o in self.made_by
+                       and self.made_by[o].__module__.split(".")[0] not in (*LIBRARIES, *sys.stdlib_module_names)}
         if any(self.own_kind(objects, name) for name in names):
             self.change(self.reach(objects))
             self.random.add(self.region)
@@ -417,7 +421,7 @@ class Function:
                         old |= self.new(target)
                 else:
                     self.change(self.value(target.value))
-                    self.value(getattr(target, "slice", None))
+                    self.test(getattr(target, "slice", None))
             case ast.For(target=target, iter=iterable, body=body, orelse=orelse):
                 objects = self.value(iterable)
                 self.go_through(iterable, objects)
@@ -425,7 +429,7 @@ class Function:
                 self.block(body)
                 self.block(orelse)
             case ast.While(test=test, body=body, orelse=orelse) | ast.If(test=test, body=body, orelse=orelse):
-                self.value(test)
+                self.test(test)
                 self.block(body)
                 self.block(orelse)
             case ast.With(items=items, body=body):
@@ -486,7 +490,7 @@ class Function:
                 self.assign(value, self.new(target, self.reach(objects)))
             case ast.Subscript(value=base) | ast.Attribute(value=base):
                 owners = self.value(base)
-                self.value(getattr(target, "slice", None))
+                self.test(getattr(target, "slice", None))
                 self.change(owners)
                 if (isinstance(target, ast.Subscript) and isinstance(base, ast.Name)
                         and ast.unparse(target.slice) == ":"):
@@ -522,6 +526,9 @@ class Function:
                 self.use(left, a, "operators")
                 self.use(right, b, "operators")
                 return self.plain(self.new(e, self.reach(a | b) - a - b))
+            case ast.UnaryOp(op=ast.Not(), operand=operand):
+                self.test(operand)
+                return set()
             case ast.UnaryOp(operand=operand):
                 self.use(operand, self.value(operand), "operators")
                 return self.plain(self.new(e))
@@ -535,9 +542,9 @@ class Function:
                         self.use(part, self.value(part), "operators")
                 return self.plain(self.new(e))
             case ast.BoolOp(values=parts):
-                return set().union(*[self.value(p) for p in parts])
+                return set().union(*[self.test(p) for p in parts])
             case ast.IfExp(test=test, body=body, orelse=orelse):
-                self.value(test)
+                self.test(test)
                 return self.value(body) | self.value(orelse)
             case ast.Tuple(elts=parts) | ast.List(elts=parts) | ast.Set(elts=parts):
                 return self.plain(self.new(e, set().union(*[self.value(p) for p in parts])))
@@ -560,7 +567,7 @@ class Function:
                     self.use(base, objects, "." + attribute)
                 return set() if attribute in effects.PLAIN_ATTRIBUTES else self.reach(objects)
             case ast.Subscript(value=base, slice=index):
-                self.value(index)
+                self.test(index)
                 objects = self.value(base)
                 self.use(base, objects, "__getitem__")
                 return self.reach(objects)
@@ -569,7 +576,7 @@ class Function:
                     self.value(part)
                 return set()
             case ast.FormattedValue(value=value):
-                self.value(value)
+                self.test(value)
                 return set()
             case ast.NamedExpr(target=target, value=value):
                 objects = self.value(value)
@@ -590,7 +597,7 @@ class Function:
                         self.go_through(part.iter, objects)
                     self.assign(part.target, self.reach(objects))
                     for test in part.ifs:
-                        self.value(test)
+                        self.test(test)
                 parts = [e.key, e.value] if isinstance(e, ast.DictComp) else [e.elt]
                 made = self.new(e, set().union(*[self.value(p) for p in parts]))
                 if not isinstance(e, ast.GeneratorExp):
@@ -601,6 +608,13 @@ class Function:
                 return self.call(e)
             case _:
                 raise Unsupported(f"{type(e).__name__} at line {e.lineno}")
+
+    def test(self, e):
+        """The value of something that is tested, used as an index or written as text."""
+        objects = self.value(e)
+        if objects:
+            self.use(e, objects, "special")
+        return objects
 
     def plain(self, objects):
         self.harmless |= objects
@@ -673,12 +687,20 @@ class Function:
             if candidate in (getattr, hasattr) and len(e.args) > 1:      # reads an attribute, perhaps a property
                 named = e.args[1].value if isinstance(e.args[1], ast.Constant) else "*"
                 self.use(e.args[0], given[0][1], f".{named}")
+            if effect is not None and (effects.makes_array(candidate) or candidate in effects.READS_ALL
+                                       or getattr(candidate, "__module__", None) == "builtins"):
+                for argument, (_, objects) in zip([*e.args, *(k.value for k in e.keywords)], given):
+                    self.use(argument, objects, "special")
+                    if candidate in effects.READS_ALL:       # `sorted` compares what is inside
+                        self.look_inside(self.reach(objects), "special")
             if effect is not None and self.calls_back(candidate, e, given):
                 effect = None
             if self.given is None and spread and effect is not None and effect.changes:
                 effect = None              # it is not visible which argument is which
             overwrites.append(effect.overwrites if effect else NOTHING)
-            if effect is None or effect.random:
+            if effect is None and candidate is None and isinstance(function, ast.Name) and self.check(function, "draws"):
+                pass                          # a function that was given: it is known when the loop starts
+            elif effect is None or effect.random:
                 self.random.add(self.region)
             self.note(effect)
             for position, name, inside, operation in effect.checks if effect is not None and not spread else ():
@@ -826,6 +848,8 @@ class Function:
                 self.look_inside(owner, name)
         if name in effects.PURE_METHODS and not other:
             effect, out = effects.PURE_METHODS[name]
+            for argument, (_, objects) in zip([*e.args, *(k.value for k in e.keywords)], given):
+                self.use(argument, objects, "special")
             for key, objects in given:
                 if key == "out" or (out is not None and key == out):
                     self.change(self.reach(objects))
@@ -928,6 +952,8 @@ def summary(function, active, inputs=False, told=()):
     """Read a Python function and describe it as an Effect, or None if it can't be read.
 
     With `inputs`, `told` holds what the caller knows about the arguments."""
+    if not inputs and (function.__name__ == "<lambda>" or {*function.__code__.co_freevars} - {"__class__"}):
+        return None                            # it may change what it holds from the function around it
     try:
         node = function_node(function) if inputs else ast.parse(textwrap.dedent(inspect.getsource(function))).body[0]
         if any(isinstance(d, ast.Name) and d.id == "new" for d in getattr(node, "decorator_list", ())):

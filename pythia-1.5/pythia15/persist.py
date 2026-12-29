@@ -48,6 +48,7 @@ CALL = "pythia_call"
 UNBOUND = _Unbound()        # the name has no value
 NOT_SAVED = _NotSaved()     # the next update gives the name a value before anything reads it
 RANGES = (type(iter(range(0))), type(iter(range(2**70))))     # they know how many updates are left
+LIBRARIES = ("builtins", "numpy", "scipy", "pandas")      # reading an object of these classes does not change it
 ATOMS = (int, float, complex, str, bytes, bool, type(None), type, types.ModuleType, _Unbound, np.generic, np.dtype)
 
 
@@ -186,6 +187,12 @@ def contents(value, compare=False):
     return more if plain_object(value) else Whole(value)
 
 
+def own_attributes(value):
+    """True for an array of a class that adds attributes and does not say how they are saved: pickle would lose them."""
+    return (isinstance(value, np.ndarray) and type(value).__reduce__ is np.ndarray.__reduce__
+            and bool(getattr(value, "__dict__", None)) and not isinstance(value, np.memmap))
+
+
 def children(generator):
     return getattr(getattr(generator.bit_generator, "seed_seq", None), "n_children_spawned", 0)
 
@@ -279,6 +286,8 @@ class Existing:
                 todo.extend(self.holds.get(key, ()))
         for key in covered:
             value = self.objects[key]
+            if own_attributes(value):
+                raise ValueError(f"Pythia 1.5 cannot save the attributes of {key[0]}, an array of the class {type(value).__name__}")
             if is_function(value):
                 if isinstance(value, types.FunctionType) and rebinds(value.__code__):
                     raise ValueError(f"Pythia 1.5 cannot save this loop: the function {value.__qualname__}, "
@@ -436,6 +445,8 @@ class Pickler(pickle.Pickler):
             return "module", item.__name__
         if isinstance(item, ATOMS):
             return None
+        if not self.compare and own_attributes(item):
+            raise ValueError(f"Pythia 1.5 cannot save the attributes of an array of the class {type(item).__name__}")
         if isinstance(item, Whole):
             self.itself = item.value
             return None
@@ -533,19 +544,22 @@ def may_change(value, operation):
     kind = type(value)
     if operation == "__iter__" and hasattr(kind, "__next__"):
         return kind.__next__
-    if kind.__module__.split(".")[0] in ("builtins", "numpy", "scipy", "pandas") or isinstance(value, (type, ATOMS)):
+    if kind.__module__.split(".")[0] in LIBRARIES or isinstance(value, (type, ATOMS)):
         return None
-    if operation == ".*":
-        return next((f for f in effects.property_code(kind, "*") if (effect := analysis.summary(analysis.unwrap(f), ()))
+    if (operation in ("special", "operators", "__getitem__", "__contains__") or operation.startswith(".")) and (
+            kind.__module__.split(".")[0] in sys.stdlib_module_names - {"__main__"}):
+        return None
+    if operation.startswith("."):             # reading an attribute runs code only for a property
+        name = operation[1:]
+        code = effects.property_code(kind, name)
+        if not code and name != "*" and inspect.getattr_static(kind, name, None) is None and name not in getattr(value, "__dict__", ()):
+            code = [f for f in [inspect.getattr_static(kind, "__getattr__", None)] if isinstance(f, types.FunctionType)]
+        return next((f for f in code if (effect := analysis.summary(analysis.unwrap(f), ()))
                      is None or not effects.nothing(effect)), None)
-    names = {"operators": effects.OPERATORS, "__iter__": ["__iter__", "__getitem__"]}.get(operation, [operation.removeprefix(".")])
+    names = {"operators": effects.OPERATORS, "special": effects.SPECIAL,
+             "__iter__": ["__iter__", "__getitem__"]}.get(operation, [operation])
     for name in names:
         found = inspect.getattr_static(kind, name, None)
-        if operation.startswith("."):         # reading an attribute runs code only for a property
-            if found is None and name not in getattr(value, "__dict__", ()):
-                found = inspect.getattr_static(kind, "__getattr__", None)
-            else:
-                found = getattr(found, "fget", None) or (found.func if isinstance(found, functools.cached_property) else None)
         found = getattr(found, "__func__", found)
         if isinstance(found, types.FunctionType):
             effect = analysis.summary(analysis.unwrap(found), ())
@@ -584,6 +598,7 @@ def everything_inside(value):
 def changed_by_own_class(checks, values):
     """The objects that the loop may change through their own class, as (name, object), and the global
     random generators that may be used there. This is found out once, before the first update."""
+    from . import analysis
     found, generators, inside = {}, set(), {}
 
     def ask(value, method=None):
@@ -604,6 +619,11 @@ def changed_by_own_class(checks, values):
         value = values.get(name, UNBOUND)
         for part in parts:                    # a property would run code here, and has its own check
             value = getattr(value, "__dict__", {}).get(part, UNBOUND)
+        if operation == "draws":              # does this function use NumPy's global random generator?
+            effect = analysis.summary(analysis.unwrap(value), ()) if isinstance(value, types.FunctionType) else None
+            if not isinstance(value, np.ufunc) and (effect is None or effect.random or any(c[-1] == "draws" for c in effect.checks)):
+                generators.add(NUMPY_RANDOM)
+            continue
         if operation == "inside call":        # it was already assumed to change everything that it can reach
             ask(value)
             continue
@@ -629,28 +649,50 @@ def changed_by_own_class(checks, values):
 NO_PYTHON_RANDOM = {"numpy", "scipy", "pandas", "sklearn", "joblib", "threadpoolctl", "matplotlib", *sys.stdlib_module_names} - {"__main__"}
 
 
+def names_in(code):
+    """All names that a function uses, also in the functions inside it, and the modules that it imports."""
+    names, imported = {*code.co_names}, {i.argval for i in dis.get_instructions(code) if i.opname == "IMPORT_NAME"}
+    for part in code.co_consts:
+        if isinstance(part, types.CodeType):
+            more, others = names_in(part)
+            names, imported = names | more, imported | others
+    return names, imported
+
+
+@functools.lru_cache(maxsize=None)
 def uses_python_random(function):
-    """True if Python's own `random`, or something of it, is among the names of the module of a function or class,
-    or of the modules that it gets names from. NumPy, SciPy, scikit-learn and Python's library are not searched."""
-    names = (function.__globals__ if isinstance(function, types.FunctionType)
-             else getattr(sys.modules.get(getattr(function, "__module__", None)), "__dict__", {}))
-    seen, todo = set(), [names] if names.get("__name__", "").split(".")[0] not in NO_PYTHON_RANDOM else []
+    """True if a function, or a method of a class, may use Python's own random generator: directly, or in what it
+    calls by name. NumPy, SciPy, scikit-learn and Python's own library are not searched."""
+    seen, todo = set(), [function]
     while todo:
-        names = todo.pop()
-        if id(names) in seen:
+        found = todo.pop()
+        found = getattr(found, "__func__", getattr(found, "fget", getattr(found, "func", found)))
+        if found is random or getattr(found, "__self__", None) is random._inst:
+            return True
+        if not isinstance(found, (type, types.FunctionType)):
+            found = type(found)               # an object, which may be called or used by its methods
+        if id(found) in seen or (found.__module__ or "").split(".")[0] in NO_PYTHON_RANDOM:
             continue
-        seen.add(id(names))
-        for value in [*names.values()]:
-            if value is random or getattr(value, "__self__", None) is random._inst:
-                return True
-            if isinstance(value, types.ModuleType):
-                module = value
-            elif isinstance(value, (type, types.FunctionType)):
-                module = sys.modules.get(value.__module__)
-            else:
-                continue
-            if module is not None and module.__name__.split(".")[0] not in NO_PYTHON_RANDOM:
-                todo.append(vars(module))
+        seen.add(id(found))
+        if isinstance(found, type):
+            todo += [f for f in vars(found).values() if hasattr(f, "__get__") and not isinstance(f, type)]
+            todo += found.__bases__
+            continue
+        names, imported = names_in(found.__code__)
+        if "random" in imported:
+            return True
+        todo += [cell_contents(cell) for cell in found.__closure__ or ()]
+        todo += [value for value in [getattr(found, "__wrapped__", None)] if value is not None]
+        modules = [found.__globals__]
+        for scope in modules:                 # `helpers.sample` is looked up in the module `helpers`
+            for name in names:
+                value = scope.get(name)
+                if value is random:
+                    return True
+                if not isinstance(value, types.ModuleType):
+                    todo.append(value)
+                elif value.__name__.split(".")[0] not in NO_PYTHON_RANDOM and all(vars(value) is not m for m in modules):
+                    modules.append(vars(value))
     return False
 
 

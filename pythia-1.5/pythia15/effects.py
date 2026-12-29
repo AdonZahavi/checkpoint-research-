@@ -75,6 +75,10 @@ HARMLESS = (list, tuple, dict, set, frozenset, str, bytes, range, np.ndarray, co
 OPERATORS = [f"__{side}{name}__" for side in ("", "r") for name in
              "add sub mul matmul truediv floordiv mod pow and or xor lshift rshift".split()]
 OPERATORS += [f"__{name}__" for name in "neg pos abs invert eq ne lt le gt ge".split()]
+# What Python or NumPy may call by itself when a value is tested, used as an index, written as text or given to a
+# function such as `len`, `float` or `np.sum`.
+SPECIAL = [f"__{name}__" for name in "bool len hash eq lt gt le ge float int index complex round trunc floor ceil format "
+           "array array_ufunc array_function reversed contains".split()]
 HARMLESS_NOTES = {"np", "numpy", "ndarray", "int", "float", "bool", "str", "bytes", "None", "range", "list", "tuple", "dict", "set",
                   "frozenset", "Counter", "collections"}
 
@@ -266,5 +270,8 @@ def property_code(kind, name):
     """The functions that run when the attribute `name` of an object of this class is read. "*" is any attribute."""
     names = {n for k in kind.__mro__ for n in vars(k)} if name == "*" else {name}
     found = [inspect.getattr_static(kind, n, None) for n in names]
-    found = [getattr(f, "fget", None) or (f.func if isinstance(f, functools.cached_property) else None) for f in found]
+    found = [getattr(f, "fget", None) or (f.func if isinstance(f, functools.cached_property) else None)
+             or inspect.getattr_static(type(f), "__get__", None) for f in found]      # a property, or a class like it
+    if isinstance(own := inspect.getattr_static(kind, "__getattribute__", None), types.FunctionType):
+        found.append(own)
     return [f for f in found if isinstance(f, types.FunctionType)]
