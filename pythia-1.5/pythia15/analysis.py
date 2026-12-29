@@ -915,8 +915,9 @@ def stores_a_copy(target):
 
 
 def unwrap(function):
-    """Look through scikit-learn's own decorators, which only check arguments or limit threads."""
-    while hasattr(function, "__wrapped__") and function.__module__.split(".")[0] == "sklearn":
+    """Look through scikit-learn's own decorators, which only check arguments or limit threads, and TensorLy's,
+    which only pass the call on to NumPy or another library."""
+    while hasattr(function, "__wrapped__") and function.__module__.split(".")[0] in ("sklearn", "tensorly"):
         function = function.__wrapped__
     return function
 

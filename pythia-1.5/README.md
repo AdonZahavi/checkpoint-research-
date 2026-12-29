@@ -9,7 +9,7 @@ In a [test across scikit-learn](../sklearn-wide/README.md) it was right for 92 o
 This is a separate program. It does not change or import the original Pythia, which stays as it is
 for all earlier results. Pythia 2.0 is a separate project.
 
-There are three versions: the default, a **strict** one that behaves exactly like the original, and one that also reads the functions
+There are three versions: the default, a **strict** one that stays closest to the original, and one that also reads the functions
 it is given. [VERSIONS.md](VERSIONS.md) compares them in one table.
 
 ## Use

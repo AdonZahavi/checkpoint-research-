@@ -1,8 +1,10 @@
 # Four versions of Pythia 1.5, compared with the original
 
-**The strict version is the one that behaves exactly like the original.** On the 20 programs that both accept (the paper's four and the 16
-[rebuilt loops](../sklearn-rebuilt/README.md)) its checkpoints have the same average size, byte for byte, and it fails after the same crashes. No
-version can be exactly like the original on unchanged library code, because the original stops there. The strict version
+**The strict version is the one that is closest to the original.** On the 20 programs of the main comparison (the paper's four and the 16
+[rebuilt loops](../sklearn-rebuilt/README.md)) its checkpoints have the same average size, byte for byte, and it fails after the same crashes. In one of the small
+programs of the [second check](../verification/second-check/README.md) it also saves `best_loss`, which the original
+leaves out. There it is right after all 8 crashes, and the original is wrong after 2.
+No version can be exactly like the original on unchanged library code, because the original stops there. The strict version
 has to add one rule: a call that it can't read may change everything it receives.
 
 | | Original | Strict | Static | Reads its inputs | Comparing | Locals |
@@ -35,8 +37,9 @@ original's weak points, and library code meets them often:
 - NumPy's global random generator is not saved. That is one reason why its checkpoints are small.
 
 **Static** (the default). The same rule for what to save. It adds the names needed after the loop, restores arguments in place, saves
-the random generator if the code may use it, and recognises a call by the contents of its arguments. It decides from the source code
-alone.
+the random generator if the code may use it, and recognises a call by the contents of its arguments. It chooses the names from the source code
+alone. One question waits until the loop starts, before the first update: whether an object belongs to a Python class that changes itself when
+it is only read ([why](../pythia-1.5/README.md#what-is-different)).
 
 **Reads its inputs** (`version="inputs"`). Like static, but it reads the loop once more when the loop starts. At that moment
 the functions and objects that were given are there, so it can read their code too. It also reads the `const` notes in the

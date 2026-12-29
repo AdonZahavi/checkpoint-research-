@@ -536,3 +536,42 @@ def moving_window(x, y, steps, rate, batch, seed):
 WHERE = {"raschka_fit": "LogisticGD.fit", "adaline": "SGDPerceptron.fit", "trainer_plain": "Trainer.fit_plain",
          "gym_agent": "QAgent.train", "booster": "GradientBooster.fit", "booster_global_random": "GradientBooster.fit",
          "nielsen": "Network.SGD", "swarm": "Swarm.optimize"}
+
+
+def noisy(f):
+    @functools.wraps(f)
+    def g(*a):
+        return f(*a) + .01 * np.random.normal()
+    return g
+
+
+@noisy
+def noisy_gradient(x, y, w):
+    return grad(x, y, w)
+
+
+def in_place(f):
+    @functools.wraps(f)
+    def g(x, y, w):
+        w *= .99
+        return f(x, y, w)
+    return g
+
+
+@in_place
+def decayed_gradient(x, y, w):
+    return grad(x, y, w)
+
+
+def decorated_random(x, y, steps, rate, batch, seed):
+    w = np.zeros(12)
+    for step in range(steps):
+        w = w - rate * noisy_gradient(x, y, w)
+    return w
+
+
+def decorated_in_place(x, y, steps, rate, batch, seed):
+    w, start = np.zeros(12), np.ones(12)
+    for step in range(steps):
+        w = w - rate * decayed_gradient(x, y, start)
+    return w, start

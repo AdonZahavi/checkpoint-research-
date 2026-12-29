@@ -190,7 +190,7 @@ def contents(value, compare=False):
 def own_attributes(value):
     """True for an array of a class that adds attributes and does not say how they are saved: pickle would lose them."""
     return (isinstance(value, np.ndarray) and type(value).__reduce__ is np.ndarray.__reduce__
-            and bool(getattr(value, "__dict__", None)) and not isinstance(value, np.memmap))
+            and bool(getattr(value, "__dict__", None)) and not type(value).__module__.startswith("numpy"))
 
 
 def children(generator):
@@ -659,10 +659,17 @@ def names_in(code):
     return names, imported
 
 
-@functools.lru_cache(maxsize=None)
 def uses_python_random(function):
     """True if a function, or a method of a class, may use Python's own random generator: directly, or in what it
     calls by name. NumPy, SciPy, scikit-learn and Python's own library are not searched."""
+    if getattr(function, "__self__", None) is random._inst:
+        return True
+    return reaches_python_random(function if isinstance(function, (type, types.FunctionType)) else
+                                 getattr(function, "__func__", type(function)))
+
+
+@functools.lru_cache(maxsize=None)
+def reaches_python_random(function):
     seen, todo = set(), [function]
     while todo:
         found = todo.pop()
