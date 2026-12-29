@@ -26,6 +26,8 @@ class Effect:
     random: bool = False               # it may use NumPy's global random generator
     python_random: bool = False        # it uses Python's own random generator
     global_names: frozenset = frozenset()   # global variables that it changes
+    harmless: bool = False             # the result is an array, a list or the like: reading it does not change it
+    checks: frozenset = frozenset()    # questions about its arguments, see Function.check: (position, name, part, operation)
     plain: bool = False                # the result can never be changed (a number, text, a module)
 
 
@@ -35,6 +37,7 @@ def nothing(effect):
 
 
 FRESH = Effect(shares=frozenset())
+DECLARED = Effect(shares=frozenset(), harmless=True)
 PLAIN = Effect(shares=frozenset(), plain=True)
 SHARES = Effect()
 HOLDS = Effect(shares=frozenset(), holds=True)
@@ -46,10 +49,11 @@ def changes(*arguments, shares=(), overwrites=()):
 
 BUILTINS = {
     **dict.fromkeys("bool callable complex float format hasattr hash id int isinstance issubclass len "
-                    "ord chr print range repr slice str type".split(), PLAIN),
+                    "ord chr range repr slice str type".split(), PLAIN),
     **dict.fromkeys("abs all any divmod pow round".split(), FRESH),
     **dict.fromkeys("enumerate zip list tuple dict set frozenset sorted reversed filter map iter".split(), HOLDS),
     **dict.fromkeys("min max sum getattr".split(), SHARES),
+    "print": Effect(frozenset({"file"}), frozenset(), plain=True),
     "next": changes(0, shares=None),       # moves the iterator, not the objects it gives (see Function.apply)
 }
 
@@ -70,7 +74,13 @@ HARMLESS = (list, tuple, dict, set, frozenset, str, bytes, range, np.ndarray, co
 OPERATORS = [f"__{side}{name}__" for side in ("", "r") for name in
              "add sub mul matmul truediv floordiv mod pow and or xor lshift rshift".split()]
 OPERATORS += [f"__{name}__" for name in "neg pos abs invert eq ne lt le gt ge".split()]
-HARMLESS_NOTES = {"np.ndarray", "numpy.ndarray", "ndarray", "int", "float", "bool", "str", "range"}
+HARMLESS_NOTES = {"np", "numpy", "ndarray", "int", "float", "bool", "str", "bytes", "None", "range", "list", "tuple", "dict", "set",
+                  "frozenset", "Counter", "collections"}
+
+
+def harmless_note(note):
+    """True for a type note such as `np.ndarray` or `dict[int, set[int]]`."""
+    return note is not None and {*re.findall(r"\w+", ast.unparse(note))} <= HARMLESS_NOTES
 
 # Modules whose functions leave their arguments alone, except for `out=`, `overwrite_...=True`,
 # the extra positional arguments of a ufunc, and the functions listed next.

@@ -27,7 +27,7 @@ import numpy as np
 
 from . import effects
 from .effects import Effect
-from .persist import ATOMS, NUMPY_RANDOM, PYTHON_RANDOM
+from .persist import ATOMS, NUMPY_RANDOM, PYTHON_RANDOM, uses_python_random
 
 NOTHING = frozenset()
 GLOBAL_RANDOM = np.random.mtrand._rand
@@ -134,6 +134,7 @@ class Function:
     inside: dict = field(default_factory=dict)   # what an object may contain
     changed: dict = field(default_factory=dict)  # object -> {"loop", "outside"}
     returned: set = field(default_factory=set)
+    results: set = field(default_factory=set)    # like `returned`, without what the results contain
     unknown: set = field(default_factory=set)    # calls with no known effect, for the report
     callables: set = field(default_factory=set)  # objects made by lambda, def or partial
     closures: set = field(default_factory=set)   # only those made by lambda or def
@@ -160,8 +161,7 @@ class Function:
         self.parameters = [a.arg for a in everything]
         self.points = {p: {"argument " + p} for p in self.parameters}
         self.arrays |= {"argument " + p for p in self.parameters if self.is_plain_array(p)}
-        self.harmless |= self.arrays | {"argument " + a.arg for a in everything if a.annotation is not None
-                                        and ast.unparse(a.annotation).strip("'\"") in effects.HARMLESS_NOTES}
+        self.harmless |= self.arrays | {"argument " + a.arg for a in everything if effects.harmless_note(a.annotation)}
         self.locals = set(self.parameters)
         for node in ast.walk(self.node):
             if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
@@ -177,16 +177,19 @@ class Function:
             elif isinstance(node, ast.ExceptHandler) and node.name:
                 self.locals.add(node.name)
         self.locals -= self.global_names
-        in_loop = ast.walk(self.loop) if self.loop is not None else ()
+        in_loop = ast.walk(self.loop if self.loop is not None else self.node)
         self.rebound = {n.id for n in in_loop if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load)}
         self.calls = self._local_functions()
+        nested = [n for n in ast.walk(self.node) if isinstance(n, (ast.FunctionDef, ast.Lambda)) and n is not self.node]
+        self.nested_random = any(isinstance(n, (ast.Name, ast.Attribute)) and self.uses_python(self.look_up(n))
+                                 for function in nested for n in ast.walk(function))
         before = None
         while before != (before := self._size()):
             self.block(self.node.body)
 
     def _size(self):
         return (sum(map(len, self.points.values())), sum(map(len, self.inside.values())),
-                sum(map(len, self.changed.values())), len(self.returned),
+                sum(map(len, self.changed.values())), len(self.returned), len(self.results),
                 len(self.random), len(self.python_random), sum(map(len, self.globals_changed.values())), sum(len(objects) for sources in self.lazy.values() for _, objects in sources.values()),
                 len(self.made_by), len(self.checks))
 
@@ -285,21 +288,25 @@ class Function:
         return any(isinstance(inspect.getattr_static(self.made_by[o], name, None), types.FunctionType)
                    and not self.quiet_method(self.made_by[o], name) for o in objects if o in self.made_by)
 
-    def check(self, e, operation):
+    def check(self, e, operation, inside=""):
         """Leave a question to the moment when the loop starts: does this operation run Python code of the object's
-        own class, which may change it? True if that can be asked, for a name that the loop does not assign."""
+        own class, which may change it? True if that can be asked, for a name that the loop does not assign.
+        In a function that the loop calls, the question is passed on to the caller. `inside` is a part of the object."""
         root = e
         while isinstance(root, ast.Attribute):
             root = root.value
-        if (self.region != "loop" or not isinstance(root, ast.Name) or root.id not in self.locals
-                or root.id in self.rebound):
+        if not isinstance(root, ast.Name) or root.id not in self.locals or root.id in self.rebound:
             return False
-        self.checks.add((ast.unparse(e), operation))
+        if self.loop is None and (root.id not in self.parameters or operation in ("__iter__", "__enter__", "__exit__")):
+            return False
+        if self.loop is not None and self.region != "loop":
+            return False
+        self.checks.add((ast.unparse(e) + inside, operation))
         return True
 
-    def use(self, e, objects, operation):
+    def use(self, e, objects, operation, inside=""):
         """An operation that is harmless for arrays, lists and dicts, and may not be for other objects."""
-        if objects <= self.harmless or self.check(e, operation):
+        if objects <= self.harmless or self.check(e, operation, inside):
             return
         names = effects.OPERATORS if operation == "operators" else [operation.removeprefix(".")]
         if any(self.own_kind(objects, name) for name in names):
@@ -335,6 +342,13 @@ class Function:
                 elif unknown or kind is not None:
                     self.change(self.reach({item}))
                     self.random.add(self.region)
+
+    def uses_python(self, found):
+        """True for Python's own random generator, its functions, and a Python function that may call them."""
+        if python_random._inst in (found, getattr(found, "__self__", None)):
+            return True
+        return isinstance(found, types.FunctionType) and uses_python_random(found) and (
+            (effect := self.effect_of(found, {})) is None or effect.python_random)
 
     def change_global(self, e):
         """Note that a statement changes a global variable, or something inside it."""
@@ -416,7 +430,9 @@ class Function:
                 self.block(orelse)
                 self.block(final)
             case ast.Return(value=value):
-                self.returned |= self.reach(self.value(value))
+                objects = self.value(value)
+                self.results |= objects
+                self.returned |= self.reach(objects)
             case ast.Expr(value=value):
                 self.value(value)
             case ast.Raise(exc=error):
@@ -640,6 +656,10 @@ class Function:
             if effect is None or effect.random:
                 self.random.add(self.region)
             self.note(effect)
+            for position, name, inside, operation in effect.checks if effect is not None and not spread else ():
+                for argument, (key, objects) in zip([*e.args, *(k.value for k in e.keywords)], given):
+                    if key in (position, name):
+                        self.use(argument, objects, operation, inside)
             if effect is None:
                 self.unknown.add(ast.unparse(function))
                 if self.given is not None and isinstance(function, ast.Attribute) and self.is_global(function):
@@ -649,6 +669,7 @@ class Function:
                 everything = self.reach(set().union(owner or set(), *[o for _, o in given])) - callables
                 self.change(everything)
                 self.unread_calls.add(id(e))
+                self.ask_python_random(function, "call", candidate)
                 made = self.new(e, everything)
                 if isinstance(candidate, type) and not candidate.__flags__ & 256:    # not built into Python
                     self.made_by.update(dict.fromkeys(made, candidate))
@@ -665,7 +686,7 @@ class Function:
                 if candidate in effects.LAZY:
                     self.lazy.update(dict.fromkeys(fresh, {
                         id(part): (part, o) for part, (_, o) in zip([*e.args, *(k.value for k in e.keywords)], given)}))
-                elif effects.makes_array(candidate) or candidate in effects.HARMLESS or candidate in effects.READS_ALL:
+                elif effects.makes_array(candidate) or candidate in effects.HARMLESS or candidate in effects.READS_ALL or effect.harmless:
                     self.plain(fresh)
                 if candidate is functools.partial:
                     self.callables |= made
@@ -722,6 +743,13 @@ class Function:
                     return False
         return True
 
+    def ask_python_random(self, e, operation, function=None):
+        """Python's own random generator is saved only if a function that can't be read may use it."""
+        if self.nested_random or function is not None and uses_python_random(function):
+            self.python_random.add(self.region)
+        else:
+            self.check(e, operation)
+
     def note(self, effect):
         """What a function that was read does to Python's random generator and to global variables."""
         if effect is not None and effect.python_random:
@@ -765,6 +793,8 @@ class Function:
         # method of the same name that does something else, and `x.get()` is not a method of a dict.
         other = (self.own_kind(owner, name) or name == "get" and not given
                  or name == "update" and len(e.args) > 1)
+        if not other and {*effects.PURE_METHODS, *effects.ADDING_METHODS, *effects.REMOVING_METHODS} & {name}:
+            self.check(e.func.value, name)
         if name in effects.PURE_METHODS and not other:
             effect, out = effects.PURE_METHODS[name]
             for key, objects in given:
@@ -773,8 +803,6 @@ class Function:
                     owner = owner | objects
                     effect = effects.SHARES
             return self.new(e) if effect is effects.FRESH else self.reach(owner) | self.new(e)
-        if not other and {*effects.PURE_METHODS, *effects.ADDING_METHODS, *effects.REMOVING_METHODS} & {name}:
-            self.check(e.func.value, name)
         if name in effects.ADDING_METHODS | effects.REMOVING_METHODS and not other:
             self.change_global(e.func.value)
         if name in effects.ADDING_METHODS and not other:
@@ -789,6 +817,7 @@ class Function:
             return self.reach(owner)
         self.unknown.add("." + name)
         self.unread_calls.add(id(e))
+        self.ask_python_random(e.func.value, "call " + name)
         if name not in effects.GENERATOR_METHODS:
             self.random.add(self.region)
         everything = self.reach(owner | arguments)
@@ -868,7 +897,7 @@ def summary(function, active, inputs=False, told=()):
     try:
         node = function_node(function) if inputs else ast.parse(textwrap.dedent(inspect.getsource(function))).body[0]
         if any(isinstance(d, ast.Name) and d.id == "new" for d in getattr(node, "decorator_list", ())):
-            return effects.FRESH               # Pythia's own declaration, trusted as in Pythia
+            return effects.DECLARED            # Pythia's own declaration, trusted as in Pythia
         names = function.__globals__
         held = dict(zip(function.__code__.co_freevars, function.__closure__ or ())) if inputs else {}
         if held:                              # names of the function around it are looked up like globals
@@ -892,8 +921,13 @@ def summary(function, active, inputs=False, told=()):
             changed |= {position, name}
         if "argument " + name in read.returned:
             shared |= {position, name}
-    return Effect(frozenset(changed), frozenset(shared), random=bool(read.random),
-                  python_random=bool(read.python_random), global_names=frozenset(read.globals_changed))
+    checks = set()
+    for place, operation in read.checks:
+        name, dot, inside = place.partition(".")
+        checks.add((read.parameters.index(name), name, dot + inside, operation))
+    return Effect(frozenset(changed), frozenset(shared), checks=frozenset(checks), random=bool(read.random),
+                  python_random=bool(read.python_random), global_names=frozenset(read.globals_changed),
+                  harmless=effects.harmless_note(node.returns) or read.results <= read.harmless)
 
 
 # ---------------------------------------------------------------- the choice

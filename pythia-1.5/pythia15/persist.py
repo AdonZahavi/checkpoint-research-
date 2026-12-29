@@ -171,7 +171,9 @@ def contents(value, compare=False):
     if isinstance(value, random.Random):
         return value.getstate()
     if isinstance(value, np.random.Generator):
-        return value.bit_generator.state
+        # How many generators were made from it with `spawn` is not part of its state.
+        state, spawned = value.bit_generator.state, children(value)
+        return state | {"children": spawned} if spawned else state
     if isinstance(value, (io.BytesIO, io.StringIO)):
         return Whole(value.__getstate__())
     if plain_object(value) and own_pickling(value):
@@ -182,6 +184,10 @@ def contents(value, compare=False):
         return tuple((name, item if id(item) in known or isinstance(item, ATOMS) else Whole(item))
                      for name, item in state.items())
     return more if plain_object(value) else Whole(value)
+
+
+def children(generator):
+    return getattr(getattr(generator.bit_generator, "seed_seq", None), "n_children_spawned", 0)
 
 
 def put_back(own, saved):
@@ -198,7 +204,10 @@ def put_back(own, saved):
     elif isinstance(own, random.Random):
         own.setstate(saved)
     elif isinstance(own, np.random.Generator):
+        more = saved.pop("children", 0) - children(own)
         own.bit_generator.state = saved
+        if more:
+            own.bit_generator.seed_seq.spawn(more)
     elif isinstance(own, (io.BytesIO, io.StringIO)):
         own.__setstate__(saved)
     elif plain_object(own) and own_pickling(own) and not isinstance(own, (list, dict, set, collections.deque)):
@@ -533,7 +542,7 @@ def may_change(value, operation):
             if found is None and name not in getattr(value, "__dict__", ()):
                 found = inspect.getattr_static(kind, "__getattr__", None)
             else:
-                found = getattr(found, "fget", None)
+                found = getattr(found, "fget", None) or (found.func if isinstance(found, functools.cached_property) else None)
         found = getattr(found, "__func__", found)
         if isinstance(found, types.FunctionType):
             effect = analysis.summary(analysis.unwrap(found), ())
@@ -548,11 +557,17 @@ def changed_by_own_class(checks, values):
     """The objects that the loop may change through their own class, as (name, object), and the global
     random generators that may be used there. This is found out once, before the first update."""
     found, generators = {}, set()
-    for place, operation in checks:
+    for place, operation in sorted(checks):
         name, *parts = place.split(".")
         value = values.get(name, UNBOUND)
         for part in parts:                    # a property would run code here, and has its own check
             value = getattr(value, "__dict__", {}).get(part, UNBOUND)
+        if operation.startswith("call"):      # it was already assumed to change everything that it can reach
+            method = getattr(type(value), operation.removeprefix("call ") if " " in operation else "__call__", None)
+            method = value if isinstance(value, types.FunctionType) else method
+            if isinstance(method, types.FunctionType) and uses_python_random(method):
+                generators.add(PYTHON_RANDOM)
+            continue
         method = may_change(value, operation)
         if method is not None:
             found[id(value)] = name, value
@@ -613,9 +628,12 @@ class Loader:
             # time, the checkpoint does not fit, and the loop starts from the beginning.
             if self.rest == rest:
                 self.saves = saves
-                saved, self.iterator, self.state = self.decode(data)
-                for key, content in zip(self.existing.written, saved):
-                    put_back(self.existing.objects[key], content)
+                # An iterator over a list that the loop makes longer can be made again only when the list has its
+                # saved length. So everything is read once more after the contents were put back.
+                for _ in range(1 + bool(self.existing.written)):
+                    saved, self.iterator, self.state = self.decode(data)
+                    for key, content in zip(self.existing.written, saved):
+                        put_back(self.existing.objects[key], content)
 
     def __enter__(self):
         return self
