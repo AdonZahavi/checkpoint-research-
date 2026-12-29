@@ -1,0 +1,40 @@
+1 hmmlearn, HMM        strict    saves    9  bytes     20766  ms per save   0.288  correct 7 of 7  
+1 hmmlearn, HMM        static    saves    9  bytes     24195  ms per save   1.413  correct 7 of 7  
+1 hmmlearn, HMM        running   saves    9  bytes      1548  ms per save   2.301  correct 7 of 7  
+1 hmmlearn, HMM        locals    saves    9  bytes      1109  ms per save   0.288  correct 7 of 7  
+2 MiniSom, one row     strict    saves  100  bytes     26792  ms per save   0.623  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 50: 'started again', 99: 'started again', 100: 'started again'}
+2 MiniSom, one row     static    saves  100  bytes     29654  ms per save   1.414  correct 8 of 8  
+2 MiniSom, one row     running   saves  100  bytes      4078  ms per save    3.69  correct 8 of 8  
+2 MiniSom, one row     locals    saves  100  bytes      3820  ms per save     0.5  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 50: 'WRONG', 99: 'WRONG', 100: 'WRONG'}
+3 MiniSom, all rows    strict    saves   12  bytes     25962  ms per save    0.77  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+3 MiniSom, all rows    static    saves   12  bytes     28819  ms per save   1.568  correct 8 of 8  
+3 MiniSom, all rows    running   saves   12  bytes      3212  ms per save   1.219  correct 8 of 8  
+3 MiniSom, all rows    locals    saves   12  bytes      6462  ms per save    0.19  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG', 12: 'WRONG'}
+4 mlxtend, perceptron  strict    saves   12  bytes     24882  ms per save   0.323  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+4 mlxtend, perceptron  static    saves   12  bytes     27365  ms per save    0.46  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+4 mlxtend, perceptron  running   saves   12  bytes      5386  ms per save   0.877  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+4 mlxtend, perceptron  locals    saves   12  bytes      5465  ms per save   0.261  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+5 mlxtend, softmax     strict    saves   12  bytes     34995  ms per save    0.26  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+5 mlxtend, softmax     static    saves   12  bytes     37481  ms per save   0.496  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+5 mlxtend, softmax     running   saves   12  bytes     12992  ms per save   0.941  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+5 mlxtend, softmax     locals    saves   12  bytes     25833  ms per save   0.251  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+6 mlxtend, network     strict    saves   12  bytes     38534  ms per save   0.298  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+6 mlxtend, network     static    saves   12  bytes     41118  ms per save   0.763  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+6 mlxtend, network     running   saves   12  bytes     16268  ms per save   1.623  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+6 mlxtend, network     locals    saves   12  bytes    132681  ms per save   0.327  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+7 mlxtend, K-means     strict    saves    6  bytes     20693  ms per save    0.12  correct 0 of 6  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again'}
+7 mlxtend, K-means     static    saves    6  bytes     23753  ms per save   0.374  correct 0 of 6  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again'}
+7 mlxtend, K-means     running   saves    6  bytes      1496  ms per save   0.703  correct 0 of 6  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again'}
+7 mlxtend, K-means     locals    saves    6  bytes      3546  ms per save   0.255  correct 0 of 6  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again'}
+8 TensorLy, CP         strict    saves    -  bytes         -  ms per save       -  correct 0 of 0  UnboundLocalError: cannot access local variable 'acc_fail' where it is not associated with a value
+8 TensorLy, CP         static    saves   20  bytes     34133  ms per save   0.444  correct 8 of 8  
+8 TensorLy, CP         running   saves   20  bytes      2694  ms per save   0.653  correct 8 of 8  
+8 TensorLy, CP         locals    saves   20  bytes      2939  ms per save   0.102  correct 8 of 8  
+9 TensorLy, robust PCA strict    saves   20  bytes    288984  ms per save   0.308  correct 8 of 8  
+9 TensorLy, robust PCA static    saves   20  bytes    378213  ms per save   1.235  correct 8 of 8  
+9 TensorLy, robust PCA running   saves   20  bytes    346803  ms per save   2.248  correct 8 of 8  
+9 TensorLy, robust PCA locals    saves   20  bytes    260241  ms per save   0.271  correct 8 of 8  
+10 TensorLy, regression strict    saves   20  bytes       995  ms per save   0.185  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 10: 'started again', 19: 'started again', 20: 'started again'}
+10 TensorLy, regression static    saves   20  bytes      4108  ms per save   0.404  correct 8 of 8  
+10 TensorLy, regression running   saves   20  bytes      1439  ms per save    0.88  correct 8 of 8  
+10 TensorLy, regression locals    saves   20  bytes     41820  ms per save   0.302  correct 8 of 8  

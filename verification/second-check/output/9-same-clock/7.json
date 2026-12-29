@@ -1,0 +1,34 @@
+[
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "static",
+  "saves": 6,
+  "bytes": 23753,
+  "milliseconds": 0.465,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "7 mlxtend, K-means",
+  "version": "running",
+  "saves": 6,
+  "bytes": 1496,
+  "milliseconds": 0.713,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct"
+  },
+  "verdict": "correct"
+ }
+]

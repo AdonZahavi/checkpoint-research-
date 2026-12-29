@@ -1,0 +1,5 @@
+n1_data_loader         original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@scope locals=Set($1, $2, $3, $4, $5, $6, weights))
+n1_data_loader         strict    saves   12  bytes       283  ms per save   0.152  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+n1_data_loader         static    saves   12  bytes       323  ms per save   0.203  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+n1_data_loader         running   saves   12  bytes       325  ms per save   0.555  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+n1_data_loader         locals    saves   12  bytes       714  ms per save   0.155  correct 8 of 8  

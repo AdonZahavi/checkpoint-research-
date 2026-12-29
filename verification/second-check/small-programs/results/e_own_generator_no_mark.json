@@ -1,0 +1,80 @@
+[
+ {
+  "loop": "e_own_generator_no_mark",
+  "version": "original",
+  "verdict": "refused",
+  "detail": "    Dirty: Map(@scope locals=Set($1, $2, $3, $4, $5, weights))"
+ },
+ {
+  "loop": "e_own_generator_no_mark",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 485,
+  "milliseconds": 0.113,
+  "crashes": {
+   "1": "started again",
+   "2": "started again",
+   "3": "started again",
+   "4": "started again",
+   "5": "started again",
+   "6": "started again",
+   "11": "started again",
+   "12": "started again"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "e_own_generator_no_mark",
+  "version": "static",
+  "saves": 12,
+  "bytes": 445,
+  "milliseconds": 0.306,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "e_own_generator_no_mark",
+  "version": "running",
+  "saves": 12,
+  "bytes": 450,
+  "milliseconds": 0.691,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "e_own_generator_no_mark",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 525,
+  "milliseconds": 0.147,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ }
+]

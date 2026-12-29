@@ -1,0 +1,4 @@
+10 TensorLy, regression strict    saves   20  bytes       995  ms per save   0.227  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 10: 'started again', 19: 'started again', 20: 'started again'}
+10 TensorLy, regression static    saves   20  bytes      4108  ms per save   0.995  correct 8 of 8  
+10 TensorLy, regression running   saves   20  bytes      1439  ms per save    1.85  correct 8 of 8  
+10 TensorLy, regression locals    saves   20  bytes     41820  ms per save   0.694  correct 8 of 8  

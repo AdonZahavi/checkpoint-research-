@@ -1,0 +1,5 @@
+8_shuffle              original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@scope locals=Set($1, $2, $3, $4, $5, $6, weights))
+8_shuffle              strict    saves   12  bytes       726  ms per save   0.146  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+8_shuffle              static    saves   12  bytes      3386  ms per save   0.441  correct 8 of 8  
+8_shuffle              running   saves   12  bytes      3392  ms per save   0.901  correct 8 of 8  
+8_shuffle              locals    saves   12  bytes       858  ms per save   0.114  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}

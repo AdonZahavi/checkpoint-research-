@@ -1,0 +1,5 @@
+n6_array_without_copy  original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@location 28=Set(TOP), @scope locals=Set($2, $3, $4, $5, step))
+n6_array_without_copy  strict    saves   12  bytes       283  ms per save   0.119  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+n6_array_without_copy  static    saves   12  bytes       323  ms per save   0.237  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+n6_array_without_copy  running   saves   12  bytes       325  ms per save   0.295  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+n6_array_without_copy  locals    saves   12  bytes       449  ms per save    0.13  correct 8 of 8  

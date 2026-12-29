@@ -1,0 +1,62 @@
+[
+ {
+  "loop": "8 TensorLy, CP",
+  "version": "strict",
+  "verdict": "refused",
+  "detail": "UnboundLocalError: cannot access local variable 'acc_fail' where it is not associated with a value"
+ },
+ {
+  "loop": "8 TensorLy, CP",
+  "version": "static",
+  "saves": 20,
+  "bytes": 301993,
+  "milliseconds": 3.661,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "8 TensorLy, CP",
+  "version": "running",
+  "saves": 20,
+  "bytes": 11335,
+  "milliseconds": 6.099,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "8 TensorLy, CP",
+  "version": "locals",
+  "saves": 20,
+  "bytes": 11580,
+  "milliseconds": 0.431,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ }
+]

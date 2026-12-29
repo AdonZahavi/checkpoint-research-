@@ -1,0 +1,14 @@
+running 4-rebuilt ...
+running 4-rebuilt-running ...
+4-rebuilt.json
+  original   correct 114 of 128, stopped with an error 12, WRONG 2
+  locals     correct 104 of 128, WRONG 24; size 1.15 times the original, equal in 0 of 32
+  strict     correct 114 of 128, stopped with an error 12, WRONG 2; size 1.00 times the original, equal in 32 of 32
+  static     correct 128 of 128; size 1.01 times the original, equal in 0 of 32
+  static, unchanged library correct 128 of 128
+4-rebuilt-running.json
+  original   correct 114 of 128, stopped with an error 12, WRONG 2
+  locals     correct 104 of 128, WRONG 24; size 1.15 times the original, equal in 0 of 32
+  running    correct 128 of 128; size 1.01 times the original, equal in 0 of 32
+  running, unchanged library correct 128 of 128
+took 572 seconds

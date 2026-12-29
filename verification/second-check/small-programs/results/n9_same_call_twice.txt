@@ -1,0 +1,5 @@
+n9_same_call_twice     original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@location 13=Set(TOP), @scope locals=Set($2, $3, $4, $5, $6, $7, $8, rows, step))
+n9_same_call_twice     strict    saves   24  bytes       285  ms per save   0.132  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 12: 'WRONG', 23: 'WRONG', 24: 'WRONG'}
+n9_same_call_twice     static    saves   24  bytes      2908  ms per save   0.443  correct 6 of 8  {23: 'WRONG', 24: 'WRONG'}
+n9_same_call_twice     running   saves   24  bytes      2913  ms per save   0.682  correct 6 of 8  {23: 'WRONG', 24: 'WRONG'}
+n9_same_call_twice     locals    saves   24  bytes       448  ms per save   0.113  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 12: 'WRONG', 23: 'WRONG', 24: 'WRONG'}

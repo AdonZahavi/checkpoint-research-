@@ -1,0 +1,4 @@
+1 hmmlearn, HMM        strict    saves   11  bytes    193586  ms per save   0.536  correct 8 of 8  
+1 hmmlearn, HMM        static    saves   11  bytes    197024  ms per save   1.894  correct 8 of 8  
+1 hmmlearn, HMM        running   saves   11  bytes      1557  ms per save   2.834  correct 8 of 8  
+1 hmmlearn, HMM        locals    saves   11  bytes      1109  ms per save   0.302  correct 6 of 8  {10: 'WRONG', 11: 'WRONG'}

@@ -1,0 +1,2 @@
+6 mlxtend, network     static    saves   12  bytes     41118  ms per save   1.581  correct 8 of 8  
+6 mlxtend, network     running   saves   12  bytes     16268  ms per save   7.726  correct 8 of 8  

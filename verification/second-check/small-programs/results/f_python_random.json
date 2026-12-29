@@ -1,0 +1,92 @@
+[
+ {
+  "loop": "f_python_random",
+  "version": "original",
+  "saves": 12,
+  "bytes": 283,
+  "milliseconds": 0.127,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "f_python_random",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 283,
+  "milliseconds": 0.134,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "f_python_random",
+  "version": "static",
+  "saves": 12,
+  "bytes": 2906,
+  "milliseconds": 0.422,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "f_python_random",
+  "version": "running",
+  "saves": 12,
+  "bytes": 325,
+  "milliseconds": 0.558,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "f_python_random",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 325,
+  "milliseconds": 0.118,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "correct"
+  },
+  "verdict": "see crashes"
+ }
+]

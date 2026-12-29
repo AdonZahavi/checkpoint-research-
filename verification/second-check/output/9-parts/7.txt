@@ -1,0 +1,4 @@
+7 mlxtend, K-means     strict    saves    6  bytes     20693  ms per save   0.359  correct 0 of 6  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again'}
+7 mlxtend, K-means     static    saves    6  bytes     23753  ms per save   1.055  correct 0 of 6  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again'}
+7 mlxtend, K-means     running   saves    6  bytes      1496  ms per save   1.604  correct 0 of 6  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again'}
+7 mlxtend, K-means     locals    saves    6  bytes      3546  ms per save   0.619  correct 0 of 6  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again'}

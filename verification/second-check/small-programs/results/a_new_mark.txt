@@ -1,0 +1,5 @@
+a_new_mark             original  saves   12  bytes       283  ms per save   0.148  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+a_new_mark             strict    saves   12  bytes       283  ms per save   0.144  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+a_new_mark             static    saves   12  bytes       323  ms per save   0.243  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+a_new_mark             running   saves   12  bytes      2911  ms per save   0.734  correct 8 of 8  
+a_new_mark             locals    saves   12  bytes       325  ms per save   0.128  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}

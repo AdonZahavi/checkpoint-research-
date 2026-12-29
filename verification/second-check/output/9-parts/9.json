@@ -1,0 +1,74 @@
+[
+ {
+  "loop": "9 TensorLy, robust PCA",
+  "version": "strict",
+  "saves": 20,
+  "bytes": 288984,
+  "milliseconds": 0.722,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "9 TensorLy, robust PCA",
+  "version": "static",
+  "saves": 20,
+  "bytes": 378213,
+  "milliseconds": 14.655,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "9 TensorLy, robust PCA",
+  "version": "running",
+  "saves": 20,
+  "bytes": 346803,
+  "milliseconds": 13.106,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "9 TensorLy, robust PCA",
+  "version": "locals",
+  "saves": 20,
+  "bytes": 260241,
+  "milliseconds": 1.012,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "10": "correct",
+   "19": "correct",
+   "20": "correct"
+  },
+  "verdict": "correct"
+ }
+]

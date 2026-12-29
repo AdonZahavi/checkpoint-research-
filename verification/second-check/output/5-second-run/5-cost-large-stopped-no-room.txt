@@ -1,0 +1,43 @@
+3	original	20	24	1.688	2.457	2402224	3247626
+3	locals	20	24	1.678	2.5	2402302	3247827
+3	strict	20	24	1.755	2.512	2402224	3247537
+3	inputs	20	24	2.094	12.831	2402341	6006486
+3	pythia 1.5	20	24	2.216	11.744	2402341	6006656
+3	running	20	24	4.088	11.794	2402331	6007356
+4	original	20	24	0.159	1.674	241524	366102
+4	locals	20	24	0.167	1.627	241595	366418
+4	strict	20	24	0.161	1.641	241524	365948
+4	inputs	20	24	0.306	9.188	241641	604602
+4	pythia 1.5	20	24	0.296	8.921	241641	605169
+4	running	20	24	0.609	9.062	241631	605962
+7	original	20	40	0.306	2.346	106408	166390
+7	locals	20	40	0.307	2.252	106438	166232
+7	strict	20	40	0.308	2.358	106408	166592
+7	inputs	20	40	0.518	1.442	106496	267872
+7	pythia 1.5	20	40	0.506	1.324	106496	267916
+7	running	20	40	0.897	1.462	109052	278555
+14 locals: /python3.12/site-packages/sklearn/manifold/_mds.py", line 638, in fit_transform
+    self.embedding_, self.stress_, self.n_iter_ = smacof(
+                                                  ^^^^^^^
+  File "/root/pythia-check/env/lib/python3.12/site-packages/sklearn/utils/_param_validation.py", line 186, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pythia-check/env/lib/python3.12/site-packages/sklearn/manifold/_mds.py", line 352, in smacof
+    pos, stress, n_iter_ = _smacof_single(
+                           ^^^^^^^^^^^^^^^
+  File "/root/pythia-check/repo/sklearn-rebuilt/adapters.py", line 122, in replacement
+    return adapter(function, *arguments, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pythia-check/repo/sklearn-rebuilt/adapters.py", line 77, in mds
+    return run(dissimilarities, start, metric, max_iter, eps, normalized_stress)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/tmpmrrsqu9l/locals/14-locals.py", line 87, in _smacof_single
+    transaction.commit(
+  File "/root/pythia-check/repo/sklearn-rebuilt/cost_test.py", line 58, in measured_commit
+    commit(loader, *values)
+  File "/root/pythia-check/original/checkpoint/persist.py", line 145, in commit
+    atomic_write_file(self.filename, data)
+  File "/root/pythia-check/original/checkpoint/persist.py", line 71, in atomic_write_file
+    f.write(data)
+OSError: [Errno 28] No space left on device
+

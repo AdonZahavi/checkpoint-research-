@@ -1,0 +1,2 @@
+7 mlxtend, K-means     static    saves    6  bytes     23753  ms per save   0.465  correct 6 of 6  
+7 mlxtend, K-means     running   saves    6  bytes      1496  ms per save   0.713  correct 6 of 6  

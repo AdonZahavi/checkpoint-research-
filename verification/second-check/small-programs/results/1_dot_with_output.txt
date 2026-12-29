@@ -1,0 +1,5 @@
+1_dot_with_output      original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@location 28=Set(TOP), @scope locals=Set($2, $3, $4, $5, $6, step))
+1_dot_with_output      strict    saves   12  bytes       283  ms per save   0.129  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+1_dot_with_output      static    saves   12  bytes       323  ms per save   0.211  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+1_dot_with_output      running   saves   12  bytes       325  ms per save    0.53  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+1_dot_with_output      locals    saves   12  bytes       734  ms per save    0.11  correct 8 of 8  

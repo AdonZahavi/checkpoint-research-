@@ -1,0 +1,5 @@
+c_in_the_loop          original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@location 10=Set(TOP), @scope locals=Set($2, $3, $4, $5, $6, $7, $8, rows, step))
+c_in_the_loop          strict    saves   12  bytes       285  ms per save   0.128  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}
+c_in_the_loop          static    saves   12  bytes      2908  ms per save   0.427  correct 8 of 8  
+c_in_the_loop          running   saves   12  bytes      2913  ms per save   0.685  correct 8 of 8  
+c_in_the_loop          locals    saves   12  bytes       448  ms per save   0.123  correct 1 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG'}

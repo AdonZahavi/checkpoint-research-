@@ -1,0 +1,4 @@
+9 TensorLy, robust PCA strict    saves   20  bytes   2881057  ms per save  14.201  correct 8 of 8  
+9 TensorLy, robust PCA static    saves   20  bytes   3747907  ms per save  23.269  correct 8 of 8  
+9 TensorLy, robust PCA running   saves   20  bytes   3457287  ms per save   35.68  correct 8 of 8  
+9 TensorLy, robust PCA locals    saves   20  bytes   2593104  ms per save  13.898  correct 8 of 8  

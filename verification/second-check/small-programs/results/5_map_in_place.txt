@@ -1,0 +1,5 @@
+5_map_in_place         original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@location 22=Set(TOP), @scope locals=Set($10, $11, $12, $2, $3, $5, $6, $7, $8, step))
+5_map_in_place         strict    saves   12  bytes        72  ms per save   0.089  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG', 12: 'WRONG'}
+5_map_in_place         static    saves   12  bytes       109  ms per save   0.134  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG', 12: 'WRONG'}
+5_map_in_place         running   saves   12  bytes       111  ms per save   0.392  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG', 12: 'WRONG'}
+5_map_in_place         locals    saves   12  bytes       330  ms per save   0.115  correct 8 of 8  

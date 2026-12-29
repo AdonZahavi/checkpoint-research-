@@ -1,0 +1,4 @@
+3 MiniSom, all rows    strict    saves   12  bytes    198771  ms per save   0.945  correct 0 of 8  {1: 'started again', 2: 'started again', 3: 'started again', 4: 'started again', 5: 'started again', 6: 'started again', 11: 'started again', 12: 'started again'}
+3 MiniSom, all rows    static    saves   12  bytes    201637  ms per save    1.83  correct 8 of 8  
+3 MiniSom, all rows    running   saves   12  bytes      3212  ms per save   7.052  correct 8 of 8  
+3 MiniSom, all rows    locals    saves   12  bytes      6462  ms per save   0.417  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG', 12: 'WRONG'}

@@ -1,0 +1,5 @@
+n5_scipy_callback      original  saves    -  bytes         -  ms per save       -  correct 0 of 0      Dirty: Map(@location 21=Set(TOP), @scope locals=Set($2, $3, $4, $5, step))
+n5_scipy_callback      strict    saves   12  bytes       283  ms per save   0.182  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG', 12: 'WRONG'}
+n5_scipy_callback      static    saves   12  bytes       323  ms per save   0.213  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG', 12: 'WRONG'}
+n5_scipy_callback      running   saves   12  bytes       325  ms per save   0.503  correct 0 of 8  {1: 'WRONG', 2: 'WRONG', 3: 'WRONG', 4: 'WRONG', 5: 'WRONG', 6: 'WRONG', 11: 'WRONG', 12: 'WRONG'}
+n5_scipy_callback      locals    saves   12  bytes      2734  ms per save   0.182  correct 8 of 8  

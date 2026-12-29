@@ -1,0 +1,432 @@
+[
+ {
+  "loop": "gradient",
+  "version": "original",
+  "saves": 12,
+  "bytes": 243,
+  "milliseconds": 0.055,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gradient",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 243,
+  "milliseconds": 0.058,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gradient",
+  "version": "static",
+  "saves": 12,
+  "bytes": 280,
+  "milliseconds": 0.114,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gradient",
+  "version": "running",
+  "saves": 12,
+  "bytes": 282,
+  "milliseconds": 0.206,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gradient",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 5193,
+  "milliseconds": 0.052,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "momentum",
+  "version": "original",
+  "saves": 12,
+  "bytes": 324,
+  "milliseconds": 0.064,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "momentum",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 324,
+  "milliseconds": 0.058,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "momentum",
+  "version": "static",
+  "saves": 12,
+  "bytes": 364,
+  "milliseconds": 0.114,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "momentum",
+  "version": "running",
+  "saves": 12,
+  "bytes": 366,
+  "milliseconds": 0.226,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "momentum",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 5274,
+  "milliseconds": 0.093,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "forest",
+  "version": "original",
+  "saves": 6,
+  "bytes": 7027,
+  "milliseconds": 0.13,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "forest",
+  "version": "strict",
+  "saves": 6,
+  "bytes": 7027,
+  "milliseconds": 0.111,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "forest",
+  "version": "static",
+  "saves": 6,
+  "bytes": 7073,
+  "milliseconds": 0.2,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "forest",
+  "version": "running",
+  "saves": 6,
+  "bytes": 7078,
+  "milliseconds": 0.402,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "forest",
+  "version": "locals",
+  "saves": 6,
+  "bytes": 7071,
+  "milliseconds": 0.091,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gmm",
+  "version": "original",
+  "saves": 10,
+  "bytes": 649,
+  "milliseconds": 0.089,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gmm",
+  "version": "strict",
+  "saves": 10,
+  "bytes": 649,
+  "milliseconds": 0.079,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gmm",
+  "version": "static",
+  "saves": 10,
+  "bytes": 689,
+  "milliseconds": 0.174,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gmm",
+  "version": "running",
+  "saves": 10,
+  "bytes": 691,
+  "milliseconds": 0.292,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "gmm",
+  "version": "locals",
+  "saves": 10,
+  "bytes": 11569,
+  "milliseconds": 0.093,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "mlp",
+  "version": "original",
+  "saves": 10,
+  "bytes": 1555,
+  "milliseconds": 0.072,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "mlp",
+  "version": "strict",
+  "saves": 10,
+  "bytes": 1555,
+  "milliseconds": 0.095,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "mlp",
+  "version": "static",
+  "saves": 10,
+  "bytes": 1595,
+  "milliseconds": 0.168,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "mlp",
+  "version": "running",
+  "saves": 10,
+  "bytes": 1597,
+  "milliseconds": 0.249,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ },
+ {
+  "loop": "mlp",
+  "version": "locals",
+  "saves": 10,
+  "bytes": 124127,
+  "milliseconds": 0.114,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "9": "correct",
+   "10": "correct"
+  },
+  "verdict": "correct"
+ }
+]

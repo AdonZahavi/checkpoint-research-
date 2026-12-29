@@ -1,0 +1,9 @@
+running 7-sklearn ...
+running 7-sklearn-running ...
+7-sklearn.json
+  strict     correct 45 of 120, started again 72, WRONG 1, stopped with an error 2, refused loops [7]; smaller than Locals in 11 of 13
+  static     correct 128 of 128; smaller than Locals in 7 of 14
+  locals     correct 112 of 128, WRONG 16
+7-sklearn-running.json
+  running    correct 128 of 128; smaller than Locals in 11 of 14
+took 265 seconds

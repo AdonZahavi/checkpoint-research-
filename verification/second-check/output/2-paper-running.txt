@@ -1,0 +1,17 @@
+/root/pythia-check/original/pythia/analysis.py:169: UserWarning: [run] WARNING: Module imports sys — this module is outside the analysis model [rejected_import]
+  validate.validate(cfg, function_name, parsed_file.imports)
+k_means, converges             selective   saves   12  mean bytes    270  crashes 10  wrong after save -
+k_means, converges             locals      saves   12  mean bytes   1036  crashes 10  wrong after save -
+k_means, converges             pythia 1.5  saves   12  mean bytes    345  crashes 10  wrong after save -
+k_means, reaches its maximum   selective   saves    6  mean bytes    269  crashes  6  wrong after save [6]
+k_means, reaches its maximum   locals      saves    6  mean bytes   1035  crashes  6  wrong after save -
+k_means, reaches its maximum   pythia 1.5  saves    6  mean bytes    450  crashes  6  wrong after save -
+omp                            selective   saves    6  mean bytes    756  crashes  6  wrong after save -
+omp                            locals      saves    6  mean bytes   3809  crashes  6  wrong after save -
+omp                            pythia 1.5  saves    6  mean bytes    798  crashes  6  wrong after save -
+pivoter                        selective   saves   77  mean bytes    173  crashes 11  wrong after save -
+pivoter                        locals      saves   77  mean bytes    198  crashes 11  wrong after save -
+pivoter                        pythia 1.5  saves   77  mean bytes    228  crashes 11  wrong after save -
+trivial                        selective   saves   20  mean bytes     72  crashes 11  wrong after save -
+trivial                        locals      saves   20  mean bytes     75  crashes 11  wrong after save -
+trivial                        pythia 1.5  saves   20  mean bytes    111  crashes 11  wrong after save -

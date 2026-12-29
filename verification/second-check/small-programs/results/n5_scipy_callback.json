@@ -1,0 +1,80 @@
+[
+ {
+  "loop": "n5_scipy_callback",
+  "version": "original",
+  "verdict": "refused",
+  "detail": "    Dirty: Map(@location 21=Set(TOP), @scope locals=Set($2, $3, $4, $5, step))"
+ },
+ {
+  "loop": "n5_scipy_callback",
+  "version": "strict",
+  "saves": 12,
+  "bytes": 283,
+  "milliseconds": 0.182,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "n5_scipy_callback",
+  "version": "static",
+  "saves": 12,
+  "bytes": 323,
+  "milliseconds": 0.213,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "n5_scipy_callback",
+  "version": "running",
+  "saves": 12,
+  "bytes": 325,
+  "milliseconds": 0.503,
+  "crashes": {
+   "1": "WRONG",
+   "2": "WRONG",
+   "3": "WRONG",
+   "4": "WRONG",
+   "5": "WRONG",
+   "6": "WRONG",
+   "11": "WRONG",
+   "12": "WRONG"
+  },
+  "verdict": "see crashes"
+ },
+ {
+  "loop": "n5_scipy_callback",
+  "version": "locals",
+  "saves": 12,
+  "bytes": 2734,
+  "milliseconds": 0.182,
+  "crashes": {
+   "1": "correct",
+   "2": "correct",
+   "3": "correct",
+   "4": "correct",
+   "5": "correct",
+   "6": "correct",
+   "11": "correct",
+   "12": "correct"
+  },
+  "verdict": "correct"
+ }
+]

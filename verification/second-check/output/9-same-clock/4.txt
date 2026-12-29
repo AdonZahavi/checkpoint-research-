@@ -1,0 +1,2 @@
+4 mlxtend, perceptron  static    saves   12  bytes     27365  ms per save   1.079  correct 8 of 8  
+4 mlxtend, perceptron  running   saves   12  bytes      5386  ms per save    1.91  correct 8 of 8  

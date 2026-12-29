@@ -1,0 +1,8372 @@
+[
+ {
+  "loop": 1,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "affinity_propagation",
+  "saved_names": null
+ },
+ {
+  "loop": 1,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "affinity_propagation",
+  "saved_names": null
+ },
+ {
+  "loop": 1,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378261,
+   378261,
+   378261
+  ],
+  "saves": 24,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 23,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 24,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "R",
+   "e"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378261,
+   378261,
+   378261
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'E' where it is not associated with a value"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "R",
+   "e"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   564740,
+   564739,
+   564740
+  ],
+  "saves": 24,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 23,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 24,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "E",
+   "I",
+   "K",
+   "R",
+   "Y",
+   "Y2",
+   "dA",
+   "e",
+   "found",
+   "ind",
+   "it",
+   "keep",
+   "n_samples",
+   "never_converged",
+   "tmp",
+   "unconverged"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   564736,
+   564736,
+   564736
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "E",
+   "I",
+   "K",
+   "R",
+   "Y",
+   "Y2",
+   "dA",
+   "e",
+   "found",
+   "ind",
+   "it",
+   "keep",
+   "n_samples",
+   "never_converged",
+   "tmp",
+   "unconverged"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378261,
+   378261,
+   378261
+  ],
+  "saves": 24,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 23,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 24,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "R",
+   "e"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378261,
+   378261,
+   378261
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'E' where it is not associated with a value"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "R",
+   "e"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378366,
+   378366,
+   378366
+  ],
+  "saves": 24,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 23,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 24,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "R",
+   "e"
+  ],
+  "saved_at_last_update": [
+   "E",
+   "it"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378382,
+   378382,
+   378382
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "R",
+   "e"
+  ],
+  "saved_at_last_update": [
+   "E",
+   "it"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378366,
+   378366,
+   378366
+  ],
+  "saves": 24,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 23,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 24,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "R",
+   "e"
+  ],
+  "saved_at_last_update": [
+   "E",
+   "it"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378382,
+   378382,
+   378382
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": [
+   "A",
+   "R",
+   "e"
+  ],
+  "saved_at_last_update": [
+   "E",
+   "it"
+  ]
+ },
+ {
+  "loop": 1,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378366,
+   378366,
+   378366
+  ],
+  "saves": 24,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 23,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 24,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": null
+ },
+ {
+  "loop": 1,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   378382,
+   378382,
+   378382
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "affinity_propagation",
+  "saved_names": null
+ },
+ {
+  "loop": 2,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "bistochastic",
+  "saved_names": null
+ },
+ {
+  "loop": 2,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "bistochastic",
+  "saved_names": null
+ },
+ {
+  "loop": 2,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19390,
+   19390,
+   19390
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_scaled"
+  ]
+ },
+ {
+  "loop": 2,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19389,
+   19389,
+   19389
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_scaled"
+  ]
+ },
+ {
+  "loop": 2,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   20301,
+   20301,
+   20301
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_new",
+   "X_scaled",
+   "_",
+   "dist",
+   "parts"
+  ]
+ },
+ {
+  "loop": 2,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   20300,
+   20300,
+   20300
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_new",
+   "X_scaled",
+   "_",
+   "dist",
+   "parts"
+  ]
+ },
+ {
+  "loop": 2,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19390,
+   19390,
+   19390
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_scaled"
+  ]
+ },
+ {
+  "loop": 2,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19389,
+   19389,
+   19389
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_scaled"
+  ]
+ },
+ {
+  "loop": 2,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19430,
+   19430,
+   19430
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_scaled"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 2,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19429,
+   19429,
+   19429
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_scaled"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 2,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19430,
+   19430,
+   19430
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_scaled"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 2,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19429,
+   19429,
+   19429
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": [
+   "X_scaled"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 2,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19430,
+   19430,
+   19430
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": null
+ },
+ {
+  "loop": 2,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19429,
+   19429,
+   19429
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bistochastic",
+  "saved_names": null
+ },
+ {
+  "loop": 3,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": null
+ },
+ {
+  "loop": 3,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": null
+ },
+ {
+  "loop": 3,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122197,
+   122197,
+   122197
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122196,
+   122196,
+   122196
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122275,
+   122275,
+   122275
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "center_shift_tot",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "i",
+   "inertia",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "n_clusters",
+   "n_samples",
+   "parts",
+   "previous",
+   "strict_convergence",
+   "upper_bounds",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122274,
+   122274,
+   122274
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "center_shift_tot",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "i",
+   "inertia",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "n_clusters",
+   "n_samples",
+   "parts",
+   "previous",
+   "strict_convergence",
+   "upper_bounds",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122197,
+   122197,
+   122197
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122196,
+   122196,
+   122196
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122314,
+   122314,
+   122314
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "saved_at_last_update": [
+   "i"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122310,
+   122310,
+   122310
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "saved_at_last_update": [
+   "i"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122314,
+   122314,
+   122314
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "saved_at_last_update": [
+   "i"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   122310,
+   122310,
+   122310
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": [
+   "center_half_distances",
+   "center_shift",
+   "centers",
+   "centers_new",
+   "distance_next_center",
+   "labels",
+   "labels_old",
+   "lower_bounds",
+   "upper_bounds",
+   "weight_in_clusters"
+  ],
+  "saved_at_last_update": [
+   "i"
+  ]
+ },
+ {
+  "loop": 3,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   124935,
+   124935,
+   124935
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": null
+ },
+ {
+  "loop": 3,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   124932,
+   124932,
+   124932
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_elkan",
+  "saved_names": null
+ },
+ {
+  "loop": 4,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": null
+ },
+ {
+  "loop": 4,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": null
+ },
+ {
+  "loop": 4,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13506,
+   13506,
+   13506
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13505,
+   13505,
+   13505
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13577,
+   13577,
+   13577
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "center_shift_tot",
+   "centers",
+   "centers_new",
+   "i",
+   "inertia",
+   "labels",
+   "labels_old",
+   "n_clusters",
+   "parts",
+   "previous",
+   "strict_convergence",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13576,
+   13576,
+   13576
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "center_shift_tot",
+   "centers",
+   "centers_new",
+   "i",
+   "inertia",
+   "labels",
+   "labels_old",
+   "n_clusters",
+   "parts",
+   "previous",
+   "strict_convergence",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13506,
+   13506,
+   13506
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13505,
+   13505,
+   13505
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13614,
+   13614,
+   13614
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ],
+  "saved_at_last_update": [
+   "i"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13610,
+   13610,
+   13610
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ],
+  "saved_at_last_update": [
+   "i"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13614,
+   13614,
+   13614
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ],
+  "saved_at_last_update": [
+   "i"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13610,
+   13610,
+   13610
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": [
+   "center_shift",
+   "centers",
+   "centers_new",
+   "labels",
+   "labels_old",
+   "weight_in_clusters"
+  ],
+  "saved_at_last_update": [
+   "i"
+  ]
+ },
+ {
+  "loop": 4,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13634,
+   13634,
+   13634
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": null
+ },
+ {
+  "loop": 4,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13631,
+   13631,
+   13631
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "kmeans_lloyd",
+  "saved_names": null
+ },
+ {
+  "loop": 5,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "graphical_lasso",
+  "saved_names": null
+ },
+ {
+  "loop": 5,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "graphical_lasso",
+  "saved_names": null
+ },
+ {
+  "loop": 5,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   4884,
+   4751,
+   5778
+  ],
+  "saves": 53,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 26,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 52,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 53,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   3952,
+   3952,
+   3952
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   4897,
+   4763,
+   5793
+  ],
+  "saves": 53,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 26,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 52,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 53,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "cost",
+   "costs",
+   "covariance_",
+   "d_gap",
+   "gaps",
+   "i",
+   "parts",
+   "precision_"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   3964,
+   3964,
+   3964
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "cost",
+   "costs",
+   "covariance_",
+   "d_gap",
+   "gaps",
+   "i",
+   "parts",
+   "precision_"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   4884,
+   4751,
+   5778
+  ],
+  "saves": 53,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 26,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 52,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 53,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   3952,
+   3952,
+   3952
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7557,
+   7422,
+   8454
+  ],
+  "saves": 53,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 26,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 52,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 53,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ],
+  "saved_at_last_update": [
+   "d_gap",
+   "i"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   6612,
+   6612,
+   6612
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ],
+  "saved_at_last_update": [
+   "d_gap",
+   "i"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7557,
+   7422,
+   8454
+  ],
+  "saves": 53,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 26,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 52,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 53,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ],
+  "saved_at_last_update": [
+   "d_gap",
+   "i"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   6612,
+   6612,
+   6612
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": [
+   "costs",
+   "covariance_",
+   "gaps",
+   "precision_"
+  ],
+  "saved_at_last_update": [
+   "d_gap",
+   "i"
+  ]
+ },
+ {
+  "loop": 5,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   9381,
+   9238,
+   10332
+  ],
+  "saves": 53,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 26,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 52,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 53,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": null
+ },
+ {
+  "loop": 5,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8383,
+   8383,
+   8383
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "graphical_lasso",
+  "saved_names": null
+ },
+ {
+  "loop": 6,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "pls_power",
+  "saved_names": null
+ },
+ {
+  "loop": 6,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "pls_power",
+  "saved_names": null
+ },
+ {
+  "loop": 6,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1109,
+   1109,
+   1109
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "x_weights_old",
+   "y_score"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1108,
+   1108,
+   1108
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "x_weights_old",
+   "y_score"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   16640,
+   16640,
+   16640
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "X_pinv",
+   "Y_pinv",
+   "eps",
+   "i",
+   "n_iter",
+   "x_score",
+   "x_weights",
+   "x_weights_diff",
+   "x_weights_old",
+   "y_score",
+   "y_weights"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   16639,
+   16639,
+   16639
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "X_pinv",
+   "Y_pinv",
+   "eps",
+   "i",
+   "n_iter",
+   "x_score",
+   "x_weights",
+   "x_weights_diff",
+   "x_weights_old",
+   "y_score",
+   "y_weights"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1109,
+   1109,
+   1109
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "x_weights_old",
+   "y_score"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1108,
+   1108,
+   1108
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'i' where it is not associated with a value"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "x_weights_old",
+   "y_score"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1187,
+   1187,
+   1187
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "x_weights_old",
+   "y_score"
+  ],
+  "saved_at_last_update": [
+   "i",
+   "x_weights",
+   "y_weights"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1194,
+   1194,
+   1194
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "x_weights_old",
+   "y_score"
+  ],
+  "saved_at_last_update": [
+   "i",
+   "x_weights",
+   "y_weights"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1187,
+   1187,
+   1187
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "x_weights_old",
+   "y_score"
+  ],
+  "saved_at_last_update": [
+   "i",
+   "x_weights",
+   "y_weights"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1194,
+   1194,
+   1194
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": [
+   "x_weights_old",
+   "y_score"
+  ],
+  "saved_at_last_update": [
+   "i",
+   "x_weights",
+   "y_weights"
+  ]
+ },
+ {
+  "loop": 6,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1187,
+   1187,
+   1187
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": null
+ },
+ {
+  "loop": 6,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1194,
+   1194,
+   1194
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "pls_power",
+  "saved_names": null
+ },
+ {
+  "loop": 7,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "dictionary_learning",
+  "saved_names": null
+ },
+ {
+  "loop": 7,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "dictionary_learning",
+  "saved_names": null
+ },
+ {
+  "loop": 7,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   9118,
+   9052,
+   9118
+  ],
+  "saves": 40,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 39,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8786,
+   8786,
+   8786
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   9147,
+   9080,
+   9147
+  ],
+  "saves": 40,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 39,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "current_cost",
+   "dE",
+   "dictionary",
+   "errors",
+   "ii",
+   "parts",
+   "previous_cost"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8811,
+   8811,
+   8811
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "current_cost",
+   "dE",
+   "dictionary",
+   "errors",
+   "ii",
+   "parts",
+   "previous_cost"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   9118,
+   9052,
+   9118
+  ],
+  "saves": 40,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 39,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8786,
+   8786,
+   8786
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   9197,
+   9131,
+   9197
+  ],
+  "saves": 40,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 39,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ],
+  "saved_at_last_update": [
+   "ii"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8858,
+   8858,
+   8858
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ],
+  "saved_at_last_update": [
+   "ii"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   9197,
+   9131,
+   9197
+  ],
+  "saves": 40,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 39,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ],
+  "saved_at_last_update": [
+   "ii"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8858,
+   8858,
+   8858
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": [
+   "code",
+   "dictionary",
+   "errors",
+   "previous_cost",
+   "random"
+  ],
+  "saved_at_last_update": [
+   "ii"
+  ]
+ },
+ {
+  "loop": 7,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19682,
+   19615,
+   19682
+  ],
+  "saves": 40,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 39,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": null
+ },
+ {
+  "loop": 7,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   19348,
+   19348,
+   19348
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "dictionary_learning",
+  "saved_names": null
+ },
+ {
+  "loop": 8,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "ortho_rotation",
+  "saved_names": null
+ },
+ {
+  "loop": 8,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "ortho_rotation",
+  "saved_names": null
+ },
+ {
+  "loop": 8,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5868,
+   5868,
+   5868
+  ],
+  "saves": 41,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 41,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ]
+ },
+ {
+  "loop": 8,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5868,
+   5868,
+   5868
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ]
+ },
+ {
+  "loop": 8,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12509,
+   12509,
+   12509
+  ],
+  "saves": 41,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 41,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "_",
+   "comp_rot",
+   "ncol",
+   "nrow",
+   "rotation_matrix",
+   "s",
+   "tmp",
+   "u",
+   "usv",
+   "v",
+   "var",
+   "var_new"
+  ]
+ },
+ {
+  "loop": 8,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12509,
+   12509,
+   12509
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "_",
+   "comp_rot",
+   "ncol",
+   "nrow",
+   "rotation_matrix",
+   "s",
+   "tmp",
+   "u",
+   "usv",
+   "v",
+   "var",
+   "var_new"
+  ]
+ },
+ {
+  "loop": 8,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5868,
+   5868,
+   5868
+  ],
+  "saves": 41,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 41,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ]
+ },
+ {
+  "loop": 8,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5868,
+   5868,
+   5868
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ]
+ },
+ {
+  "loop": 8,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5908,
+   5908,
+   5908
+  ],
+  "saves": 41,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 41,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 8,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5908,
+   5908,
+   5908
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 8,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5908,
+   5908,
+   5908
+  ],
+  "saves": 41,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 41,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 8,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5908,
+   5908,
+   5908
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": [
+   "rotation_matrix",
+   "tmp",
+   "var"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 8,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5908,
+   5908,
+   5908
+  ],
+  "saves": 41,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 20,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 40,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 41,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": null
+ },
+ {
+  "loop": 8,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   5908,
+   5908,
+   5908
+  ],
+  "saves": 5,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   }
+  ],
+  "name": "ortho_rotation",
+  "saved_names": null
+ },
+ {
+  "loop": 9,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "fast_ica",
+  "saved_names": null
+ },
+ {
+  "loop": 9,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "fast_ica",
+  "saved_names": null
+ },
+ {
+  "loop": 9,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   477,
+   477,
+   477
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   477,
+   477,
+   477
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   29450,
+   29450,
+   29450
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W",
+   "W1",
+   "g_wtx",
+   "gwtx",
+   "ii",
+   "lim",
+   "p_",
+   "parts"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   29450,
+   29450,
+   29450
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W",
+   "W1",
+   "g_wtx",
+   "gwtx",
+   "ii",
+   "lim",
+   "p_",
+   "parts"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   477,
+   477,
+   477
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   477,
+   477,
+   477
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'ii' where it is not associated with a value"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   550,
+   550,
+   550
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W"
+  ],
+  "saved_at_last_update": [
+   "ii"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   542,
+   542,
+   542
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W"
+  ],
+  "saved_at_last_update": [
+   "ii"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   550,
+   550,
+   550
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W"
+  ],
+  "saved_at_last_update": [
+   "ii"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   542,
+   542,
+   542
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": [
+   "W"
+  ],
+  "saved_at_last_update": [
+   "ii"
+  ]
+ },
+ {
+  "loop": 9,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   3188,
+   3188,
+   3188
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": null
+ },
+ {
+  "loop": 9,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   3180,
+   3180,
+   3180
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "fast_ica",
+  "saved_names": null
+ },
+ {
+  "loop": 10,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": null
+ },
+ {
+  "loop": 10,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": null
+ },
+ {
+  "loop": 10,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7906,
+   7906,
+   7906
+  ],
+  "saves": 331,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 165,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 330,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 331,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7905,
+   7905,
+   7905
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   2145,
+   2144,
+   2144
+  ],
+  "saves": 331,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 165,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 330,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 331,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "n_iter",
+   "parts",
+   "violation",
+   "violation_init"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   2143,
+   2143,
+   2143
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 6,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 11,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 12,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "n_iter",
+   "parts",
+   "violation",
+   "violation_init"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7906,
+   7906,
+   7906
+  ],
+  "saves": 331,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 165,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 330,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 331,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7905,
+   7905,
+   7905
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8015,
+   8015,
+   8015
+  ],
+  "saves": 331,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 165,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 330,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 331,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ],
+  "saved_at_last_update": [
+   "n_iter"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8013,
+   8013,
+   8013
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ],
+  "saved_at_last_update": [
+   "n_iter"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8015,
+   8015,
+   8015
+  ],
+  "saves": 331,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 165,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 330,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 331,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ],
+  "saved_at_last_update": [
+   "n_iter"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8013,
+   8013,
+   8013
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": [
+   "Ht",
+   "W",
+   "violation_init"
+  ],
+  "saved_at_last_update": [
+   "n_iter"
+  ]
+ },
+ {
+  "loop": 10,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12549,
+   12549,
+   12549
+  ],
+  "saves": 331,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 165,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 330,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 331,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": null
+ },
+ {
+  "loop": 10,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12547,
+   12547,
+   12547
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_coordinate_descent",
+  "saved_names": null
+ },
+ {
+  "loop": 11,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": null
+ },
+ {
+  "loop": 11,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": null
+ },
+ {
+  "loop": 11,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7953,
+   7953,
+   7953
+  ],
+  "saves": 129,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 64,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 128,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 129,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7952,
+   7952,
+   7952
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12143,
+   12143,
+   12143
+  ],
+  "saves": 129,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 64,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 128,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 129,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "HHt",
+   "H_sum",
+   "XHt",
+   "error",
+   "error_at_init",
+   "gamma",
+   "n_iter",
+   "parts",
+   "previous_error"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12130,
+   12130,
+   12130
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 6,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 11,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 12,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "HHt",
+   "H_sum",
+   "XHt",
+   "error",
+   "error_at_init",
+   "gamma",
+   "n_iter",
+   "parts",
+   "previous_error"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7953,
+   7953,
+   7953
+  ],
+  "saves": 129,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 64,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 128,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 129,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   7952,
+   7952,
+   7952
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8055,
+   8055,
+   8055
+  ],
+  "saves": 129,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 64,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 128,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 129,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ],
+  "saved_at_last_update": [
+   "n_iter"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8053,
+   8053,
+   8053
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ],
+  "saved_at_last_update": [
+   "n_iter"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8055,
+   8055,
+   8055
+  ],
+  "saves": 129,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 64,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 128,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 129,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ],
+  "saved_at_last_update": [
+   "n_iter"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8053,
+   8053,
+   8053
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": [
+   "H",
+   "HHt",
+   "H_sum",
+   "W",
+   "XHt",
+   "previous_error"
+  ],
+  "saved_at_last_update": [
+   "n_iter"
+  ]
+ },
+ {
+  "loop": 11,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8055,
+   8055,
+   8055
+  ],
+  "saves": 129,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 64,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 128,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 129,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": null
+ },
+ {
+  "loop": 11,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8053,
+   8053,
+   8053
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "nmf_multiplicative",
+  "saved_names": null
+ },
+ {
+  "loop": 12,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "bagging",
+  "saved_names": null
+ },
+ {
+  "loop": 12,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "bagging",
+  "saved_names": null
+ },
+ {
+  "loop": 12,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8328,
+   25168,
+   23261
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features"
+  ]
+ },
+ {
+  "loop": 12,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8328,
+   25168,
+   23261
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features"
+  ]
+ },
+ {
+  "loop": 12,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8339,
+   25179,
+   23272
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features",
+   "i",
+   "parts"
+  ]
+ },
+ {
+  "loop": 12,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8339,
+   25179,
+   23272
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features",
+   "i",
+   "parts"
+  ]
+ },
+ {
+  "loop": 12,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8328,
+   25168,
+   23261
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features"
+  ]
+ },
+ {
+  "loop": 12,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8328,
+   25168,
+   23261
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features"
+  ]
+ },
+ {
+  "loop": 12,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8378,
+   25218,
+   23312
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 12,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8378,
+   25218,
+   23312
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 12,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8378,
+   25218,
+   23312
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 12,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   8378,
+   25218,
+   23312
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": [
+   "estimators",
+   "estimators_features"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 12,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   26244,
+   43084,
+   41178
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": null
+ },
+ {
+  "loop": 12,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   26244,
+   43084,
+   41178
+  ],
+  "saves": 12,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 11,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 12,
+    "outcome": "correct"
+   }
+  ],
+  "name": "bagging",
+  "saved_names": null
+ },
+ {
+  "loop": 13,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "spatial_median",
+  "saved_names": null
+ },
+ {
+  "loop": 13,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "spatial_median",
+  "saved_names": null
+ },
+ {
+  "loop": 13,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   228,
+   228,
+   228
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "spatial_median_old"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   227,
+   227,
+   227
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "spatial_median_old"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   232,
+   232,
+   232
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "n_iter",
+   "spatial_median",
+   "spatial_median_old"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   231,
+   231,
+   231
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "n_iter",
+   "spatial_median",
+   "spatial_median_old"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   228,
+   228,
+   228
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "spatial_median_old"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   227,
+   227,
+   227
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'n_iter' where it is not associated with a value"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "spatial_median_old"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   303,
+   303,
+   303
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "spatial_median_old"
+  ],
+  "saved_at_last_update": [
+   "n_iter",
+   "spatial_median"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   294,
+   294,
+   294
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "spatial_median_old"
+  ],
+  "saved_at_last_update": [
+   "n_iter",
+   "spatial_median"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   303,
+   303,
+   303
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "spatial_median_old"
+  ],
+  "saved_at_last_update": [
+   "n_iter",
+   "spatial_median"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   294,
+   294,
+   294
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": [
+   "spatial_median_old"
+  ],
+  "saved_at_last_update": [
+   "n_iter",
+   "spatial_median"
+  ]
+ },
+ {
+  "loop": 13,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   303,
+   303,
+   303
+  ],
+  "saves": 14,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 13,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 14,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": null
+ },
+ {
+  "loop": 13,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   294,
+   294,
+   294
+  ],
+  "saves": 4,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 2,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   }
+  ],
+  "name": "spatial_median",
+  "saved_names": null
+ },
+ {
+  "loop": 14,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "mds",
+  "saved_names": null
+ },
+ {
+  "loop": 14,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "mds",
+  "saved_names": null
+ },
+ {
+  "loop": 14,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1202,
+   1202,
+   1202
+  ],
+  "saves": 93,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 46,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 92,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 93,
+    "outcome": "correct"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "X",
+   "old_stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1201,
+   1201,
+   1201
+  ],
+  "saves": 6,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'stress' where it is not associated with a value"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "X",
+   "old_stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   86748,
+   86748,
+   86748
+  ],
+  "saves": 93,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 46,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 92,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 93,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "dis",
+   "disparities",
+   "it",
+   "n_samples",
+   "old_stress",
+   "ratio",
+   "size",
+   "stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   86747,
+   86747,
+   86747
+  ],
+  "saves": 6,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 3,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 5,
+    "outcome": "silently wrong"
+   },
+   {
+    "after_save": 6,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "dis",
+   "disparities",
+   "it",
+   "n_samples",
+   "old_stress",
+   "ratio",
+   "size",
+   "stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1202,
+   1202,
+   1202
+  ],
+  "saves": 93,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 46,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 92,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 93,
+    "outcome": "correct"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "X",
+   "old_stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1201,
+   1201,
+   1201
+  ],
+  "saves": 6,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "stops: UnboundLocalError: cannot access local variable 'stress' where it is not associated with a value"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "X",
+   "old_stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1278,
+   1278,
+   1278
+  ],
+  "saves": 93,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 46,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 92,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 93,
+    "outcome": "correct"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "X",
+   "old_stress"
+  ],
+  "saved_at_last_update": [
+   "it",
+   "stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1275,
+   1275,
+   1275
+  ],
+  "saves": 6,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "X",
+   "old_stress"
+  ],
+  "saved_at_last_update": [
+   "it",
+   "stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1278,
+   1278,
+   1278
+  ],
+  "saves": 93,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 46,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 92,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 93,
+    "outcome": "correct"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "X",
+   "old_stress"
+  ],
+  "saved_at_last_update": [
+   "it",
+   "stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1275,
+   1275,
+   1275
+  ],
+  "saves": 6,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   }
+  ],
+  "name": "mds",
+  "saved_names": [
+   "X",
+   "old_stress"
+  ],
+  "saved_at_last_update": [
+   "it",
+   "stress"
+  ]
+ },
+ {
+  "loop": 14,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   78402,
+   78402,
+   78402
+  ],
+  "saves": 93,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 46,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 92,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 93,
+    "outcome": "correct"
+   }
+  ],
+  "name": "mds",
+  "saved_names": null
+ },
+ {
+  "loop": 14,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   78402,
+   78402,
+   78402
+  ],
+  "saves": 6,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 3,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 5,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 6,
+    "outcome": "correct"
+   }
+  ],
+  "name": "mds",
+  "saved_names": null
+ },
+ {
+  "loop": 15,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "tsne",
+  "saved_names": null
+ },
+ {
+  "loop": 15,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "tsne",
+  "saved_names": null
+ },
+ {
+  "loop": 15,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1689,
+   1689,
+   1689
+  ],
+  "saves": 300,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 150,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 299,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 300,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1689,
+   1689,
+   1689
+  ],
+  "saves": 260,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 130,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 259,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 260,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   2729,
+   2729,
+   2729
+  ],
+  "saves": 300,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 150,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 299,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 300,
+    "outcome": "correct"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "check_convergence",
+   "error",
+   "gains",
+   "grad",
+   "grad_norm",
+   "i",
+   "p",
+   "parts",
+   "update"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   2729,
+   2729,
+   2729
+  ],
+  "saves": 260,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 130,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 259,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 260,
+    "outcome": "correct"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "check_convergence",
+   "error",
+   "gains",
+   "grad",
+   "grad_norm",
+   "i",
+   "p",
+   "parts",
+   "update"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1689,
+   1689,
+   1689
+  ],
+  "saves": 300,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 150,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 299,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 300,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1689,
+   1689,
+   1689
+  ],
+  "saves": 260,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 130,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 259,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 260,
+    "outcome": "silently wrong"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1764,
+   1764,
+   1764
+  ],
+  "saves": 300,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 150,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 299,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 300,
+    "outcome": "correct"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ],
+  "saved_at_last_update": [
+   "error",
+   "i"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1764,
+   1764,
+   1764
+  ],
+  "saves": 260,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 130,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 259,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 260,
+    "outcome": "correct"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ],
+  "saved_at_last_update": [
+   "error",
+   "i"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1764,
+   1764,
+   1764
+  ],
+  "saves": 300,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 150,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 299,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 300,
+    "outcome": "correct"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ],
+  "saved_at_last_update": [
+   "error",
+   "i"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   1764,
+   1764,
+   1764
+  ],
+  "saves": 260,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 130,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 259,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 260,
+    "outcome": "correct"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": [
+   "best_error",
+   "best_iter",
+   "gains",
+   "p",
+   "update"
+  ],
+  "saved_at_last_update": [
+   "error",
+   "i"
+  ]
+ },
+ {
+  "loop": 15,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   32165,
+   32669,
+   31277
+  ],
+  "saves": 300,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 150,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 299,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 300,
+    "outcome": "correct"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": null
+ },
+ {
+  "loop": 15,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   32161,
+   32665,
+   31273
+  ],
+  "saves": 260,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 130,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 259,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 260,
+    "outcome": "correct"
+   }
+  ],
+  "name": "tsne",
+  "saved_names": null
+ },
+ {
+  "loop": 16,
+  "mode": "rebuilt",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "range_finder",
+  "saved_names": null
+ },
+ {
+  "loop": 16,
+  "mode": "rebuilt",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "name": "range_finder",
+  "saved_names": null
+ },
+ {
+  "loop": 16,
+  "mode": "selective",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12989,
+   12989,
+   12989
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q"
+  ]
+ },
+ {
+  "loop": 16,
+  "mode": "selective",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12989,
+   12989,
+   12989
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q"
+  ]
+ },
+ {
+  "loop": 16,
+  "mode": "locals",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   16222,
+   16222,
+   16222
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q",
+   "_",
+   "both"
+  ]
+ },
+ {
+  "loop": 16,
+  "mode": "locals",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   16222,
+   16222,
+   16222
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q",
+   "_",
+   "both"
+  ]
+ },
+ {
+  "loop": 16,
+  "mode": "strict",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12989,
+   12989,
+   12989
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q"
+  ]
+ },
+ {
+  "loop": 16,
+  "mode": "strict",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   12989,
+   12989,
+   12989
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q"
+  ]
+ },
+ {
+  "loop": 16,
+  "mode": "pythia 1.5",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13029,
+   13029,
+   13029
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 16,
+  "mode": "pythia 1.5",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13029,
+   13029,
+   13029
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 16,
+  "mode": "inputs",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13029,
+   13029,
+   13029
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 16,
+  "mode": "inputs",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   13029,
+   13029,
+   13029
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": [
+   "Q"
+  ],
+  "saved_at_last_update": []
+ },
+ {
+  "loop": 16,
+  "mode": "installed",
+  "setting": "stops",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   15613,
+   15613,
+   15613
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": null
+ },
+ {
+  "loop": 16,
+  "mode": "installed",
+  "setting": "full",
+  "same_as_scikit_learn": [
+   true,
+   true,
+   true
+  ],
+  "bytes_per_save": [
+   15613,
+   15613,
+   15613
+  ],
+  "saves": 8,
+  "crashes": [
+   {
+    "after_save": 1,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 4,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 7,
+    "outcome": "correct"
+   },
+   {
+    "after_save": 8,
+    "outcome": "correct"
+   }
+  ],
+  "name": "range_finder",
+  "saved_names": null
+ }
+]

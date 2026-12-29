@@ -1,0 +1,5 @@
+early_stop_check_in_else original  saves   14  bytes       285  ms per save   0.135  correct 6 of 8  {13: 'WRONG', 14: 'WRONG'}
+early_stop_check_in_else strict    saves   14  bytes       340  ms per save   0.153  correct 8 of 8  
+early_stop_check_in_else static    saves   14  bytes       380  ms per save   0.259  correct 8 of 8  
+early_stop_check_in_else running   saves   14  bytes       382  ms per save   0.517  correct 8 of 8  
+early_stop_check_in_else locals    saves   14  bytes       390  ms per save   0.106  correct 8 of 8  
