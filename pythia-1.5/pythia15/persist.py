@@ -271,7 +271,7 @@ class Existing:
     def cover(self, names, more=()):
         """Fix, before the first update, which objects every checkpoint holds."""
         covered, todo = set(), [self.key_of(self.objects[name, 0]) for name in names if (name, 0) in self.objects]
-        todo += [self.key_of(value) for value in more]
+        todo += [self.keys.get(id(value), (name, 0)) for name, value in more]
         while todo:
             key = todo.pop()
             if key not in covered:
@@ -535,6 +535,9 @@ def may_change(value, operation):
         return kind.__next__
     if kind.__module__.split(".")[0] in ("builtins", "numpy", "scipy", "pandas") or isinstance(value, (type, ATOMS)):
         return None
+    if operation == ".*":
+        return next((f for f in effects.property_code(kind, "*") if (effect := analysis.summary(analysis.unwrap(f), ()))
+                     is None or not effects.nothing(effect)), None)
     names = {"operators": effects.OPERATORS, "__iter__": ["__iter__", "__getitem__"]}.get(operation, [operation.removeprefix(".")])
     for name in names:
         found = inspect.getattr_static(kind, name, None)
@@ -553,28 +556,65 @@ def may_change(value, operation):
     return None
 
 
+def everything_inside(value):
+    """An object, and all objects in the lists, dicts and Python objects that it holds."""
+    seen, todo = {}, [value]
+    while todo:
+        value = todo.pop()
+        if id(value) in seen or isinstance(value, (ATOMS, type, types.ModuleType)):
+            continue
+        seen[id(value)] = value
+        if isinstance(value, dict):
+            todo += [*value.keys(), *value.values()]
+        elif isinstance(value, (list, tuple, set, frozenset, collections.deque)):
+            todo += value
+        elif isinstance(value, np.ndarray):
+            todo += value.ravel().tolist() if value.dtype == object else []
+        elif isinstance(value, functools.partial):
+            todo += [value.func, *value.args, *value.keywords.values()]
+        elif isinstance(value, types.MethodType):
+            todo.append(value.__self__)
+        elif isinstance(value, types.FunctionType):
+            todo += [*(value.__defaults__ or ()), *(value.__kwdefaults__ or {}).values()]
+            todo += [cell_contents(cell) for cell in value.__closure__ or ()]
+        todo += getattr(value, "__dict__", {}).values() if not isinstance(value, types.FunctionType) else []
+    return [*seen.values()]
+
+
 def changed_by_own_class(checks, values):
     """The objects that the loop may change through their own class, as (name, object), and the global
     random generators that may be used there. This is found out once, before the first update."""
-    found, generators = {}, set()
-    for place, operation in sorted(checks):
-        name, *parts = place.split(".")
-        value = values.get(name, UNBOUND)
-        for part in parts:                    # a property would run code here, and has its own check
-            value = getattr(value, "__dict__", {}).get(part, UNBOUND)
-        if operation.startswith("call"):      # it was already assumed to change everything that it can reach
-            method = getattr(type(value), operation.removeprefix("call ") if " " in operation else "__call__", None)
-            method = value if isinstance(value, types.FunctionType) else method
-            if isinstance(method, types.FunctionType) and uses_python_random(method):
-                generators.add(PYTHON_RANDOM)
-            continue
-        method = may_change(value, operation)
+    found, generators, inside = {}, set(), {}
+
+    def note(name, value, method):
         if method is not None:
             found[id(value)] = name, value
             if isinstance(method, types.FunctionType):
                 generators.add(NUMPY_RANDOM)
                 if uses_python_random(method):
                     generators.add(PYTHON_RANDOM)
+
+    for place, operation in sorted(checks):
+        name, *parts = place.split(".")
+        value = values.get(name, UNBOUND)
+        for part in parts:                    # a property would run code here, and has its own check
+            value = getattr(value, "__dict__", {}).get(part, UNBOUND)
+        if operation.startswith("inside "):
+            if name not in inside:
+                inside[name] = everything_inside(value)
+            methods = {}                      # one question for each class
+            for part in inside[name]:
+                if (kind := type(part)) not in methods or operation.startswith("inside ."):
+                    methods[kind] = may_change(part, operation.removeprefix("inside "))
+                note(name, part, methods[kind])
+            continue
+        if operation.startswith("call"):      # it was already assumed to change everything that it can reach
+            method = getattr(type(value), operation.removeprefix("call ") if " " in operation else "__call__", None)
+            method = value if isinstance(value, types.FunctionType) else method
+            if isinstance(method, types.FunctionType) and uses_python_random(method):
+                generators.add(PYTHON_RANDOM)
+            continue
+        note(name, value, may_change(value, operation))
     return [*found.values()], sorted(generators)
 
 
@@ -605,7 +645,7 @@ class Loader:
             existing[NUMPY_RANDOM] = np.random.mtrand._rand
         if PYTHON_RANDOM in changed:
             existing[PYTHON_RANDOM] = random._inst
-        self.existing = Existing(existing, [name for name in changed if name in existing], [value for _, value in found])
+        self.existing = Existing(existing, [name for name in changed if name in existing], found)
         source = Path(source_file).read_bytes() + place.encode()
         self.calls = digest(source + values.pop(CALL)), digest(source + (call(values, strict=True) or os.urandom(32)))
         key, same_start = map(numbered, self.calls)

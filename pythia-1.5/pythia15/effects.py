@@ -13,6 +13,7 @@ import itertools
 from pathlib import Path
 import re
 import sys
+import types
 
 import numpy as np
 
@@ -259,3 +260,11 @@ def _out_position(function):
     except (TypeError, ValueError):
         return 2 if getattr(function, "__name__", "") == "dot" else None
     return next((names.index(name) for name in ("out", "output") if name in names), None)
+
+
+def property_code(kind, name):
+    """The functions that run when the attribute `name` of an object of this class is read. "*" is any attribute."""
+    names = {n for k in kind.__mro__ for n in vars(k)} if name == "*" else {name}
+    found = [inspect.getattr_static(kind, n, None) for n in names]
+    found = [getattr(f, "fget", None) or (f.func if isinstance(f, functools.cached_property) else None) for f in found]
+    return [f for f in found if isinstance(f, types.FunctionType)]

@@ -287,7 +287,20 @@ class Function:
     def own_kind(self, objects, name):
         """True if one of the objects belongs to a class whose own method `name` may change something."""
         return any(isinstance(inspect.getattr_static(self.made_by[o], name, None), types.FunctionType)
-                   and not self.quiet_method(self.made_by[o], name) for o in objects if o in self.made_by)
+                   and not self.quiet_method(self.made_by[o], name)
+                   or any(self.effect_of(f, {}) is None or not effects.nothing(self.effect_of(f, {}))
+                          for f in effects.property_code(self.made_by[o], name)) for o in objects if o in self.made_by)
+
+    def look_inside(self, objects, operation):
+        """The same question as in `check`, for objects without a name of their own, such as `agents[k]`: it is asked
+        for everything inside the names through which they can be reached."""
+        if self.loop is not None and self.region != "loop":
+            return
+        names = self.locals - self.rebound if self.loop is not None else self.parameters
+        objects = objects - self.harmless
+        for name in names if objects else ():
+            if self.reach(self.points.get(name, ())) & objects:
+                self.checks.add((name, "inside " + operation.removeprefix("inside ")))
 
     def check(self, e, operation, inside=""):
         """Leave a question to the moment when the loop starts: does this operation run Python code of the object's
@@ -309,6 +322,8 @@ class Function:
         """An operation that is harmless for arrays, lists and dicts, and may not be for other objects."""
         if objects <= self.harmless or self.check(e, operation, inside):
             return
+        self.look_inside(objects, operation)
+        operation = operation.removeprefix("inside ")
         names = effects.OPERATORS if operation == "operators" else [operation.removeprefix(".")]
         if any(self.own_kind(objects, name) for name in names):
             self.change(self.reach(objects))
@@ -448,7 +463,8 @@ class Function:
             case ast.FunctionDef(name=name):
                 made = self.new(s, self.captured(s))
                 self.callables |= made
-                self.closures |= made
+                if not own_defaults(s):
+                    self.closures |= made
                 self.points.setdefault(name, set()).update(made)
             case ast.Import() | ast.ImportFrom() | ast.Pass() | ast.Break() | ast.Continue() | ast.Global():
                 pass
@@ -510,7 +526,9 @@ class Function:
             case ast.Compare(left=left, ops=signs, comparators=others):
                 for sign, part in zip([None, *signs], [left, *others]):
                     if isinstance(sign, (ast.In, ast.NotIn)):
-                        self.go_through(part, self.value(part), unknown=False)
+                        objects = self.value(part)
+                        self.go_through(part, objects, unknown=False)
+                        self.use(part, objects, "__contains__")
                     else:
                         self.use(part, self.value(part), "operators")
                 return self.plain(self.new(e))
@@ -558,7 +576,8 @@ class Function:
             case ast.Lambda():
                 made = self.new(e, self.captured(e))
                 self.callables |= made
-                self.closures |= made
+                if not own_defaults(e):
+                    self.closures |= made
                 return made
             case ast.ListComp() | ast.SetComp() | ast.GeneratorExp() | ast.DictComp():
                 sources = {}
@@ -649,6 +668,9 @@ class Function:
             told = self.told(candidate, e) if self.given is not None and candidate is not None else ()
             by_place = {**effects.by_place(candidate, e), **constants}
             effect = None if candidate is None else self.effect_of(candidate, by_place, told)
+            if candidate in (getattr, hasattr) and len(e.args) > 1:      # reads an attribute, perhaps a property
+                named = e.args[1].value if isinstance(e.args[1], ast.Constant) else "*"
+                self.use(e.args[0], given[0][1], f".{named}")
             if effect is not None and self.calls_back(candidate, e, given):
                 effect = None
             if self.given is None and spread and effect is not None and effect.changes:
@@ -797,7 +819,8 @@ class Function:
         other = (self.own_kind(owner, name) or name == "get" and not given
                  or name == "update" and len(e.args) > 1)
         if not other and {*effects.PURE_METHODS, *effects.ADDING_METHODS, *effects.REMOVING_METHODS} & {name}:
-            self.check(e.func.value, name)
+            if not self.check(e.func.value, name):
+                self.look_inside(owner, name)
         if name in effects.PURE_METHODS and not other:
             effect, out = effects.PURE_METHODS[name]
             for key, objects in given:
@@ -869,6 +892,11 @@ def unwrap(function):
     while hasattr(function, "__wrapped__") and function.__module__.split(".")[0] == "sklearn":
         function = function.__wrapped__
     return function
+
+
+def own_defaults(node):
+    """True if a nested function holds an object of its own as a default value, which its calls may change."""
+    return any(not isinstance(part, ast.Constant) for part in [*node.args.defaults, *node.args.kw_defaults] if part)
 
 
 def function_node(function):
