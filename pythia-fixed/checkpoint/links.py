@@ -7,14 +7,16 @@ object is therefore saved as a link: the variable that leads to it. If the loop 
 the object, its content is saved too, and is written back into the object itself. The content of an
 input is not saved: the original Pythia never saves inputs, and they can be very large.
 
-A variable that cannot be saved is left out. After a restart it has its value from the start of the
-loop, as with the original Pythia.
+Some objects cannot be linked, and a copy may be wrong: for example a slice of a masked array. If such an
+object is found, this save contains only what the original Pythia saves. All other variables then have
+their values from the start of the loop after a restart, as with the original.
 """
 
 import collections
 import gc
 import pickle
 import sys
+import types
 import typing
 import weakref
 
@@ -31,7 +33,12 @@ CHANGEABLE = frozenset(
     (list, bytearray, collections.deque, set, dict)
     + (collections.defaultdict, collections.OrderedDict, collections.Counter)
 )
+LIMIT = 1000  # objects inside containers that are listed when a loop starts
 DICT_VIEWS = {type(view()): view.__name__ for view in ({}.keys, {}.values, {}.items)}
+
+
+class NotSafe(Exception):
+    """A copy of an object may not behave like the object."""
 
 
 def is_array(obj) -> bool:
@@ -47,7 +54,32 @@ def owner(array):
     """The object that owns the memory. Arrays without an own buffer lead to it by `base`."""
     while getattr(array, "base", None) is not None:
         array = array.base
-    return array
+    return array.obj if isinstance(array, memoryview) else array
+
+
+def can_be_copied(obj) -> bool:
+    """If `obj` itself is not a start object: is a copy as good? Its parts are asked separately."""
+    numpy = sys.modules.get("numpy")
+    if type(obj) in BUILT_IN or type(obj) in CHANGEABLE or type(obj) in DICT_VIEWS:
+        return True
+    if isinstance(obj, (type, types.FunctionType, pickle.PickleBuffer, range, slice)):
+        return True
+    if isinstance(obj, types.BuiltinFunctionType):
+        return obj.__self__ is None or isinstance(obj.__self__, types.ModuleType)
+    if numpy is None:
+        return False
+    if is_array(obj):
+        source = owner(obj)
+        return source is obj or (
+            not obj.dtype.hasobject
+            and (
+                is_array(source)
+                or isinstance(source, (bytes, bytearray, pickle.PickleBuffer))
+            )
+        )
+    return isinstance(obj, numpy.dtype) or (
+        isinstance(obj, numpy.generic) and not isinstance(obj, numpy.void)
+    )
 
 
 def reach(shape: tuple, strides: tuple, dtype) -> int:
@@ -147,16 +179,22 @@ class StartObjects:
         self, env: dict[str, object], inputs: typing.Collection[str] = ()
     ) -> None:
         """`inputs`: the parameters of the function that it never assigns."""
-        self.found: dict[int, tuple] = (
-            {}
-        )  # a weak reference or the object, and the path
+        # For each object: a weak reference or the object, the path, and the shape of an array.
+        self.found: dict[int, tuple] = {}
         self.arrays: dict[int, list[int]] = {}
         self.inputs: set[int] = set()  # and the owners of their memory
-        # The last one is taken first. So what an input reaches gets a path from that input.
-        work = [(obj, (name,)) for name, obj in env.items() if name not in inputs]
-        work += [(obj, (name,)) for name, obj in env.items() if name in inputs]
+        self.complete = True
+        self.room = LIMIT
+        # Inputs come first. So what an input reaches gets a path from that input.
+        first = [(env[name], (name,)) for name in inputs if name in env]
+        others = [(obj, (name,)) for name, obj in env.items() if name not in inputs]
+        self.list_objects(first, is_input=True)
+        self.list_objects(others, is_input=False)
+
+    def list_objects(self, variables: list, is_input: bool) -> None:
+        work = collections.deque(variables)
         while work:
-            obj, path = work.pop()
+            obj, path = work.popleft()
             if type(obj) in LEAVES or id(obj) in self.found:
                 continue
             weak, strong = None, obj
@@ -165,22 +203,46 @@ class StartObjects:
                     weak, strong = weakref.ref(obj), None
                 except TypeError:
                     pass
-            self.found[id(obj)] = weak, strong, path
-            if path[0] in inputs:
+            shape = (obj.shape, obj.dtype) if is_array(obj) else None
+            self.found[id(obj)] = weak, strong, path, shape
+            if is_input:
                 self.inputs.add(id(obj))
             if is_array(obj):
                 self.arrays.setdefault(id(owner(obj)), []).append(id(obj))
-                if path[0] in inputs:
+                if is_input:
                     self.inputs.add(id(owner(obj)))
-            work += [
-                (part, (*path, key))
-                for key, part in parts(obj)
-                if type(part) not in LEAVES
-            ]
+            if type(obj) in (list, tuple) and LEAVES.issuperset(map(type, obj)):
+                continue
+            for key, part in parts(obj):
+                if type(part) in LEAVES:
+                    continue
+                if not self.room:
+                    self.complete = False
+                    break
+                self.room -= 1
+                work.append((part, (*path, key)))
 
     def get(self, key: int) -> tuple:
-        weak, strong, path = self.found.get(key, (None, None, None))
+        weak, strong, path, _ = self.found.get(key, (None,) * 4)
         return (weak() if weak else strong), path
+
+    def is_reshaped(self, obj) -> bool:
+        return is_array(obj) and self.found[id(obj)][3] != (obj.shape, obj.dtype)
+
+    def owns(self, source) -> bool:
+        """Is `source`, the owner of some memory, an object from the start or the owner of one?"""
+        arrays = (self.get(key)[0] for key in self.arrays.get(id(source), ()))
+        return bool(self.path(source)) or any(
+            array is not None and owner(array) is source for array in arrays
+        )
+
+    def may_have(self, obj) -> bool:
+        """May `obj`, which has no path, still be an object from the start or a part of one?"""
+        if is_array(obj) and self.owns(owner(obj)):
+            return True
+        return not self.complete and (
+            is_array(obj) or type(obj) in CHANGEABLE or type(obj) in DICT_VIEWS
+        )
 
     def path(self, obj) -> typing.Optional[Path]:
         known, path = self.get(id(obj))
@@ -212,7 +274,7 @@ class Pickler(pickle.Pickler):
         super().__init__(file, protocol=5)
         self.start = start
         self.with_content = True
-        self.with_inputs = True  # also the content of inputs
+        self.only_safe = False  # for the variables that the original does not save
         self.whole: dict[int, object] = {}  # content is saved, or the object is copied
         self.paths: dict[Path, int] = {}
         self.common: dict[int, list] = {}
@@ -233,7 +295,7 @@ class Pickler(pickle.Pickler):
                 continue
             seen.add(id(obj))
             if is_array(obj) and obj.size and not obj.dtype.hasobject:
-                if id(owner(obj)) not in self.start.arrays:
+                if not self.start.owns(owner(obj)):
                     groups.setdefault(id(owner(obj)), {})[id(obj)] = obj
             work += [part for _, part in parts(obj)]
         for key, arrays in groups.items():
@@ -257,11 +319,21 @@ class Pickler(pickle.Pickler):
         if path is None and is_array(obj):
             path, part = self.start.view(obj) or (None, None)
         if path is None:
+            if not can_be_copied(obj):
+                if self.only_safe:
+                    raise NotSafe(type(obj))
+                self.whole[id(obj)] = obj, None
+            elif self.only_safe and self.start.may_have(obj):
+                raise NotSafe(type(obj))
             return None
+        if part is None and self.only_safe and self.start.is_reshaped(obj):
+            raise NotSafe(type(obj))
         number = self.paths.setdefault(path, len(self.paths))
-        if not self.with_content or (not self.with_inputs and self.start.is_input(obj)):
+        if not self.with_content or (self.only_safe and self.start.is_input(obj)):
             return number, part, None
         new = content(obj)
+        if new is None and self.only_safe and type(obj) is not tuple:
+            raise NotSafe(type(obj))
         # From now on: a link without the content, or the copy that the pickler remembers.
         self.whole[id(obj)] = obj, None if new is None else (number, part, None)
         if new is None:
@@ -321,53 +393,39 @@ def dumps(
     exactly as the original Pythia does."""
 
     first = len(args) - len(added)
-    variables = dict(zip(added, args[first:]))
-
-    def save(names: typing.Collection[str], with_others: bool = True) -> bytes:
-        file = Pieces()
-        pickler = Pickler(file, start)
-        if with_others:
-            (pickler if shared else pickle.Pickler(file, protocol=5)).dump(
-                (i, args[:first], iterator)
-            )
-        pickler.with_inputs = False
-        pickler.find_common_memory([variables[x] for x in names])
-        changed = [variables[x] for x in names if added[x]]
-        others = [variables[x] for x in names if not added[x]]
-        left_out = [n for n, x in enumerate(added) if x not in names]
-        pickler.dump(changed)
-        pickler.with_content = False
-        pickler.dump(others)
-        # The paths come first: all of them are followed before any object changes.
-        file.insert(0, pickle.dumps((left_out, *pickler.paths), protocol=5))
-        return b"".join(file)
-
-    def can_be_saved(name: str) -> bool:
-        try:
-            save([name], with_others=False)
-        except Exception:
-            return False
-        return True
-
+    original = i, args[:first], iterator
+    variables = list(zip(args[first:], added.values()))
+    file = Pieces()
+    pickler = Pickler(file, start)
     try:
-        return save(variables)
-    except Exception:
-        return save([name for name in variables if can_be_saved(name)])
+        (pickler if shared else pickle.Pickler(file, protocol=5)).dump(original)
+        pickler.only_safe = True
+        pickler.find_common_memory(args[first:])
+        for flag in (True, False):
+            part = [value for value, changed in variables if changed == flag]
+            pickler.whole[id(part)] = part, None  # this list itself is new
+            pickler.with_content = flag
+            pickler.dump(part)
+    except Exception:  # NotSafe, or an object that cannot be pickled
+        return pickle.dumps(None) + pickle.dumps(original, protocol=5)
+    # The paths come first: all of them are followed before any object changes.
+    file.insert(0, pickle.dumps(list(pickler.paths), protocol=5))
+    return b"".join(file)
 
 
 def load(
     file, env: dict[str, object], added: dict[str, bool], shared: bool, missing=None
 ) -> tuple:
-    """`missing` is the value of a variable that was left out and had no value at the start."""
-    left_out, *paths = pickle.load(file)
+    """`missing` is the value of a variable that is not saved and had no value at the start."""
+    paths = pickle.load(file)
+    if paths is None:
+        i, args, iterator = pickle.load(file)
+        return i, args + tuple(env.get(name, missing) for name in added), iterator
     found = [follow(path, env) for path in paths]
     # One object reads all parts, or it would not remember the objects of the earlier parts.
     unpickler = Unpickler(file, found)
     i, args, iterator = (unpickler if shared else pickle.Unpickler(file)).load()
     changed = iter(unpickler.load())
     others = iter(unpickler.load())
-    values = (
-        env.get(name, missing) if n in left_out else next(changed if flag else others)
-        for n, (name, flag) in enumerate(added.items())
-    )
+    values = (next(changed if flag else others) for flag in added.values())
     return i, args + tuple(values), iterator

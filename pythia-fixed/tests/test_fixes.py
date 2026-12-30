@@ -1,5 +1,6 @@
 """The code added by the three fixes. The crash tests are in pythia-fixed-tests."""
 
+import collections
 import io
 import pickle
 import weakref
@@ -305,13 +306,73 @@ def test_views_of_a_dict():
     assert list(keys) == [1, 3] and list(values) == [2, 4]
 
 
+class Unknown:
+    pass
+
+
 @pytest.mark.parametrize("shared", [False, True])
-def test_what_cannot_be_saved_is_left_out(shared):
-    before = {"f": lambda: 1, "x": [0]}
-    after = {"f": lambda: 2, "x": [0]}
-    args = 5, before["x"], (lambda: 3), (lambda: 4)
+@pytest.mark.parametrize(
+    "make",
+    [
+        lambda env: lambda: 3,
+        lambda env: env["masked"][1:],
+        lambda env: [np.ones(2), Unknown()],
+        lambda env: collections.OrderedDict(a=1).keys(),
+        lambda env: np.random.default_rng(1),
+        lambda env: np.frombuffer(env["bytes"], dtype="u1"),
+        lambda env: [env["x"].append],
+        lambda env: env["changed_shape"],
+    ],
+)
+def test_not_safe_means_nothing_is_added(make, shared):
+    def env():
+        return {
+            "masked": np.ma.masked_array(np.zeros(4)),
+            "bytes": bytearray(8),
+            "x": [0],
+            "changed_shape": np.zeros(6),
+            "f": "start",
+        }
+
+    before, after = env(), env()
     start = links.StartObjects(before)
-    data = links.dumps(start, 0, args, None, {"x": 1, "f": 0, "g": 1}, shared)
-    values = links.load(io.BytesIO(data), after, {"x": 1, "f": 0, "g": 1}, shared, "no")
-    assert values[1] == (5, after["x"], after["f"], "no")
-    assert values[1][1] is after["x"]
+    before["changed_shape"].shape = 2, 3
+    added = {"x": True, "f": False, "g": True}
+    args = 5, [1], make(before), [2]
+    data = links.dumps(start, 4, args, iter([6]), added, shared)
+    i, values, iterator = links.load(io.BytesIO(data), after, added, shared, "no")
+    assert (i, values, list(iterator)) == (4, (5, [0], "start", "no"), [6])
+    assert values[1] is after["x"]
+
+
+def test_long_inputs_are_not_listed():
+    many = [[n] for n in range(links.LIMIT * 3)]
+    before = {"x": many, "a": [1]}
+    start = links.StartObjects(before, inputs=("x",))
+    assert not start.complete and len(start.found) <= links.LIMIT + 3
+    added = {"b": False}
+
+    def save(value):
+        data = links.dumps(start, 0, (value,), None, added, False)
+        return links.load(io.BytesIO(data), {**before, "b": "start"}, added, False)[1]
+
+    assert save(7) == (7,)
+    assert save(many)[0] is many and save(before["a"])[0] is before["a"]
+    assert save(many[0])[0] is many[0]
+    assert save(many[-1]) == ("start",)  # it could be anywhere in `x`
+    assert links.StartObjects({"x": list(range(5000))}).complete
+
+
+def test_restored_arrays_can_be_saved_again():
+    env = {"w": np.zeros(3)}
+    for n in range(50):  # new arrays often get the address of an old one
+        start = links.StartObjects(env)
+        env["w"] = env["w"] + 1
+        [w] = restart_from(start, (env["w"],), named(False), env)
+        assert w[0] == n + 1
+        env["w"] = w
+
+
+def restart_from(start, args, added, after):
+    data = links.dumps(start, 0, args, None, added, False)
+    return links.load(io.BytesIO(data), after, added, False, "missing")[1]
