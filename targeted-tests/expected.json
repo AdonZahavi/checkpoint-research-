@@ -1,0 +1,39 @@
+{
+ "_about": "For every program, mode and seed: the saves after which a restart returns a wrong result, and those after which it stops at another update. All other saves must be right. tests.py fails on any difference.",
+ "baseline": {
+  "early_stop_check_after|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_check_after|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_check_in_else|analyze": {"11":{"wrong":[11,12,13,14],"other_stop":[11,12,13,14]},"29":{"wrong":[10,11,12,13],"other_stop":[10,11,12,13]},"47":{"wrong":[9,10,11,12],"other_stop":[9,10,11,12]}},
+  "early_stop_check_in_else|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_no_else|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_no_else|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_branches_swapped|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_branches_swapped|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "random_global|analyze": {"11":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]},"29":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]},"47":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]}},
+  "random_global|naive": {"11":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]},"29":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]},"47":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]}},
+  "random_same_batches|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "random_same_batches|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "random_from_step|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "random_from_step|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_min_delta|analyze": {"13":{"wrong":[6,12,13,14,15],"other_stop":[6,12,13,14,15]}},
+  "early_stop_min_delta|naive": {"13":{"wrong":[],"other_stop":[]}}
+ },
+ "fixed": {
+  "early_stop_check_after|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_check_after|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_check_in_else|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_check_in_else|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_no_else|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_no_else|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_branches_swapped|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_branches_swapped|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "random_global|analyze": {"11":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]},"29":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]},"47":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]}},
+  "random_global|naive": {"11":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]},"29":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]},"47":{"wrong":[1,2,3,4,5,6,7,8,9,10,11],"other_stop":[]}},
+  "random_same_batches|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "random_same_batches|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "random_from_step|analyze": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "random_from_step|naive": {"11":{"wrong":[],"other_stop":[]},"29":{"wrong":[],"other_stop":[]},"47":{"wrong":[],"other_stop":[]}},
+  "early_stop_min_delta|analyze": {"13":{"wrong":[],"other_stop":[]}},
+  "early_stop_min_delta|naive": {"13":{"wrong":[],"other_stop":[]}}
+ }
+}

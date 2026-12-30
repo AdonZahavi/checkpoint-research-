@@ -202,6 +202,11 @@ The pinned Pythia saves no name. A restart restores `last = 0` and returns 0, af
 save as well as after the last one, so this bug does not need the exhausted-iterator case of
 item 1. The second review found it.
 
+**In ordinary code.** One way to write early stopping triggers it: with the stop check inside the
+`else`, the pinned Pythia forgets the best model so far, and 12 of 39 crashes gave a different result
+from the run without a crash. Three other ways of ending the same loop pass. See the
+[targeted tests](../targeted-tests/README.md).
+
 **Experimental fix**: join the states of every block that jumps back to the loop head (the
 predecessors of the head that the head dominates, so the block before the loop is not included):
 
@@ -391,7 +396,10 @@ runs and only those comparisons, not every possible input.
   until it is designed for, a program with nested marked loops should be rejected.
 - **`break`.** After a `break` the last save is from an earlier update, so a restart replays from
   there. The second and third reviews saw this work on their own setup (including a `break` in
-  an unmarked inner loop); it is not part of our campaign.
+  an unmarked inner loop); it is not part of our campaign. The later
+  [targeted tests](../targeted-tests/README.md) crash loops that end with `break` after every save.
+  One way of writing them gave wrong results, because of item 3. With the same `break` and the two
+  missing names saved, those failures disappeared.
 - **`continue`.** See item 3.
 - **Exceptions.** The third review's program with `try`/`except` was rejected by the analysis, so
   exception handling is outside everything said here.

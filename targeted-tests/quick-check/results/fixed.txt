@@ -1,0 +1,10 @@
+early_stop       analyze  saves ['best', 'best_loss', 'weights'] | normal run same | crash after save 1..6: ['pass', 'pass', 'pass', 'pass', 'pass', 'pass'] | 237 bytes
+early_stop       naive    saves ['best', 'best_loss', 'loss', 'step', 'weights'] | normal run same | crash after save 1..6: ['pass', 'pass', 'pass', 'pass', 'pass', 'pass'] | 249 bytes
+early_stop_else  analyze  saves ['best', 'best_loss', 'wait', 'weights'] | normal run same | crash after save 1..6: ['pass', 'pass', 'pass', 'pass', 'pass', 'pass'] | 240 bytes
+early_stop_else  naive    saves ['best', 'best_loss', 'loss', 'step', 'wait', 'weights'] | normal run same | crash after save 1..6: ['pass', 'pass', 'pass', 'pass', 'pass', 'pass'] | 251 bytes
+global_random    analyze  saves ['weights'] | normal run same | crash after save 1..6: ['WRONG', 'WRONG', 'WRONG', 'WRONG', 'WRONG', 'pass'] | 195 bytes
+global_random    naive    saves ['step', 'weights'] | normal run same | crash after save 1..6: ['WRONG', 'WRONG', 'WRONG', 'WRONG', 'WRONG', 'pass'] | 197 bytes
+boosting         analyze  saves ['fitted', 'stumps'] | normal run same | crash after save 1..6: ['pass', 'pass', 'pass', 'pass', 'pass', 'pass'] | 3607 bytes
+boosting         naive    saves ['fitted', 'residual', 'step', 'stump', 'stumps', 'update'] | normal run same | crash after save 1..6: ['pass', 'pass', 'pass', 'pass', 'pass', 'pass'] | 10119 bytes
+tsne             analyze  saves ['layout', 'velocity'] | normal run same | crash after save 1..6: ['pass', 'pass', 'pass', 'pass', 'pass', 'pass'] | 13018 bytes
+tsne             naive    saves ['gradient', 'kernel', 'layout', 'p', 'step', 'velocity'] | normal run same | crash after save 1..6: ['pass', 'pass', 'pass', 'pass', 'pass', 'pass'] | 2579525 bytes
