@@ -1588,3 +1588,48 @@ def find_sharing(tp: TypedPointer, liveness: Liveness, names: set[str]) -> set[s
         if not more:
             return found
         found |= more
+
+
+def find_changed(
+    ends: list[TypedPointer], added: set[str], others: set[str]
+) -> tuple[dict[str, bool], bool]:
+    """For each variable in `added` that can share an object: may the loop change an object
+    that it reaches? And may one of them share an object with one of `others`?
+
+    Parameters count here: a variable that is saved can be a second name for a parameter.
+    """
+    reached: dict[str, set[Object]] = {name: set() for name in added | others}
+    for tp in ends:
+        for var, target in tp.pointers[LOCALS].items():
+            if var.is_stackvar or var.name not in reached:
+                continue
+            found = reached[var.name]
+            work = set(target.as_set())
+            while work:
+                obj = work.pop()
+                if obj not in found and not isinstance(obj, Immutable):
+                    found.add(obj)
+                    work.update(*(o.as_set() for _, o in tp.pointers[obj].items()))
+
+    def may_be_parameter(obj: Object) -> bool:
+        # A slice of a parameter is a new object without a `_buffer`: nothing tells that it
+        # shares memory with the parameter.
+        return isinstance(obj, Param) or not any(
+            tp.pointers[obj, tac.Var("_buffer")] for tp in ends
+        )
+
+    def may_share(some: set[Object], more: set[Object]) -> bool:
+        return bool(some & more) or (
+            any(map(may_be_parameter, some)) and any(map(may_be_parameter, more))
+        )
+
+    changed = {obj for tp in ends for obj, fields in tp.dirty.items() if fields}
+    parameters = {obj for obj in changed if isinstance(obj, Param)}
+    result = {
+        name: bool(reached[name] & changed) or may_share(reached[name], parameters)
+        for name in sorted(added)
+        if reached[name]
+    }
+    return result, any(
+        may_share(reached[name], reached[other]) for name in result for other in others
+    )

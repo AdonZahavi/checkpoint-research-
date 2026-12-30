@@ -15,6 +15,7 @@ from pythia.domains import InvariantMap
 from pythia.dom_typed_pointer import (
     TypedPointerLattice,
     find_dirty_roots,
+    find_changed,
     find_sharing,
 )
 from pythia.dom_liveness import LivenessVarLattice
@@ -166,12 +167,14 @@ def run(
         }
         # A restored name gets a new object. If a fix saves a name that the original
         # does not, save the names that share its object too, so they stay shared.
-        dirty_map[loc] = names.union(
+        names = names.union(
             *(
                 find_sharing(end, pre_start_liveness_invariant, names - original)
                 for end in ends
             )
         )
+        added, shared = find_changed(ends, names - original, names & original)
+        dirty_map[loc] = ast_transform.Saved(names, added, shared)
 
     invariants: dict[str, InvariantTriple] = {
         LIVENESS_INV_NAME: liveness_invariants,

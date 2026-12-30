@@ -2,6 +2,7 @@ from __future__ import annotations as _
 
 import ast
 import pathlib
+import types
 import typing
 from typing import Callable
 
@@ -47,6 +48,17 @@ class Parser:
                         v = ast.literal_eval(v)
                         defaults[i] = self.parse_expression(repr(v))
                 yield node
+
+
+class Saved(set[str]):
+    """The variables to save. `added`: those that only fixes 2 and 3 save and that can share an
+    object, and if the loop may change their content. `shared`: they may share an object with
+    the other variables."""
+
+    def __init__(self, names: set[str], added: dict[str, bool], shared: bool) -> None:
+        super().__init__(names)
+        self.added = added
+        self.shared = shared
 
 
 def make_assign(variables: typing.Iterable[str], value: ast.expr):
@@ -113,8 +125,14 @@ def make_for(
     filename: pathlib.Path,
     _dirty: set[str],
     maybe_unbound: typing.Container[str] = (),
+    added: typing.Mapping[str, bool] = types.MappingProxyType({}),
+    shared: bool = False,
 ) -> ast.With:
-    dirty = tuple(sorted(_dirty))
+    # The variables that only fixes 2 and 3 save come last; see checkpoint/links.py.
+    dirty = (*sorted(_dirty - set(added)), *sorted(added))
+    links = ""
+    if added:
+        links = f", added={tuple(added[x] for x in sorted(added))}, shared={shared}"
     parse_expression = Parser(filename).parse_expression
     parse_statement = Parser(filename).parse_statement
     saved = [
@@ -147,7 +165,9 @@ def make_for(
     res = ast.With(
         items=[
             ast.withitem(
-                context_expr=parse_expression("persist.Loader(__file__, locals())"),
+                context_expr=parse_expression(
+                    f"persist.Loader(__file__, locals(){links})"
+                ),
                 optional_vars=ast.Name(id="transaction", ctx=ast.Store()),
             )
         ],
@@ -215,7 +235,10 @@ class DirtyTransformer(ast.NodeTransformer):
             if self.with_value is None
             else dirty - self.with_value.get(for_loop.lineno, set())
         )
-        return make_for(for_loop, self.filename, dirty, maybe_unbound)
+        saved = dirty if isinstance(dirty, Saved) else Saved(dirty, {}, False)
+        return make_for(
+            for_loop, self.filename, dirty, maybe_unbound, saved.added, saved.shared
+        )
 
 
 class Compiler(ast.NodeTransformer):

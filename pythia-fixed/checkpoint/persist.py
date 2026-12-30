@@ -12,6 +12,7 @@ import hashlib
 import socket
 import struct
 
+from checkpoint import links
 from checkpoint.fixes import FIXES
 
 FUEL = "FUEL"
@@ -133,7 +134,13 @@ class Loader:
     i: int
     filename: pathlib.Path
 
-    def __init__(self, module_filename: str | pathlib.Path, env) -> None:
+    def __init__(
+        self,
+        module_filename: str | pathlib.Path,
+        env,
+        added: tuple[bool, ...] = (),
+        shared: bool = True,
+    ) -> None:
         module_filename = pathlib.Path(module_filename)
         tag = module_filename.parent.name
         results_path = pathlib.Path("results")
@@ -149,6 +156,12 @@ class Loader:
             ".tsv"
         )
 
+        # Fixes 2 and 3 add the last variables of `commit`, one for each item of `added`.
+        self.added = added
+        self.shared = shared
+        self.env = dict(env) if added and self._now_recovering() else None
+        self.start = links.StartObjects(env) if added else None
+
         self.fuel = read_fuel()
         self.i = -1
         self.printing_index = 1
@@ -159,7 +172,12 @@ class Loader:
         if self._now_recovering():
             print("Recovering from snapshot", file=sys.stderr)
             with self.filename.open("rb") as snapshot:
-                self.i, self.restored_state, self.iterator = pickle.load(snapshot)
+                self.i, self.restored_state, self.iterator = (
+                    links.load(snapshot, self.env, self.added, self.shared)
+                    if self.added
+                    else pickle.load(snapshot)
+                )
+            self.env = None
             print(
                 f"Loaded {self.i=}: {self.restored_state}, {self.iterator}",
                 file=sys.stderr,
@@ -192,7 +210,13 @@ class Loader:
             # skip the loop. After the last update the previous checkpoint stays, and a
             # restart repeats that update. `has_next` may fetch an item, so it comes after
             # `dumps`: the item is not saved, and a restart fetches it again.
-            data = pickle.dumps((self.i, args, self.iterator), protocol=5)
+            data = (
+                links.dumps(
+                    self.start, self.i, args, self.iterator, self.added, self.shared
+                )
+                if self.added
+                else pickle.dumps((self.i, args, self.iterator), protocol=5)
+            )
             if 1 in FIXES and not has_next(self.iterator):
                 return
             atomic_write_file(self.filename, data)

@@ -1,10 +1,13 @@
 """The code added by the three fixes. The crash tests are in pythia-fixed-tests."""
 
+import io
 import pickle
+import weakref
 
+import numpy as np
 import pytest
 
-from checkpoint import persist
+from checkpoint import links, persist
 from pythia import graph_utils as gu
 from pythia.tac import make_tac_cfg
 
@@ -132,3 +135,84 @@ def test_the_next_item_is_not_saved(tmp_path, monkeypatch):
     assert transaction.filename.stat().st_size < 1000
     restarted = persist.Loader(program, {}).__enter__()
     assert [len(item) for item in restarted.iterate(())] == [100_000, 10]
+
+
+def restart(before: dict, args: tuple, added: tuple, shared: bool, after: dict):
+    """Save `args` in a process whose loop started with `before`; read it where it starts with `after`."""
+    start = links.StartObjects(before)
+    data = links.dumps(start, 3, args, iter([7, 8]), added, shared)
+    i, values, iterator = links.load(io.BytesIO(data), after, added, shared)
+    assert (i, list(iterator)) == (3, [7, 8])
+    return values
+
+
+@pytest.mark.parametrize("shared", [False, True])
+def test_input_is_saved_as_a_link(shared):
+    before, after = ({"x": np.zeros(10**6)} for _ in range(2))
+    [total, b] = restart(before, (5, before["x"]), (False,), shared, after)
+    assert total == 5 and b is after["x"]
+    start = links.StartObjects(before)
+    assert len(links.dumps(start, 0, (before["x"],), None, (False,), shared)) < 200
+
+
+@pytest.mark.parametrize(
+    "part",
+    [
+        lambda x: x[:],
+        lambda x: x[1:],
+        lambda x: x[::-1],
+        lambda x: x[1:, ::2],
+        lambda x: x.T,
+        lambda x: x[2],
+        lambda x: x[1:][1:],
+        lambda x: x.reshape(-1)[3:7],
+    ],
+)
+@pytest.mark.parametrize("order", ["C", "F"])
+@pytest.mark.parametrize("changed", [False, True])
+def test_part_of_an_input_stays_a_part(part, order, changed):
+    before, after = ({"x": np.arange(12.0).reshape(3, 4).copy(order)} for _ in range(2))
+    b = part(before["x"])
+    if changed:
+        b[...] = -b
+    expected = b.copy()
+    [b] = restart(before, (b,), (changed,), False, after)
+    assert np.array_equal(b, expected)
+    after["x"][:] = 100 + np.arange(12).reshape(3, 4)
+    if np.shares_memory(part(before["x"]), before["x"]):
+        assert np.array_equal(b, part(after["x"]))
+
+
+def test_changed_content_is_written_back():
+    before, after = ({"a": [1, 2], "d": {"k": [3]}, "x": [[4], [5]]} for _ in range(2))
+    before["a"].append(9)
+    before["d"]["k"].append(9)
+    args = before["a"], before["d"], before["x"][1]
+    a, d, item = restart(before, args, (True, True, False), False, after)
+    assert a is after["a"] and a == [1, 2, 9]
+    assert d is after["d"] and d == {"k": [3, 9]}
+    assert item is after["x"][1]
+
+
+def test_new_objects_and_sharing():
+    before, after = ({"x": np.zeros(3)} for _ in range(2))
+    new = np.arange(3.0)
+    first, second = restart(before, (new, new), (False,), True, after)
+    assert first is second and np.array_equal(first, new)
+    [pair] = restart(before, ([before["x"], new],), (False,), False, after)
+    assert pair[0] is after["x"] and np.array_equal(pair[1], new)
+
+
+def test_a_list_that_contains_itself():
+    before, after = ({"a": [1]} for _ in range(2))
+    before["a"].append(before["a"])
+    [a] = restart(before, (before["a"],), (True,), False, after)
+    assert a is after["a"] and a[1] is a
+
+
+def test_replaced_array_is_not_kept_in_memory():
+    env = {"w": np.zeros(3)}
+    links.StartObjects(env)
+    start, gone = links.StartObjects(env), weakref.ref(env["w"])
+    del env["w"]
+    assert gone() is None and start.found
