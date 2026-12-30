@@ -1,4 +1,4 @@
-"""Known limit: arguments are never saved, so a saved second name for one loses its link."""
+"""Fix 3 saves `b`, a second name for the input `x`. A copy of it would be wrong after a restart."""
 import numpy as np
 
 

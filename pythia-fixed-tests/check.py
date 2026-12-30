@@ -79,7 +79,9 @@ def small_programs():
         "view_in_loop": ("limit", old / "view_in_loop.py", (4,)),
         "param_write": ("limit", old / "param_write.py", (three, 4)),
         "loop_ends_branch": ("limit", new / "loop_ends_branch.py", (4,)),
-        "branch_param": ("limit", new / "branch_param.py", (three, 4)),
+        "single_end_param": ("limit", new / "single_end_param.py", (three, 4)),
+        "branch_param": ("care", new / "branch_param.py", (three, 4)),
+        "nested_param": ("care", new / "nested_param.py", (three, 3)),
     }
     return {name: (group, path, "run", args) for name, (group, path, args) in programs.items()}
 
@@ -359,7 +361,7 @@ def crashes(options, work):
         return record | json.loads(done.stdout.splitlines()[-1])
 
     tasks = [(name, version) for name in programs for version in versions
-             if programs[name][0] in small or version in ("original", "locals", "fixed")
+             if programs[name][0] in small or version in ("original", "locals", "fixes 1+2", "fixed")
              or code[version][name]["text"] != code["original"][name]["text"]]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         return list(pool.map(test, tasks))
@@ -379,7 +381,7 @@ def serve(root, original_file, file, function, inputs):
 
 
 def times(options, work):
-    versions = ["original", "fixed", "locals"]
+    versions = ["original", "fixes 1+2", "fixed"]
     programs, code, _ = prepare(options, versions, work)
     roots = {"original": str(options.original), "fixed": str(REPO / "pythia-fixed")}
     records = []
