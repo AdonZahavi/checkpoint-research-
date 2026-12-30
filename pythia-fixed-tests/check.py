@@ -46,6 +46,7 @@ SEED = 11
 # ---- the programs: name -> (group, source file, function, arguments) ----
 
 def small_programs():
+    from collections import OrderedDict
     import numpy as np
     from scipy.special import expit
     old, new = REPO / "pythia-fixes" / "tests", HERE / "programs"
@@ -87,6 +88,11 @@ def small_programs():
         "dict_keys_in_nested_loop": ("care", new / "dict_keys_in_nested_loop.py", (3,)),
         "dict_keys_in_branch": ("care", new / "dict_keys_in_branch.py", (6,)),
         "object_slice": ("care", new / "object_slice.py", (np.array([1, 2, 3], dtype=object), 3)),
+        "work_array": ("care", new / "work_array.py", (4, 1000)),
+        "work_array_not_nested": ("care", new / "work_array_not_nested.py", (4, 1000)),
+        "work_array_needed": ("case 2", new / "work_array_needed.py", (4, 1000)),
+        "masked_array_input": ("care", new / "masked_array_input.py", (np.ma.masked_array(np.zeros((6, 8))), 4)),
+        "one_of_two": ("care", new / "one_of_two.py", (OrderedDict({2: 0}), OrderedDict({1: 0}), 4)),
         "nested_param": ("care", new / "nested_param.py", (three, 3)),
     }
     return {name: (group, path, "run", args) for name, (group, path, args) in programs.items()}

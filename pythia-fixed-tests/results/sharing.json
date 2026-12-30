@@ -942,7 +942,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 904,
+   "bytes": 900,
    "whole": true
   },
   "nested, second name of an input, list": {
@@ -952,7 +952,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 498,
+   "bytes": 494,
    "whole": true
   },
   "nested, second name of a local array": {
@@ -983,7 +983,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "input, at the first update": {
@@ -993,7 +993,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "input, at the last update": {
@@ -1003,7 +1003,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "slice [:]": {
@@ -1013,7 +1013,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 506,
+   "bytes": 503,
    "whole": true
   },
   "slice [1:]": {
@@ -1023,7 +1023,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 506,
+   "bytes": 503,
    "whole": true
   },
   "slice [:2]": {
@@ -1033,7 +1033,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 506,
+   "bytes": 503,
    "whole": true
   },
   "slice of a slice": {
@@ -1043,7 +1043,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 506,
+   "bytes": 503,
    "whole": true
   },
   "slice, written through b": {
@@ -1056,7 +1056,7 @@
    "code": [
     "transaction.commit(t, b, v)"
    ],
-   "bytes": 402,
+   "bytes": 400,
    "whole": true
   },
   "input or input": {
@@ -1066,7 +1066,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "local array": {
@@ -1076,7 +1076,7 @@
    "code": [
     "transaction.commit(t, a, b)"
    ],
-   "bytes": 402,
+   "bytes": 400,
    "whole": true
   },
   "slice of a local array": {
@@ -1086,7 +1086,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 506,
+   "bytes": 503,
    "whole": true
   },
   "content changed in a branch": {
@@ -1096,7 +1096,7 @@
    "code": [
     "transaction.commit(t, b, c)"
    ],
-   "bytes": 831,
+   "bytes": 828,
    "whole": true
   },
   "slice changed in a branch": {
@@ -1106,7 +1106,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 783,
+   "bytes": 780,
    "whole": true
   },
   "whole content changed": {
@@ -1116,7 +1116,7 @@
    "code": [
     "transaction.commit(t, b, c)"
    ],
-   "bytes": 831,
+   "bytes": 828,
    "whole": true
   },
   "input changed, second name": {
@@ -1126,7 +1126,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "input changed through b": {
@@ -1150,7 +1150,7 @@
    "code": [
     "transaction.commit(t, w, b)"
    ],
-   "bytes": 843,
+   "bytes": 820,
    "whole": true
   },
   "two names, new array": {
@@ -1163,7 +1163,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "list, content changed": {
@@ -1173,7 +1173,7 @@
    "code": [
     "transaction.commit(t, b, c)"
    ],
-   "bytes": 417,
+   "bytes": 414,
    "whole": true
   },
   "list, append": {
@@ -1183,7 +1183,7 @@
    "code": [
     "transaction.commit(t, b, c)"
    ],
-   "bytes": 421,
+   "bytes": 418,
    "whole": true
   },
   "list item": {
@@ -1193,7 +1193,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "list item, written later": {
@@ -1203,7 +1203,7 @@
    "code": [
     "transaction.commit(t, b, c)"
    ],
-   "bytes": 402,
+   "bytes": 400,
    "whole": true
   },
   "list with an input": {
@@ -1213,7 +1213,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 378,
+   "bytes": 375,
    "whole": true
   },
   "input inside a dict": {
@@ -1223,7 +1223,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "dict": {
@@ -1262,7 +1262,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 505,
+   "bytes": 492,
    "whole": true
   },
   "new array, then input": {
@@ -1272,7 +1272,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 505,
+   "bytes": 492,
    "whole": true
   },
   "input name gets another input": {
@@ -1282,7 +1282,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "input changed before every crash": {
@@ -1295,7 +1295,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 506,
+   "bytes": 503,
    "whole": true
   },
   "input list changed before every crash": {
@@ -1308,7 +1308,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 372,
+   "bytes": 369,
    "whole": true
   },
   "continue": {
@@ -1318,7 +1318,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 315,
+   "bytes": 313,
    "whole": true
   },
   "nested, second name of an input": {
@@ -1328,7 +1328,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 904,
+   "bytes": 900,
    "whole": true
   },
   "nested, second name of an input, list": {
@@ -1338,7 +1338,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 498,
+   "bytes": 494,
    "whole": true
   },
   "nested, second name of a local array": {
@@ -1351,7 +1351,7 @@
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 901,
+   "bytes": 897,
    "whole": true
   }
  }

@@ -16,8 +16,9 @@ together with `x`. So these variables are saved as follows (`checkpoint/links.py
 the loop again, so it has every object that existed when the loop started. Such an object is saved as a link: the
 variable that leads to it, and for a slice also its position. If the loop may change the object, its content is
 saved too, and a restart writes it back into the same object. The content of an input is not saved, because the
-original never saves inputs and they can be very large. A variable that cannot be saved is left out, as in the
-original. All other variables are saved as before.
+original never saves inputs and they can be very large. If one of these
+variables holds something that can neither be linked nor safely copied, such as a slice of a masked array, that save
+contains only what the original saves. All other variables are saved as before.
 
 `PYTHIA_FIXES=1,2,3` (the default) chooses the fixes. With `PYTHIA_FIXES=` the copy behaves like the original.
 
@@ -25,8 +26,8 @@ original. All other variables are saved as before.
 
 | Programs | Crashes tested | Wrong, original | Wrong, fixes 1 and 2 | Wrong, fixes 1, 2 and 3 |
 |---|---|---|---|---|
-| Small programs for cases 1, 2, 3 | 66 | 24 | 13 (all case 3) | 0 |
-| Small programs with second names and missing values | 81 (original), 85 (fixes) | 4 | 4 | 0 |
+| Small programs for cases 1, 2, 3 | 74 | 27 | 13 (all case 3) | 0 |
+| Small programs with second names and missing values | 109 (original), 113 (fixes) | 4 | 4 | 0 |
 | Programs of the paper (5) | 45 | 1 | 0 | 0 |
 | Training programs (12) | 129 | 1 | 0 | 0 |
 | Rebuilt scikit-learn loops (16, two settings each) | 270 | 14 | 0 | 0 |
@@ -53,11 +54,27 @@ is gone, and the time is the same within the noise. More is written only where t
 
 | Program | Bytes, original | Bytes, fixes 1, 2 and 3 | Time of one save, original | Time of one save, fixed |
 |---|---|---|---|---|
-| `early_stopping` (three runs) | 3,990, 3,705, 3,420 | 5,243, 5,030, 4,698 | 0.04 ms | 0.08 to 0.09 ms |
-| `nested_momentum` | 5,094 | 6,600 | 0.04 ms | 0.09 ms |
+| `early_stopping` (three runs) | 3,990, 3,705, 3,420 | 5,089, 4,887, 4,566 | 0.04 ms | 0.09 to 0.10 ms |
+| `nested_momentum` | 5,094 | 6,435 | 0.04 ms | 0.10 ms |
 
 A link to an input takes less than 50 bytes, and to a slice about 100, however large the input is. In a loop with links, the objects that exist
-at its start are listed once. That takes less than 0.01 ms for arrays, and 0.15 s for a list of 100,000 lists.
+at its start are listed once. That takes less than 0.01 ms for arrays. At most 1,000
+objects inside containers are listed. If an input holds more, a new list or array cannot be told from a part of the
+input, and the save contains only what the original saves.
+
+**The extra bytes can be large.** `work_array` makes an array in the outer loop, and the marked inner loop fills it
+again in every update. Fixes 2 and 3 save the whole array each time. The original does not, and is right here only
+by luck. Two small changes show this:
+
+| Program | Array saved by the original | Original | Array saved by the fixes | With the fixes |
+|---|---|---|---|---|
+| `work_array`: `buf[:] = i` in every update | no | right | yes | right |
+| `work_array_not_nested`: the same without the outer loop | yes | right | yes | right |
+| `work_array_needed`: `buf[i] = i + 1` in every update | no | wrong after 3 of 8 crashes | yes | right |
+
+So the fixes save what the original's own rule asks for. An array of 500,000 numbers made one such run take 1.0 s
+instead of 0.28 s. Fix 3 has the same effect for an array that is replaced in one branch. To avoid it, Pythia would need
+a new analysis that proves that the old content is never read.
 
 ## Does fix 1 cause new problems?
 

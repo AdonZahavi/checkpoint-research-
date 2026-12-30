@@ -734,8 +734,8 @@
   "without a crash": "right",
   "updates": 18,
   "saves": 18,
-  "bytes": 7920,
-  "largest": 440,
+  "bytes": 7722,
+  "largest": 429,
   "crashes": 11,
   "wrong after update": [],
   "errors": [],
@@ -777,8 +777,8 @@
   "without a crash": "right",
   "updates": 18,
   "saves": 15,
-  "bytes": 6600,
-  "largest": 440,
+  "bytes": 6435,
+  "largest": 429,
   "crashes": 11,
   "wrong after update": [],
   "errors": [],
@@ -796,8 +796,8 @@
   "without a crash": "right",
   "updates": 18,
   "saves": 15,
-  "bytes": 6600,
-  "largest": 440,
+  "bytes": 6435,
+  "largest": 429,
   "crashes": 11,
   "wrong after update": [],
   "errors": [],
@@ -1257,8 +1257,8 @@
   "without a crash": "right",
   "updates": 14,
   "saves": 14,
-  "bytes": 5243,
-  "largest": 451,
+  "bytes": 5089,
+  "largest": 440,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1300,8 +1300,8 @@
   "without a crash": "right",
   "updates": 14,
   "saves": 14,
-  "bytes": 5243,
-  "largest": 451,
+  "bytes": 5089,
+  "largest": 440,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1432,8 +1432,8 @@
   "without a crash": "right",
   "updates": 13,
   "saves": 13,
-  "bytes": 5030,
-  "largest": 451,
+  "bytes": 4887,
+  "largest": 440,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1475,8 +1475,8 @@
   "without a crash": "right",
   "updates": 13,
   "saves": 13,
-  "bytes": 5030,
-  "largest": 451,
+  "bytes": 4887,
+  "largest": 440,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1607,8 +1607,8 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 12,
-  "bytes": 4698,
-  "largest": 451,
+  "bytes": 4566,
+  "largest": 440,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1650,8 +1650,8 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 12,
-  "bytes": 4698,
-  "largest": 451,
+  "bytes": 4566,
+  "largest": 440,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1774,8 +1774,8 @@
   "without a crash": "right",
   "updates": 4,
   "saves": 4,
-  "bytes": 516,
-  "largest": 129,
+  "bytes": 512,
+  "largest": 128,
   "crashes": 4,
   "wrong after update": [],
   "errors": [],
@@ -1814,8 +1814,8 @@
   "without a crash": "right",
   "updates": 4,
   "saves": 3,
-  "bytes": 387,
-  "largest": 129,
+  "bytes": 384,
+  "largest": 128,
   "crashes": 4,
   "wrong after update": [],
   "errors": [],
@@ -3585,8 +3585,8 @@
   "without a crash": "right",
   "updates": 4,
   "saves": 4,
-  "bytes": 484,
-  "largest": 121,
+  "bytes": 480,
+  "largest": 120,
   "crashes": 4,
   "wrong after update": [],
   "errors": [],
@@ -3619,8 +3619,8 @@
   "without a crash": "right",
   "updates": 4,
   "saves": 3,
-  "bytes": 363,
-  "largest": 121,
+  "bytes": 360,
+  "largest": 120,
   "crashes": 4,
   "wrong after update": [],
   "errors": [],
@@ -3642,7 +3642,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 10
  },
  {
   "program": "swap_in_nested_loop",
@@ -3677,7 +3677,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 10
+  "continued from a save": 9
  },
  {
   "program": "swap_in_nested_loop",
@@ -3695,7 +3695,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 10
+  "continued from a save": 9
  },
  {
   "program": "swap_in_nested_loop",
@@ -3711,8 +3711,8 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 12,
-  "bytes": 2291,
-  "largest": 193,
+  "bytes": 2279,
+  "largest": 192,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -3750,8 +3750,8 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 9,
-  "bytes": 1717,
-  "largest": 193,
+  "bytes": 1708,
+  "largest": 192,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -3771,8 +3771,8 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 9,
-  "bytes": 1717,
-  "largest": 193,
+  "bytes": 1708,
+  "largest": 192,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -3884,8 +3884,8 @@
   "without a crash": "right",
   "updates": 3,
   "saves": 3,
-  "bytes": 541,
-  "largest": 181,
+  "bytes": 538,
+  "largest": 180,
   "crashes": 3,
   "wrong after update": [],
   "errors": [],
@@ -3924,8 +3924,8 @@
   "without a crash": "right",
   "updates": 3,
   "saves": 2,
-  "bytes": 360,
-  "largest": 180,
+  "bytes": 358,
+  "largest": 179,
   "crashes": 3,
   "wrong after update": [],
   "errors": [],
@@ -3947,7 +3947,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "every_second_row_input",
@@ -3998,7 +3998,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "every_second_row_input",
@@ -4012,12 +4012,12 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 12,
-  "bytes": 3612,
-  "largest": 301,
+  "bytes": 3600,
+  "largest": 300,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "every_second_row_input",
@@ -4035,7 +4035,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 9
  },
  {
   "program": "every_second_row_input",
@@ -4049,12 +4049,12 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 9,
-  "bytes": 2709,
-  "largest": 301,
+  "bytes": 2700,
+  "largest": 300,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 9
  },
  {
   "program": "every_second_row_input",
@@ -4068,12 +4068,12 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 9,
-  "bytes": 2709,
-  "largest": 301,
+  "bytes": 2700,
+  "largest": 300,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4091,7 +4091,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4158,8 +4158,8 @@
   "without a crash": "right",
   "updates": 9,
   "saves": 9,
-  "bytes": 1494,
-  "largest": 166,
+  "bytes": 1485,
+  "largest": 165,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
@@ -4195,12 +4195,12 @@
   "without a crash": "right",
   "updates": 9,
   "saves": 6,
-  "bytes": 996,
-  "largest": 166,
+  "bytes": 990,
+  "largest": 165,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 7
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4214,8 +4214,8 @@
   "without a crash": "right",
   "updates": 9,
   "saves": 6,
-  "bytes": 996,
-  "largest": 166,
+  "bytes": 990,
+  "largest": 165,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
@@ -4321,8 +4321,8 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 6,
-  "bytes": 996,
-  "largest": 166,
+  "bytes": 990,
+  "largest": 165,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
@@ -4358,8 +4358,8 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 5,
-  "bytes": 830,
-  "largest": 166,
+  "bytes": 825,
+  "largest": 165,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
@@ -4381,7 +4381,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 8
  },
  {
   "program": "object_slice",
@@ -4432,7 +4432,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "object_slice",
@@ -4446,8 +4446,8 @@
   "without a crash": "right",
   "updates": 9,
   "saves": 9,
-  "bytes": 1782,
-  "largest": 198,
+  "bytes": 1773,
+  "largest": 197,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
@@ -4469,7 +4469,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 8
  },
  {
   "program": "object_slice",
@@ -4483,12 +4483,12 @@
   "without a crash": "right",
   "updates": 9,
   "saves": 6,
-  "bytes": 1188,
-  "largest": 198,
+  "bytes": 1182,
+  "largest": 197,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 8
  },
  {
   "program": "object_slice",
@@ -4502,9 +4502,754 @@
   "without a crash": "right",
   "updates": 9,
   "saves": 6,
-  "bytes": 1188,
-  "largest": 198,
+  "bytes": 1182,
+  "largest": 197,
   "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "work_array",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 7
+ },
+ {
+  "program": "work_array",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "buf",
+   "i",
+   "r",
+   "s"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "work_array",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "work_array",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 1062,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "work_array",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "s",
+   "buf"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 66728,
+  "largest": 8341,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "work_array",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 5
+ },
+ {
+  "program": "work_array",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "s",
+   "buf"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 50046,
+  "largest": 8341,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "work_array",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "s",
+   "buf"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 50046,
+  "largest": 8341,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "work_array_not_nested",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "buf",
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 32960,
+  "largest": 8240,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_not_nested",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "buf",
+   "i",
+   "s"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "work_array_not_nested",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "buf",
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 32960,
+  "largest": 8240,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_not_nested",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "buf",
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 3,
+  "bytes": 24720,
+  "largest": 8240,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_not_nested",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "buf",
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 32960,
+  "largest": 8240,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_not_nested",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "buf",
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 4,
+  "bytes": 32960,
+  "largest": 8240,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_not_nested",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "buf",
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 3,
+  "bytes": 24720,
+  "largest": 8240,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_not_nested",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "buf",
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 4,
+  "saves": 3,
+  "bytes": 24720,
+  "largest": 8240,
+  "crashes": 4,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_needed",
+  "group": "case 2",
+  "version": "original",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [
+   1,
+   2,
+   3
+  ],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_needed",
+  "group": "case 2",
+  "version": "locals",
+  "names": [
+   "buf",
+   "i",
+   "r",
+   "s"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "work_array_needed",
+  "group": "case 2",
+  "version": "fixes off",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [
+   1,
+   2,
+   3
+  ],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_needed",
+  "group": "case 2",
+  "version": "fix 1",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 1062,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_needed",
+  "group": "case 2",
+  "version": "fix 2",
+  "names": [
+   "s",
+   "buf"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 66728,
+  "largest": 8341,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_needed",
+  "group": "case 2",
+  "version": "fix 3",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [
+   1,
+   2,
+   3
+  ],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_needed",
+  "group": "case 2",
+  "version": "fixes 1+2",
+  "names": [
+   "s",
+   "buf"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 50046,
+  "largest": 8341,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "work_array_needed",
+  "group": "case 2",
+  "version": "fixed",
+  "names": [
+   "s",
+   "buf"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 50046,
+  "largest": 8341,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 4
+ },
+ {
+  "program": "masked_array_input",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 7
+ },
+ {
+  "program": "masked_array_input",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "i",
+   "part",
+   "r",
+   "s"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "masked_array_input",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "masked_array_input",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 1062,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "masked_array_input",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "s",
+   "part"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1448,
+  "largest": 181,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "masked_array_input",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "s"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 1416,
+  "largest": 177,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "masked_array_input",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "s",
+   "part"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 1086,
+  "largest": 181,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "masked_array_input",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "s",
+   "part"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 1086,
+  "largest": 181,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "one_of_two",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "t"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 603,
+  "largest": 76,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "one_of_two",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "i",
+   "k",
+   "ks",
+   "m",
+   "r",
+   "t"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "one_of_two",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "t"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 603,
+  "largest": 76,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "one_of_two",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "t"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 452,
+  "largest": 76,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "one_of_two",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "t",
+   "ks",
+   "m"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 635,
+  "largest": 80,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "one_of_two",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "t"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 8,
+  "bytes": 603,
+  "largest": 76,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "one_of_two",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "t",
+   "ks",
+   "m"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 476,
+  "largest": 80,
+  "crashes": 8,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "one_of_two",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "t",
+   "ks",
+   "m"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 8,
+  "saves": 6,
+  "bytes": 476,
+  "largest": 80,
+  "crashes": 8,
   "wrong after update": [],
   "errors": [],
   "continued from a save": 8
@@ -4525,7 +5270,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 4
  },
  {
   "program": "nested_param",
@@ -4547,10 +5292,11 @@
   "wrong after update": [
    1,
    2,
+   4,
    5
   ],
   "errors": [],
-  "continued from a save": 4
+  "continued from a save": 5
  },
  {
   "program": "nested_param",
@@ -4586,7 +5332,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -4600,12 +5346,12 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 6,
-  "bytes": 1356,
-  "largest": 226,
+  "bytes": 1350,
+  "largest": 225,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -4637,12 +5383,12 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 4,
-  "bytes": 904,
-  "largest": 226,
+  "bytes": 900,
+  "largest": 225,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 4
  },
  {
   "program": "nested_param",
@@ -4656,12 +5402,12 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 4,
-  "bytes": 904,
-  "largest": 226,
+  "bytes": 900,
+  "largest": 225,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 6
  },
  {
   "program": "K-means, stops by itself",
