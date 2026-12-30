@@ -104,8 +104,14 @@ def owner(array):
     return array
 
 
-def view_of(array, offset, shape, strides, dtype):
-    """The part of `array` that starts `offset` bytes after its first byte."""
+def view_of(array, offset, shape, strides, dtype, layout=None):
+    """The part of `array` whose first number is `offset` bytes after its first byte. An array with gaps in memory, such as
+    `x[::2]`, has a `layout`: its strides. The part is then taken from the array that holds the memory."""
+    if layout is not None:
+        if array.strides != layout or not owner(array).flags.forc:
+            raise ValueError("Pythia 1.5 cannot restore an array: its place in memory is different after the restart")
+        offset += bounds(array)[0] - bounds(owner(array))[0]
+        array = owner(array)
     memory = array.reshape(-1, order="A").view(np.uint8)
     return np.ndarray(shape, dtype, memory, offset, strides)
 
@@ -113,8 +119,9 @@ def view_of(array, offset, shape, strides, dtype):
 def place_in(array, part):
     """The arguments that let `view_of` find `part` in `array`. None if it can't."""
     (low, high), (first, last) = bounds(array), bounds(part)
-    if array.flags.forc and low <= first and last <= high:
-        return first - low, part.shape, part.strides, part.dtype
+    if low <= first and last <= high and owner(array).flags.forc and (array.flags.forc or array.flags.writeable):
+        place = part.__array_interface__["data"][0] - low, part.shape, part.strides, part.dtype    # from its first number
+        return place if array.flags.forc else (*place, array.strides)
     return None
 
 
@@ -389,13 +396,16 @@ class Existing:
 
     def view(self, item):
         """The reference to part of an existing array, or None if `item` has its own memory."""
+        blocked = None
         for key, array in self.arrays or ():
-            if key in self.covered and share_memory(array, item):
+            if share_memory(array, item):
                 place = place_in(array, item)
-                if place is None:
-                    raise ValueError(f"Pythia 1.5 cannot save this loop: an array shares memory with {key[0]}")
-                self.used.add(key)
-                return "view", self.number[key], *place
+                if place is not None:         # also in an array that no checkpoint holds: it is the same after a restart
+                    self.used.add(key)
+                    return "view", self.number[key], *place
+                blocked = key if key in self.covered else blocked
+        if blocked:
+            raise ValueError(f"Pythia 1.5 cannot save this loop: an array shares memory with {blocked[0]}")
         return None
 
     def rest(self):
