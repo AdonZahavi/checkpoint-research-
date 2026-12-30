@@ -5,7 +5,7 @@
 Pythia can give a wrong result after a crash in three situations. All three are general code patterns, not properties of K-means. We repaired them in a separate copy of Pythia; the original is unchanged until the team agrees.
 
 - **The fixed copy restarted correctly after all 510 crashes** in our programs for the three cases, the paper’s programs, twelve training programs and sixteen rebuilt scikit-learn loops. The original was wrong after 40 of them.
-- **We found no program that worked after every crash with the original and fails with the fixed copy.** We also looked for one with random programs made to break the fixes. Fix 1 has two side effects, described under case 1.
+- **Fixes 2 and 3 are not ready: they can break a program that was right before.** This did not happen in the tests below, but an independent check found five small programs that the original gets right after every crash and the fixed copy gets wrong. They are described under Known limits. Fix 1 did not break any of the five; it has two side effects, described under case 1.
 - **In real programs that already worked, the fixes do not save more.** In the paper’s programs, the training programs and the scikit-learn loops, the saved variables are the same and the bytes are equal or lower.
 - **They save more where a needed variable was missing.** For early stopping that is 26% to 32% more bytes, and for momentum in a nested loop 25%. Without those bytes the result after a crash is wrong.
 
@@ -228,6 +228,33 @@ The analysis before the run takes 2% to 7% longer, on average per group. Saves w
 ## Known limits
 
 The three fixes do not make Pythia correct for every possible program. These are the situations we know of.
+
+### New problems caused by fixes 2 and 3
+
+The original is right after every crash in all five programs. Three of them already fail with fixes 1 and 2; the other two fail only when fix 3 is added.
+
+| Situation | Programs | What goes wrong |
+| --- | --- | --- |
+| The loop swaps the items of a list | 2 | After a restart the two items are exchanged, and the result is wrong |
+| A variable holds `d.keys()` | 2 | The program stops with an error at the first save, even without a crash |
+| The input is every second row of a bigger table, and a variable is a slice of it | 1 | After a restart the slice is a separate copy, and the result is wrong |
+
+This is the first one, shortened:
+
+```python
+c = [1]
+d = [2]
+total = 0
+for e in range(3):
+    rows = [c, d]
+    for i in range(n):  # type: int
+        rows[0] = c
+        rows[1] = d
+        total = total * 3 + c[0] + i
+        rows[0] = d
+        rows[1] = c
+return total
+```
 
 ### Limits of the fixes
 
