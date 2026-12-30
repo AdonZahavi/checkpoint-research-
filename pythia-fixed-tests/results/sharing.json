@@ -1,0 +1,1360 @@
+{
+ "original": {
+  "input": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input, at the first update": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input, at the last update": {
+   "wrong": [
+    4
+   ],
+   "wrong after two stops": 3,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice [:]": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice [1:]": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice [:2]": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice of a slice": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice, written through b": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 4, @location 90)"
+  },
+  "slice before the loop": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input or input": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "local array": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice of a local array": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "content changed in a branch": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice changed in a branch": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "whole content changed": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input changed, second name": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input changed through b": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "best = input weights": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t, w)"
+   ],
+   "bytes": 884,
+   "whole": true
+  },
+  "two names, new array": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 10, @location 130)"
+  },
+  "list": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list, content changed": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list, append": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list item": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list item, written later": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list with an input": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input inside a dict": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "dict": {
+   "refused": "AssertionError: BOT"
+  },
+  "input or new array": {
+   "wrong": [
+    4
+   ],
+   "wrong after two stops": 3,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "new array or input": {
+   "wrong": [
+    4
+   ],
+   "wrong after two stops": 3,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input name gets a new array": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 4, @param x, @param y)"
+  },
+  "input name gets a new array before the loop": {
+   "refused": "AssertionError: Expected Overloaded type, got BOT"
+  },
+  "input, then new array": {
+   "wrong": [
+    3,
+    4
+   ],
+   "wrong after two stops": 5,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "new array, then input": {
+   "wrong": [
+    3,
+    4
+   ],
+   "wrong after two stops": 5,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input name gets another input": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input changed before every crash": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input list changed before every crash": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "continue": {
+   "wrong": [
+    2,
+    3
+   ],
+   "wrong after two stops": 3,
+   "pairs": 3,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 225,
+   "whole": true
+  },
+  "nested, second name of an input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 24,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 1062,
+   "whole": true
+  },
+  "nested, second name of an input, list": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 24,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 453,
+   "whole": true
+  },
+  "nested, second name of a local array": {
+   "refused": "AssertionError: BOT"
+  },
+  "nested": {
+   "wrong": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "wrong after two stops": 15,
+   "pairs": 24,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 756,
+   "whole": true
+  }
+ },
+ "fixes 1+2": {
+  "input": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input, at the first update": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input, at the last update": {
+   "wrong": [
+    4
+   ],
+   "wrong after two stops": 3,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice [:]": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice [1:]": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice [:2]": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice of a slice": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice, written through b": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 4, @location 90)"
+  },
+  "slice before the loop": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input or input": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "local array": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice of a local array": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "content changed in a branch": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "slice changed in a branch": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "whole content changed": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input changed, second name": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input changed through b": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "best = input weights": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t, w)"
+   ],
+   "bytes": 884,
+   "whole": true
+  },
+  "two names, new array": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 10, @location 130)"
+  },
+  "list": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list, content changed": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list, append": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list item": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list item, written later": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "list with an input": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input inside a dict": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "dict": {
+   "refused": "AssertionError: BOT"
+  },
+  "input or new array": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 225,
+   "whole": true
+  },
+  "new array or input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 225,
+   "whole": true
+  },
+  "input name gets a new array": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 4, @param x, @param y)"
+  },
+  "input name gets a new array before the loop": {
+   "refused": "AssertionError: Expected Overloaded type, got BOT"
+  },
+  "input, then new array": {
+   "wrong": [
+    3,
+    4
+   ],
+   "wrong after two stops": 5,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "new array, then input": {
+   "wrong": [
+    3,
+    4
+   ],
+   "wrong after two stops": 5,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input name gets another input": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input changed before every crash": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "input list changed before every crash": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "continue": {
+   "wrong": [
+    2,
+    3
+   ],
+   "wrong after two stops": 3,
+   "pairs": 3,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 225,
+   "whole": true
+  },
+  "nested, second name of an input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 24,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 1350,
+   "whole": true
+  },
+  "nested, second name of an input, list": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 24,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 741,
+   "whole": true
+  },
+  "nested, second name of a local array": {
+   "refused": "AssertionError: BOT"
+  },
+  "nested": {
+   "wrong": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ],
+   "wrong after two stops": 15,
+   "pairs": 24,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 756,
+   "whole": true
+  }
+ },
+ "fixes 1+2+3": {
+  "input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "input, at the first update": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "input, at the last update": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "slice [:]": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 503,
+   "whole": true
+  },
+  "slice [1:]": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 503,
+   "whole": true
+  },
+  "slice [:2]": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 503,
+   "whole": true
+  },
+  "slice of a slice": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 503,
+   "whole": true
+  },
+  "slice, written through b": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 4, @location 90)"
+  },
+  "slice before the loop": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b, v)"
+   ],
+   "bytes": 400,
+   "whole": true
+  },
+  "input or input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "local array": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, a, b)"
+   ],
+   "bytes": 400,
+   "whole": true
+  },
+  "slice of a local array": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 503,
+   "whole": true
+  },
+  "content changed in a branch": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b, c)"
+   ],
+   "bytes": 828,
+   "whole": true
+  },
+  "slice changed in a branch": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 780,
+   "whole": true
+  },
+  "whole content changed": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b, c)"
+   ],
+   "bytes": 828,
+   "whole": true
+  },
+  "input changed, second name": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "input changed through b": {
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 6,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 300,
+   "whole": true
+  },
+  "best = input weights": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, w, b)"
+   ],
+   "bytes": 820,
+   "whole": true
+  },
+  "two names, new array": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 10, @location 130)"
+  },
+  "list": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "list, content changed": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b, c)"
+   ],
+   "bytes": 414,
+   "whole": true
+  },
+  "list, append": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b, c)"
+   ],
+   "bytes": 418,
+   "whole": true
+  },
+  "list item": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "list item, written later": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b, c)"
+   ],
+   "bytes": 400,
+   "whole": true
+  },
+  "list with an input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 375,
+   "whole": true
+  },
+  "input inside a dict": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "dict": {
+   "refused": "AssertionError: BOT"
+  },
+  "input or new array": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 225,
+   "whole": true
+  },
+  "new array or input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t)"
+   ],
+   "bytes": 225,
+   "whole": true
+  },
+  "input name gets a new array": {
+   "refused": "RuntimeError: Update with multiple self objects: Set(@location 4, @param x, @param y)"
+  },
+  "input name gets a new array before the loop": {
+   "refused": "AssertionError: Expected Overloaded type, got BOT"
+  },
+  "input, then new array": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 492,
+   "whole": true
+  },
+  "new array, then input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 492,
+   "whole": true
+  },
+  "input name gets another input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "input changed before every crash": {
+   "wrong": [
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 503,
+   "whole": true
+  },
+  "input list changed before every crash": {
+   "wrong": [
+    3,
+    4
+   ],
+   "wrong after two stops": 6,
+   "pairs": 7,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 369,
+   "whole": true
+  },
+  "continue": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 4,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 313,
+   "whole": true
+  },
+  "nested, second name of an input": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 24,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 1350,
+   "whole": true
+  },
+  "nested, second name of an input, list": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 24,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 741,
+   "whole": true
+  },
+  "nested, second name of a local array": {
+   "refused": "AssertionError: BOT"
+  },
+  "nested": {
+   "wrong": [],
+   "wrong after two stops": 0,
+   "pairs": 26,
+   "code": [
+    "transaction.commit(t, b)"
+   ],
+   "bytes": 897,
+   "whole": true
+  }
+ }
+}
