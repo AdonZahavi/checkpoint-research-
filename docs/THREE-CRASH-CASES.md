@@ -38,7 +38,7 @@ return labels(clusters)
 
 **How to reproduce it.** The time between the last save and its deletion is short: about 0.14 ms in a small program. Pythia’s own `--fuel` option cannot stop there, because it stops before a save. The process has to be killed right after the last save.
 
-**Fix 1.** Do not save after the last update. A restart then finds the save of update 5 and runs update 6 again, which computes `clusters`. There is one save fewer. For a loop over a range or a list nothing extra is saved. For a loop over enumerate, a dictionary or a set, every save is 66 to 68 bytes larger. The fix is inside Pythia, in the function that writes the checkpoint. The user’s training loop does not have to change.
+**Fix 1.** Do not save after the last update. A restart then finds the save of update 5 and runs update 6 again, which computes `clusters`. There is one save fewer. For a loop over a range or a list nothing extra is saved. For a loop over enumerate, a dictionary or a set, every save is 66 to 68 bytes larger; the newest version no longer adds these bytes in the enumerate and dictionary programs we ran again. The fix is inside Pythia, in the function that writes the checkpoint. The user’s training loop does not have to change.
 
 ### When K-means has this problem
 
@@ -58,7 +58,7 @@ Fix 1 changes only what happens after a crash behind the last save. The restart 
 | The loop uses numpy’s global random numbers | The result is wrong. In the original it is already wrong after every earlier save. A generator kept in a variable is right. |
 | Fix 1 is used without fix 2 for a loop inside another loop (case 2) | The result is wrong. With fix 2 it is right. |
 
-Fix 1 alone did not break any program that was right after every crash. In versions up to f68894a it could make a program that already has the problem of case 2 fail at one more moment: an independent check ran 302 programs with nested loops, and 37 wrong ones failed at more moments. The newest version, commit e0def01, keeps the last save when a needed variable is missing from it. With it, none of the 302 programs fails at more moments than with the original, and 14 fail at fewer. Seven other programs are still wrong at one more moment, after the last save. In five of them the loop changes an input through a part of it, such as a slice. In the other two a variable gets the same value in every update. The original already gets all seven wrong after earlier saves. One program of case 1 is not repaired and behaves as with the original: its loop changes an input, and changes the result in only one branch. In 373 more random programs with fix 1 alone, no crash gave a wrong result where the original was right. Loops with one update, no update, a growing list, a dictionary and a data loader also restart correctly.
+Fix 1 alone did not break any program that was right after every crash. In versions up to f68894a it could make a program that already has the problem of case 2 fail at one more moment: an independent check ran 302 programs with nested loops, and 37 wrong ones failed at more moments. Version e0def01 keeps the last save when a needed variable is missing from it, or when the loop changes an input. With it, none of the 302 programs failed at more moments than with the original, but seven other programs still did. The newest version, commit 0681868, repairs these seven: they now fail at the same moments as with the original. It also removes the extra bytes for enumerate and dictionary loops. The price is that a case 1 loop that also changes an input is not repaired, and behaves as with the original. The 302 programs have not been run again on this version. In 373 more random programs with fix 1 alone, no crash gave a wrong result where the original was right. Loops with one update, no update, a growing list, a dictionary and a data loader also restart correctly.
 
 ## Case 2: the marked loop is inside another loop
 
@@ -260,7 +260,7 @@ return total
 
 #### The newest version
 
-The results in this document are for commit 7a1e636. The newest version, commit e0def01, repairs the five programs above and two more that were found later. These problems remain, both with fixes 1 and 2 and with all three:
+The results in this document are for commit 7a1e636. The newest version, commit 0681868, repairs the five programs above and two more that were found later. These problems remain, both with fixes 1 and 2 and with all three:
 
 | Situation | What goes wrong |
 | --- | --- |
