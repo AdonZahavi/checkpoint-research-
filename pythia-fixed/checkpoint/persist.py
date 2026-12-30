@@ -140,6 +140,7 @@ class Loader:
         env,
         added: tuple[bool, ...] = (),
         shared: bool = True,
+        inputs: tuple[str, ...] = (),
     ) -> None:
         module_filename = pathlib.Path(module_filename)
         tag = module_filename.parent.name
@@ -160,7 +161,7 @@ class Loader:
         self.added = added
         self.shared = shared
         self.env = dict(env) if added and self._now_recovering() else None
-        self.start = links.StartObjects(env) if added else None
+        self.start = links.StartObjects(env, inputs) if added else None
 
         self.fuel = read_fuel()
         self.i = -1

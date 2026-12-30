@@ -216,3 +216,25 @@ def test_replaced_array_is_not_kept_in_memory():
     start, gone = links.StartObjects(env), weakref.ref(env["w"])
     del env["w"]
     assert gone() is None and start.found
+
+
+def test_content_of_an_input_is_not_saved():
+    def env():
+        inner = np.zeros(1000)
+        return {"b": inner, "x": [inner, [1]], "a": np.zeros(1000)}
+
+    before, after = env(), env()
+    start = links.StartObjects(before, inputs=("x",))
+    before["a"][0] = before["b"][0] = 5
+    before["x"][1].append(9)
+    args = before["b"][1:], before["x"][1], before["x"]
+    data = links.dumps(start, 0, args, None, (True,) * 3, False)
+    assert len(data) < 500
+    part, item, x = links.load(io.BytesIO(data), after, (True,) * 3, False)[1]
+    assert x is after["x"] and item is x[1] and item == [1]
+    after["b"][1] = 7
+    assert part[0] == 7 and after["b"][0] == 0
+    # A local array keeps its content.
+    data = links.dumps(start, 0, (before["a"],), None, (True,), False)
+    [a] = links.load(io.BytesIO(data), after, (True,), False)[1]
+    assert a is after["a"] and a[0] == 5

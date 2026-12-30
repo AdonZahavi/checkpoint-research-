@@ -1623,10 +1623,15 @@ def find_changed(
             any(map(may_be_parameter, some)) and any(map(may_be_parameter, more))
         )
 
-    changed = {obj for tp in ends for obj, fields in tp.dirty.items() if fields}
-    parameters = {obj for obj in changed if isinstance(obj, Param)}
+    # Parameters do not count as changed: the content of an input is never saved.
+    changed = {
+        obj
+        for tp in ends
+        for obj, fields in tp.dirty.items()
+        if fields and not isinstance(obj, Param)
+    }
     result = {
-        name: bool(reached[name] & changed) or may_share(reached[name], parameters)
+        name: bool(reached[name] & changed)
         for name in sorted(added)
         if reached[name]
     }

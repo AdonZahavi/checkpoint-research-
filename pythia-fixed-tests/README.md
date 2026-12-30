@@ -15,7 +15,8 @@ Fixes 2 and 3 save variables that the original does not save. A copy of such a v
 together with `x`. So these variables are saved as follows (`checkpoint/links.py`). A restart runs the code before
 the loop again, so it has every object that existed when the loop started. Such an object is saved as a link: the
 variable that leads to it, and for a slice also its position. If the loop may change the object, its content is
-saved too, and a restart writes it back into the same object. All other variables are saved as before.
+saved too, and a restart writes it back into the same object. The content of an input is not saved, because the
+original never saves inputs and they can be very large. All other variables are saved as before.
 
 `PYTHIA_FIXES=1,2,3` (the default) chooses the fixes. With `PYTHIA_FIXES=` the copy behaves like the original.
 
@@ -29,7 +30,7 @@ saved too, and a restart writes it back into the same object. All other variable
 | Training programs (12) | 129 | 1 | 0 | 0 |
 | Rebuilt scikit-learn loops (16, two settings each) | 270 | 14 | 0 | 0 |
 | Random programs (755, seeds 4 and 5) | 2,887 (original), 2,896 (fixes) | 207 | 45 | 0 |
-| Random programs that share lists, arrays and inputs (443, seeds 51 to 54) | 2,337 (original), 2,340 (fixes) | 1,048 | 1,115 | 1,072 |
+| Random programs that share lists, arrays and inputs (443, seeds 51 to 54) | 2,337 (original), 2,340 (fixes) | 1,048 | 1,115 | 1,075 |
 
 No program that is right after every crash with the original is wrong with the fixes. The last row was made to
 be difficult: most of its loops write into an input, and no version saves that (see Known limits). There, 137
@@ -37,8 +38,8 @@ programs that the original already gets wrong are wrong at one more moment. The 
 earlier version, that saved copies instead of links, turned 37 right programs of that row into wrong ones.
 
 `sharing.py` tests 41 small programs with slices, items of lists and dicts, and inputs that change. Six are
-refused by every version. Each of the others is stopped once and twice. With all fixes, only the program that
-writes into an input is wrong, and it is wrong with the original too.
+refused by every version. Each of the others is stopped once and twice. With all fixes, three programs are
+wrong. All three write into an input, and are wrong with the original too.
 
 **Size and time.** In the 49 runs of the paper's programs, training programs and scikit-learn loops, the fixed
 copy saves the same variables as the original. It never writes more bytes, because the save after the last update
@@ -71,6 +72,7 @@ original was right. The same holds when the marked loop goes over a dict.
 ## Known limits
 
 * `param_write`: wrong in all versions. The loop writes into an input, and Pythia never saves the inputs.
+* An input counts as an input only if the function never gives its name another value.
 * `single_end_param`: wrong in all versions. The original itself saves a second name for an input as a copy.
   The fixes do not change how the original's own variables are saved.
 * `view_write`: wrong in all versions. It is not among the three cases.

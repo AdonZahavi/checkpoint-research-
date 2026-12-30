@@ -3642,7 +3642,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 5
  },
  {
   "program": "nested_param",
@@ -3668,7 +3668,7 @@
    5
   ],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 5
  },
  {
   "program": "nested_param",
@@ -3686,7 +3686,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 5
  },
  {
   "program": "nested_param",
@@ -3704,7 +3704,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 4
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -3718,12 +3718,12 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 6,
-  "bytes": 2070,
-  "largest": 345,
+  "bytes": 1248,
+  "largest": 208,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 4
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -3741,7 +3741,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 4
+  "continued from a save": 5
  },
  {
   "program": "nested_param",
@@ -3755,8 +3755,8 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 4,
-  "bytes": 1380,
-  "largest": 345,
+  "bytes": 832,
+  "largest": 208,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
@@ -3774,8 +3774,8 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 4,
-  "bytes": 1380,
-  "largest": 345,
+  "bytes": 832,
+  "largest": 208,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],

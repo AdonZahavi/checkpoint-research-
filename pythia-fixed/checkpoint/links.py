@@ -4,7 +4,8 @@ A copy of such a variable can be wrong after a restart. If `b` is a second name 
 the restarted program would have two objects where there was one. A restarted program runs again
 everything before the loop, so it has every object that existed when the loop started. Such an
 object is therefore saved as a link: the variable that leads to it. If the loop may have changed
-the object, its content is saved too, and is written back into the object itself.
+the object, its content is saved too, and is written back into the object itself. The content of an
+input is not saved: the original Pythia never saves inputs, and they can be very large.
 """
 
 import pickle
@@ -75,12 +76,18 @@ def overwrite(obj, new) -> bool:
 class StartObjects:
     """The objects that exist when the loop starts, and a path to each of them."""
 
-    def __init__(self, env: dict[str, object]) -> None:
+    def __init__(
+        self, env: dict[str, object], inputs: typing.Collection[str] = ()
+    ) -> None:
+        """`inputs`: the parameters of the function that it never assigns."""
         self.found: dict[int, tuple] = (
             {}
         )  # a weak reference or the object, and the path
         self.arrays: dict[int, list[int]] = {}
-        work = [(obj, (name,)) for name, obj in reversed(env.items())]
+        self.inputs: set[int] = set()  # and the owners of their memory
+        # The last one is taken first. So what an input reaches gets a path from that input.
+        work = [(obj, (name,)) for name, obj in env.items() if name not in inputs]
+        work += [(obj, (name,)) for name, obj in env.items() if name in inputs]
         while work:
             obj, path = work.pop()
             if type(obj) in LEAVES or id(obj) in self.found:
@@ -92,8 +99,12 @@ class StartObjects:
                 except TypeError:
                     pass
             self.found[id(obj)] = weak, strong, path
+            if path[0] in inputs:
+                self.inputs.add(id(obj))
             if is_array(obj):
                 self.arrays.setdefault(id(owner(obj)), []).append(id(obj))
+                if path[0] in inputs:
+                    self.inputs.add(id(owner(obj)))
             work += [
                 (part, (*path, key))
                 for key, part in parts(obj)
@@ -107,6 +118,12 @@ class StartObjects:
     def path(self, obj) -> typing.Optional[Path]:
         known, path = self.get(id(obj))
         return path if known is obj else None
+
+    def is_input(self, obj) -> bool:
+        """For an object that has a path, or an array that is a part of one."""
+        return id(obj) in self.inputs or (
+            is_array(obj) and id(owner(obj)) in self.inputs
+        )
 
     def view(self, obj) -> typing.Optional[Link]:
         """If array `obj` is a part of an array from the start: where it lies there."""
@@ -132,6 +149,7 @@ class Pickler(pickle.Pickler):
         super().__init__(file, protocol=5)
         self.start = start
         self.with_content = True
+        self.with_inputs = True  # also the content of inputs
         self.whole: dict[int, object] = {}  # content is saved, or the object is copied
 
     def persistent_id(self, obj) -> typing.Optional[Link]:
@@ -142,7 +160,7 @@ class Pickler(pickle.Pickler):
             path, part = self.start.view(obj) or (None, None)
         if path is None:
             return None
-        if not self.with_content:
+        if not self.with_content or (not self.with_inputs and self.start.is_input(obj)):
             return path, part, None
         new = content(obj)
         # From now on: a link without the content, or the copy that the pickler remembers.
@@ -189,6 +207,7 @@ def dumps(
     (pickler if shared else pickle.Pickler(file, protocol=5)).dump(
         (i, args[:first], iterator)
     )
+    pickler.with_inputs = False
     pickler.dump([arg for arg, changed in zip(args[first:], added) if changed])
     pickler.with_content = False
     pickler.dump([arg for arg, changed in zip(args[first:], added) if not changed])

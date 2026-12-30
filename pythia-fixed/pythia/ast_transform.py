@@ -73,6 +73,17 @@ def make_assign(variables: typing.Iterable[str], value: ast.expr):
     )
 
 
+def unassigned_parameters(function: ast.FunctionDef) -> tuple[str, ...]:
+    """The parameters that always hold the object that the caller gave."""
+    assigned = {
+        n.id
+        for n in ast.walk(function)
+        if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load)
+    }
+    names = [n.arg for n in ast.walk(function.args) if isinstance(n, ast.arg)]
+    return tuple(name for name in names if name not in assigned)
+
+
 def names_with_value(function: ast.FunctionDef) -> dict[int, set[str]]:
     """For every loop, by line: the variables that surely have a value at the end of its
     body. Anything this simple check does not understand counts as "maybe not"."""
@@ -127,12 +138,13 @@ def make_for(
     maybe_unbound: typing.Container[str] = (),
     added: typing.Mapping[str, bool] = types.MappingProxyType({}),
     shared: bool = False,
+    inputs: tuple[str, ...] = (),
 ) -> ast.With:
     # The variables that only fixes 2 and 3 save come last; see checkpoint/links.py.
     dirty = (*sorted(_dirty - set(added)), *sorted(added))
     links = ""
     if added:
-        links = f", added={tuple(added[x] for x in sorted(added))}, shared={shared}"
+        links = f", added={tuple(added[x] for x in sorted(added))}, shared={shared}, inputs={inputs}"
     parse_expression = Parser(filename).parse_expression
     parse_statement = Parser(filename).parse_statement
     saved = [
@@ -219,7 +231,9 @@ class DirtyTransformer(ast.NodeTransformer):
         filename: pathlib.Path,
         dirty_per_line: dict[int, set[str]],
         with_value: typing.Optional[dict[int, set[str]]] = None,
+        inputs: tuple[str, ...] = (),
     ) -> None:
+        self.inputs = inputs
         self.filename = filename
         self.dirty_per_line = dirty_per_line
         self.with_value = with_value
@@ -237,7 +251,13 @@ class DirtyTransformer(ast.NodeTransformer):
         )
         saved = dirty if isinstance(dirty, Saved) else Saved(dirty, {}, False)
         return make_for(
-            for_loop, self.filename, dirty, maybe_unbound, saved.added, saved.shared
+            for_loop,
+            self.filename,
+            dirty,
+            maybe_unbound,
+            saved.added,
+            saved.shared,
+            self.inputs,
         )
 
 
@@ -268,7 +288,9 @@ class Compiler(ast.NodeTransformer):
         with_value = (
             names_with_value(function) if {2, 3} & FIXES and not self.naive else None
         )
-        res = DirtyTransformer(self.filename, dirty, with_value).visit(function)
+        res = DirtyTransformer(
+            self.filename, dirty, with_value, unassigned_parameters(function)
+        ).visit(function)
         assert isinstance(res, ast.FunctionDef)
         if self.naive:
             locals = tuple(sorted(set.union(*dirty.values())))
