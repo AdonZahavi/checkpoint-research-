@@ -58,7 +58,7 @@ Fix 1 changes only what happens after a crash behind the last save. The restart 
 | The loop uses numpy’s global random numbers | The result is wrong. In the original it is already wrong after every earlier save. A generator kept in a variable is right. |
 | Fix 1 is used without fix 2 for a loop inside another loop (case 2) | The result is wrong. With fix 2 it is right. |
 
-Fixes 1 and 2 should therefore go into Pythia together. In 373 more random programs with fix 1 alone, no crash gave a wrong result where the original was right. Loops with one update, no update, a growing list, a dictionary and a data loader also restart correctly.
+Fix 1 alone did not break any program that was right after every crash, but it can make a program that already has the problem of case 2 fail at one more moment. An independent check ran 302 programs with nested loops: none of the 250 right ones broke, 37 wrong ones failed at more moments, and 8 at fewer. In 373 more random programs with fix 1 alone, no crash gave a wrong result where the original was right. Loops with one update, no update, a growing list, a dictionary and a data loader also restart correctly.
 
 ## Case 2: the marked loop is inside another loop
 
