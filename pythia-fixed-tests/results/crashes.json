@@ -533,18 +533,17 @@
   "names": [
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 450,
+  "saves": 8,
+  "bytes": 600,
   "largest": 75,
   "crashes": 8,
   "wrong after update": [
    1,
    2,
-   3,
-   4
+   3
   ],
   "errors": [],
   "continued from a save": 4
@@ -704,11 +703,11 @@
   "names": [
    "weights"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 18,
-  "saves": 15,
-  "bytes": 4245,
+  "saves": 18,
+  "bytes": 5094,
   "largest": 283,
   "crashes": 11,
   "wrong after update": [
@@ -716,8 +715,7 @@
    2,
    3,
    4,
-   5,
-   6
+   5
   ],
   "errors": [],
   "continued from a save": 6
@@ -870,11 +868,11 @@
   "group": "case 3",
   "version": "fix 1",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [
@@ -930,11 +928,11 @@
   "group": "case 3",
   "version": "fixes 1+2",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [
@@ -1035,11 +1033,11 @@
   "names": [
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 3,
-  "saves": 2,
-  "bytes": 150,
+  "saves": 3,
+  "bytes": 225,
   "largest": 75,
   "crashes": 3,
   "wrong after update": [
@@ -1098,11 +1096,11 @@
   "names": [
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 3,
-  "saves": 2,
-  "bytes": 150,
+  "saves": 3,
+  "bytes": 225,
   "largest": 75,
   "crashes": 3,
   "wrong after update": [
@@ -1207,7 +1205,7 @@
    "wait",
    "weights"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 14,
   "saves": 14,
@@ -1272,7 +1270,7 @@
    "wait",
    "weights"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 14,
   "saves": 14,
@@ -1382,7 +1380,7 @@
    "wait",
    "weights"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 13,
   "saves": 13,
@@ -1447,7 +1445,7 @@
    "wait",
    "weights"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 13,
   "saves": 13,
@@ -1557,7 +1555,7 @@
    "wait",
    "weights"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 12,
   "saves": 12,
@@ -1622,7 +1620,7 @@
    "wait",
    "weights"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 12,
   "saves": 12,
@@ -1725,11 +1723,11 @@
   "group": "care",
   "version": "fix 1",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [
@@ -1786,11 +1784,11 @@
   "group": "care",
   "version": "fixes 1+2",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [
@@ -1878,11 +1876,11 @@
   "group": "care",
   "version": "fix 1",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [],
@@ -1928,11 +1926,11 @@
   "group": "care",
   "version": "fixes 1+2",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [],
@@ -3013,11 +3011,11 @@
   "group": "limit",
   "version": "fix 1",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [
@@ -3076,11 +3074,11 @@
   "group": "limit",
   "version": "fixes 1+2",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [
@@ -3097,11 +3095,11 @@
   "group": "limit",
   "version": "fixed",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [
@@ -3547,11 +3545,11 @@
   "group": "care",
   "version": "fix 1",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [],
@@ -3597,11 +3595,11 @@
   "group": "care",
   "version": "fixes 1+2",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
   "wrong after update": [],
@@ -3642,7 +3640,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 10
+  "continued from a save": 9
  },
  {
   "program": "swap_in_nested_loop",
@@ -3686,11 +3684,11 @@
   "names": [
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 12,
-  "saves": 9,
-  "bytes": 682,
+  "saves": 12,
+  "bytes": 911,
   "largest": 78,
   "crashes": 10,
   "wrong after update": [],
@@ -3734,7 +3732,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 10
  },
  {
   "program": "swap_in_nested_loop",
@@ -3776,7 +3774,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 10
+  "continued from a save": 9
  },
  {
   "program": "swap_in_branch",
@@ -3840,12 +3838,12 @@
    "rows",
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 3,
-  "saves": 2,
-  "bytes": 178,
-  "largest": 89,
+  "saves": 3,
+  "bytes": 268,
+  "largest": 90,
   "crashes": 3,
   "wrong after update": [],
   "errors": [],
@@ -3899,12 +3897,12 @@
    "rows",
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 3,
-  "saves": 2,
-  "bytes": 178,
-  "largest": 89,
+  "saves": 3,
+  "bytes": 268,
+  "largest": 90,
   "crashes": 3,
   "wrong after update": [],
   "errors": [],
@@ -3947,7 +3945,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 9
  },
  {
   "program": "every_second_row_input",
@@ -3989,16 +3987,16 @@
   "names": [
    "score"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 12,
-  "saves": 9,
-  "bytes": 1593,
+  "saves": 12,
+  "bytes": 2124,
   "largest": 177,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "every_second_row_input",
@@ -4017,7 +4015,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 9
  },
  {
   "program": "every_second_row_input",
@@ -4035,7 +4033,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 7
  },
  {
   "program": "every_second_row_input",
@@ -4073,7 +4071,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 6
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4091,7 +4089,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 9
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4135,11 +4133,11 @@
   "names": [
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 9,
-  "saves": 6,
-  "bytes": 450,
+  "saves": 9,
+  "bytes": 675,
   "largest": 75,
   "crashes": 9,
   "wrong after update": [],
@@ -4163,7 +4161,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4200,7 +4198,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 9
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4219,7 +4217,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 9
  },
  {
   "program": "dict_keys_in_branch",
@@ -4280,11 +4278,11 @@
   "names": [
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 6,
-  "saves": 5,
-  "bytes": 375,
+  "saves": 6,
+  "bytes": 450,
   "largest": 75,
   "crashes": 6,
   "wrong after update": [],
@@ -4335,11 +4333,11 @@
   "names": [
    "total"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 6,
-  "saves": 5,
-  "bytes": 375,
+  "saves": 6,
+  "bytes": 450,
   "largest": 75,
   "crashes": 6,
   "wrong after update": [],
@@ -4423,16 +4421,16 @@
   "names": [
    "t"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 9,
-  "saves": 6,
-  "bytes": 492,
+  "saves": 9,
+  "bytes": 738,
   "largest": 82,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 8
  },
  {
   "program": "object_slice",
@@ -4469,7 +4467,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 6
  },
  {
   "program": "object_slice",
@@ -4482,13 +4480,13 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 9,
-  "saves": 6,
-  "bytes": 1182,
+  "saves": 9,
+  "bytes": 1773,
   "largest": 197,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "object_slice",
@@ -4501,13 +4499,13 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 9,
-  "saves": 6,
-  "bytes": 1182,
+  "saves": 9,
+  "bytes": 1773,
   "largest": 197,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 9
  },
  {
   "program": "work_array",
@@ -4567,16 +4565,16 @@
   "names": [
    "s"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 1062,
+  "saves": 8,
+  "bytes": 1416,
   "largest": 177,
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "work_array",
@@ -4613,7 +4611,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 8
  },
  {
   "program": "work_array",
@@ -4866,18 +4864,17 @@
   "names": [
    "s"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 1062,
+  "saves": 8,
+  "bytes": 1416,
   "largest": 177,
   "crashes": 8,
   "wrong after update": [
    1,
    2,
-   3,
-   4
+   3
   ],
   "errors": [],
   "continued from a save": 4
@@ -4977,7 +4974,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 6
  },
  {
   "program": "masked_array_input",
@@ -5019,11 +5016,11 @@
   "names": [
    "s"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 1062,
+  "saves": 8,
+  "bytes": 1416,
   "largest": 177,
   "crashes": 8,
   "wrong after update": [],
@@ -5047,7 +5044,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "masked_array_input",
@@ -5078,13 +5075,13 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 1086,
+  "saves": 8,
+  "bytes": 1448,
   "largest": 181,
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "masked_array_input",
@@ -5097,8 +5094,8 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 1086,
+  "saves": 8,
+  "bytes": 1448,
   "largest": 181,
   "crashes": 8,
   "wrong after update": [],
@@ -5165,11 +5162,11 @@
   "names": [
    "t"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 452,
+  "saves": 8,
+  "bytes": 603,
   "largest": 76,
   "crashes": 8,
   "wrong after update": [],
@@ -5226,8 +5223,8 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 476,
+  "saves": 8,
+  "bytes": 635,
   "largest": 80,
   "crashes": 8,
   "wrong after update": [],
@@ -5246,8 +5243,8 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 8,
-  "saves": 6,
-  "bytes": 476,
+  "saves": 8,
+  "bytes": 635,
   "largest": 80,
   "crashes": 8,
   "wrong after update": [],
@@ -5270,7 +5267,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 4
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -5292,7 +5289,6 @@
   "wrong after update": [
    1,
    2,
-   4,
    5
   ],
   "errors": [],
@@ -5323,11 +5319,11 @@
   "names": [
    "t"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 6,
-  "saves": 4,
-  "bytes": 708,
+  "saves": 6,
+  "bytes": 1062,
   "largest": 177,
   "crashes": 6,
   "wrong after update": [],
@@ -5369,7 +5365,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 5
  },
  {
   "program": "nested_param",
@@ -5382,13 +5378,13 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 6,
-  "saves": 4,
-  "bytes": 900,
+  "saves": 6,
+  "bytes": 1350,
   "largest": 225,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 4
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -5401,13 +5397,13 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 6,
-  "saves": 4,
-  "bytes": 900,
+  "saves": 6,
+  "bytes": 1350,
   "largest": 225,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 5
  },
  {
   "program": "K-means, stops by itself",
@@ -5453,6 +5449,24 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "K-means, stops by itself",
+  "group": "paper",
+  "version": "fix 1",
+  "names": [
+   "centroids"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 22,
+  "saves": 22,
+  "bytes": 5940,
+  "largest": 270,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
  },
  {
   "program": "K-means, stops by itself",
@@ -5536,6 +5550,24 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "K-means, uses all 6 updates",
+  "group": "paper",
+  "version": "fix 1",
+  "names": [
+   "centroids"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 5,
+  "bytes": 1345,
+  "largest": 269,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
  },
  {
   "program": "K-means, uses all 6 updates",
@@ -5633,6 +5665,25 @@
  {
   "program": "OMP",
   "group": "paper",
+  "version": "fix 1",
+  "names": [
+   "S",
+   "target"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 5,
+  "bytes": 3760,
+  "largest": 768,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "OMP",
+  "group": "paper",
   "version": "fixes 1+2",
   "names": [
    "S",
@@ -5714,6 +5765,25 @@
  {
   "program": "Pivoter",
   "group": "paper",
+  "version": "fix 1",
+  "names": [
+   "counter",
+   "root_to_leaf_path"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 77,
+  "saves": 77,
+  "bytes": 13339,
+  "largest": 177,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "Pivoter",
+  "group": "paper",
   "version": "fixes 1+2",
   "names": [
    "counter",
@@ -5786,6 +5856,22 @@
  {
   "program": "Noploop",
   "group": "paper",
+  "version": "fix 1",
+  "names": [],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 20,
+  "saves": 19,
+  "bytes": 1368,
+  "largest": 72,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "Noploop",
+  "group": "paper",
   "version": "fixes 1+2",
   "names": [],
   "same code as the original": true,
@@ -5852,6 +5938,24 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "forest",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "trees"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 20,
+  "saves": 19,
+  "bytes": 246603,
+  "largest": 25199,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
  },
  {
   "program": "forest",
@@ -5931,6 +6035,26 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "gmm",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "means",
+   "variances",
+   "weights"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 15,
+  "saves": 14,
+  "bytes": 9120,
+  "largest": 683,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
  },
  {
   "program": "gmm",
@@ -6018,6 +6142,27 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "mlp",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "hidden_bias",
+   "hidden_weights",
+   "output_bias",
+   "output_weights"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 35,
+  "saves": 34,
+  "bytes": 54026,
+  "largest": 1589,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
  },
  {
   "program": "mlp",
@@ -6123,6 +6268,34 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "tree",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "count",
+   "known",
+   "levels",
+   "members",
+   "parents",
+   "pending",
+   "sides",
+   "splitter",
+   "stack",
+   "table",
+   "top"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 127,
+  "saves": 126,
+  "bytes": 1674266,
+  "largest": 13573,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
  },
  {
   "program": "tree",
@@ -6245,6 +6418,33 @@
  {
   "program": "tree_routed",
   "group": "models",
+  "version": "fix 1",
+  "names": [
+   "count",
+   "known",
+   "levels",
+   "parents",
+   "pending",
+   "sides",
+   "splitter",
+   "stack",
+   "table",
+   "top"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 127,
+  "saves": 126,
+  "bytes": 739884,
+  "largest": 5882,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "tree_routed",
+  "group": "models",
   "version": "fixes 1+2",
   "names": [
    "count",
@@ -6341,6 +6541,25 @@
  {
   "program": "bayes",
   "group": "models",
+  "version": "fix 1",
+  "names": [
+   "class_count",
+   "feature_count"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 32,
+  "saves": 31,
+  "bytes": 26970,
+  "largest": 870,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "bayes",
+  "group": "models",
   "version": "fixes 1+2",
   "names": [
    "class_count",
@@ -6416,6 +6635,25 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "logistic",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "bias",
+   "weights"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 35,
+  "saves": 34,
+  "bytes": 10880,
+  "largest": 320,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
  },
  {
   "program": "logistic",
@@ -6500,6 +6738,25 @@
  {
   "program": "poly",
   "group": "models",
+  "version": "fix 1",
+  "names": [
+   "bias",
+   "weights"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 35,
+  "saves": 34,
+  "bytes": 20672,
+  "largest": 608,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
+ },
+ {
+  "program": "poly",
+  "group": "models",
   "version": "fixes 1+2",
   "names": [
    "bias",
@@ -6576,6 +6833,24 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "als",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "items"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 15,
+  "saves": 14,
+  "bytes": 20566,
+  "largest": 1469,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
  },
  {
   "program": "als",
@@ -6657,6 +6932,26 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "hmm",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "emit",
+   "start",
+   "trans"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 15,
+  "saves": 14,
+  "bytes": 7210,
+  "largest": 515,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
  },
  {
   "program": "hmm",
@@ -6750,6 +7045,27 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "lora",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "query_down",
+   "query_up",
+   "value_down",
+   "value_up"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 35,
+  "saves": 34,
+  "bytes": 27778,
+  "largest": 817,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
  },
  {
   "program": "lora",
@@ -6855,6 +7171,33 @@
   "wrong after update": [],
   "errors": [],
   "continued from a save": 0
+ },
+ {
+  "program": "dqn",
+  "group": "models",
+  "version": "fix 1",
+  "names": [
+   "b1",
+   "b2",
+   "memory",
+   "situation",
+   "target_b1",
+   "target_b2",
+   "target_w1",
+   "target_w2",
+   "w1",
+   "w2"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 300,
+  "saves": 299,
+  "bytes": 7430536,
+  "largest": 24853,
+  "crashes": 11,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 11
  },
  {
   "program": "dqn",

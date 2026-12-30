@@ -376,3 +376,137 @@ def test_restored_arrays_can_be_saved_again():
 def restart_from(start, args, added, after):
     data = links.dumps(start, 0, args, None, added, False)
     return links.load(io.BytesIO(data), after, added, False, "missing")[1]
+
+
+INNER = """
+def run(n: int) -> int:
+    total = 0
+    step = 1
+    for r in range(2):
+        step = 1
+        for i in range(n):  # type: int
+            total = total * 3 + step
+            step = i + 2
+    return total
+"""
+
+AFTER = """
+def run(n: int) -> int:
+    total = 0
+    last = 0
+    for r in range(2):
+        for i in range(n):  # type: int
+            total = total * 3 + i
+            last = total + i
+    return total + last
+"""
+
+INPUT = """
+def run(x: list[int]) -> int:
+    total = 0
+    for i in range(4):  # type: int
+        total = total * 3 + x[0]
+        x[0] = i
+    return total
+"""
+
+
+ONE_WAY = """
+def run(n: int) -> int:
+    total = 0
+    last = 0
+    for i in range(n):  # type: int
+        total = total * 3 + last
+        if i == 1:
+            last = i + 5
+        else:
+            total = total + i
+    return total + last
+"""
+
+INPUT_AFTER = """
+def run(x: list[int]) -> int:
+    last = 0
+    for i in range(4):  # type: int
+        last = i + 2
+        x[0] = i
+    return last
+"""
+
+
+@pytest.mark.parametrize(
+    "text, fixes, keeps_last",
+    [
+        (INNER, {1}, True),  # `step` is missing: only fix 2 saves it
+        (INNER, {1, 2}, False),
+        (AFTER, {1}, False),
+        (INPUT, {1}, True),  # inputs are never saved
+        (INPUT, {1, 2, 3}, True),
+        (INNER, set(), False),  # no option without fix 1
+        (ONE_WAY, {1}, True),  # only one branch changes `last`: it may be right
+        (ONE_WAY, {1, 2, 3}, False),
+        (INPUT_AFTER, {1}, False),  # the original loses `last` at the end
+    ],
+)
+def test_fix_1_only_repeats_from_a_complete_save(
+    tmp_path, monkeypatch, text, fixes, keeps_last
+):
+    code = transformed(tmp_path, monkeypatch, text, fixes)
+    assert ("keep_last=True" in code) == keeps_last
+
+
+def transformed(folder, monkeypatch, text, fixes):
+    from pythia import analysis, ast_transform
+
+    for module in (analysis, ast_transform):
+        monkeypatch.setattr(module, "FIXES", frozenset(fixes))
+    path = folder / "program.py"
+    path.write_text(text)
+    return analysis.analyze_and_transform(path, "run", simplify=False)
+
+
+BUFFER = """
+def run(x: list[int], y: list[int]) -> int:
+    total = 0
+    last = 0
+    for r in range(2):
+        p = y
+        for i in range(3):  # type: int
+            x[0] = i + 7
+            total = total * 3 + p[0]
+            last = total + i
+            p = x
+    return total + last
+"""
+
+
+def test_a_kept_last_save_has_what_the_code_after_the_loop_needs(tmp_path, monkeypatch):
+    code = transformed(tmp_path, monkeypatch, BUFFER, {1, 2, 3})
+    [saved] = [s for s in code.splitlines() if "transaction.commit(" in s]
+    assert "keep_last=True" in code
+    assert "last" in saved and "p" in saved.split("commit")[1]
+
+
+# The number of saves in three updates: if nothing can be added, and otherwise.
+@pytest.mark.parametrize(
+    "keep_last, unsafe, normal", [(None, 3, 2), (True, 3, 3), (False, 2, 2)]
+)
+@pytest.mark.parametrize("safe", [True, False])
+def test_last_save_is_kept_if_nothing_was_added(
+    tmp_path, monkeypatch, keep_last, unsafe, normal, safe
+):
+    monkeypatch.setattr(persist, "FIXES", frozenset({1, 2, 3}))
+    monkeypatch.setattr(persist, "STEP_VALUE", 1)
+    monkeypatch.setattr(persist.tempfile, "tempdir", str(tmp_path))
+    monkeypatch.chdir(tmp_path)
+    program = tmp_path / "program.py"
+    program.write_text("")
+    written = []
+    monkeypatch.setattr(persist, "atomic_write_file", lambda _, d: written.append(d))
+    loader = persist.Loader(
+        program, {"a": [1]}, added={"b": False}, shared=False, keep_last=keep_last
+    )
+    for i in loader.iterate(range(3)):
+        loader.commit(i, 5 if safe else Unknown())
+    assert len(written) == (normal if safe else unsafe)
+    assert all(d.startswith(links.NOTHING_ADDED) != safe for d in written)

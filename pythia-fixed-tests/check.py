@@ -373,7 +373,7 @@ def crashes(options, work):
         return record | json.loads(done.stdout.splitlines()[-1])
 
     tasks = [(name, version) for name in programs for version in versions
-             if programs[name][0] in small or version in ("original", "locals", "fixes 1+2", "fixed")
+             if programs[name][0] in small or version in ("original", "locals", "fix 1", "fixes 1+2", "fixed")
              or code[version][name]["text"] != code["original"][name]["text"]]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         return list(pool.map(test, tasks))

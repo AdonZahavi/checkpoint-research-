@@ -37,6 +37,9 @@ LIMIT = 1000  # objects inside containers that are listed when a loop starts
 DICT_VIEWS = {type(view()): view.__name__ for view in ({}.keys, {}.values, {}.items)}
 
 
+NOTHING_ADDED = pickle.dumps(None)  # the start of a save without the added variables
+
+
 class NotSafe(Exception):
     """A copy of an object may not behave like the object."""
 
@@ -407,7 +410,7 @@ def dumps(
             pickler.with_content = flag
             pickler.dump(part)
     except Exception:  # NotSafe, or an object that cannot be pickled
-        return pickle.dumps(None) + pickle.dumps(original, protocol=5)
+        return NOTHING_ADDED + pickle.dumps(original, protocol=5)
     # The paths come first: all of them are followed before any object changes.
     file.insert(0, pickle.dumps(list(pickler.paths), protocol=5))
     return b"".join(file)

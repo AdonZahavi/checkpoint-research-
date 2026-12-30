@@ -53,10 +53,17 @@ class Parser:
 class Saved(set[str]):
     """The variables to save. `added`: those that only fixes 2 and 3 save and that can share an
     object, and if the loop may change their content. `shared`: they may share an object with
-    the other variables."""
+    the other variables. `keep_last`: see `persist.Loader`."""
 
-    def __init__(self, names: set[str], added: dict[str, bool], shared: bool) -> None:
+    def __init__(
+        self,
+        names: set[str],
+        added: dict[str, bool],
+        shared: bool,
+        keep_last: typing.Optional[bool] = None,
+    ) -> None:
         super().__init__(names)
+        self.keep_last = keep_last
         self.added = added
         self.shared = shared
 
@@ -139,12 +146,15 @@ def make_for(
     added: typing.Mapping[str, bool] = types.MappingProxyType({}),
     shared: bool = False,
     inputs: tuple[str, ...] = (),
+    keep_last: typing.Optional[bool] = None,
 ) -> ast.With:
     # The variables that only fixes 2 and 3 save come last; see checkpoint/links.py.
     dirty = (*sorted(_dirty - set(added)), *sorted(added))
     links = ""
     if added:
         links = f", added={ {x: added[x] for x in sorted(added)} }, shared={shared}, inputs={inputs}"
+    if 1 in FIXES and (keep_last or added and keep_last is not None):
+        links += f", keep_last={keep_last}"
     parse_expression = Parser(filename).parse_expression
     parse_statement = Parser(filename).parse_statement
     saved = [
@@ -258,6 +268,7 @@ class DirtyTransformer(ast.NodeTransformer):
             saved.added,
             saved.shared,
             self.inputs,
+            saved.keep_last,
         )
 
 

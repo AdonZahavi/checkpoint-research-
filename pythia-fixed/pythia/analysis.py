@@ -15,6 +15,7 @@ from pythia.domains import InvariantMap
 from pythia.dom_typed_pointer import (
     TypedPointerLattice,
     find_dirty_roots,
+    changes_parameter,
     find_changed,
     find_sharing,
 )
@@ -173,8 +174,31 @@ def run(
                 for end in ends
             )
         )
+        # Fix 1 repeats the last update from the checkpoint before it. That needs a complete
+        # checkpoint: no variable is missing, and the loop changes no input. Otherwise the last
+        # update is saved as in the original, if that save has all that the code after the loop
+        # needs. If it has not, repeating is better. In a loop where no fix adds a variable,
+        # that counts only for a variable that every way through the body changes: if one way
+        # leaves it as it was, the original can still be right.
+        blocks = sorted(gu.find_loop_ends(cfg, loop_start))
+        all_ends = [typed_pointer_invariants.post[b] for b in blocks or [loop_end]]
+        body = gu.find_body_entry(cfg, loop_start) if blocks else original_entry
+
+        def needed(label: gu.Label) -> list[set[str]]:
+            live = liveness_invariants.pre[label]
+            return [set(find_dirty_roots(end, live)) for end in all_ends]
+
+        complete = set().union(*needed(body)) <= names and not any(map(changes_parameter, all_ends))
+        after = [label for label in cfg.successors(loop_start) if label != body]
+        combine = set.union if names - original else set.intersection
+        enough = all(combine(*needed(label)) <= original for label in after)
+        if enough and (not complete or names - original):
+            # The last update may be saved (see also links.NotSafe). A restart then goes on
+            # after the loop, which can need variables that the body does not.
+            names |= original
         added, shared = find_changed(ends, names - original, names & original)
-        dirty_map[loc] = ast_transform.Saved(names, added, shared)
+        keep_last = False if not enough else None if complete else True
+        dirty_map[loc] = ast_transform.Saved(names, added, shared, keep_last)
 
     invariants: dict[str, InvariantTriple] = {
         LIVENESS_INV_NAME: liveness_invariants,

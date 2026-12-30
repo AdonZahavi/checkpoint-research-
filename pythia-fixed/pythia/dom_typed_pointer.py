@@ -1590,6 +1590,10 @@ def find_sharing(tp: TypedPointer, liveness: Liveness, names: set[str]) -> set[s
         found |= more
 
 
+def changes_parameter(tp: TypedPointer) -> bool:
+    return any(isinstance(obj, Param) and fields for obj, fields in tp.dirty.items())
+
+
 def find_changed(
     ends: list[TypedPointer], added: set[str], others: set[str]
 ) -> tuple[dict[str, bool], bool]:

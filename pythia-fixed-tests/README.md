@@ -6,7 +6,7 @@ the copy is the exact original, so `git diff` against that commit shows only the
 
 | | General code pattern | Fix |
 |---|---|---|
-| 1 | Crash after the last save, when code after the loop needs a value that the loop did not need to save | Do not save after the last update. A restart repeats that update. |
+| 1 | Crash after the last save, when code after the loop needs a value that the loop did not need to save | Do not save after the last update. A restart repeats that update. In a loop whose save is not complete, act like the original. |
 | 2 | The marked loop is the last statement of another loop | Ask what is needed at the start of the loop body, not at the smallest successor |
 | 3 | The body ends in `if`/`else`, or has a `continue` | Collect the changes at every end of the body, not at one |
 
@@ -24,19 +24,20 @@ contains only what the original saves. All other variables are saved as before.
 
 ## Results
 
-| Programs | Crashes tested | Wrong, original | Wrong, fixes 1 and 2 | Wrong, fixes 1, 2 and 3 |
-|---|---|---|---|---|
-| Small programs for cases 1, 2, 3 | 74 | 27 | 13 (all case 3) | 0 |
-| Small programs with second names and missing values | 109 (original), 113 (fixes) | 4 | 4 | 0 |
-| Programs of the paper (5) | 45 | 1 | 0 | 0 |
-| Training programs (12) | 129 | 1 | 0 | 0 |
-| Rebuilt scikit-learn loops (16, two settings each) | 270 | 14 | 0 | 0 |
-| Random programs (755, seeds 4 and 5) | 2,887 (original), 2,896 (fixes) | 207 | 45 | 0 |
-| Random programs that share lists, arrays and inputs (443, seeds 51 to 54) | 2,337 (original), 2,340 (fixes) | 1,048 | 1,115 | 1,075 |
+| Programs | Crashes tested | Wrong, original | Wrong, fix 1 alone | Wrong, fixes 1 and 2 | Wrong, fixes 1, 2 and 3 |
+|---|---|---|---|---|---|
+| Small programs for cases 1, 2, 3 | 74 | 27 | 24 (cases 2 and 3) | 13 (all case 3) | 0 |
+| Small programs with second names and missing values | 109 (original), 113 (fixes) | 4 | 4 | 4 | 0 |
+| Programs of the paper (5) | 45 | 1 | 0 | 0 | 0 |
+| Training programs (12) | 129 | 1 | 0 | 0 | 0 |
+| Rebuilt scikit-learn loops (16, two settings each) | 270 | 14 | 0 | 0 | 0 |
+| Random programs (755, seeds 4 and 5) | 2,887 (original), 2,896 (fixes) | 207 | 47 | 43 | 0 |
+| Random programs that share lists, arrays and inputs (443, seeds 51 to 54) | 2,337 (original), 2,340 (fixes) | 1,048 | 1,030 | 1,017 | 968 |
 
-No program that is right after every crash with the original is wrong with the fixes. The last row was made to
-be difficult: most of its loops write into an input, and no version saves that (see Known limits). There, 137
-programs that the original already gets wrong are wrong at one more moment. The reason is fix 1, see below. An
+No program that is right after every crash with the original is wrong with the fixes. In the programs that run
+with the original without a crash, no fix gives a wrong result after a crash where the original gives the right
+one. This was compared for each crash separately. The last row was made to
+be difficult: most of its loops write into an input, and no version saves that (see Known limits). An
 earlier version, that saved copies instead of links, turned 37 right programs of that row into wrong ones.
 
 `sharing.py` tests 41 small programs with slices, items of lists and dicts, and inputs that change. Six are
@@ -78,16 +79,25 @@ a new analysis that proves that the old content is never read.
 
 ## Does fix 1 cause new problems?
 
-`risks.py` tries situations that the other programs do not contain. After a crash behind the last save, fix 1
-gives what the original gives after a crash just before that save. So a result can only get worse where the
-original is already wrong one moment earlier. This was seen in four situations:
+Fix 1 repeats the last update from the save before it. This is right if that save is complete. An earlier version
+(commit f68894a) did it in every loop. With fix 1 alone, `nested_number` and `work_array_needed`, which the
+original gets wrong after saves 1 to 3, were then wrong after save 4 too. Now the analysis checks each loop: if a
+variable is missing from the save (cases 2 and 3 without their fixes), or if the loop writes into an input, the last
+save is kept, as in the original (`keep_last` in `checkpoint/persist.py`). The same happens while the program
+runs, if a save has to leave out the variables that fixes 2 and 3 add. There is one exception. If the original's last
+save lacks a variable that the code after the loop needs, that save is wrong anyway, and fix 1 repeats the update.
+So in a nested loop that has case 2, fix 1 alone does not repair everything. It behaves like the original there.
 
-* The loop writes outside its variables, for example adds a line to a file: the last line is written twice.
+`risks.py` tries situations that the other programs do not contain. Two remain where fix 1 is worse than the
+original at one moment, after a crash behind the last save:
+
+* The loop adds a line to a file: the last line can be written twice. The original also does this, after a crash
+  between the line and the save.
 * The loop uses numpy's global random numbers: the original is wrong after every save except the last one,
   and with fix 1 also after the last one. A generator kept in a variable (`default_rng`) is right.
-* The loop writes into an input, which Pythia never saves (`param_write`): the original is wrong after a crash
-  before the last save, and with fix 1 also after a crash behind it.
-* Fix 1 without fix 2, for a marked loop inside another loop. Use the two together.
+
+If the loop goes over a dict, `enumerate`, `zip` or a data loader, fix 1 makes each save about 60 bytes larger,
+because it has to remember one item that it has looked at.
 
 In 373 random programs (seed 6) with fix 1 alone, and with all fixes, no crash gave a wrong result where the
 original was right. The same holds when the marked loop goes over a dict.

@@ -497,32 +497,34 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input, at the first update": {
    "wrong": [],
    "wrong after two stops": 0,
-   "pairs": 7,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input, at the last update": {
-   "wrong": [],
-   "wrong after two stops": 0,
-   "pairs": 7,
+   "wrong": [
+    4
+   ],
+   "wrong after two stops": 3,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "slice [:]": {
@@ -531,12 +533,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "slice [1:]": {
@@ -545,12 +547,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "slice [:2]": {
@@ -559,12 +561,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "slice of a slice": {
@@ -573,12 +575,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "slice, written through b": {
@@ -590,12 +592,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input or input": {
@@ -604,12 +606,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "local array": {
@@ -618,12 +620,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "slice of a local array": {
@@ -632,12 +634,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "content changed in a branch": {
@@ -646,12 +648,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "slice changed in a branch": {
@@ -660,12 +662,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "whole content changed": {
@@ -674,12 +676,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input changed, second name": {
@@ -688,12 +690,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input changed through b": {
@@ -702,12 +704,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "best = input weights": {
@@ -716,12 +718,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t, w)"
    ],
-   "bytes": 663,
+   "bytes": 884,
    "whole": true
   },
   "two names, new array": {
@@ -733,12 +735,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "list, content changed": {
@@ -747,12 +749,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "list, append": {
@@ -761,12 +763,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "list item": {
@@ -775,12 +777,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "list item, written later": {
@@ -789,12 +791,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "list with an input": {
@@ -803,12 +805,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input inside a dict": {
@@ -817,12 +819,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "dict": {
@@ -859,12 +861,12 @@
     3,
     4
    ],
-   "wrong after two stops": 6,
-   "pairs": 7,
+   "wrong after two stops": 5,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "new array, then input": {
@@ -872,12 +874,12 @@
     3,
     4
    ],
-   "wrong after two stops": 6,
-   "pairs": 7,
+   "wrong after two stops": 5,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input name gets another input": {
@@ -886,12 +888,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input changed before every crash": {
@@ -900,12 +902,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "input list changed before every crash": {
@@ -914,12 +916,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "continue": {
@@ -927,32 +929,32 @@
     2,
     3
    ],
-   "wrong after two stops": 4,
-   "pairs": 4,
+   "wrong after two stops": 3,
+   "pairs": 3,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 150,
+   "bytes": 225,
    "whole": true
   },
   "nested, second name of an input": {
    "wrong": [],
    "wrong after two stops": 0,
-   "pairs": 26,
+   "pairs": 24,
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 900,
+   "bytes": 1350,
    "whole": true
   },
   "nested, second name of an input, list": {
    "wrong": [],
    "wrong after two stops": 0,
-   "pairs": 26,
+   "pairs": 24,
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 494,
+   "bytes": 741,
    "whole": true
   },
   "nested, second name of a local array": {
@@ -966,12 +968,12 @@
     5,
     6
    ],
-   "wrong after two stops": 17,
-   "pairs": 26,
+   "wrong after two stops": 15,
+   "pairs": 24,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 504,
+   "bytes": 756,
    "whole": true
   }
  },
@@ -1135,12 +1137,12 @@
     3,
     4
    ],
-   "wrong after two stops": 7,
-   "pairs": 7,
+   "wrong after two stops": 6,
+   "pairs": 6,
    "code": [
     "transaction.commit(t)"
    ],
-   "bytes": 225,
+   "bytes": 300,
    "whole": true
   },
   "best = input weights": {
@@ -1324,21 +1326,21 @@
   "nested, second name of an input": {
    "wrong": [],
    "wrong after two stops": 0,
-   "pairs": 26,
+   "pairs": 24,
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 900,
+   "bytes": 1350,
    "whole": true
   },
   "nested, second name of an input, list": {
    "wrong": [],
    "wrong after two stops": 0,
-   "pairs": 26,
+   "pairs": 24,
    "code": [
     "transaction.commit(t, b)"
    ],
-   "bytes": 494,
+   "bytes": 741,
    "whole": true
   },
   "nested, second name of a local array": {

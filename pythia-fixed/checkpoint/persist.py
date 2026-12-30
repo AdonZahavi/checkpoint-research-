@@ -141,6 +141,7 @@ class Loader:
         added: typing.Optional[dict[str, bool]] = None,
         shared: bool = True,
         inputs: tuple[str, ...] = (),
+        keep_last: typing.Optional[bool] = None,
     ) -> None:
         module_filename = pathlib.Path(module_filename)
         tag = module_filename.parent.name
@@ -160,6 +161,11 @@ class Loader:
         # Fixes 2 and 3 add the last variables of `commit`, one for each item of `added`.
         self.added = added
         self.shared = shared
+        # Fix 1 does not save after the last update. True: save there, because the saved
+        # variables are not enough to repeat an update. None: only if a save has to leave out
+        # the added variables. False: never.
+        self.keep_last = keep_last
+        self.skip_last = 1 in FIXES and not keep_last
         self.env = dict(env) if added and self._now_recovering() else None
         self.start = links.StartObjects(env, inputs) if added else None
 
@@ -196,7 +202,7 @@ class Loader:
     def iterate(self, iterable) -> typing.Iterable:
         if self.iterator is None:
             self.iterator = iter(iterable)
-            if 1 in FIXES and not isinstance(self.iterator, COUNTED):
+            if self.skip_last and not isinstance(self.iterator, COUNTED):
                 self.iterator = Lookahead(self.iterator)
         return self.iterator
 
@@ -218,7 +224,9 @@ class Loader:
                 if self.added
                 else pickle.dumps((self.i, args, self.iterator), protocol=5)
             )
-            if 1 in FIXES and not has_next(self.iterator):
+            complete = not self.added or not data.startswith(links.NOTHING_ADDED)
+            repeat = complete or self.keep_last is False
+            if self.skip_last and repeat and not has_next(self.iterator):
                 return
             atomic_write_file(self.filename, data)
             size = len(data)
