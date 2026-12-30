@@ -5,7 +5,7 @@
 Pythia can give a wrong result after a crash in three situations. All three are general code patterns, not properties of K-means. We tried to repair them in a separate copy of Pythia; the original is unchanged. We report the three cases here, but do not propose to add the fixes yet.
 
 - **The fixed copy restarted correctly after all 510 crashes** in our programs for the three cases, the paper’s programs, twelve training programs and sixteen rebuilt scikit-learn loops. The original was wrong after 40 of them.
-- **Fixes 2 and 3 are not ready: they can break a program that was right before.** This did not happen in the tests below, but an independent check found five small programs that the original gets right after every crash and the fixed copy gets wrong. They are described under Known limits. Fix 1 did not break any of the five; it has two side effects, described under case 1.
+- **Fixes 2 and 3 are not ready: they can break a program that was right before.** This did not happen in the tests below, but an independent check found five small programs that the original gets right after every crash and the fixed copy gets wrong. They are described under Known limits. A newer version repairs these five, but it fails on two others and can save far more than the original. Fix 1 did not break any of the five; it has two side effects, described under case 1.
 - **In real programs that already worked, the fixes do not save more.** In the paper’s programs, the training programs and the scikit-learn loops, the saved variables are the same and the bytes are equal or lower.
 - **They save more where a needed variable was missing.** With 12 weights, that is 26% to 32% more bytes for early stopping and 25% for momentum in a nested loop. With 1,000 weights it is 49% to 61% and 65% to 95%. Without those bytes the result after a crash is wrong.
 
@@ -257,6 +257,18 @@ for e in range(3):
         rows[1] = c
 return total
 ```
+
+#### The newer version
+
+The results in this document are for commit 7a1e636. A newer version, commit 8e57265, repairs the five programs above. It still has these problems, both with fixes 1 and 2 and with all three. The original is right after every crash in these programs.
+
+| Situation | What goes wrong |
+| --- | --- |
+| The input is a NumPy masked array, and a variable is a slice of it | Wrong result after 4 of 7 crashes |
+| Two variables change together, and one of them holds the `keys()` of an `OrderedDict`, which cannot be saved | Wrong result after 4 of 7 crashes |
+| The outer loop creates a large work array, and the marked loop fills it again in every update | The result is right, but the whole array is saved every time. With 500,000 numbers the run took 0.99 s instead of 0.33 s |
+
+The third situation is a common way to write numerical code, so it matters most. Fix 3 has a similar problem when a large array is replaced in only one branch: 1.03 s instead of 0.21 s.
 
 ### Limits of the fixes
 
