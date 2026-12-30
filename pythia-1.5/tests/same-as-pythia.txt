@@ -1,0 +1,107 @@
+forest/main.py: SAME
+    original             ['trees']
+    1.5, every update    ['trees']
+gmm/main.py: SAME
+    original             ['means', 'variances', 'weights']
+    1.5, every update    ['means', 'variances', 'weights']
+gradient/main.py: SAME
+    original             ['theta']
+    1.5, every update    ['theta']
+k_means/main.py: SAME
+    original             ['centroids']
+    1.5, every update    ['centroids']
+    1.5, last update     also ['clusters']
+mlp/main.py: SAME
+    original             ['hidden_bias', 'hidden_weights', 'output_bias', 'output_weights']
+    1.5, every update    ['hidden_bias', 'hidden_weights', 'output_bias', 'output_weights']
+momentum/main.py: SAME
+    original             ['theta', 'velocity']
+    1.5, every update    ['theta', 'velocity']
+nmf_coordinate_descent/main.py: not comparable
+    original             rejected: AssertionError Expected overloaded type, got BOT
+    1.5, every update    ['Ht', 'W', 'violation_init']
+    1.5, last update     also ['n_iter']
+nmf_multiplicative/main.py: SAME
+    original             ['H', 'HHt', 'H_sum', 'W', 'XHt', 'previous_error']
+    1.5, every update    ['H', 'HHt', 'H_sum', 'W', 'XHt', 'previous_error']
+    1.5, last update     also ['n_iter']
+omp/main.py: SAME
+    original             ['S', 'target']
+    1.5, every update    ['S', 'target']
+ortho_rotation/main.py: SAME
+    original             ['rotation_matrix', 'tmp', 'var']
+    1.5, every update    ['rotation_matrix', 'tmp', 'var']
+pivoter/main.py: SAME
+    original             ['counter', 'root_to_leaf_path']
+    1.5, every update    ['counter', 'root_to_leaf_path']
+range_finder/main.py: SAME
+    original             ['Q']
+    1.5, every update    ['Q']
+spatial_median/main.py: SAME
+    original             ['spatial_median_old']
+    1.5, every update    ['spatial_median_old']
+    1.5, last update     also ['n_iter', 'spatial_median']
+trivial/main.py: SAME
+    original             []
+    1.5, every update    []
+loops/affinity_propagation.py: SAME
+    original             ['A', 'R', 'e']
+    1.5, every update    ['A', 'R', 'e']
+    1.5, last update     also ['E', 'it']
+loops/bagging.py: SAME
+    original             ['estimators', 'estimators_features']
+    1.5, every update    ['estimators', 'estimators_features']
+loops/bistochastic.py: SAME
+    original             ['X_scaled']
+    1.5, every update    ['X_scaled']
+loops/dictionary_learning.py: SAME
+    original             ['code', 'dictionary', 'errors', 'previous_cost', 'random']
+    1.5, every update    ['code', 'dictionary', 'errors', 'previous_cost', 'random']
+    1.5, last update     also ['ii']
+loops/fast_ica.py: SAME
+    original             ['W']
+    1.5, every update    ['W']
+    1.5, last update     also ['ii']
+loops/graphical_lasso.py: SAME
+    original             ['costs', 'covariance_', 'gaps', 'precision_']
+    1.5, every update    ['costs', 'covariance_', 'gaps', 'precision_']
+    1.5, last update     also ['d_gap', 'i']
+loops/kmeans_elkan.py: SAME
+    original             ['center_half_distances', 'center_shift', 'centers', 'centers_new', 'distance_next_center', 'labels', 'labels_old', 'lower_bounds', 'upper_bounds', 'weight_in_clusters']
+    1.5, every update    ['center_half_distances', 'center_shift', 'centers', 'centers_new', 'distance_next_center', 'labels', 'labels_old', 'lower_bounds', 'upper_bounds', 'weight_in_clusters']
+    1.5, last update     also ['i']
+loops/kmeans_lloyd.py: SAME
+    original             ['center_shift', 'centers', 'centers_new', 'labels', 'labels_old', 'weight_in_clusters']
+    1.5, every update    ['center_shift', 'centers', 'centers_new', 'labels', 'labels_old', 'weight_in_clusters']
+    1.5, last update     also ['i']
+loops/mds.py: SAME
+    original             ['X', 'old_stress']
+    1.5, every update    ['X', 'old_stress']
+    1.5, last update     also ['it', 'stress']
+loops/nmf_coordinate_descent.py: SAME
+    original             ['Ht', 'W', 'violation_init']
+    1.5, every update    ['Ht', 'W', 'violation_init']
+    1.5, last update     also ['n_iter']
+loops/nmf_multiplicative.py: SAME
+    original             ['H', 'HHt', 'H_sum', 'W', 'XHt', 'previous_error']
+    1.5, every update    ['H', 'HHt', 'H_sum', 'W', 'XHt', 'previous_error']
+    1.5, last update     also ['n_iter']
+loops/ortho_rotation.py: SAME
+    original             ['rotation_matrix', 'tmp', 'var']
+    1.5, every update    ['rotation_matrix', 'tmp', 'var']
+loops/pls_power.py: SAME
+    original             ['x_weights_old', 'y_score']
+    1.5, every update    ['x_weights_old', 'y_score']
+    1.5, last update     also ['i', 'x_weights', 'y_weights']
+loops/range_finder.py: SAME
+    original             ['Q']
+    1.5, every update    ['Q']
+loops/spatial_median.py: SAME
+    original             ['spatial_median_old']
+    1.5, every update    ['spatial_median_old']
+    1.5, last update     also ['n_iter', 'spatial_median']
+loops/tsne.py: SAME
+    original             ['best_error', 'best_iter', 'gains', 'p', 'update']
+    1.5, every update    ['best_error', 'best_iter', 'gains', 'p', 'update']
+    1.5, last update     also ['error', 'i']
+0 programs with different names

@@ -1,0 +1,4395 @@
+[
+ {
+  "loop": "sklearn.preprocessing._encoders:OneHotEncoder._compute_n_features_outs:941",
+  "kind": "for",
+  "recorded_calls": 39,
+  "save": [
+   "output"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.ensemble._forest:BaseForest._compute_oob_predictions:613",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "n_oob_pred",
+   "oob_pred"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._forest:BaseForest._compute_oob_predictions-6855-1.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._forest:BaseForest._compute_oob_predictions-6855-3.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   3852,
+   3852
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.neighbors._classification:KNeighborsClassifier.predict:293",
+  "kind": "for",
+  "recorded_calls": 24,
+  "save": [
+   "_y",
+   "neigh_ind",
+   "self",
+   "weights",
+   "y_pred"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict-7048-0.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict-7048-0.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict-7048-0.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict-7048-2.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict-7048-2.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict-7048-2.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   7395,
+   7395
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.ensemble._gb:BaseGradientBoosting._compute_partial_dependence_recursion:1071",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "averaged_predictions",
+   "grid",
+   "self",
+   "target_features"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._gb:BaseGradientBoosting._compute_partial_dependence_recursion-14291-5.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._gb:BaseGradientBoosting._compute_partial_dependence_recursion-14291-5.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._gb:BaseGradientBoosting._compute_partial_dependence_recursion-14291-4.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._gb:BaseGradientBoosting._compute_partial_dependence_recursion-14291-4.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   7312,
+   10239
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.feature_extraction.text:_VectorizerMixin._char_ngrams:292",
+  "kind": "range",
+  "recorded_calls": 7,
+  "save": [
+   "ngrams",
+   "ngrams_append",
+   "text_document"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmpclcjwayb/tmp21e_1g1q/pythia-4d8b0f/store.pickle'\"",
+  "call": "sklearn.feature_extraction.text:_VectorizerMixin._char_ngrams-7495-4.pickle"
+ },
+ {
+  "loop": "sklearn.kernel_approximation:AdditiveChi2Sampler._transform_sparse:810",
+  "kind": "range",
+  "recorded_calls": 2,
+  "save": [
+   "X_new"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.kernel_approximation:AdditiveChi2Sampler._transform_sparse-29348-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:AdditiveChi2Sampler._transform_sparse-29348-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:AdditiveChi2Sampler._transform_sparse-29348-0.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:AdditiveChi2Sampler._transform_sparse-29348-0.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   725549,
+   725549
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.impute._iterative:IterativeImputer.fit_transform:781",
+  "kind": "range",
+  "recorded_calls": 15,
+  "save": [
+   "X",
+   "X_indicator",
+   "Xt",
+   "Xt_previous",
+   "abs_corr_mat",
+   "mask_missing_values",
+   "ordered_idx",
+   "routed_params",
+   "self"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'AttributeError' str \"Can't pickle local object 'process_routing.<locals>.EmptyRequest'\"",
+  "call": "sklearn.impute._iterative:IterativeImputer.fit_transform-13641-3.pickle"
+ },
+ {
+  "loop": "sklearn.ensemble._stacking:_BaseStacking.fit:216",
+  "kind": "for",
+  "recorded_calls": 16,
+  "save": [
+   "X",
+   "all_estimators",
+   "cv",
+   "estimator",
+   "fit_params",
+   "names",
+   "self",
+   "stack_method",
+   "y"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.discriminant_analysis:QuadraticDiscriminantAnalysis.fit:935",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "cov",
+   "means",
+   "rotations",
+   "scalings",
+   "self",
+   "store_covariance",
+   "y"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.discriminant_analysis:QuadraticDiscriminantAnalysis.fit-28587-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str 'means_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.discriminant_analysis:QuadraticDiscriminantAnalysis.fit-28587-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self].key: str 'means_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.discriminant_analysis:QuadraticDiscriminantAnalysis.fit-28587-0.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str 'means_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.discriminant_analysis:QuadraticDiscriminantAnalysis.fit-28587-0.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self].key: str 'means_' / str '_sklearn_version'"
+   }
+  ],
+  "bytes": [
+   1014,
+   1014
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.feature_extraction.text:CountVectorizer.fit_transform:1364",
+  "kind": "for",
+  "recorded_calls": 16,
+  "save": [],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:MetadataRequest._serialize:671",
+  "kind": "for",
+  "recorded_calls": 5,
+  "save": [
+   "output",
+   "self"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'RecursionError' str 'maximum recursion depth exceeded'",
+  "call": "sklearn.utils._metadata_requests:MetadataRequest._serialize-29638-3.pickle"
+ },
+ {
+  "loop": "sklearn.manifold._locally_linear:LocallyLinearEmbedding.transform:878",
+  "kind": "range",
+  "recorded_calls": 2,
+  "save": [
+   "X_new"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.manifold._locally_linear:LocallyLinearEmbedding.transform-20275-1.pickle",
+    "saves": 100,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.manifold._locally_linear:LocallyLinearEmbedding.transform-20275-1.pickle",
+    "saves": 100,
+    "after_save": 50,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.manifold._locally_linear:LocallyLinearEmbedding.transform-20275-1.pickle",
+    "saves": 100,
+    "after_save": 100,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.manifold._locally_linear:LocallyLinearEmbedding.transform-20275-0.pickle",
+    "saves": 25,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.manifold._locally_linear:LocallyLinearEmbedding.transform-20275-0.pickle",
+    "saves": 25,
+    "after_save": 13,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.manifold._locally_linear:LocallyLinearEmbedding.transform-20275-0.pickle",
+    "saves": 25,
+    "after_save": 25,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   1789,
+   589
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:_MetadataRequester._get_default_requests:1460",
+  "kind": "for",
+  "recorded_calls": 131,
+  "save": [
+   "alias",
+   "attr",
+   "base_class",
+   "cls",
+   "method",
+   "prop",
+   "requests",
+   "value"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'UnboundLocalError' str \"cannot access local variable 'alias' where it is not associated with a value\"",
+  "call": "sklearn.utils._metadata_requests:_MetadataRequester._get_default_requests-19771-0.pickle"
+ },
+ {
+  "loop": "sklearn.tree._reingold_tilford:DrawTree.lbrother:33",
+  "kind": "for",
+  "recorded_calls": 2,
+  "save": [
+   "n"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmpnzrgiboz/tmpwxcd9x8x/pythia-313592/store.pickle'\"",
+  "call": "sklearn.tree._reingold_tilford:DrawTree.lbrother-29826-0.pickle"
+ },
+ {
+  "loop": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit:232",
+  "kind": "range",
+  "recorded_calls": 44,
+  "save": [
+   "X",
+   "known_categories",
+   "n_bins_non_missing",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-6389-5.pickle",
+    "saves": 100,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-6389-5.pickle",
+    "saves": 100,
+    "after_save": 50,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-6389-5.pickle",
+    "saves": 100,
+    "after_save": 100,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-4751-0.pickle",
+    "saves": 100,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-4751-0.pickle",
+    "saves": 100,
+    "after_save": 50,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-4751-0.pickle",
+    "saves": 100,
+    "after_save": 100,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   122214,
+   55986
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.kernel_approximation:Nystroem._get_kernel_params:1077",
+  "kind": "for",
+  "recorded_calls": 7,
+  "save": [
+   "params",
+   "self"
+  ],
+  "not_used": {
+   "original gives different results: [result].key: str 'degree' / str 'coef0'": 1
+  },
+  "crashes": [
+   {
+    "call": "sklearn.kernel_approximation:Nystroem._get_kernel_params-29348-1.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:Nystroem._get_kernel_params-19933-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   247,
+   274
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer.get_metadata_routing:1275",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "router"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer.get_metadata_routing-3411-3.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer.get_metadata_routing-3411-3.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer.get_metadata_routing-3411-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer.get_metadata_routing-3411-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   1136,
+   1586
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._clear_state:1042",
+  "kind": "for",
+  "recorded_calls": 24,
+  "save": [
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._clear_state-6320-0.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._clear_state-6320-0.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._clear_state-6320-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._clear_state-6320-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   40213,
+   44205
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.multiclass:OneVsRestClassifier.predict:499",
+  "kind": "for",
+  "recorded_calls": 20,
+  "save": [
+   "X",
+   "argmaxima",
+   "maxima",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.multiclass:OneVsRestClassifier.predict-10231-1.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.multiclass:OneVsRestClassifier.predict-10231-1.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.multiclass:OneVsRestClassifier.predict-10231-1.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.multiclass:OneVsRestClassifier.predict-28460-1.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.multiclass:OneVsRestClassifier.predict-28460-1.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.multiclass:OneVsRestClassifier.predict-28460-1.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   30168,
+   37953
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.impute._base:SimpleImputer._sparse_fit:456",
+  "kind": "range",
+  "recorded_calls": 10,
+  "save": [
+   "X",
+   "mask_data",
+   "missing_mask",
+   "self",
+   "statistics"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.impute._base:SimpleImputer._sparse_fit-13765-5.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.impute._base:SimpleImputer._sparse_fit-13765-5.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.impute._base:SimpleImputer._sparse_fit-13765-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.impute._base:SimpleImputer._sparse_fit-13765-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   1238,
+   1224
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.pipeline:FeatureUnion.get_metadata_routing:1894",
+  "kind": "for",
+  "recorded_calls": 4,
+  "save": [
+   "router"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.pipeline:FeatureUnion.get_metadata_routing-29749-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion.get_metadata_routing-29749-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion.get_metadata_routing-29749-3.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion.get_metadata_routing-29749-3.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   1870,
+   1870
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.ensemble._forest:ForestClassifier.predict_proba:962",
+  "kind": "for",
+  "recorded_calls": 56,
+  "save": [
+   "all_proba"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._forest:ForestClassifier.predict_proba-29697-3.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._forest:ForestClassifier.predict_proba-7278-4.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   182,
+   230
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.ensemble._hist_gradient_boosting.grower:TreeGrower._compute_interactions:671",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.preprocessing._label:MultiLabelBinarizer._transform:890",
+  "kind": "for",
+  "recorded_calls": 74,
+  "save": [
+   "indices",
+   "indptr",
+   "unknown"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._label:MultiLabelBinarizer._transform-28460-4.pickle",
+    "saves": 100,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._label:MultiLabelBinarizer._transform-28460-4.pickle",
+    "saves": 100,
+    "after_save": 50,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._label:MultiLabelBinarizer._transform-28460-4.pickle",
+    "saves": 100,
+    "after_save": 100,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._label:MultiLabelBinarizer._transform-6855-4.pickle",
+    "saves": 50,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._label:MultiLabelBinarizer._transform-6855-4.pickle",
+    "saves": 50,
+    "after_save": 25,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._label:MultiLabelBinarizer._transform-6855-4.pickle",
+    "saves": 50,
+    "after_save": 50,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   5628,
+   2837
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn._loss.loss:HalfMultinomialLoss.fit_intercept_only:1018",
+  "kind": "range",
+  "recorded_calls": 8,
+  "save": [
+   "out"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn._loss.loss:HalfMultinomialLoss.fit_intercept_only-3139-3.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn._loss.loss:HalfMultinomialLoss.fit_intercept_only-3139-3.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn._loss.loss:HalfMultinomialLoss.fit_intercept_only-3139-3.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn._loss.loss:HalfMultinomialLoss.fit_intercept_only-3139-2.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn._loss.loss:HalfMultinomialLoss.fit_intercept_only-3139-2.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn._loss.loss:HalfMultinomialLoss.fit_intercept_only-3139-2.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   211,
+   211
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.tree._export:_MPLTreeExporter.export:682",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.cluster._bisect_k_means:BisectingKMeans._bisect:312",
+  "kind": "range",
+  "recorded_calls": 12,
+  "save": [
+   "X",
+   "best_centers",
+   "best_inertia",
+   "best_labels",
+   "sample_weight",
+   "self",
+   "x_squared_norms"
+  ],
+  "not_used": {
+   "original gives different results: [arguments][self][_bisecting_tree][right][score]: float64 2.8220184640374564 / float64 2.822018464037457": 1,
+   "original gives different results: [arguments][self][_bisecting_tree][left][score]: float64 28.100208282470703 / float64 28.10021209716797": 1
+  },
+  "crashes": [
+   {
+    "call": "sklearn.cluster._bisect_k_means:BisectingKMeans._bisect-28460-3.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._bisect_k_means:BisectingKMeans._bisect-28460-3.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._bisect_k_means:BisectingKMeans._bisect-28460-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._bisect_k_means:BisectingKMeans._bisect-28460-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   4350,
+   4350
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.preprocessing._target_encoder:TargetEncoder._transform_X_ordinal:495",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "X_out"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._target_encoder:TargetEncoder._transform_X_ordinal-26902-2.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][X_out]: float64 (90, 1) 6cea248289d956d28eb0b07f826cd82ba8aa2f91299fc9a2e020325068ab60f7 / float64 (90, 1) 61dedd92eb6ee2a34f9bc659a72e649890a45a3696d29869936b7c0af614bab6"
+   },
+   {
+    "call": "sklearn.preprocessing._target_encoder:TargetEncoder._transform_X_ordinal-26902-5.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][X_out]: float64 (90, 1) 4132fb46f1eb75df29c0f7469b8767722c7315e183402f2fbcd03aa00f0febba / float64 (90, 1) 548c95e54e6932e05de77e26d6c375feaeb6275173035c034af3657c722a1be9"
+   }
+  ],
+  "bytes": [
+   964,
+   964
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer._validate_column_callables:532",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "X",
+   "all_columns",
+   "self",
+   "transformer_to_input_indices"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_column_callables-3411-4.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str '_columns' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_column_callables-3411-4.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self].key: str '_columns' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_column_callables-4813-0.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_column_callables-4813-0.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   644,
+   41888
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.pipeline:FeatureUnion.fit_transform:1745",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "params",
+   "routed_params",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.pipeline:FeatureUnion.fit_transform-29749-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion.fit_transform-29749-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion.fit_transform-29749-3.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][transformer_list][0][1].key: str 'fixed_vocabulary_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion.fit_transform-29749-3.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][transformer_list][0][1].key: str 'fixed_vocabulary_' / str '_sklearn_version'"
+   }
+  ],
+  "bytes": [
+   1452,
+   806
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.neighbors._base:RadiusNeighborsMixin.radius_neighbors:1285",
+  "kind": "for",
+  "recorded_calls": 39,
+  "save": [
+   "X",
+   "delayed_query",
+   "neigh_dist",
+   "neigh_ind",
+   "radius",
+   "return_distance",
+   "self",
+   "sort_results"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.utils._set_output:_SetOutputMixin.__init_subclass__:375",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.feature_extraction.text:CountVectorizer._count_vocab:1259",
+  "kind": "for",
+  "recorded_calls": 16,
+  "save": [
+   "analyze",
+   "indptr",
+   "j_indices",
+   "self",
+   "values",
+   "vocabulary"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'RecursionError' str 'maximum recursion depth exceeded while calling a Python object'",
+  "call": "sklearn.feature_extraction.text:CountVectorizer._count_vocab-29644-2.pickle"
+ },
+ {
+  "loop": "sklearn.linear_model._least_angle:Lars._fit:1103",
+  "kind": "range",
+  "recorded_calls": 30,
+  "save": [
+   "Gram",
+   "X",
+   "X_offset",
+   "X_scale",
+   "alpha",
+   "self",
+   "y",
+   "y_offset"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.linear_model._least_angle:Lars._fit-14409-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][alphas_]: ndarray / list"
+   }
+  ],
+  "bytes": [
+   11823
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.dummy:DummyClassifier.fit:231",
+  "kind": "range",
+  "recorded_calls": 46,
+  "save": [
+   "k"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.cluster._mean_shift:MeanShift.fit:507",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "all_res",
+   "bandwidth",
+   "center_intensity_dict",
+   "nbrs",
+   "self",
+   "tup"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'UnboundLocalError' str \"cannot access local variable 'tup' where it is not associated with a value\"",
+  "call": "sklearn.cluster._mean_shift:MeanShift.fit-3324-3.pickle"
+ },
+ {
+  "loop": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer.inverse_transform:351",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "dicts"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer.inverse_transform-7466-0.pickle",
+    "saves": 7,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer.inverse_transform-7466-0.pickle",
+    "saves": 7,
+    "after_save": 4,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer.inverse_transform-7466-0.pickle",
+    "saves": 7,
+    "after_save": 7,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer.inverse_transform-7466-2.pickle",
+    "saves": 7,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer.inverse_transform-7466-2.pickle",
+    "saves": 7,
+    "after_save": 4,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer.inverse_transform-7466-2.pickle",
+    "saves": 7,
+    "after_save": 7,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   837,
+   793
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.neighbors._classification:KNeighborsClassifier.predict_proba:391",
+  "kind": "for",
+  "recorded_calls": 19,
+  "save": [
+   "_y",
+   "n_queries",
+   "neigh_ind",
+   "probabilities",
+   "self",
+   "weights"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict_proba-7048-1.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict_proba-7048-1.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict_proba-7048-1.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.neighbors._classification:KNeighborsClassifier.predict_proba-27578-1.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   22966,
+   10678
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.ensemble._stacking:_BaseStacking.fit:232",
+  "kind": "for",
+  "recorded_calls": 16,
+  "save": [
+   "X",
+   "all_estimators",
+   "cv",
+   "est_fitted_idx",
+   "estimator",
+   "fit_params",
+   "names",
+   "self",
+   "stack_method",
+   "y"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'UnboundLocalError' str \"cannot access local variable 'cv' where it is not associated with a value\"",
+  "call": "sklearn.ensemble._stacking:_BaseStacking.fit-7048-2.pickle"
+ },
+ {
+  "loop": "sklearn.naive_bayes:CategoricalNB._joint_log_likelihood:1511",
+  "kind": "range",
+  "recorded_calls": 12,
+  "save": [
+   "jll"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.naive_bayes:CategoricalNB._joint_log_likelihood-28460-4.pickle",
+    "saves": 10,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.naive_bayes:CategoricalNB._joint_log_likelihood-28460-4.pickle",
+    "saves": 10,
+    "after_save": 5,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.naive_bayes:CategoricalNB._joint_log_likelihood-28460-4.pickle",
+    "saves": 10,
+    "after_save": 10,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.naive_bayes:CategoricalNB._joint_log_likelihood-29720-2.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.naive_bayes:CategoricalNB._joint_log_likelihood-29720-2.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.naive_bayes:CategoricalNB._joint_log_likelihood-29720-2.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   1469,
+   205
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.ensemble._forest:ForestRegressor._compute_partial_dependence_recursion:1155",
+  "kind": "for",
+  "recorded_calls": 1,
+  "save": [
+   "averaged_predictions",
+   "grid",
+   "self",
+   "target_features"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._forest:ForestRegressor._compute_partial_dependence_recursion-14291-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   5032
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:OrdinalEncoder.fit:1519",
+  "kind": "for",
+  "recorded_calls": 8,
+  "save": [
+   "cardinalities",
+   "cardinality",
+   "cat_idx",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.fit-6318-0.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.fit-6318-0.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.fit-6318-0.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   54
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer._validate_transformers:507",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmpr3e95f71/tmphmd8wna0/pythia-ece8d6/store.pickle'\"",
+  "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_transformers-31002-0.pickle"
+ },
+ {
+  "loop": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._forward_pass_fast:213",
+  "kind": "range",
+  "recorded_calls": 12,
+  "save": [
+   "activation",
+   "hidden_activation",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._forward_pass_fast-25284-5.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._forward_pass_fast-25284-5.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._forward_pass_fast-7048-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._forward_pass_fast-7048-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   90396,
+   72335
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.model_selection._plot:_BaseCurveDisplay._plot_curve:94",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.neighbors._regression:KNeighborsRegressor.predict:259",
+  "kind": "range",
+  "recorded_calls": 12,
+  "save": [
+   "y_pred"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer.get_feature_names_out:624",
+  "kind": "for",
+  "recorded_calls": 8,
+  "save": [
+   "input_features",
+   "self",
+   "transformer_with_feature_names_out"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.compose._column_transformer:ColumnTransformer.get_feature_names_out-3411-5.pickle"
+ },
+ {
+  "loop": "sklearn.preprocessing._data:PowerTransformer._fit:3272",
+  "kind": "for",
+  "recorded_calls": 10,
+  "save": [
+   "X",
+   "optim_function",
+   "self",
+   "transform_function"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer._fit-25415-5.pickle",
+    "saves": 30,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][lambdas_]: float64 (30,) ba25f0f2c02447ed9664047ebb7ef1200a8f6b0a28bb124905eea0c6687a38a9 / float64 (30,) 0cce18affa7d00818fe23f7ffed896b08cb2b717c55bca98a37199c14a837891"
+   },
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer._fit-25415-5.pickle",
+    "saves": 30,
+    "after_save": 15,
+    "result": "wrong: [arguments][self][lambdas_]: float64 (30,) ba25f0f2c02447ed9664047ebb7ef1200a8f6b0a28bb124905eea0c6687a38a9 / float64 (30,) 0cce18affa7d00818fe23f7ffed896b08cb2b717c55bca98a37199c14a837891"
+   },
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer._fit-25415-5.pickle",
+    "saves": 30,
+    "after_save": 30,
+    "result": "wrong: [arguments][self][lambdas_]: float64 (30,) ba25f0f2c02447ed9664047ebb7ef1200a8f6b0a28bb124905eea0c6687a38a9 / float64 (30,) 0cce18affa7d00818fe23f7ffed896b08cb2b717c55bca98a37199c14a837891"
+   },
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer._fit-25415-4.pickle",
+    "saves": 30,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][lambdas_]: float64 (30,) 4fa200c5a2c108dbd7e9605fde1bab50c5370a2a1ab9f1b19ec303c0ff99c55b / float64 (30,) 19d224d9ceaa2b755a0fe498ca9f5f9ca1871bba1cce4ad6da3f73c615d4a029"
+   },
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer._fit-25415-4.pickle",
+    "saves": 30,
+    "after_save": 15,
+    "result": "wrong: [arguments][self][lambdas_]: float64 (30,) 4fa200c5a2c108dbd7e9605fde1bab50c5370a2a1ab9f1b19ec303c0ff99c55b / float64 (30,) 19d224d9ceaa2b755a0fe498ca9f5f9ca1871bba1cce4ad6da3f73c615d4a029"
+   },
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer._fit-25415-4.pickle",
+    "saves": 30,
+    "after_save": 30,
+    "result": "wrong: [arguments][self][lambdas_]: float64 (30,) 4fa200c5a2c108dbd7e9605fde1bab50c5370a2a1ab9f1b19ec303c0ff99c55b / float64 (30,) 19d224d9ceaa2b755a0fe498ca9f5f9ca1871bba1cce4ad6da3f73c615d4a029"
+   }
+  ],
+  "bytes": [
+   480746,
+   480740
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:OneHotEncoder.inverse_transform:1182",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "X_tr"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform:225",
+  "kind": "for",
+  "recorded_calls": 7,
+  "save": [
+   "feature_names",
+   "fitting",
+   "indices",
+   "indptr",
+   "self",
+   "values",
+   "vocab"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-0.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-0.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-0.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-5.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-5.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._transform-7466-5.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   408,
+   534
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.gaussian_process.kernels:Kernel.theta:325",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.pipeline:Pipeline.predict_proba:722",
+  "kind": "for",
+  "recorded_calls": 20,
+  "save": [
+   "Xt",
+   "params",
+   "self"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.pipeline:Pipeline.predict_proba-28370-1.pickle"
+ },
+ {
+  "loop": "sklearn.ensemble._forest:ForestClassifier._validate_y_class_weight:843",
+  "kind": "range",
+  "recorded_calls": 68,
+  "save": [
+   "expanded_class_weight",
+   "self",
+   "y",
+   "y_store_unique_indices"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._forest:ForestClassifier._validate_y_class_weight-28460-5.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][classes_][0]: ndarray / str 'n_classes_'"
+   },
+   {
+    "call": "sklearn.ensemble._forest:ForestClassifier._validate_y_class_weight-6855-2.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][classes_][0]: ndarray / str 'n_classes_'"
+   }
+  ],
+  "bytes": [
+   1265,
+   3418
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.inspection._plot.partial_dependence:PartialDependenceDisplay.plot:1344",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.inspection._plot.partial_dependence:PartialDependenceDisplay.from_estimator:741",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.preprocessing._data:PowerTransformer.transform:3314",
+  "kind": "for",
+  "recorded_calls": 8,
+  "save": [
+   "X",
+   "self",
+   "transform_function"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer.transform-25415-5.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   8436
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:MetadataRouter._serialize:1087",
+  "kind": "for",
+  "recorded_calls": 4,
+  "save": [
+   "res"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'RecursionError' str 'maximum recursion depth exceeded'",
+  "call": "sklearn.utils._metadata_requests:MetadataRouter._serialize-29638-3.pickle"
+ },
+ {
+  "loop": "sklearn.neural_network._rbm:BernoulliRBM.fit:425",
+  "kind": "range",
+  "recorded_calls": 12,
+  "save": [
+   "X",
+   "begin",
+   "rng",
+   "self",
+   "verbose"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.neural_network._rbm:BernoulliRBM.fit-28460-0.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neural_network._rbm:BernoulliRBM.fit-28460-0.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neural_network._rbm:BernoulliRBM.fit-28460-0.pickle",
+    "saves": 5,
+    "after_save": 5,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neural_network._rbm:BernoulliRBM.fit-25292-4.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neural_network._rbm:BernoulliRBM.fit-25292-4.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.neural_network._rbm:BernoulliRBM.fit-25292-4.pickle",
+    "saves": 5,
+    "after_save": 5,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   20168,
+   56191
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.pipeline:Pipeline.get_feature_names_out:1070",
+  "kind": "for",
+  "recorded_calls": 4,
+  "save": [
+   "feature_names_out"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.pipeline:Pipeline.get_feature_names_out-29749-0.pickle"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:_BaseEncoder._map_infrequent_categories:442",
+  "kind": "for",
+  "recorded_calls": 47,
+  "save": [
+   "X_int"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:_MetadataRequester.__init_subclass__:1383",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.metrics._plot.confusion_matrix:ConfusionMatrixDisplay.plot:158",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.decomposition._incremental_pca:IncrementalPCA.fit:240",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "self"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.decomposition._incremental_pca:IncrementalPCA.fit-4167-4.pickle"
+ },
+ {
+  "loop": "sklearn.cluster._hdbscan.hdbscan:HDBSCAN._weighted_cluster_center:965",
+  "kind": "range",
+  "recorded_calls": 4,
+  "save": [
+   "X",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.cluster._hdbscan.hdbscan:HDBSCAN._weighted_cluster_center-3279-0.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][centroids_]: float64 (2, 2) 8bbbbbc454e40d6192b186c43c24ed7bfa75706475e7e866740ea5fc09edfb85 / float64 (2, 2) e1c189a6cb2852be62f042f7b936d9a501a0303cf3961419f48b98c7fba83878"
+   },
+   {
+    "call": "sklearn.cluster._hdbscan.hdbscan:HDBSCAN._weighted_cluster_center-3279-0.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][centroids_]: float64 (2, 2) 8bbbbbc454e40d6192b186c43c24ed7bfa75706475e7e866740ea5fc09edfb85 / float64 (2, 2) e1c189a6cb2852be62f042f7b936d9a501a0303cf3961419f48b98c7fba83878"
+   },
+   {
+    "call": "sklearn.cluster._hdbscan.hdbscan:HDBSCAN._weighted_cluster_center-3279-3.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][centroids_]: float64 (2, 2) 8bbbbbc454e40d6192b186c43c24ed7bfa75706475e7e866740ea5fc09edfb85 / float64 (2, 2) e1c189a6cb2852be62f042f7b936d9a501a0303cf3961419f48b98c7fba83878"
+   },
+   {
+    "call": "sklearn.cluster._hdbscan.hdbscan:HDBSCAN._weighted_cluster_center-3279-3.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][centroids_]: float64 (2, 2) 8bbbbbc454e40d6192b186c43c24ed7bfa75706475e7e866740ea5fc09edfb85 / float64 (2, 2) e1c189a6cb2852be62f042f7b936d9a501a0303cf3961419f48b98c7fba83878"
+   }
+  ],
+  "bytes": [
+   129052,
+   129052
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.tree._classes:DecisionTreeClassifier.predict_proba:1049",
+  "kind": "range",
+  "recorded_calls": 88,
+  "save": [
+   "all_proba",
+   "proba",
+   "self"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.inspection._plot.partial_dependence:PartialDependenceDisplay.from_estimator:666",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices:804",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-3411-3.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][output_indices_].key: str 'trans2' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-3411-3.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][output_indices_].key: str 'trans2' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-3411-3.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "wrong: [arguments][self][output_indices_].key: str 'trans2' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-14319-0.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][output_indices_].key: str 'remainder' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-14319-0.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][output_indices_].key: str 'remainder' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-14319-0.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "wrong: [arguments][self][output_indices_].key: str 'remainder' / str '_sklearn_version'"
+   }
+  ],
+  "bytes": [
+   874,
+   2151
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.pipeline:FeatureUnion.set_output:1490",
+  "kind": "for",
+  "recorded_calls": 1,
+  "save": [
+   "self",
+   "transform"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.pipeline:FeatureUnion.set_output-29749-0.pickle"
+ },
+ {
+  "loop": "sklearn.tree._export:_DOTTreeExporter.tail:473",
+  "kind": "for",
+  "recorded_calls": 5,
+  "save": [
+   "self"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.pipeline:FeatureUnion._validate_transformers:1548",
+  "kind": "for",
+  "recorded_calls": 7,
+  "save": [],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.pipeline:FeatureUnion._validate_transformers-29644-0.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion._validate_transformers-29644-0.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion._validate_transformers-29749-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.pipeline:FeatureUnion._validate_transformers-29749-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   890,
+   389
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.base:BaseEstimator.set_params:290",
+  "kind": "for",
+  "recorded_calls": 326,
+  "save": [
+   "self",
+   "valid_params"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmp15bobfu_/tmp4mt76t6h/pythia-bdb545/store.pickle'\"",
+  "call": "sklearn.base:BaseEstimator.set_params-13641-0.pickle"
+ },
+ {
+  "loop": "sklearn.linear_model._logistic:LogisticRegressionCV.fit:2182",
+  "kind": "for",
+  "recorded_calls": 10,
+  "save": [
+   "X",
+   "class_weight",
+   "folds",
+   "l1_ratios_",
+   "max_squared_sum",
+   "multi_class",
+   "path_func",
+   "routed_params",
+   "sample_weight",
+   "self",
+   "solver",
+   "y"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.model_selection._plot:_BaseCurveDisplay._plot_curve:76",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.kernel_approximation:PolynomialCountSketch.transform:233",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "count_sketches"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.kernel_approximation:PolynomialCountSketch.transform-29348-0.pickle",
+    "saves": 50,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:PolynomialCountSketch.transform-29348-0.pickle",
+    "saves": 50,
+    "after_save": 25,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:PolynomialCountSketch.transform-29348-0.pickle",
+    "saves": 50,
+    "after_save": 50,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:PolynomialCountSketch.transform-29348-1.pickle",
+    "saves": 50,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:PolynomialCountSketch.transform-29348-1.pickle",
+    "saves": 50,
+    "after_save": 25,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:PolynomialCountSketch.transform-29348-1.pickle",
+    "saves": 50,
+    "after_save": 50,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   1200202,
+   1200202
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.linear_model._coordinate_descent:ElasticNet.fit:1071",
+  "kind": "range",
+  "recorded_calls": 59,
+  "save": [
+   "X",
+   "X_offset",
+   "X_scale",
+   "Xy",
+   "alpha",
+   "coef_",
+   "dual_gaps_",
+   "precompute",
+   "sample_weight",
+   "self",
+   "y",
+   "y_offset"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.decomposition._dict_learning:MiniBatchDictionaryLearning.fit:2232",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "X",
+   "X_batch",
+   "X_train",
+   "batch",
+   "batch_cost",
+   "batches",
+   "dictionary",
+   "i",
+   "max_iter",
+   "n_steps",
+   "old_dict",
+   "self",
+   "y"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.decomposition._dict_learning:MiniBatchDictionaryLearning.fit-4658-5.pickle"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform:1672",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "X_tr"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   252,
+   276
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.gaussian_process.kernels:CompoundKernel.theta:588",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.make_known_categories_bitsets:319",
+  "kind": "for",
+  "recorded_calls": 13,
+  "save": [
+   "known_cat_bitsets",
+   "known_categories"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmpd7lbkmwf/tmpsve7f37q/pythia-3d3c00/store.pickle'\"",
+  "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.make_known_categories_bitsets-6389-0.pickle"
+ },
+ {
+  "loop": "sklearn.preprocessing._polynomial:SplineTransformer.transform:992",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "XBS",
+   "XBS_sparse",
+   "degree",
+   "f_max",
+   "f_min",
+   "j",
+   "kwargs_extrapolate",
+   "output_list",
+   "self",
+   "use_sparse",
+   "xmax",
+   "xmin"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'UnboundLocalError' str \"cannot access local variable 'XBS_sparse' where it is not associated with a value\"",
+  "call": "sklearn.preprocessing._polynomial:SplineTransformer.transform-26772-5.pickle"
+ },
+ {
+  "loop": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._check_interaction_cst:516",
+  "kind": "for",
+  "recorded_calls": 30,
+  "save": [],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.decomposition._nmf:MiniBatchNMF._fit_transform:2324",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "H",
+   "H_buffer",
+   "W",
+   "X",
+   "i",
+   "n_steps",
+   "self",
+   "update_H"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.decomposition._nmf:MiniBatchNMF._fit_transform-4626-0.pickle"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer._update_fitted_transformers:710",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "fitted_transformers",
+   "self",
+   "transformers_"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.compose._column_transformer:ColumnTransformer._update_fitted_transformers-3411-5.pickle"
+ },
+ {
+  "loop": "sklearn.semi_supervised._label_propagation:BaseLabelPropagation.fit:283",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "classes",
+   "graph_matrix",
+   "self",
+   "y"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.semi_supervised._label_propagation:BaseLabelPropagation.fit-27521-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][label_distributions_]: float64 (3, 2) dcde8cbfff0b642f5a01dd1985408a1a7fc390307797ff158b4996cecbbe7880 / float64 (3, 2) 17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1"
+   },
+   {
+    "call": "sklearn.semi_supervised._label_propagation:BaseLabelPropagation.fit-27521-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][label_distributions_]: float64 (3, 2) dcde8cbfff0b642f5a01dd1985408a1a7fc390307797ff158b4996cecbbe7880 / float64 (3, 2) 17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1"
+   },
+   {
+    "call": "sklearn.semi_supervised._label_propagation:BaseLabelPropagation.fit-27521-3.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][label_distributions_]: float64 (3, 2) 641c84b2d42f70af8ab8bd2905651e2a29980f0902ff3a31561fac6ec12a808d / float64 (3, 2) 17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1"
+   },
+   {
+    "call": "sklearn.semi_supervised._label_propagation:BaseLabelPropagation.fit-27521-3.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][label_distributions_]: float64 (3, 2) 641c84b2d42f70af8ab8bd2905651e2a29980f0902ff3a31561fac6ec12a808d / float64 (3, 2) 17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1"
+   }
+  ],
+  "bytes": [
+   1312,
+   1341
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.ensemble._stacking:_BaseStacking._concatenate_predictions:121",
+  "kind": "for",
+  "recorded_calls": 14,
+  "save": [
+   "X_meta",
+   "pred"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'UnboundLocalError' str \"cannot access local variable 'pred' where it is not associated with a value\"",
+  "call": "sklearn.ensemble._stacking:_BaseStacking._concatenate_predictions-29644-1.pickle"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:MetadataRouter.add:856",
+  "kind": "for",
+  "recorded_calls": 53,
+  "save": [
+   "method_mapping",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.utils._metadata_requests:MetadataRouter.add-23519-5.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][_route_mappings].key: str 'estimator' / str '_self_request'"
+   },
+   {
+    "call": "sklearn.utils._metadata_requests:MetadataRouter.add-7278-4.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][_route_mappings].key: str 'sub_est1' / str '_self_request'"
+   }
+  ],
+  "bytes": [
+   872,
+   928
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.neighbors._base:NeighborsBase._fit:505",
+  "kind": "range",
+  "recorded_calls": 127,
+  "save": [
+   "X",
+   "self",
+   "y"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.feature_extraction.text:_VectorizerMixin._word_ngrams:268",
+  "kind": "range",
+  "recorded_calls": 16,
+  "save": [
+   "original_tokens",
+   "tokens",
+   "tokens_append"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer._hstack:1181",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "Xs",
+   "adapter",
+   "feature_names_outs",
+   "names_idx"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:_BaseEncoder._fit_infrequent_category_mapping:375",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "missing_indices",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._encoders:_BaseEncoder._fit_infrequent_category_mapping-26507-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][_default_to_infrequent_mapping][0]: ndarray / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:_BaseEncoder._fit_infrequent_category_mapping-26507-4.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][_default_to_infrequent_mapping][0]: ndarray / str '_sklearn_version'"
+   }
+  ],
+  "bytes": [
+   727,
+   728
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.feature_extraction.image:PatchExtractor.transform:671",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.ensemble._forest:ForestClassifier.predict:915",
+  "kind": "range",
+  "recorded_calls": 41,
+  "save": [
+   "predictions",
+   "proba",
+   "self"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.preprocessing._data:QuantileTransformer._transform:2895",
+  "kind": "range",
+  "recorded_calls": 8,
+  "save": [
+   "X",
+   "inverse",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._data:QuantileTransformer._transform-25384-0.pickle",
+    "saves": 4,
+    "after_save": 1,
+    "result": "wrong: [arguments][X]: float64 (38, 4) 7b78913d9e6de4bfe48d67bfe511d09baa12de6141d88c06ed6426cfec2ce24a / float64 (38, 4) 48e5e616383a3beafe6ba948bf1f1fee83cebd96e9432fda62e33d64c345de28"
+   },
+   {
+    "call": "sklearn.preprocessing._data:QuantileTransformer._transform-25384-0.pickle",
+    "saves": 4,
+    "after_save": 2,
+    "result": "wrong: [arguments][X]: float64 (38, 4) 7b78913d9e6de4bfe48d67bfe511d09baa12de6141d88c06ed6426cfec2ce24a / float64 (38, 4) 48e5e616383a3beafe6ba948bf1f1fee83cebd96e9432fda62e33d64c345de28"
+   },
+   {
+    "call": "sklearn.preprocessing._data:QuantileTransformer._transform-25384-0.pickle",
+    "saves": 4,
+    "after_save": 4,
+    "result": "wrong: [arguments][X]: float64 (38, 4) 7b78913d9e6de4bfe48d67bfe511d09baa12de6141d88c06ed6426cfec2ce24a / float64 (38, 4) 48e5e616383a3beafe6ba948bf1f1fee83cebd96e9432fda62e33d64c345de28"
+   },
+   {
+    "call": "sklearn.preprocessing._data:QuantileTransformer._transform-25415-0.pickle",
+    "saves": 4,
+    "after_save": 1,
+    "result": "wrong: [arguments][X]: float64 (150, 4) ca2ec1c1f3307f5e7b26dbe9cbbbf142a3be80dc948ec637e4f5e82862a992d / float64 (150, 4) 012f498fe9c8b3b34212c3c5d98e1f03f2f79931cd49349beb1bad64dcf164a"
+   },
+   {
+    "call": "sklearn.preprocessing._data:QuantileTransformer._transform-25415-0.pickle",
+    "saves": 4,
+    "after_save": 2,
+    "result": "wrong: [arguments][X]: float64 (150, 4) ca2ec1c1f3307f5e7b26dbe9cbbbf142a3be80dc948ec637e4f5e82862a992d / float64 (150, 4) 012f498fe9c8b3b34212c3c5d98e1f03f2f79931cd49349beb1bad64dcf164a"
+   },
+   {
+    "call": "sklearn.preprocessing._data:QuantileTransformer._transform-25415-0.pickle",
+    "saves": 4,
+    "after_save": 4,
+    "result": "wrong: [arguments][X]: float64 (150, 4) ca2ec1c1f3307f5e7b26dbe9cbbbf142a3be80dc948ec637e4f5e82862a992d / float64 (150, 4) 012f498fe9c8b3b34212c3c5d98e1f03f2f79931cd49349beb1bad64dcf164a"
+   }
+  ],
+  "bytes": [
+   2124,
+   6508
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.ensemble._stacking:_BaseStacking.get_feature_names_out:346",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "est",
+   "input_features",
+   "meta_names",
+   "self"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.ensemble._stacking:_BaseStacking.get_feature_names_out-7048-5.pickle"
+ },
+ {
+  "loop": "sklearn.linear_model._stochastic_gradient:BaseSGDClassifier._fit_multiclass:827",
+  "kind": "for",
+  "recorded_calls": 34,
+  "save": [
+   "C",
+   "X",
+   "alpha",
+   "learning_rate",
+   "max_iter",
+   "n_iter_",
+   "sample_weight",
+   "self",
+   "validation_mask",
+   "y"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.linear_model._stochastic_gradient:BaseSGDClassifier._fit_multiclass-17956-5.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.linear_model._stochastic_gradient:BaseSGDClassifier._fit_multiclass-17956-5.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.linear_model._stochastic_gradient:BaseSGDClassifier._fit_multiclass-17956-5.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.linear_model._stochastic_gradient:BaseSGDClassifier._fit_multiclass-18522-2.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.linear_model._stochastic_gradient:BaseSGDClassifier._fit_multiclass-18522-2.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.linear_model._stochastic_gradient:BaseSGDClassifier._fit_multiclass-18522-2.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   12263,
+   8803
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.kernel_approximation:AdditiveChi2Sampler._transform_dense:783",
+  "kind": "range",
+  "recorded_calls": 12,
+  "save": [
+   "X_new"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmpulr2zjyy/tmpli6sm_0k/pythia-6e65f9/store.pickle'\"",
+  "call": "sklearn.kernel_approximation:AdditiveChi2Sampler._transform_dense-29348-3.pickle"
+ },
+ {
+  "loop": "sklearn.gaussian_process.kernels:KernelOperator.hyperparameters:727",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.mixture._base:BaseMixture.fit_predict:231",
+  "kind": "range",
+  "recorded_calls": 23,
+  "save": [
+   "X",
+   "best_n_iter",
+   "best_params",
+   "max_lower_bound",
+   "n_iter",
+   "random_state",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.mixture._base:BaseMixture.fit_predict-23315-3.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.mixture._base:BaseMixture.fit_predict-23386-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   4501,
+   4399
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.model_selection._split:StratifiedGroupKFold._find_best_fold:1043",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "best_fold",
+   "min_eval",
+   "min_samples_in_fold",
+   "y_counts_per_fold"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.model_selection._split:StratifiedGroupKFold._find_best_fold-23984-1.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.model_selection._split:StratifiedGroupKFold._find_best_fold-23984-1.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.model_selection._split:StratifiedGroupKFold._find_best_fold-23984-1.pickle",
+    "saves": 5,
+    "after_save": 5,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.model_selection._split:StratifiedGroupKFold._find_best_fold-23984-3.pickle",
+    "saves": 4,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.model_selection._split:StratifiedGroupKFold._find_best_fold-23984-3.pickle",
+    "saves": 4,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.model_selection._split:StratifiedGroupKFold._find_best_fold-23984-3.pickle",
+    "saves": 4,
+    "after_save": 4,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   417,
+   393
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.ensemble._iforest:IsolationForest._compute_chunked_score_samples:479",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "X",
+   "scores",
+   "self"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.ensemble._iforest:IsolationForest._compute_chunked_score_samples-32225-1.pickle"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:OneHotEncoder._compute_n_features_outs:950",
+  "kind": "for",
+  "recorded_calls": 39,
+  "save": [
+   "output"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.inspection._plot.partial_dependence:PartialDependenceDisplay.plot:1259",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:MethodMetadataRequest._check_warnings:398",
+  "kind": "for",
+  "recorded_calls": 55,
+  "save": [],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmp144egf27/tmphejfubur/pythia-59a669/store.pickle'\"",
+  "call": "sklearn.utils._metadata_requests:MethodMetadataRequest._check_warnings-29663-4.pickle"
+ },
+ {
+  "loop": "sklearn.dummy:DummyClassifier.predict_proba:373",
+  "kind": "range",
+  "recorded_calls": 40,
+  "save": [
+   "P",
+   "class_prior_",
+   "classes_",
+   "constant",
+   "n_classes_",
+   "n_samples",
+   "out",
+   "rs",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.dummy:DummyClassifier.predict_proba-6988-1.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.dummy:DummyClassifier.predict_proba-28460-5.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   3385,
+   4640
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.pipeline:Pipeline._check_method_params:367",
+  "kind": "for",
+  "recorded_calls": 116,
+  "save": [
+   "fit_params_steps"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmpedpn4vk2/tmp3o92davn/pythia-ea08a8/store.pickle'\"",
+  "call": "sklearn.pipeline:Pipeline._check_method_params-6807-2.pickle"
+ },
+ {
+  "loop": "sklearn.gaussian_process.kernels:Kernel._check_bounds_params:440",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "idx"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.gaussian_process.kernels:Kernel._check_bounds_params-10231-5.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.gaussian_process.kernels:Kernel._check_bounds_params-10231-5.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.gaussian_process.kernels:Kernel._check_bounds_params-12129-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   350,
+   269
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.neighbors._classification:RadiusNeighborsClassifier.predict_proba:795",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "_y",
+   "n_queries",
+   "neigh_ind",
+   "probabilities",
+   "self",
+   "weights"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.neighbors._classification:RadiusNeighborsClassifier.predict_proba-24479-2.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.neighbors._classification:RadiusNeighborsClassifier.predict_proba-24479-4.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   94825,
+   94825
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:OneHotEncoder._set_drop_idx:820",
+  "kind": "for",
+  "recorded_calls": 39,
+  "save": [
+   "n_features_out_no_drop"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.neighbors._base:RadiusNeighborsMixin.radius_neighbors:1245",
+  "kind": "range",
+  "recorded_calls": 39,
+  "save": [
+   "X",
+   "delayed_query",
+   "neigh_dist",
+   "neigh_ind",
+   "radius",
+   "return_distance",
+   "self",
+   "sort_results"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer.set_output:373",
+  "kind": "for",
+  "recorded_calls": 8,
+  "save": [
+   "self",
+   "transform"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.compose._column_transformer:ColumnTransformer.set_output-3411-5.pickle"
+ },
+ {
+  "loop": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._add_iterable_element:121",
+  "kind": "for",
+  "recorded_calls": 3,
+  "save": [
+   "feature_names",
+   "indices",
+   "self",
+   "values",
+   "vocab"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._add_iterable_element-7466-0.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "wrong: [arguments][feature_names][0]: str 'version=1' / str 'vocab'"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._add_iterable_element-7466-0.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "wrong: [arguments][feature_names][0]: str 'version=1' / str 'vocab'"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._add_iterable_element-7466-0.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "wrong: [arguments][feature_names][0]: str 'version=1' / str 'vocab'"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._add_iterable_element-7466-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][feature_names][0]: str 'category=thriller' / str 'vocab'"
+   },
+   {
+    "call": "sklearn.feature_extraction._dict_vectorizer:DictVectorizer._add_iterable_element-7466-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][feature_names][0]: str 'category=thriller' / str 'vocab'"
+   }
+  ],
+  "bytes": [
+   450,
+   454
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.cluster._kmeans:MiniBatchKMeans.fit:2149",
+  "kind": "range",
+  "recorded_calls": 11,
+  "save": [
+   "X",
+   "centers",
+   "centers_new",
+   "i",
+   "n_steps",
+   "random_state",
+   "sample_weight",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.cluster._kmeans:MiniBatchKMeans.fit-3173-3.pickle",
+    "saves": 22,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._kmeans:MiniBatchKMeans.fit-3173-3.pickle",
+    "saves": 22,
+    "after_save": 11,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._kmeans:MiniBatchKMeans.fit-3173-3.pickle",
+    "saves": 22,
+    "after_save": 22,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._kmeans:MiniBatchKMeans.fit-3289-2.pickle",
+    "saves": 14,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._kmeans:MiniBatchKMeans.fit-3289-2.pickle",
+    "saves": 14,
+    "after_save": 7,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._kmeans:MiniBatchKMeans.fit-3289-2.pickle",
+    "saves": 14,
+    "after_save": 14,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   4057,
+   11150
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.covariance._graph_lasso:GraphicalLassoCV.fit:1096",
+  "kind": "range",
+  "recorded_calls": 7,
+  "save": [
+   "X",
+   "alphas",
+   "best_index",
+   "emp_cov",
+   "grid_scores",
+   "inner_verbose",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.covariance._graph_lasso:GraphicalLassoCV.fit-3481-0.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.covariance._graph_lasso:GraphicalLassoCV.fit-3481-0.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.covariance._graph_lasso:GraphicalLassoCV.fit-3481-0.pickle",
+    "saves": 5,
+    "after_save": 5,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.covariance._graph_lasso:GraphicalLassoCV.fit-3481-3.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.covariance._graph_lasso:GraphicalLassoCV.fit-3481-3.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.covariance._graph_lasso:GraphicalLassoCV.fit-3481-3.pickle",
+    "saves": 5,
+    "after_save": 5,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   3252,
+   7733
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.pipeline:Pipeline.inverse_transform:959",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "routed_params"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'AttributeError' str \"Can't pickle local object 'process_routing.<locals>.EmptyRequest'\"",
+  "call": "sklearn.pipeline:Pipeline.inverse_transform-29749-2.pickle"
+ },
+ {
+  "loop": "sklearn.cluster._kmeans:KMeans.fit:1503",
+  "kind": "range",
+  "recorded_calls": 55,
+  "save": [
+   "X",
+   "best_centers",
+   "best_inertia",
+   "best_labels",
+   "best_n_iter",
+   "init",
+   "random_state",
+   "sample_weight",
+   "self",
+   "x_squared_norms"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.cluster._kmeans:KMeans.fit-24245-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.cluster._kmeans:KMeans.fit-3289-1.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   39378,
+   3763
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.preprocessing._data:RobustScaler.fit:1614",
+  "kind": "range",
+  "recorded_calls": 10,
+  "save": [
+   "X",
+   "q_max",
+   "q_min",
+   "quantiles",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._data:RobustScaler.fit-25384-1.pickle",
+    "saves": 4,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str 'scale_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.preprocessing._data:RobustScaler.fit-25384-1.pickle",
+    "saves": 4,
+    "after_save": 2,
+    "result": "wrong: [arguments][self].key: str 'scale_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.preprocessing._data:RobustScaler.fit-25384-1.pickle",
+    "saves": 4,
+    "after_save": 4,
+    "result": "wrong: [arguments][self].key: str 'scale_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.preprocessing._data:RobustScaler.fit-25384-0.pickle",
+    "saves": 4,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str 'scale_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.preprocessing._data:RobustScaler.fit-25384-0.pickle",
+    "saves": 4,
+    "after_save": 2,
+    "result": "wrong: [arguments][self].key: str 'scale_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.preprocessing._data:RobustScaler.fit-25384-0.pickle",
+    "saves": 4,
+    "after_save": 4,
+    "result": "wrong: [arguments][self].key: str 'scale_' / str '_sklearn_version'"
+   }
+  ],
+  "bytes": [
+   4106,
+   4162
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.ensemble._hist_gradient_boosting.grower:TreeGrower._apply_shrinkage:400",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.tree._classes:DecisionTreeClassifier.predict_log_proba:1077",
+  "kind": "range",
+  "recorded_calls": 16,
+  "save": [
+   "proba"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.tree._classes:DecisionTreeClassifier.predict_log_proba-29855-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.tree._classes:DecisionTreeClassifier.predict_log_proba-29855-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   441
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.utils._mocking:CheckingClassifier.fit:226",
+  "kind": "for",
+  "recorded_calls": 19,
+  "save": [
+   "X",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.utils._mocking:CheckingClassifier.fit-23519-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.utils._mocking:CheckingClassifier.fit-23519-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   18158
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.inspection._plot.partial_dependence:PartialDependenceDisplay.from_estimator:634",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.linear_model._logistic:LogisticRegressionCV.fit:2175",
+  "kind": "for",
+  "recorded_calls": 10,
+  "save": [
+   "X",
+   "class_weight",
+   "folds",
+   "l1_ratios_",
+   "max_squared_sum",
+   "multi_class",
+   "path_func",
+   "routed_params",
+   "sample_weight",
+   "self",
+   "solver",
+   "y"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.linear_model._bayes:BayesianRidge.fit:289",
+  "kind": "range",
+  "recorded_calls": 26,
+  "save": [
+   "U",
+   "Vh",
+   "X",
+   "XT_y",
+   "X_offset_",
+   "X_scale_",
+   "alpha_",
+   "alpha_1",
+   "alpha_2",
+   "coef_",
+   "coef_old_",
+   "eigen_vals_",
+   "iter_",
+   "lambda_",
+   "lambda_1",
+   "lambda_2",
+   "self",
+   "verbose",
+   "y",
+   "y_offset_"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.linear_model._bayes:BayesianRidge.fit-13641-1.pickle",
+    "saves": 21,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str 'n_iter_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.linear_model._bayes:BayesianRidge.fit-13641-1.pickle",
+    "saves": 21,
+    "after_save": 11,
+    "result": "wrong: [arguments][self].key: str 'n_iter_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.linear_model._bayes:BayesianRidge.fit-13641-1.pickle",
+    "saves": 21,
+    "after_save": 21,
+    "result": "wrong: [arguments][self].key: str 'n_iter_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.linear_model._bayes:BayesianRidge.fit-13641-0.pickle",
+    "saves": 21,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str 'n_iter_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.linear_model._bayes:BayesianRidge.fit-13641-0.pickle",
+    "saves": 21,
+    "after_save": 11,
+    "result": "wrong: [arguments][self].key: str 'n_iter_' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.linear_model._bayes:BayesianRidge.fit-13641-0.pickle",
+    "saves": 21,
+    "after_save": 21,
+    "result": "wrong: [arguments][self].key: str 'n_iter_' / str '_sklearn_version'"
+   }
+  ],
+  "bytes": [
+   1317,
+   1317
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.pipeline:FeatureUnion._validate_transformer_weights:1564",
+  "kind": "for",
+  "recorded_calls": 7,
+  "save": [],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.ensemble._gb:BaseGradientBoosting._fit_stage:466",
+  "kind": "range",
+  "recorded_calls": 23,
+  "save": [
+   "X",
+   "X_csc",
+   "X_csr",
+   "neg_g_view",
+   "original_y",
+   "random_state",
+   "raw_predictions",
+   "sample_weight",
+   "self",
+   "y"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._gb:BaseGradientBoosting._fit_stage-14291-4.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._gb:BaseGradientBoosting._fit_stage-14287-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   27861,
+   10078
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.pipeline:Pipeline._fit:395",
+  "kind": "for",
+  "recorded_calls": 115,
+  "save": [
+   "X",
+   "fit_transform_one_cached",
+   "memory",
+   "routed_params",
+   "self",
+   "y"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.pipeline:Pipeline._fit-14435-5.pickle"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:OrdinalEncoder.fit:1508",
+  "kind": "for",
+  "recorded_calls": 8,
+  "save": [
+   "cardinalities",
+   "cardinality",
+   "cat_idx",
+   "self"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:MethodMapping._serialize:757",
+  "kind": "for",
+  "recorded_calls": 5,
+  "save": [
+   "result"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'RecursionError' str 'maximum recursion depth exceeded'",
+  "call": "sklearn.utils._metadata_requests:MethodMapping._serialize-29638-0.pickle"
+ },
+ {
+  "loop": "sklearn.model_selection._plot:_BaseCurveDisplay._plot_curve:59",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.linear_model._logistic:LogisticRegressionCV.fit:2064",
+  "kind": "for",
+  "recorded_calls": 10,
+  "save": [
+   "X",
+   "class_weight",
+   "coefs_paths",
+   "folds",
+   "l1_ratios_",
+   "max_squared_sum",
+   "multi_class",
+   "path_func",
+   "routed_params",
+   "sample_weight",
+   "scores",
+   "self",
+   "solver",
+   "y"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'PicklingError' str \"Can't pickle <function _log_reg_scoring_path at 0x7f060ebdbba0>: it's not the same object as sklearn.linear_model._logistic._log_reg_scoring_path\"",
+  "call": "sklearn.linear_model._logistic:LogisticRegressionCV.fit-16545-4.pickle"
+ },
+ {
+  "loop": "sklearn.base:BaseEstimator.set_params:275",
+  "kind": "for",
+  "recorded_calls": 326,
+  "save": [
+   "nested_params",
+   "self",
+   "valid_params"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.base:BaseEstimator.set_params-13641-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][add_indicator]: bool True / bool False"
+   },
+   {
+    "call": "sklearn.base:BaseEstimator.set_params-6988-3.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][n_estimators]: int 300 / int 100"
+   }
+  ],
+  "bytes": [
+   785,
+   48683
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.preprocessing._target_encoder:TargetEncoder._fit_encoding_multiclass:448",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "X_ordinal",
+   "encodings",
+   "n_categories",
+   "n_features",
+   "self",
+   "target_mean",
+   "y"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._target_encoder:TargetEncoder._fit_encoding_multiclass-26902-0.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._target_encoder:TargetEncoder._fit_encoding_multiclass-26902-0.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._target_encoder:TargetEncoder._fit_encoding_multiclass-26902-0.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._target_encoder:TargetEncoder._fit_encoding_multiclass-26902-3.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._target_encoder:TargetEncoder._fit_encoding_multiclass-26902-3.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._target_encoder:TargetEncoder._fit_encoding_multiclass-26902-3.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   4198,
+   4299
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.preprocessing._polynomial:SplineTransformer.transform:1136",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "all_int32"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit:214",
+  "kind": "range",
+  "recorded_calls": 44,
+  "save": [],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-6389-5.pickle",
+    "saves": 100,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-6389-5.pickle",
+    "saves": 100,
+    "after_save": 50,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-6389-5.pickle",
+    "saves": 100,
+    "after_save": 100,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-4751-0.pickle",
+    "saves": 100,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-4751-0.pickle",
+    "saves": 100,
+    "after_save": 50,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.binning:_BinMapper.fit-4751-0.pickle",
+    "saves": 100,
+    "after_save": 100,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   72,
+   72
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:MethodMetadataRequest._consumes:485",
+  "kind": "for",
+  "recorded_calls": 14,
+  "save": [
+   "res"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.utils._metadata_requests:MethodMetadataRequest._consumes-29663-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.utils._metadata_requests:MethodMetadataRequest._consumes-29663-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.utils._metadata_requests:MethodMetadataRequest._consumes-3411-0.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.utils._metadata_requests:MethodMetadataRequest._consumes-3411-0.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   72,
+   52
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.model_selection._search_successive_halving:BaseSuccessiveHalving._run_search:310",
+  "kind": "range",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.gaussian_process._gpc:_BinaryGaussianProcessClassifierLaplace._posterior_mode:436",
+  "kind": "range",
+  "recorded_calls": 12,
+  "save": [
+   "L",
+   "W_sr",
+   "a",
+   "b",
+   "f",
+   "log_marginal_likelihood",
+   "pi",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.gaussian_process._gpc:_BinaryGaussianProcessClassifierLaplace._posterior_mode-10231-1.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str 'f_cached' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.gaussian_process._gpc:_BinaryGaussianProcessClassifierLaplace._posterior_mode-10231-1.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "wrong: [arguments][self].key: str 'f_cached' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.gaussian_process._gpc:_BinaryGaussianProcessClassifierLaplace._posterior_mode-10231-1.pickle",
+    "saves": 5,
+    "after_save": 5,
+    "result": "wrong: [arguments][self].key: str 'f_cached' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.gaussian_process._gpc:_BinaryGaussianProcessClassifierLaplace._posterior_mode-10231-0.pickle",
+    "saves": 4,
+    "after_save": 1,
+    "result": "wrong: [arguments][self].key: str 'f_cached' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.gaussian_process._gpc:_BinaryGaussianProcessClassifierLaplace._posterior_mode-10231-0.pickle",
+    "saves": 4,
+    "after_save": 2,
+    "result": "wrong: [arguments][self].key: str 'f_cached' / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.gaussian_process._gpc:_BinaryGaussianProcessClassifierLaplace._posterior_mode-10231-0.pickle",
+    "saves": 4,
+    "after_save": 4,
+    "result": "wrong: [arguments][self].key: str 'f_cached' / str '_sklearn_version'"
+   }
+  ],
+  "bytes": [
+   4271,
+   4311
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.impute._base:SimpleImputer._dense_fit:549",
+  "kind": "range",
+  "recorded_calls": 37,
+  "save": [
+   "masked_X",
+   "self",
+   "statistics"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.utils._testing:MinimalClassifier.set_params:950",
+  "kind": "for",
+  "recorded_calls": 2,
+  "save": [
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.utils._testing:MinimalClassifier.set_params-23806-1.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.utils._testing:MinimalClassifier.set_params-23806-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   119,
+   119
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.preprocessing._polynomial:PolynomialFeatures.get_feature_names_out:289",
+  "kind": "for",
+  "recorded_calls": 1,
+  "save": [
+   "feature_names"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._polynomial:PolynomialFeatures.get_feature_names_out-26772-0.pickle",
+    "saves": 10,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._polynomial:PolynomialFeatures.get_feature_names_out-26772-0.pickle",
+    "saves": 10,
+    "after_save": 5,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._polynomial:PolynomialFeatures.get_feature_names_out-26772-0.pickle",
+    "saves": 10,
+    "after_save": 10,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   437
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.neighbors._classification:RadiusNeighborsClassifier.fit:640",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "_y",
+   "outlier_label_",
+   "self"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.pipeline:FeatureUnion.__sklearn_is_fitted__:1864",
+  "kind": "for",
+  "recorded_calls": 1,
+  "save": [],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.preprocessing._target_encoder:TargetEncoder._transform_X_ordinal:487",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "X_out"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.model_selection._search:ParameterSampler.__init__:285",
+  "kind": "for",
+  "recorded_calls": 21,
+  "save": [],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.model_selection._search:ParameterSampler.__init__-29663-4.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.model_selection._search:ParameterSampler.__init__-19933-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   80,
+   274
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:_BaseEncoder._fit:95",
+  "kind": "range",
+  "recorded_calls": 47,
+  "save": [
+   "X_list",
+   "category_counts",
+   "compute_counts",
+   "n_samples",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._encoders:_BaseEncoder._fit-26507-4.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][categories_][0]: ndarray / str '_sklearn_version'"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:_BaseEncoder._fit-26507-5.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][categories_][0]: ndarray / str '_sklearn_version'"
+   }
+  ],
+  "bytes": [
+   791,
+   541
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.utils._metadata_requests:MethodMetadataRequest._route_params:435",
+  "kind": "for",
+  "recorded_calls": 55,
+  "save": [
+   "args",
+   "res",
+   "unrequested"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmp2je_8mia/tmpv0ykhney/pythia-d85b31/store.pickle'\"",
+  "call": "sklearn.utils._metadata_requests:MethodMetadataRequest._route_params-23311-3.pickle"
+ },
+ {
+  "loop": "sklearn.gaussian_process.kernels:Exponentiation.hyperparameters:1065",
+  "kind": "for",
+  "recorded_calls": 0,
+  "verdict": "no recorded call"
+ },
+ {
+  "loop": "sklearn.feature_extraction.text:CountVectorizer._sort_features:1198",
+  "kind": "for",
+  "recorded_calls": 16,
+  "save": [
+   "X",
+   "map_index",
+   "vocabulary"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.feature_extraction.text:CountVectorizer._sort_features-29749-0.pickle",
+    "saves": 6,
+    "after_save": 1,
+    "result": "wrong: [arguments][X][indices]: int32 (24,) 292f0db9a28ea69ea3fbd65a54f8402533c79a8dff97f18b1ce2161e77ffb8e2 / int32 (24,) 37cdb535ae4db2b5f580af06e5b39c8bf8bb0efb2788ade21c985ca1932c3038"
+   },
+   {
+    "call": "sklearn.feature_extraction.text:CountVectorizer._sort_features-29749-0.pickle",
+    "saves": 6,
+    "after_save": 3,
+    "result": "wrong: [arguments][X][indices]: int32 (24,) 292f0db9a28ea69ea3fbd65a54f8402533c79a8dff97f18b1ce2161e77ffb8e2 / int32 (24,) 37cdb535ae4db2b5f580af06e5b39c8bf8bb0efb2788ade21c985ca1932c3038"
+   },
+   {
+    "call": "sklearn.feature_extraction.text:CountVectorizer._sort_features-29749-0.pickle",
+    "saves": 6,
+    "after_save": 6,
+    "result": "wrong: [arguments][X][indices]: int32 (24,) 292f0db9a28ea69ea3fbd65a54f8402533c79a8dff97f18b1ce2161e77ffb8e2 / int32 (24,) 37cdb535ae4db2b5f580af06e5b39c8bf8bb0efb2788ade21c985ca1932c3038"
+   },
+   {
+    "call": "sklearn.feature_extraction.text:CountVectorizer._sort_features-29644-0.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.feature_extraction.text:CountVectorizer._sort_features-29644-0.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.feature_extraction.text:CountVectorizer._sort_features-29644-0.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   1010,
+   961
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._compute_partial_dependence_recursion:1402",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "averaged_predictions",
+   "grid",
+   "target_features"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._compute_partial_dependence_recursion-14291-0.pickle",
+    "saves": 100,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._compute_partial_dependence_recursion-14291-0.pickle",
+    "saves": 100,
+    "after_save": 50,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._compute_partial_dependence_recursion-14291-0.pickle",
+    "saves": 100,
+    "after_save": 100,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._compute_partial_dependence_recursion-14291-2.pickle",
+    "saves": 100,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._compute_partial_dependence_recursion-14291-2.pickle",
+    "saves": 100,
+    "after_save": 50,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._compute_partial_dependence_recursion-14291-2.pickle",
+    "saves": 100,
+    "after_save": 100,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   49840,
+   49840
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.neighbors._nearest_centroid:NearestCentroid.fit:155",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "nk",
+   "self",
+   "y_ind"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.neighbors._nearest_centroid:NearestCentroid.fit-24413-2.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][centroids_]: float64 (3, 4) 0fd8bd8b1dbd5c48ccc74996a773d4ba83bb3b9fdf3a3703b83c2f8e88b403ec / float64 (3, 4) c036806a652d73d7d39d0e8fd7564285e66c90e2577caa9303501ec3c8b1a1a4"
+   },
+   {
+    "call": "sklearn.neighbors._nearest_centroid:NearestCentroid.fit-24413-2.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][centroids_]: float64 (3, 4) 0fd8bd8b1dbd5c48ccc74996a773d4ba83bb3b9fdf3a3703b83c2f8e88b403ec / float64 (3, 4) c036806a652d73d7d39d0e8fd7564285e66c90e2577caa9303501ec3c8b1a1a4"
+   },
+   {
+    "call": "sklearn.neighbors._nearest_centroid:NearestCentroid.fit-24413-2.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "wrong: [arguments][self][centroids_]: float64 (3, 4) 0fd8bd8b1dbd5c48ccc74996a773d4ba83bb3b9fdf3a3703b83c2f8e88b403ec / float64 (3, 4) c036806a652d73d7d39d0e8fd7564285e66c90e2577caa9303501ec3c8b1a1a4"
+   },
+   {
+    "call": "sklearn.neighbors._nearest_centroid:NearestCentroid.fit-24413-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][centroids_]: float64 (2, 2) 3c4c5bd7b5a34b460a6c559a1020c874a43c7321a3e02182ba0e1d5a97e74c3b / float64 (2, 2) 6a0b5a13e0194b63c41ae4f13bf67c5c8f629efbefd9789475ee6dd2e1356697"
+   },
+   {
+    "call": "sklearn.neighbors._nearest_centroid:NearestCentroid.fit-24413-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][centroids_]: float64 (2, 2) 3c4c5bd7b5a34b460a6c559a1020c874a43c7321a3e02182ba0e1d5a97e74c3b / float64 (2, 2) 6a0b5a13e0194b63c41ae4f13bf67c5c8f629efbefd9789475ee6dd2e1356697"
+   }
+  ],
+  "bytes": [
+   6715,
+   711
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._fit_lbfgs:519",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "activations",
+   "coef_grads",
+   "deltas",
+   "intercept_grads",
+   "layer_units",
+   "self",
+   "start",
+   "y"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._fit_lbfgs-25284-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][n_iter_]: int 12 / int 0"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._fit_lbfgs-25284-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][n_iter_]: int 12 / int 0"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._fit_lbfgs-25284-5.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "wrong: [arguments][self][n_iter_]: int 10 / int 0"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._fit_lbfgs-25284-5.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "wrong: [arguments][self][n_iter_]: int 10 / int 0"
+   }
+  ],
+  "bytes": [
+   134036,
+   159686
+  ],
+  "verdict": "wrong"
+ },
+ {
+  "loop": "sklearn.ensemble._weight_boosting:BaseWeightBoosting.fit:162",
+  "kind": "range",
+  "recorded_calls": 16,
+  "save": [
+   "X",
+   "random_state",
+   "sample_weight",
+   "self",
+   "y"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'FileNotFoundError' str \"[Errno 2] No such file or directory: '/tmp/tmp5_uiwo_q/tmp_by1e2yi/pythia-ea4020/store.pickle'\"",
+  "call": "sklearn.ensemble._weight_boosting:BaseWeightBoosting.fit-6797-0.pickle"
+ },
+ {
+  "loop": "sklearn.decomposition._incremental_pca:IncrementalPCA.transform:403",
+  "kind": "for",
+  "recorded_calls": 6,
+  "save": [
+   "output"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.decomposition._incremental_pca:IncrementalPCA.transform-4167-2.pickle"
+ },
+ {
+  "loop": "sklearn.pipeline:Pipeline.predict_proba:728",
+  "kind": "for",
+  "recorded_calls": 20,
+  "save": [
+   "Xt",
+   "routed_params",
+   "self"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.model_selection._split:StratifiedKFold._make_test_folds:798",
+  "kind": "range",
+  "recorded_calls": 118,
+  "save": [
+   "rng",
+   "self",
+   "test_folds"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.model_selection._split:StratifiedKFold._make_test_folds-6855-2.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.model_selection._split:StratifiedKFold._make_test_folds-6855-2.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.model_selection._split:StratifiedKFold._make_test_folds-19771-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.model_selection._split:StratifiedKFold._make_test_folds-19771-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   3419,
+   3040
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.calibration:CalibratedClassifierCV.predict_proba:482",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "X",
+   "mean_proba",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.calibration:CalibratedClassifierCV.predict_proba-28370-3.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.calibration:CalibratedClassifierCV.predict_proba-28370-3.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.calibration:CalibratedClassifierCV.predict_proba-28370-3.pickle",
+    "saves": 5,
+    "after_save": 5,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.calibration:CalibratedClassifierCV.predict_proba-28370-0.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.calibration:CalibratedClassifierCV.predict_proba-28370-0.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.calibration:CalibratedClassifierCV.predict_proba-28370-0.pickle",
+    "saves": 5,
+    "after_save": 5,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   11094,
+   10077
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.preprocessing._data:PowerTransformer.inverse_transform:3364",
+  "kind": "for",
+  "recorded_calls": 8,
+  "save": [
+   "X",
+   "inv_fun"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer.inverse_transform-25384-0.pickle",
+    "saves": 4,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer.inverse_transform-25384-0.pickle",
+    "saves": 4,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer.inverse_transform-25384-0.pickle",
+    "saves": 4,
+    "after_save": 4,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._data:PowerTransformer.inverse_transform-25415-3.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   2109,
+   8793
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.decomposition._factor_analysis:FactorAnalysis.fit:276",
+  "kind": "range",
+  "recorded_calls": 7,
+  "save": [
+   "W",
+   "X",
+   "i",
+   "llconst",
+   "loglike",
+   "n_components",
+   "old_ll",
+   "psi",
+   "random_state",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.decomposition._factor_analysis:FactorAnalysis.fit-28460-1.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.decomposition._factor_analysis:FactorAnalysis.fit-28460-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   4078,
+   4190
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer._hstack:1159",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "duplicated_feature_names",
+   "err_msg"
+  ],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.pipeline:Pipeline.set_output:198",
+  "kind": "for",
+  "recorded_calls": 1,
+  "save": [
+   "self",
+   "transform"
+  ],
+  "verdict": "refused",
+  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "call": "sklearn.pipeline:Pipeline.set_output-29749-0.pickle"
+ },
+ {
+  "loop": "sklearn.model_selection._search:BaseSearchCV._format_results:1089",
+  "kind": "for",
+  "recorded_calls": 53,
+  "save": [
+   "candidate_params",
+   "results"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.model_selection._search:BaseSearchCV._format_results-7495-1.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.model_selection._search:BaseSearchCV._format_results-7495-1.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.model_selection._search:BaseSearchCV._format_results-7495-1.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.model_selection._search:BaseSearchCV._format_results-14435-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.model_selection._search:BaseSearchCV._format_results-14435-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   1087,
+   2777
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._backprop:335",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "values"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._backprop-7048-3.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._backprop-7048-3.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._backprop-7048-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.neural_network._multilayer_perceptron:BaseMultilayerPerceptron._backprop-7048-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   18678,
+   18678
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.feature_extraction.text:_VectorizerMixin._validate_vocabulary:488",
+  "kind": "range",
+  "recorded_calls": 16,
+  "save": [],
+  "not_used": {},
+  "verdict": "loop not reached"
+ },
+ {
+  "loop": "sklearn.base:BaseEstimator._get_param_names:215",
+  "kind": "for",
+  "recorded_calls": 836,
+  "save": [
+   "cls",
+   "init_signature",
+   "p",
+   "parameters"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.base:BaseEstimator._get_param_names-4088-0.pickle",
+    "saves": 18,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.base:BaseEstimator._get_param_names-4088-0.pickle",
+    "saves": 18,
+    "after_save": 9,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.base:BaseEstimator._get_param_names-4088-0.pickle",
+    "saves": 18,
+    "after_save": 18,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.base:BaseEstimator._get_param_names-31002-0.pickle",
+    "saves": 10,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.base:BaseEstimator._get_param_names-31002-0.pickle",
+    "saves": 10,
+    "after_save": 5,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.base:BaseEstimator._get_param_names-31002-0.pickle",
+    "saves": 10,
+    "after_save": 10,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   776,
+   471
+  ],
+  "verdict": "started again from the beginning"
+ },
+ {
+  "loop": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform:1631",
+  "kind": "range",
+  "recorded_calls": 6,
+  "save": [
+   "X",
+   "X_tr",
+   "found_unknown",
+   "infrequent_indices",
+   "infrequent_masks",
+   "self"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-0.pickle",
+    "saves": 3,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-0.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-0.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.preprocessing._encoders:OrdinalEncoder.inverse_transform-26507-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "correct"
+   }
+  ],
+  "bytes": [
+   840,
+   912
+  ],
+  "verdict": "correct"
+ },
+ {
+  "loop": "sklearn.compose._column_transformer:ColumnTransformer._call_func_on_transformers:858",
+  "kind": "for",
+  "recorded_calls": 12,
+  "save": [
+   "X",
+   "func",
+   "jobs",
+   "routed_params",
+   "self",
+   "transformers",
+   "y"
+  ],
+  "not_used": {},
+  "crashes": [
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._call_func_on_transformers-3411-1.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._call_func_on_transformers-3411-1.pickle",
+    "saves": 2,
+    "after_save": 2,
+    "result": "started again from the beginning, correct result"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._call_func_on_transformers-30082-0.pickle",
+    "saves": 1,
+    "after_save": 1,
+    "result": "started again from the beginning, correct result"
+   }
+  ],
+  "bytes": [
+   1710,
+   7625
+  ],
+  "verdict": "started again from the beginning"
+ }
+]
