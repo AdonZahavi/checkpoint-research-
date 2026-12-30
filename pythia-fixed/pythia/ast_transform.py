@@ -144,7 +144,7 @@ def make_for(
     dirty = (*sorted(_dirty - set(added)), *sorted(added))
     links = ""
     if added:
-        links = f", added={tuple(added[x] for x in sorted(added))}, shared={shared}, inputs={inputs}"
+        links = f", added={ {x: added[x] for x in sorted(added)} }, shared={shared}, inputs={inputs}"
     parse_expression = Parser(filename).parse_expression
     parse_statement = Parser(filename).parse_statement
     saved = [

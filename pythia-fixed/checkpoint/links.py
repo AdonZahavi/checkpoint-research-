@@ -6,8 +6,13 @@ everything before the loop, so it has every object that existed when the loop st
 object is therefore saved as a link: the variable that leads to it. If the loop may have changed
 the object, its content is saved too, and is written back into the object itself. The content of an
 input is not saved: the original Pythia never saves inputs, and they can be very large.
+
+A variable that cannot be saved is left out. After a restart it has its value from the start of the
+loop, as with the original Pythia.
 """
 
+import collections
+import gc
 import pickle
 import sys
 import typing
@@ -22,26 +27,85 @@ BUILT_IN = frozenset(
 )  # no weak references
 
 
+CHANGEABLE = frozenset(
+    (list, bytearray, collections.deque, set, dict)
+    + (collections.defaultdict, collections.OrderedDict, collections.Counter)
+)
+DICT_VIEWS = {type(view()): view.__name__ for view in ({}.keys, {}.values, {}.items)}
+
+
 def is_array(obj) -> bool:
     numpy = sys.modules.get("numpy")
-    return numpy is not None and type(obj) is numpy.ndarray
+    return numpy is not None and type(obj) in (
+        numpy.ndarray,
+        numpy.memmap,
+        numpy.matrix,
+    )
 
 
 def owner(array):
-    while is_array(array.base):
+    """The object that owns the memory. Arrays without an own buffer lead to it by `base`."""
+    while getattr(array, "base", None) is not None:
         array = array.base
-    return array if array.base is None else array.base
+    return array
 
 
-def address(array) -> int:
-    return array.__array_interface__["data"][0]
+def reach(shape: tuple, strides: tuple, dtype) -> int:
+    """The number of bytes from the first element to the end of the last one in memory."""
+    return dtype.itemsize + sum((n - 1) * s for n, s in zip(shape, strides) if s > 0)
+
+
+def span(array) -> tuple[int, int]:
+    """The addresses of the first byte, and of the byte after the last one."""
+    first = array.__array_interface__["data"][0]
+    back = sum((n - 1) * s for n, s in zip(array.shape, array.strides) if s < 0)
+    return first + back, first + reach(array.shape, array.strides, array.dtype)
+
+
+class Memory:
+    """A part of the memory of an array, for `numpy.asarray`."""
+
+    def __init__(self, array, low, shape, strides=None, typestr="|u1") -> None:
+        self.base = array
+        self.__array_interface__ = {
+            "version": 3,
+            "typestr": typestr,
+            "shape": shape,
+            "strides": strides,
+            "data": (low, not array.flags.writeable),
+        }
+
+
+def place(array, low: int) -> tuple:
+    """How `array` lies in a memory that starts at address `low`."""
+    first = array.__array_interface__["data"][0] - low
+    kind = None if type(array).__name__ == "ndarray" else type(array)
+    return first, array.shape, array.strides, array.dtype, kind
+
+
+def array_at(array, low: int, place: tuple):
+    """The array that lies at `place` in the memory of `array`."""
+    numpy = sys.modules["numpy"]
+    first, shape, strides, dtype, kind = place
+    if dtype.hasobject:
+        part = numpy.asarray(Memory(array, low + first, shape, strides, "|O"))
+    else:
+        memory = numpy.asarray(
+            Memory(array, low, (first + reach(shape, strides, dtype),))
+        )
+        part = numpy.ndarray(shape, dtype, memory, first, strides)
+    return part if kind is None else part.view(kind)
+
+
+def view_of(name: str, mapping: dict):
+    return getattr(mapping, name)()
 
 
 def parts(obj) -> typing.Iterable[tuple]:
     """The objects directly inside a container, each with its index or key."""
-    if type(obj) in (list, tuple):
+    if isinstance(obj, (list, tuple, collections.deque)):
         return enumerate(obj)
-    if type(obj) is dict:
+    if isinstance(obj, dict):
         return obj.items()
     if is_array(obj) and obj.dtype == object:
         return enumerate(obj.flat)
@@ -50,7 +114,7 @@ def parts(obj) -> typing.Iterable[tuple]:
 
 def content(obj):
     """A new object with the content of `obj`; None if `overwrite` can't write it back."""
-    if type(obj) in (list, dict, set, bytearray):
+    if type(obj) in CHANGEABLE:
         return obj.copy()
     if is_array(obj) and obj.flags.writeable:
         return obj.view()
@@ -63,7 +127,10 @@ def overwrite(obj, new) -> bool:
         return False
     if type(obj) in (list, bytearray):
         obj[:] = new
-    elif type(obj) in (dict, set):
+    elif type(obj) is collections.deque:
+        obj.clear()
+        obj.extend(new)
+    elif type(obj) in CHANGEABLE:
         obj.clear()
         obj.update(new)
     elif is_array(obj) and (obj.shape, obj.dtype) == (new.shape, new.dtype):
@@ -127,20 +194,16 @@ class StartObjects:
 
     def view(self, obj) -> typing.Optional[Link]:
         """If array `obj` is a part of an array from the start: where it lies there."""
-        if obj.base is None or not obj.size or obj.dtype.hasobject:
+        if not obj.size or (obj.dtype.hasobject and obj.dtype != object):
             return None
+        low, high = span(obj)
         for key in self.arrays.get(id(owner(obj)), ()):
             whole, path = self.get(key)
-            if whole is None or not (
-                whole.flags.c_contiguous or whole.flags.f_contiguous
-            ):
+            if whole is None or not whole.size:
                 continue
-            first = address(obj) - address(whole)
-            steps = [(n - 1) * s for n, s in zip(obj.shape, obj.strides)]
-            low = first + sum(s for s in steps if s < 0)
-            high = first + sum(s for s in steps if s > 0) + obj.itemsize
-            if 0 <= low and high <= whole.nbytes:
-                return path, (first, obj.shape, obj.strides, obj.dtype)
+            first, last = span(whole)
+            if first <= low and high <= last:
+                return path, place(obj, first)
         return None
 
 
@@ -151,42 +214,92 @@ class Pickler(pickle.Pickler):
         self.with_content = True
         self.with_inputs = True  # also the content of inputs
         self.whole: dict[int, object] = {}  # content is saved, or the object is copied
+        self.paths: dict[Path, int] = {}
+        self.common: dict[int, list] = {}
+
+    def find_common_memory(self, variables: list) -> None:
+        """New arrays among `variables` that lie in the same memory are saved together."""
+        numpy = sys.modules.get("numpy")
+        if numpy is None or all(
+            type(obj) in LEAVES or (is_array(obj) and obj.base is None)
+            for obj in variables
+        ):
+            return  # the usual case
+        groups: dict[int, dict[int, object]] = {}
+        seen, work = set(), list(variables)
+        while work:
+            obj = work.pop()
+            if type(obj) in LEAVES or id(obj) in seen or self.start.path(obj):
+                continue
+            seen.add(id(obj))
+            if is_array(obj) and obj.size and not obj.dtype.hasobject:
+                if id(owner(obj)) not in self.start.arrays:
+                    groups.setdefault(id(owner(obj)), {})[id(obj)] = obj
+            work += [part for _, part in parts(obj)]
+        for key, arrays in groups.items():
+            if len(arrays) > 1:
+                low = min(span(array)[0] for array in arrays.values())
+                high = max(span(array)[1] for array in arrays.values())
+                memory = Memory(next(iter(arrays.values())), low, (high - low,))
+                memory = numpy.array(memory)
+                group = [len(self.common), low, memory]
+                self.common.update((id(array), group) for array in arrays.values())
 
     def persistent_id(self, obj) -> typing.Optional[Link]:
         if type(obj) in LEAVES or id(obj) in self.whole:
             return self.whole[id(obj)][1] if id(obj) in self.whole else None
+        if id(obj) in self.common:
+            number, low, memory = group = self.common[id(obj)]
+            group[2] = None  # the bytes are saved once
+            self.whole[id(memory)] = memory, None
+            return None, number, place(obj, low), memory
         path, part = self.start.path(obj), None
         if path is None and is_array(obj):
             path, part = self.start.view(obj) or (None, None)
         if path is None:
             return None
+        number = self.paths.setdefault(path, len(self.paths))
         if not self.with_content or (not self.with_inputs and self.start.is_input(obj)):
-            return path, part, None
+            return number, part, None
         new = content(obj)
         # From now on: a link without the content, or the copy that the pickler remembers.
-        self.whole[id(obj)] = obj, None if new is None else (path, part, None)
+        self.whole[id(obj)] = obj, None if new is None else (number, part, None)
         if new is None:
             return None
         self.whole[id(new)] = new, None
-        return path, part, new
+        return number, part, new
+
+    def reducer_override(self, obj):
+        if type(obj) in DICT_VIEWS:
+            [mapping] = gc.get_referents(obj)
+            return view_of, (DICT_VIEWS[type(obj)], mapping)
+        return NotImplemented
 
 
 class Unpickler(pickle.Unpickler):
-    def __init__(self, file, env: dict[str, object]) -> None:
+    def __init__(self, file, found: list) -> None:
         super().__init__(file)
-        self.env = env
+        self.found = found
+        self.common: dict[int, object] = {}
 
     def persistent_load(self, link: Link):
-        (name, *keys), part, new = link
-        obj = self.env[name]
-        for key in keys:
-            obj = obj.flat[key] if is_array(obj) else obj[key]
+        if link[0] is None:
+            _, number, where, memory = link
+            memory = self.common.setdefault(number, memory)
+            return array_at(memory, span(memory)[0], where)
+        number, part, new = link
+        obj = self.found[number]
         if part is not None:
-            first, shape, strides, dtype = part
-            obj = sys.modules["numpy"].ndarray(
-                shape, dtype, obj.ravel(order="K").view("u1"), first, strides
-            )
+            obj = array_at(obj, span(obj)[0], part)
         return obj if new is None or overwrite(obj, new) else new
+
+
+def follow(path: Path, env: dict[str, object]):
+    name, *keys = path
+    obj = env[name]
+    for key in keys:
+        obj = obj.flat[key] if is_array(obj) else obj[key]
+    return obj
 
 
 class Pieces(list):
@@ -196,29 +309,65 @@ class Pieces(list):
 
 
 def dumps(
-    start: StartObjects, i: int, args: tuple, iterator, added: tuple, shared: bool
+    start: StartObjects,
+    i: int,
+    args: tuple,
+    iterator,
+    added: dict[str, bool],
+    shared: bool,
 ) -> bytes:
-    """`added` says for each of the last variables in `args` if the loop may change its content.
-    `shared`: these variables may share an object with the others. If not, the others are saved
+    """`added`: the names of the last variables in `args`, and if the loop may change their
+    content. `shared`: they may share an object with the others. If not, the others are saved
     exactly as the original Pythia does."""
+
     first = len(args) - len(added)
-    file = Pieces()
-    pickler = Pickler(file, start)
-    (pickler if shared else pickle.Pickler(file, protocol=5)).dump(
-        (i, args[:first], iterator)
-    )
-    pickler.with_inputs = False
-    pickler.dump([arg for arg, changed in zip(args[first:], added) if changed])
-    pickler.with_content = False
-    pickler.dump([arg for arg, changed in zip(args[first:], added) if not changed])
-    return b"".join(file)
+    variables = dict(zip(added, args[first:]))
+
+    def save(names: typing.Collection[str], with_others: bool = True) -> bytes:
+        file = Pieces()
+        pickler = Pickler(file, start)
+        if with_others:
+            (pickler if shared else pickle.Pickler(file, protocol=5)).dump(
+                (i, args[:first], iterator)
+            )
+        pickler.with_inputs = False
+        pickler.find_common_memory([variables[x] for x in names])
+        changed = [variables[x] for x in names if added[x]]
+        others = [variables[x] for x in names if not added[x]]
+        left_out = [n for n, x in enumerate(added) if x not in names]
+        pickler.dump(changed)
+        pickler.with_content = False
+        pickler.dump(others)
+        # The paths come first: all of them are followed before any object changes.
+        file.insert(0, pickle.dumps((left_out, *pickler.paths), protocol=5))
+        return b"".join(file)
+
+    def can_be_saved(name: str) -> bool:
+        try:
+            save([name], with_others=False)
+        except Exception:
+            return False
+        return True
+
+    try:
+        return save(variables)
+    except Exception:
+        return save([name for name in variables if can_be_saved(name)])
 
 
-def load(file, env: dict[str, object], added: tuple, shared: bool) -> tuple:
+def load(
+    file, env: dict[str, object], added: dict[str, bool], shared: bool, missing=None
+) -> tuple:
+    """`missing` is the value of a variable that was left out and had no value at the start."""
+    left_out, *paths = pickle.load(file)
+    found = [follow(path, env) for path in paths]
     # One object reads all parts, or it would not remember the objects of the earlier parts.
-    unpickler = Unpickler(file, env)
+    unpickler = Unpickler(file, found)
     i, args, iterator = (unpickler if shared else pickle.Unpickler(file)).load()
-    contents = iter(unpickler.load())
-    links = iter(unpickler.load())
-    args += tuple(next(contents if changed else links) for changed in added)
-    return i, args, iterator
+    changed = iter(unpickler.load())
+    others = iter(unpickler.load())
+    values = (
+        env.get(name, missing) if n in left_out else next(changed if flag else others)
+        for n, (name, flag) in enumerate(added.items())
+    )
+    return i, args + tuple(values), iterator

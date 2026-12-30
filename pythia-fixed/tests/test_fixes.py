@@ -137,7 +137,11 @@ def test_the_next_item_is_not_saved(tmp_path, monkeypatch):
     assert [len(item) for item in restarted.iterate(())] == [100_000, 10]
 
 
-def restart(before: dict, args: tuple, added: tuple, shared: bool, after: dict):
+def named(*changed: bool) -> dict[str, bool]:
+    return {f"v{n}": value for n, value in enumerate(changed)}
+
+
+def restart(before: dict, args: tuple, added: dict, shared: bool, after: dict):
     """Save `args` in a process whose loop started with `before`; read it where it starts with `after`."""
     start = links.StartObjects(before)
     data = links.dumps(start, 3, args, iter([7, 8]), added, shared)
@@ -149,10 +153,10 @@ def restart(before: dict, args: tuple, added: tuple, shared: bool, after: dict):
 @pytest.mark.parametrize("shared", [False, True])
 def test_input_is_saved_as_a_link(shared):
     before, after = ({"x": np.zeros(10**6)} for _ in range(2))
-    [total, b] = restart(before, (5, before["x"]), (False,), shared, after)
+    [total, b] = restart(before, (5, before["x"]), named(False), shared, after)
     assert total == 5 and b is after["x"]
     start = links.StartObjects(before)
-    assert len(links.dumps(start, 0, (before["x"],), None, (False,), shared)) < 200
+    assert len(links.dumps(start, 0, (before["x"],), None, named(False), shared)) < 200
 
 
 @pytest.mark.parametrize(
@@ -176,7 +180,7 @@ def test_part_of_an_input_stays_a_part(part, order, changed):
     if changed:
         b[...] = -b
     expected = b.copy()
-    [b] = restart(before, (b,), (changed,), False, after)
+    [b] = restart(before, (b,), named(changed), False, after)
     assert np.array_equal(b, expected)
     after["x"][:] = 100 + np.arange(12).reshape(3, 4)
     if np.shares_memory(part(before["x"]), before["x"]):
@@ -188,7 +192,7 @@ def test_changed_content_is_written_back():
     before["a"].append(9)
     before["d"]["k"].append(9)
     args = before["a"], before["d"], before["x"][1]
-    a, d, item = restart(before, args, (True, True, False), False, after)
+    a, d, item = restart(before, args, named(True, True, False), False, after)
     assert a is after["a"] and a == [1, 2, 9]
     assert d is after["d"] and d == {"k": [3, 9]}
     assert item is after["x"][1]
@@ -197,16 +201,16 @@ def test_changed_content_is_written_back():
 def test_new_objects_and_sharing():
     before, after = ({"x": np.zeros(3)} for _ in range(2))
     new = np.arange(3.0)
-    first, second = restart(before, (new, new), (False,), True, after)
+    first, second = restart(before, (new, new), named(False), True, after)
     assert first is second and np.array_equal(first, new)
-    [pair] = restart(before, ([before["x"], new],), (False,), False, after)
+    [pair] = restart(before, ([before["x"], new],), named(False), False, after)
     assert pair[0] is after["x"] and np.array_equal(pair[1], new)
 
 
 def test_a_list_that_contains_itself():
     before, after = ({"a": [1]} for _ in range(2))
     before["a"].append(before["a"])
-    [a] = restart(before, (before["a"],), (True,), False, after)
+    [a] = restart(before, (before["a"],), named(True), False, after)
     assert a is after["a"] and a[1] is a
 
 
@@ -228,13 +232,86 @@ def test_content_of_an_input_is_not_saved():
     before["a"][0] = before["b"][0] = 5
     before["x"][1].append(9)
     args = before["b"][1:], before["x"][1], before["x"]
-    data = links.dumps(start, 0, args, None, (True,) * 3, False)
+    data = links.dumps(start, 0, args, None, named(True, True, True), False)
     assert len(data) < 500
-    part, item, x = links.load(io.BytesIO(data), after, (True,) * 3, False)[1]
+    part, item, x = links.load(io.BytesIO(data), after, named(True, True, True), False)[
+        1
+    ]
     assert x is after["x"] and item is x[1] and item == [1]
     after["b"][1] = 7
     assert part[0] == 7 and after["b"][0] == 0
     # A local array keeps its content.
-    data = links.dumps(start, 0, (before["a"],), None, (True,), False)
-    [a] = links.load(io.BytesIO(data), after, (True,), False)[1]
+    data = links.dumps(start, 0, (before["a"],), None, named(True), False)
+    [a] = links.load(io.BytesIO(data), after, named(True), False)[1]
     assert a is after["a"] and a[0] == 5
+
+
+def test_links_are_followed_before_anything_changes():
+    def env():
+        c, d = [1], [2]
+        return {"rows": [c, d], "c": c}
+
+    before, after = env(), env()
+    start = links.StartObjects(before)
+    before["rows"].reverse()
+    old = after["rows"][:]
+    args = before["rows"], before["rows"][0]
+    data = links.dumps(start, 0, args, None, named(True, False), False)
+    rows, first = links.load(io.BytesIO(data), after, named(True, False), False)[1]
+    assert rows is after["rows"] and rows[0] is old[1] and rows[1] is old[0]
+    assert first is old[1]
+
+
+@pytest.mark.parametrize(
+    "layout",
+    [
+        lambda: np.arange(48.0).reshape(6, 8)[::2],
+        lambda: np.arange(48.0).reshape(6, 8)[::-2, ::-1],
+        lambda: np.arange(48.0).reshape(6, 8)[:, 1:3],
+        lambda: np.arange(12).astype(object).reshape(3, 4)[:, ::2],
+        lambda: np.lib.stride_tricks.as_strided(np.arange(9.0), (3, 2), (16, 8)),
+        lambda: np.arange(12.0).reshape(3, 4).view(np.matrix),
+    ],
+)
+def test_part_of_any_layout(layout):
+    before, after = {"x": layout()}, {"x": layout()}
+    for _ in range(2):  # the second time, the parts themselves come from a restart
+        parts = before["x"][1:], before["x"][::-1], before["x"][0:2, 1:]
+        restored = restart(before, parts, named(False, False, False), False, after)
+        for part, expected in zip(restored, parts):
+            assert type(part) is type(expected) and np.array_equal(part, expected)
+            assert np.shares_memory(part, after["x"])
+        restored[0][0, 1] = 99
+        assert after["x"][1, 1] == 99
+        before, after = after, {"x": layout()}
+        after["x"][...] = before["x"]
+
+
+def test_new_arrays_that_share_memory():
+    before = {"x": np.zeros(3)}
+    new = np.arange(1000.0)
+    args = new[10:20], [new[15:25]], new[12:14]
+    a, [b], c = restart(before, args, named(True, True, True), False, before)
+    assert np.array_equal(a, args[0]) and np.array_equal(b, args[1][0])
+    a[5] = c[0] = 7
+    assert b[0] == 7 and a[2] == 7
+
+
+def test_views_of_a_dict():
+    before, after = {"d": {1: 2}}, {"d": {1: 2}}
+    args = before["d"].keys(), before["d"].values()
+    keys, values = restart(before, args, named(True, False), False, after)
+    after["d"][3] = 4
+    assert list(keys) == [1, 3] and list(values) == [2, 4]
+
+
+@pytest.mark.parametrize("shared", [False, True])
+def test_what_cannot_be_saved_is_left_out(shared):
+    before = {"f": lambda: 1, "x": [0]}
+    after = {"f": lambda: 2, "x": [0]}
+    args = 5, before["x"], (lambda: 3), (lambda: 4)
+    start = links.StartObjects(before)
+    data = links.dumps(start, 0, args, None, {"x": 1, "f": 0, "g": 1}, shared)
+    values = links.load(io.BytesIO(data), after, {"x": 1, "f": 0, "g": 1}, shared, "no")
+    assert values[1] == (5, after["x"], after["f"], "no")
+    assert values[1][1] is after["x"]

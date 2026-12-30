@@ -138,7 +138,7 @@ class Loader:
         self,
         module_filename: str | pathlib.Path,
         env,
-        added: tuple[bool, ...] = (),
+        added: typing.Optional[dict[str, bool]] = None,
         shared: bool = True,
         inputs: tuple[str, ...] = (),
     ) -> None:
@@ -174,7 +174,7 @@ class Loader:
             print("Recovering from snapshot", file=sys.stderr)
             with self.filename.open("rb") as snapshot:
                 self.i, self.restored_state, self.iterator = (
-                    links.load(snapshot, self.env, self.added, self.shared)
+                    links.load(snapshot, self.env, self.added, self.shared, UNBOUND)
                     if self.added
                     else pickle.load(snapshot)
                 )
