@@ -2,12 +2,12 @@
 
 ## Summary
 
-Pythia can give a wrong result after a crash in three situations. All three are general code patterns, not properties of K-means. We repaired them in a separate copy of Pythia; the original is unchanged until the team agrees.
+Pythia can give a wrong result after a crash in three situations. All three are general code patterns, not properties of K-means. We tried to repair them in a separate copy of Pythia; the original is unchanged. We report the three cases here, but do not propose to add the fixes yet.
 
 - **The fixed copy restarted correctly after all 510 crashes** in our programs for the three cases, the paper’s programs, twelve training programs and sixteen rebuilt scikit-learn loops. The original was wrong after 40 of them.
 - **Fixes 2 and 3 are not ready: they can break a program that was right before.** This did not happen in the tests below, but an independent check found five small programs that the original gets right after every crash and the fixed copy gets wrong. They are described under Known limits. Fix 1 did not break any of the five; it has two side effects, described under case 1.
 - **In real programs that already worked, the fixes do not save more.** In the paper’s programs, the training programs and the scikit-learn loops, the saved variables are the same and the bytes are equal or lower.
-- **They save more where a needed variable was missing.** For early stopping that is 26% to 32% more bytes, and for momentum in a nested loop 25%. Without those bytes the result after a crash is wrong.
+- **They save more where a needed variable was missing.** With 12 weights, that is 26% to 32% more bytes for early stopping and 25% for momentum in a nested loop. With 1,000 weights it is 49% to 61% and 65% to 95%. Without those bytes the result after a crash is wrong.
 
 A marked loop below is a loop with the comment `# type: int`, the one Pythia saves in. An update is one pass through it. Pythia saves at the end of each update.
 
@@ -34,9 +34,11 @@ return labels(clusters)
 ```
 
 - Crash after update 3: the restart runs update 4, which computes `clusters` again. The result is right.
-- Crash after the save of update 6: no update is left. The restart skips the loop, and `clusters` is still empty. The result is wrong.
+- Crash after the save of update 6: no update is left. If the crash comes before the loop ends and Pythia deletes the save, the restart skips the loop, and `clusters` is still empty. The result is wrong.
 
-**Fix 1.** Do not save after the last update. A restart then finds the save of update 5 and runs update 6 again, which computes `clusters`. Nothing extra is saved, and there is one save fewer. The fix is inside Pythia, in the function that writes the checkpoint. The user’s training loop does not have to change.
+**How to reproduce it.** The time between the last save and its deletion is short: about 0.14 ms in a small program. Pythia’s own `--fuel` option cannot stop there, because it stops before a save. The process has to be killed right after the last save.
+
+**Fix 1.** Do not save after the last update. A restart then finds the save of update 5 and runs update 6 again, which computes `clusters`. There is one save fewer. For a loop over a range or a list nothing extra is saved. For a loop over enumerate, a dictionary or a set, every save is 66 to 68 bytes larger. The fix is inside Pythia, in the function that writes the checkpoint. The user’s training loop does not have to change.
 
 ### When K-means has this problem
 
@@ -73,7 +75,7 @@ for r in range(2):
 return total                       # 60
 ```
 
-After a crash in update 1, the restart has the right `total` but starts again with `p = 1`. It returns 46 instead of 60.
+After a crash in update 1, the restart has the right `total` but starts again with `p = 1`. It returns 46 instead of 60. When the restart is a new process, we saw this only after a crash in the first round of the outer loop. In later rounds the restart does not find the save and starts over, and the result is right.
 
 The same happens in training code. With momentum, `velocity` takes the place of `p`:
 
@@ -199,15 +201,15 @@ The saved variables are the same in all 49 runs of the paper’s programs, train
 | Early stopping, 3 seeds (case 3) | `wait`, `weights` | `best`, `best_loss` | 3,420 to 3,990 | 4,506 to 5,019 | +26% to +32% |
 | Momentum in a nested loop (case 2) | `weights` | `velocity` | 5,094 | 6,360 | +25% |
 
-One save in these programs takes about 0.06 ms instead of 0.04 ms. The added variables are not optional: without them the restart gives a wrong result.
+These programs have 12 weights. With 1,000 weights, the increase is 49% to 61% for early stopping, and for nested momentum 65% with 6 updates in each round and 95% with 60. With 12 weights, one save takes about 0.06 ms instead of 0.04 ms. The added variables are not optional: without them the restart gives a wrong result.
 
 ### Effect of each fix
 
 | Fix | Variables saved | Bytes |
 | --- | --- | --- |
-| 1 | Never changes | One save fewer when the loop uses all its updates |
-| 2 | Changes only when the marked loop is inside another loop | 25% more for nested momentum |
-| 3 | Changes only when the body has several ends | 26% to 32% more for early stopping |
+| 1 | Never changes; a loop over enumerate, a dictionary or a set adds 66 to 68 bytes to each save | One save fewer when the loop uses all its updates |
+| 2 | Changes only when the marked loop is inside another loop | 25% more for nested momentum with 12 weights |
+| 3 | Changes only when the body has several ends | 26% to 32% more for early stopping with 12 weights |
 
 ### Random programs
 
