@@ -8,7 +8,7 @@ from typing import Final
 import pythia.dom_concrete
 from pythia.dom_liveness import LivenessVarLattice, Liveness
 from pythia import tac
-from pythia.graph_utils import Location
+from pythia.graph_utils import Cfg, Label, Location
 from pythia import domains as domain
 from pythia.domains import InstructionLattice
 from pythia.dom_concrete import MapDomain
@@ -973,6 +973,7 @@ class TypedPointerLattice(InstructionLattice[TypedPointer]):
         self.builtins = ts.resolve_static_ref(ts.Ref("builtins"))
         self.liveness = liveness
         self.for_locations = for_locations
+        self.writes = Writes()
 
     def is_less_than(self, left: TypedPointer, right: TypedPointer) -> bool:
         return left.is_less_than(right)
@@ -1492,6 +1493,7 @@ class TypedPointerLattice(InstructionLattice[TypedPointer]):
                 if or_null and len(pointed.as_set()) == 0:
                     t = ts.literal(ts.NULL)
                     (pointed, types, new_dirty) = (immutable(t), t, make_dirty())
+                self.writes.record(location, prev_tp, tp, ins, pointed, types, new_dirty)
                 tp.dirty = tp.dirty.join(new_dirty)
                 self.signature(tp, lhs, pointed, types)
             case tac.Return(var):
@@ -1590,8 +1592,157 @@ def find_sharing(tp: TypedPointer, liveness: Liveness, names: set[str]) -> set[s
         found |= more
 
 
-def changes_parameter(tp: TypedPointer) -> bool:
-    return any(isinstance(obj, Param) and fields for obj, fields in tp.dirty.items())
+class Writes:
+    """Which objects each instruction writes into, and whether they can be a part of an input.
+
+    The invariants cannot tell this. They forget an object that no variable holds any more,
+    such as a slice of an input, and the write with it. All sets only grow: an object that
+    may be a part of an input at one time counts as one always.
+    """
+
+    def __init__(self) -> None:
+        self.targets: dict[Location, set[Object]] = {}
+        self.sources: dict[Object, set[Object]] = {}  # what an object can hold or be a part of
+        self.derived: set[Object] = set()  # it can be a part of its sources, not only hold them
+        # The objects of the methods that an instruction looks up, and for each call of a method
+        # its variable and the objects that can come from it. The invariants do not connect the
+        # two if the method changes nothing.
+        self.receivers: dict[Location, set[Object]] = {}
+        self.methods: dict[Location, tuple[tac.Var, set[Object]]] = {}
+
+    def record(
+            self,
+            location: Location,
+            prev_tp: TypedPointer,
+            tp: TypedPointer,
+            ins: tac.Assign,
+            pointed: pythia.dom_concrete.Set[Object],
+            t: ts.TypeExpr,
+            dirty: Dirty,
+    ) -> None:
+        used = {
+            obj
+            for var in tac.free_vars_expr(ins.expr)
+            for obj in prev_tp.pointers[LOCALS, var].as_set()
+        }
+        method = None
+        match ins.expr:
+            case tac.Attribute(var=tac.Var()) if ts.is_bound_method(t):
+                self.receivers.setdefault(location, set()).update(used)
+            case tac.BoundCall(function=tac.Var() as function) | tac.Call(function=tac.Var() as function):
+                functions = prev_tp.pointers[LOCALS, function]
+                linked = not any(isinstance(obj, Immutable) for obj in functions.as_set())
+                if not linked and ts.is_bound_method(prev_tp.types[functions]):
+                    method = self.methods.setdefault(location, (function, set()))[1]
+        result = LocationObject(location)
+        written = {obj for obj, fields in dirty.items() if fields and obj != LOCALS}
+        copied, derived = False, True
+        match ins.expr:
+            case tac.Binary(left=left, inplace=inplace):
+                derived = False
+                if inplace and not ts.is_immutable(t):
+                    written |= prev_tp.pointers[LOCALS, left].as_set()
+            case tac.Call(function=tac.PredefinedFunction()):
+                derived = False
+            case tac.Unary(op=tac.UnOp.ITER):
+                derived = any(isinstance(obj, Param) and is_iterator(prev_tp.types[obj])
+                              for obj in used)
+            case tac.Call(function=tac.Var() as function):
+                applied = prev_tp.types[prev_tp.pointers[LOCALS, function]]
+                if isinstance(applied, ts.Overloaded) and applied.all_new():
+                    copied = is_array(t) and not ts.get_side_effect(applied).alias
+                    derived = not is_iterator(t)
+        if result in pointed and not copied:
+            self.sources.setdefault(result, set()).update(used - {result})
+            if method is not None:
+                method.add(result)
+            if derived:
+                self.derived.add(result)
+        for obj in written:  # what is stored in an array is copied
+            if not is_array(prev_tp.types[obj]):
+                self.sources.setdefault(obj, set()).update(used - {obj})
+                if method is not None:
+                    method.add(obj)
+        if isinstance(ins.lhs, (tac.Attribute, tac.Subscript)):
+            stored = tp.pointers[LOCALS, ins.lhs.var].as_set()
+            written |= stored
+            for obj in stored:
+                self.sources.setdefault(obj, set()).update(pointed.as_set() - {obj})
+        if written:
+            self.targets.setdefault(location, set()).update(written)
+
+    def link_methods(self, cfg: Cfg) -> None:
+        for location, (method, objects) in self.methods.items():
+            for place in find_assignments(cfg, location, method):
+                # Not looked up there, but copied: it can belong to anything, also to an input.
+                found = self.receivers.get(place, {Param()})
+                for obj in objects:
+                    self.sources[obj] |= found - {obj}
+
+    def change_input(self, labels: typing.Container[Label]) -> bool:
+        """May a block in `labels` write into an input, a part of one, or a global object?"""
+        return any(isinstance(obj, (Param, Immutable)) for obj in self.changed(labels))
+
+    def changed(self, labels: typing.Container[Label]) -> set[Object]:
+        """The objects that the blocks write into, and all that these can be a part of."""
+        work = {obj for (label, _), objs in self.targets.items() if label in labels for obj in objs}
+        found = set()
+        while work:
+            obj = work.pop()
+            found.add(obj)
+            if obj in self.derived:
+                # An object in a container that is a part of nothing: what that one holds.
+                work |= self.held(obj) - found
+        return found
+
+    def held(self, *objects: Object) -> set[Object]:
+        """All that the objects can hold or be a part of, and the objects."""
+        work, found = set(objects), set()
+        while work:
+            obj = work.pop()
+            found.add(obj)
+            work |= {o for o in self.sources.get(obj, ()) if not isinstance(o, Immutable)} - found
+        return found
+
+    def loses_view(
+            self, labels: typing.Container[Label], tp: TypedPointer, liveness: Liveness, saved: set[str]
+    ) -> bool:
+        """Does a live variable show an object that the blocks change, so that a restart from
+        the saved variables separates the two? A saved slice of an array becomes a copy."""
+        changed = self.changed(labels)
+        alive = liveness.as_set()
+        for var, target in tp.pointers[LOCALS].items():
+            if var.is_stackvar or var.name == "return" or var not in alive:
+                continue
+            for obj in target.as_set():
+                separate = var.name not in saved or obj in self.derived and is_array(tp.types[obj])
+                if separate and not isinstance(obj, (Param, Immutable)) and self.held(obj) & changed:
+                    return True
+        return False
+
+
+def find_assignments(cfg: Cfg, location: Location, var: tac.Var) -> set[Location]:
+    """The instructions that can have given `var` the value it has at `location`."""
+    work, seen, found = [location], set(), set()
+    while work:
+        label, end = work.pop()
+        for i in reversed(range(end)):
+            if var in tac.gens(cfg[label][i]):
+                found.add((label, i))
+                break
+        else:
+            before = set(cfg.predecessors(label)) - seen
+            seen |= before
+            work += [(b, len(cfg[b])) for b in before]
+    return found
+
+
+def is_array(t: ts.TypeExpr) -> bool:
+    return str(t).startswith("numpy.ndarray")
+
+
+def is_iterator(t: ts.TypeExpr) -> bool:
+    return str(t).startswith("typing.Iterator")
 
 
 def find_changed(

@@ -445,7 +445,7 @@ def run(x: list[int]) -> int:
         (INNER, set(), False),  # no option without fix 1
         (ONE_WAY, {1}, True),  # only one branch changes `last`: it may be right
         (ONE_WAY, {1, 2, 3}, False),
-        (INPUT_AFTER, {1}, False),  # the original loses `last` at the end
+        (INPUT_AFTER, {1}, True),  # incomplete: always as in the original
     ],
 )
 def test_fix_1_only_repeats_from_a_complete_save(
@@ -510,3 +510,91 @@ def test_last_save_is_kept_if_nothing_was_added(
         loader.commit(i, 5 if safe else Unknown())
     assert len(written) == (normal if safe else unsafe)
     assert all(d.startswith(links.NOTHING_ADDED) != safe for d in written)
+
+
+def loop(body: str, before: str = "", types: str = "x: list[list[int]]") -> str:
+    lines = [*filter(None, before.split("; ")), "for i in range(4):  # type: int"]
+    lines += ["    " + line for line in [*body.split("; "), "t = t + 1"]]
+    text = "".join(f"    {line}\n" for line in ["t = 0", *lines, "return t"])
+    return f"import numpy as np\n\n\ndef run({types}) -> int:\n{text}"
+
+
+ARRAY = "x: np.ndarray"
+
+
+@pytest.mark.parametrize(
+    "text, changes_input",
+    [
+        (loop("x[0].append(i)"), True),
+        (loop("r = x[0]; r[0] = i"), True),
+        (loop("p[0][0] = i", "p = [x[0]]"), True),
+        (loop("p = x[0:2]; p[:] = i", types=ARRAY), True),
+        (loop("p = x[0:4]; q = p[0:2]; q[:] = i", types=ARRAY), True),
+        (loop("p = x.T; p[0] = i", types=ARRAY), True),
+        (loop("p = x.reshape(2, 3); p[0] = i", types=ARRAY), True),
+        (loop("p.append(i)", "p = [1]"), False),
+        (loop("p[i] = i", "p = {1: 2}"), False),
+        (loop("p = [i]; p.append(3)"), False),
+        (loop("p[0] = i", "p = np.zeros(3)", ARRAY), False),
+        (loop("p[0] = x[0]", "p = [1]", "x: list[int]"), False),
+    ],
+)
+def test_writes_into_an_input_are_found(tmp_path, monkeypatch, text, changes_input):
+    code = transformed(tmp_path, monkeypatch, text, {1})
+    assert ("keep_last=True" in code) == changes_input
+
+
+@pytest.mark.parametrize("make", [lambda: {1: 2, 3: 4}, lambda: enumerate(ITEMS)])
+def test_saves_are_as_small_as_without_fix_1(tmp_path, monkeypatch, make):
+    monkeypatch.setattr(persist, "STEP_VALUE", 1)
+    monkeypatch.setattr(persist.tempfile, "tempdir", str(tmp_path))
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "program.py").write_text("")
+    sizes = {}
+    for fixes in ((), (1,)):
+        written = sizes[fixes] = []
+        monkeypatch.setattr(persist, "FIXES", frozenset(fixes))
+        monkeypatch.setattr(
+            persist, "atomic_write_file", lambda _, d: written.append(len(d))
+        )
+        loader = persist.Loader(tmp_path / "program.py", {})
+        for _ in loader.iterate(make()):
+            loader.commit(1)
+    assert sizes[(1,)] == sizes[()][:-1]
+
+
+VIEW = """
+import numpy as np
+def run(x: np.ndarray, n: int) -> float:
+    t = 0.0
+    {}
+    for i in range(n):  # type: int
+        t = t * 0.5
+        {}
+    return t
+"""
+
+
+@pytest.mark.parametrize(
+    "before, body, separated",
+    [
+        ("d = {1: 2}; v = d.values()", "d[1] = i; t = t + len(d)", False),
+        (
+            "d = {1: 2}; v = d.values()",
+            "d[1] = i; k = [j for j in v]; t = t + len(k)",
+            True,
+        ),
+        ("p = np.zeros(3); q = p[0:2]", "p[0] = i; t = t + q.sum()", True),
+        ("p = np.zeros(3); q = p[0:2]", "q[0] = i; t = t + p.sum()", True),
+        ("p = np.zeros(3); q = np.ones(3)", "p[0] = i; t = t + q.sum()", False),
+        ("p = [1]; q = [2]", "p.append(i); t = t + len(q)", False),
+    ],
+)
+def test_views_of_changed_objects_are_found(
+    tmp_path, monkeypatch, before, body, separated
+):
+    text = VIEW.format(
+        "\n    ".join(before.split("; ")), "\n        ".join(body.split("; "))
+    )
+    code = transformed(tmp_path, monkeypatch, text, {1})
+    assert ("keep_last=True" in code) == separated

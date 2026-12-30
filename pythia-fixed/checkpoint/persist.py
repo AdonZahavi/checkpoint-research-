@@ -99,12 +99,17 @@ COUNTED = tuple(type(iter(x)) for x in (range(0), range(2**100), [], ()))
 class Lookahead:
     """An iterator that can tell whether another item exists, by fetching it early.
 
-    A fetched item is kept, also if the iterator is pickled.
+    A fetched item is kept, also if the iterator is pickled. `plain` is the iterator itself,
+    if no item is waiting, to keep checkpoints small.
     """
 
     def __init__(self, iterator: typing.Iterator) -> None:
         self.iterator = iterator
         self.fetched: list = []
+
+    @property
+    def plain(self) -> typing.Iterator:
+        return self if self.fetched else self.iterator
 
     def __iter__(self) -> "Lookahead":
         return self
@@ -202,8 +207,8 @@ class Loader:
     def iterate(self, iterable) -> typing.Iterable:
         if self.iterator is None:
             self.iterator = iter(iterable)
-            if self.skip_last and not isinstance(self.iterator, COUNTED):
-                self.iterator = Lookahead(self.iterator)
+        if self.skip_last and not isinstance(self.iterator, (Lookahead, *COUNTED)):
+            self.iterator = Lookahead(self.iterator)
         return self.iterator
 
     def commit(self, *args) -> None:
@@ -217,12 +222,13 @@ class Loader:
             # skip the loop. After the last update the previous checkpoint stays, and a
             # restart repeats that update. `has_next` may fetch an item, so it comes after
             # `dumps`: the item is not saved, and a restart fetches it again.
+            iterator = self.iterator
+            if isinstance(iterator, Lookahead):
+                iterator = iterator.plain
             data = (
-                links.dumps(
-                    self.start, self.i, args, self.iterator, self.added, self.shared
-                )
+                links.dumps(self.start, self.i, args, iterator, self.added, self.shared)
                 if self.added
-                else pickle.dumps((self.i, args, self.iterator), protocol=5)
+                else pickle.dumps((self.i, args, iterator), protocol=5)
             )
             complete = not self.added or not data.startswith(links.NOTHING_ADDED)
             repeat = complete or self.keep_last is False

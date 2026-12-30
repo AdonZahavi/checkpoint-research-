@@ -31,12 +31,13 @@ contains only what the original saves. All other variables are saved as before.
 | Programs of the paper (5) | 45 | 1 | 0 | 0 | 0 |
 | Training programs (12) | 129 | 1 | 0 | 0 | 0 |
 | Rebuilt scikit-learn loops (16, two settings each) | 270 | 14 | 0 | 0 | 0 |
-| Random programs (755, seeds 4 and 5) | 2,887 (original), 2,896 (fixes) | 207 | 47 | 43 | 0 |
-| Random programs that share lists, arrays and inputs (443, seeds 51 to 54) | 2,337 (original), 2,340 (fixes) | 1,048 | 1,030 | 1,017 | 968 |
+| Random programs (755, seeds 4 and 5) | 2,887 (original), 2,896 (fixes) | 207 | 50 | 46 | 0 |
+| Random programs that share lists, arrays and inputs (443, seeds 51 to 54) | 2,337 (original), 2,340 (fixes) | 1,048 | 1,042 | 1,029 | 977 |
 
 No program that is right after every crash with the original is wrong with the fixes. In the programs that run
 with the original without a crash, no fix gives a wrong result after a crash where the original gives the right
-one. This was compared for each crash separately. The last row was made to
+one, except in two programs of `random_sharing.py` with all three fixes (seed 23, programs 8 and 93), which the
+original gets wrong too. This was compared for each crash separately. The last row was made to
 be difficult: most of its loops write into an input, and no version saves that (see Known limits). An
 earlier version, that saved copies instead of links, turned 37 right programs of that row into wrong ones.
 
@@ -79,14 +80,23 @@ a new analysis that proves that the old content is never read.
 
 ## Does fix 1 cause new problems?
 
-Fix 1 repeats the last update from the save before it. This is right if that save is complete. An earlier version
-(commit f68894a) did it in every loop. With fix 1 alone, `nested_number` and `work_array_needed`, which the
-original gets wrong after saves 1 to 3, were then wrong after save 4 too. Now the analysis checks each loop: if a
-variable is missing from the save (cases 2 and 3 without their fixes), or if the loop writes into an input, the last
-save is kept, as in the original (`keep_last` in `checkpoint/persist.py`). The same happens while the program
-runs, if a save has to leave out the variables that fixes 2 and 3 add. There is one exception. If the original's last
-save lacks a variable that the code after the loop needs, that save is wrong anyway, and fix 1 repeats the update.
-So in a nested loop that has case 2, fix 1 alone does not repair everything. It behaves like the original there.
+Fix 1 repeats the last update from the save before it. This is right only if that save is complete. So the
+analysis checks each loop, and keeps the last save, as in the original, in three situations:
+
+* A variable is missing from the save (cases 2 and 3 without their fixes).
+* The loop writes into an input, also through a slice, `x.T`, `reshape` or an inner list. The analysis records
+  every write where it happens (`Writes` in `pythia/dom_typed_pointer.py`), because its result at the end of the loop
+  forgets an object that no variable holds any more.
+* A variable is a view of an object that the loop changes, such as `d.values()` or a slice. A restart separates them.
+
+If fixes 2 and 3 have to leave out their variables while the program runs, that save is kept too. A loop of these
+kinds behaves as in the original, so fix 1 alone does not repair case 1 there. This includes a case 1 loop that also
+writes into an input. Two earlier versions were less exact. Commit f68894a repeated the update in every loop,
+and e0def01 missed writes through slices and inner lists.
+
+With fix 1 alone, each crash was compared with the original in 2,319 random programs (`random_loops.py` with
+seeds 4, 5, 7, 51 to 54, 61 and 62, and `random_sharing.py` with seeds 21 to 26 and 41 to 45). It was never wrong
+after a crash where the original is right, and it never wrote more bytes.
 
 `risks.py` tries situations that the other programs do not contain. Two remain where fix 1 is worse than the
 original at one moment, after a crash behind the last save:
@@ -95,9 +105,6 @@ original at one moment, after a crash behind the last save:
   between the line and the save.
 * The loop uses numpy's global random numbers: the original is wrong after every save except the last one,
   and with fix 1 also after the last one. A generator kept in a variable (`default_rng`) is right.
-
-If the loop goes over a dict, `enumerate`, `zip` or a data loader, fix 1 makes each save about 60 bytes larger,
-because it has to remember one item that it has looked at.
 
 In 373 random programs (seed 6) with fix 1 alone, and with all fixes, no crash gave a wrong result where the
 original was right. The same holds when the marked loop goes over a dict.

@@ -33,7 +33,7 @@
 {"seed": 54, "program": 271, "names": [], "bytes": 288, "stops": 4, "wrong": 0, "wrong after stop": []},
 {"seed": 54, "program": 280, "names": ["a", "q"], "bytes": 2550, "stops": 10, "wrong": 4, "wrong after stop": [6, 7, 8, 9]},
 {"seed": 54, "program": 294, "names": [], "bytes": 72, "stops": 2, "wrong": 0, "wrong after stop": []},
-{"seed": 54, "program": 306, "names": [], "bytes": 216, "stops": 4, "wrong": 0, "wrong after stop": []},
+{"seed": 54, "program": 306, "names": [], "bytes": 288, "stops": 4, "wrong": 1, "wrong after stop": [4]},
 {"seed": 54, "program": 312, "names": [], "bytes": 144, "stops": 3, "wrong": 0, "wrong after stop": []},
 {"seed": 54, "program": 314, "names": ["a", "p"], "bytes": 1020, "stops": 4, "wrong": 2, "wrong after stop": [1, 3]},
 {"seed": 54, "program": 316, "names": ["p"], "bytes": 480, "stops": 5, "wrong": 0, "wrong after stop": []},

@@ -355,15 +355,20 @@ def find_loop_ends[T](cfg: Cfg[T], loop_label: Label) -> set[Label]:
     }
 
 
-def find_body_entry[T](cfg: Cfg[T], loop_label: Label) -> Label:
-    """The successor of the loop head from which the head can be reached again without
-    leaving the loop. The other successor is the exit."""
+def find_body[T](cfg: Cfg[T], loop_label: Label) -> set[Label]:
+    """The blocks from which the loop head can be reached again without leaving the loop."""
     without_head = cfg.graph.copy()
     without_head.remove_node(loop_label)
     inside = set(find_loop_ends(cfg, loop_label))
     for label in tuple(inside):
         if label != loop_label:
             inside |= nx.ancestors(without_head, label)
+    return inside
+
+
+def find_body_entry[T](cfg: Cfg[T], loop_label: Label) -> Label:
+    """The successor of the loop head that is in the body. The other one is the exit."""
+    inside = find_body(cfg, loop_label)
     [entry] = {label for label in cfg.successors(loop_label) if label in inside}
     return entry
 

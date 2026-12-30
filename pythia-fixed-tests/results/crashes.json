@@ -2692,11 +2692,11 @@
   "names": [
    "b"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 633,
+  "saves": 4,
+  "bytes": 844,
   "largest": 211,
   "crashes": 4,
   "wrong after update": [
@@ -2761,11 +2761,11 @@
   "names": [
    "b"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 633,
+  "saves": 4,
+  "bytes": 844,
   "largest": 211,
   "crashes": 4,
   "wrong after update": [
@@ -2784,11 +2784,11 @@
   "names": [
    "b"
   ],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 633,
+  "saves": 4,
+  "bytes": 844,
   "largest": 211,
   "crashes": 4,
   "wrong after update": [
@@ -2861,14 +2861,16 @@
   "group": "limit",
   "version": "fix 1",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
-  "wrong after update": [],
+  "wrong after update": [
+   4
+  ],
   "errors": [],
   "continued from a save": 4
  },
@@ -2913,14 +2915,16 @@
   "group": "limit",
   "version": "fixes 1+2",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
-  "wrong after update": [],
+  "wrong after update": [
+   4
+  ],
   "errors": [],
   "continued from a save": 4
  },
@@ -2929,14 +2933,16 @@
   "group": "limit",
   "version": "fixed",
   "names": [],
-  "same code as the original": true,
+  "same code as the original": false,
   "without a crash": "right",
   "updates": 4,
-  "saves": 3,
-  "bytes": 216,
+  "saves": 4,
+  "bytes": 288,
   "largest": 72,
   "crashes": 4,
-  "wrong after update": [],
+  "wrong after update": [
+   4
+  ],
   "errors": [],
   "continued from a save": 4
  },
@@ -3640,7 +3646,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 10
  },
  {
   "program": "swap_in_nested_loop",
@@ -3675,7 +3681,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "swap_in_nested_loop",
@@ -3732,7 +3738,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 10
+  "continued from a save": 9
  },
  {
   "program": "swap_in_nested_loop",
@@ -3753,7 +3759,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 10
+  "continued from a save": 9
  },
  {
   "program": "swap_in_nested_loop",
@@ -3774,7 +3780,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 10
  },
  {
   "program": "swap_in_branch",
@@ -3945,7 +3951,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 7
  },
  {
   "program": "every_second_row_input",
@@ -3978,7 +3984,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "every_second_row_input",
@@ -4015,7 +4021,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "every_second_row_input",
@@ -4033,7 +4039,7 @@
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 9
  },
  {
   "program": "every_second_row_input",
@@ -4046,13 +4052,13 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 12,
-  "saves": 9,
-  "bytes": 2700,
+  "saves": 12,
+  "bytes": 3600,
   "largest": 300,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 7
  },
  {
   "program": "every_second_row_input",
@@ -4065,13 +4071,13 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 12,
-  "saves": 9,
-  "bytes": 2700,
+  "saves": 12,
+  "bytes": 3600,
   "largest": 300,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 8
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4124,7 +4130,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4192,13 +4198,13 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 9,
-  "saves": 6,
-  "bytes": 990,
+  "saves": 9,
+  "bytes": 1485,
   "largest": 165,
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "dict_keys_in_nested_loop",
@@ -4211,8 +4217,8 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 9,
-  "saves": 6,
-  "bytes": 990,
+  "saves": 9,
+  "bytes": 1485,
   "largest": 165,
   "crashes": 9,
   "wrong after update": [],
@@ -4355,8 +4361,8 @@
   "same code as the original": false,
   "without a crash": "right",
   "updates": 6,
-  "saves": 5,
-  "bytes": 825,
+  "saves": 6,
+  "bytes": 990,
   "largest": 165,
   "crashes": 6,
   "wrong after update": [],
@@ -4412,7 +4418,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 8
  },
  {
   "program": "object_slice",
@@ -4467,7 +4473,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 7
  },
  {
   "program": "object_slice",
@@ -4505,7 +4511,7 @@
   "crashes": 9,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 9
+  "continued from a save": 7
  },
  {
   "program": "work_array",
@@ -4523,7 +4529,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 8
  },
  {
   "program": "work_array",
@@ -4556,7 +4562,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 6
  },
  {
   "program": "work_array",
@@ -4574,7 +4580,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 8
  },
  {
   "program": "work_array",
@@ -4630,7 +4636,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "work_array",
@@ -4974,7 +4980,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 8
  },
  {
   "program": "masked_array_input",
@@ -5044,7 +5050,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 8
  },
  {
   "program": "masked_array_input",
@@ -5062,7 +5068,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 8
+  "continued from a save": 7
  },
  {
   "program": "masked_array_input",
@@ -5081,7 +5087,7 @@
   "crashes": 8,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 7
+  "continued from a save": 8
  },
  {
   "program": "masked_array_input",
@@ -5292,7 +5298,7 @@
    5
   ],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 4
  },
  {
   "program": "nested_param",
@@ -5310,7 +5316,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -5347,7 +5353,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 4
  },
  {
   "program": "nested_param",
@@ -5365,7 +5371,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -5403,7 +5409,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 6
  },
  {
   "program": "K-means, stops by itself",

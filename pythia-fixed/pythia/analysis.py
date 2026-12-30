@@ -15,7 +15,6 @@ from pythia.domains import InvariantMap
 from pythia.dom_typed_pointer import (
     TypedPointerLattice,
     find_dirty_roots,
-    changes_parameter,
     find_changed,
     find_sharing,
 )
@@ -139,6 +138,8 @@ def run(
         cfg, typed_pointer_analysis, keep_intermediate=False
     )
 
+    typed_pointer_analysis.writes.link_methods(cfg)
+
     dirty_map = {}
     for loop_start, i in for_locations:
         loc = (loop_start, i)
@@ -175,23 +176,31 @@ def run(
             )
         )
         # Fix 1 repeats the last update from the checkpoint before it. That needs a complete
-        # checkpoint: no variable is missing, and the loop changes no input. Otherwise the last
-        # update is saved as in the original, if that save has all that the code after the loop
-        # needs. If it has not, repeating is better. In a loop where no fix adds a variable,
-        # that counts only for a variable that every way through the body changes: if one way
-        # leaves it as it was, the original can still be right.
+        # checkpoint: no variable is missing, no slice or view is separated from its object, and
+        # the loop changes no input. Otherwise the last update is saved, so that the loop behaves
+        # as in the original.
         blocks = sorted(gu.find_loop_ends(cfg, loop_start))
         all_ends = [typed_pointer_invariants.post[b] for b in blocks or [loop_end]]
         body = gu.find_body_entry(cfg, loop_start) if blocks else original_entry
+        inside = {loop_start} | gu.find_body(cfg, loop_start)
 
-        def needed(label: gu.Label) -> list[set[str]]:
+        def needed(label: gu.Label) -> set[str]:
             live = liveness_invariants.pre[label]
-            return [set(find_dirty_roots(end, live)) for end in all_ends]
+            return {name for end in all_ends for name in find_dirty_roots(end, live)}
 
-        complete = set().union(*needed(body)) <= names and not any(map(changes_parameter, all_ends))
+        writes = typed_pointer_analysis.writes
+        complete = (
+            needed(body) <= names
+            and not writes.change_input(inside)
+            and not any(
+                writes.loses_view(inside, end, liveness_invariants.pre[body], names)
+                for end in all_ends
+            )
+        )
+        # A loop where fix 2 or 3 adds a variable never behaves as in the original. There,
+        # the last save must have all that the code after the loop needs.
         after = [label for label in cfg.successors(loop_start) if label != body]
-        combine = set.union if names - original else set.intersection
-        enough = all(combine(*needed(label)) <= original for label in after)
+        enough = names <= original or all(needed(a) <= original for a in after)
         if enough and (not complete or names - original):
             # The last update may be saved (see also links.NotSafe). A restart then goes on
             # after the loop, which can need variables that the body does not.
