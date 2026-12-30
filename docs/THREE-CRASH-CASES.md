@@ -5,7 +5,7 @@
 Pythia can give a wrong result after a crash in three situations. All three are general code patterns, not properties of K-means. We tried to repair them in a separate copy of Pythia; the original is unchanged. We report the three cases here, but do not propose to add the fixes yet.
 
 - **The fixed copy restarted correctly after all 510 crashes** in our programs for the three cases, the paper’s programs, twelve training programs and sixteen rebuilt scikit-learn loops. The original was wrong after 40 of them.
-- **Fixes 2 and 3 are not ready: they can break a program that was right before.** This did not happen in the tests below, but an independent check found five small programs that the original gets right after every crash and the fixed copy gets wrong. They are described under Known limits. The newest version repairs these five, but it can save far more than the original, and one program is still wrong at one more moment. Fix 1 did not break any of the five; it has two side effects, described under case 1.
+- **Fixes 2 and 3 are not ready: they can break a program that was right before.** This did not happen in the tests below, but an independent check found five small programs that the original gets right after every crash and the fixed copy gets wrong. They are described under Known limits. The newest version repairs these five, but it can still save far more than the original. Fix 1 did not break any of the five; it has two side effects, described under case 1.
 - **In real programs that already worked, the fixes do not save more.** In the paper’s programs, the training programs and the scikit-learn loops, the saved variables are the same and the bytes are equal or lower.
 - **They save more where a needed variable was missing.** With 12 weights, that is 26% to 32% more bytes for early stopping and 25% for momentum in a nested loop. With 1,000 weights it is 49% to 61% and 65% to 95%. Without those bytes the result after a crash is wrong.
 
@@ -58,7 +58,7 @@ Fix 1 changes only what happens after a crash behind the last save. The restart 
 | The loop uses numpy’s global random numbers | The result is wrong. In the original it is already wrong after every earlier save. A generator kept in a variable is right. |
 | Fix 1 is used without fix 2 for a loop inside another loop (case 2) | The result is wrong. With fix 2 it is right. |
 
-Fix 1 alone did not break any program that was right after every crash, but it can make a program that already has the problem of case 2 fail at one more moment. An independent check ran 302 programs with nested loops: none of the 250 right ones broke, 37 wrong ones failed at more moments, and 8 at fewer. In 373 more random programs with fix 1 alone, no crash gave a wrong result where the original was right. Loops with one update, no update, a growing list, a dictionary and a data loader also restart correctly.
+Fix 1 alone did not break any program that was right after every crash. In versions up to f68894a it could make a program that already has the problem of case 2 fail at one more moment: an independent check ran 302 programs with nested loops, and 37 wrong ones failed at more moments. The newest version, commit e0def01, keeps the last save when a needed variable is missing from it. The two programs we ran again now fail at the same moments as with the original. The 302 programs have not been run again yet. In 373 more random programs with fix 1 alone, no crash gave a wrong result where the original was right. Loops with one update, no update, a growing list, a dictionary and a data loader also restart correctly.
 
 ## Case 2: the marked loop is inside another loop
 
@@ -260,12 +260,12 @@ return total
 
 #### The newest version
 
-The results in this document are for commit 7a1e636. The newest version, commit f68894a, repairs the five programs above and two more that were found later. These problems remain, both with fixes 1 and 2 and with all three:
+The results in this document are for commit 7a1e636. The newest version, commit e0def01, repairs the five programs above and two more that were found later. These problems remain, both with fixes 1 and 2 and with all three:
 
 | Situation | What goes wrong |
 | --- | --- |
 | The outer loop creates a large work array, and the marked loop fills it again in every update | The result is right, but the whole array is saved every time. With 500,000 numbers the run took 1.11 s instead of 0.38 s |
-| A program of case 2 whose input is a list of 50,000 lists | Fix 2 does not repair it, because links are used only up to 1,000 objects. Fix 1 then makes it wrong after 2 of 7 crashes instead of 1 |
+| A program of case 2 whose input is a list of 50,000 lists | Fix 2 does not repair it, because links are used only up to 1,000 objects. It is wrong after 1 of 7 crashes, as with the original |
 
 The first situation is a common way to write numerical code, so it matters most. Fix 3 has the same effect when a large array is replaced in only one branch: 1.15 s instead of 0.23 s.
 
