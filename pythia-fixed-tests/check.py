@@ -81,6 +81,12 @@ def small_programs():
         "loop_ends_branch": ("limit", new / "loop_ends_branch.py", (4,)),
         "single_end_param": ("limit", new / "single_end_param.py", (three, 4)),
         "branch_param": ("care", new / "branch_param.py", (three, 4)),
+        "swap_in_nested_loop": ("care", new / "swap_in_nested_loop.py", (4,)),
+        "swap_in_branch": ("care", new / "swap_in_branch.py", (6,)),
+        "every_second_row_input": ("care", new / "every_second_row_input.py", (np.zeros((6, 8))[::2], 4, 3)),
+        "dict_keys_in_nested_loop": ("care", new / "dict_keys_in_nested_loop.py", (3,)),
+        "dict_keys_in_branch": ("care", new / "dict_keys_in_branch.py", (6,)),
+        "object_slice": ("care", new / "object_slice.py", (np.array([1, 2, 3], dtype=object), 3)),
         "nested_param": ("care", new / "nested_param.py", (three, 3)),
     }
     return {name: (group, path, "run", args) for name, (group, path, args) in programs.items()}

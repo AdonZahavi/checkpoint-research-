@@ -734,8 +734,8 @@
   "without a crash": "right",
   "updates": 18,
   "saves": 18,
-  "bytes": 7632,
-  "largest": 424,
+  "bytes": 7920,
+  "largest": 440,
   "crashes": 11,
   "wrong after update": [],
   "errors": [],
@@ -777,8 +777,8 @@
   "without a crash": "right",
   "updates": 18,
   "saves": 15,
-  "bytes": 6360,
-  "largest": 424,
+  "bytes": 6600,
+  "largest": 440,
   "crashes": 11,
   "wrong after update": [],
   "errors": [],
@@ -796,8 +796,8 @@
   "without a crash": "right",
   "updates": 18,
   "saves": 15,
-  "bytes": 6360,
-  "largest": 424,
+  "bytes": 6600,
+  "largest": 440,
   "crashes": 11,
   "wrong after update": [],
   "errors": [],
@@ -1257,8 +1257,8 @@
   "without a crash": "right",
   "updates": 14,
   "saves": 14,
-  "bytes": 5019,
-  "largest": 435,
+  "bytes": 5243,
+  "largest": 451,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1300,8 +1300,8 @@
   "without a crash": "right",
   "updates": 14,
   "saves": 14,
-  "bytes": 5019,
-  "largest": 435,
+  "bytes": 5243,
+  "largest": 451,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1432,8 +1432,8 @@
   "without a crash": "right",
   "updates": 13,
   "saves": 13,
-  "bytes": 4822,
-  "largest": 435,
+  "bytes": 5030,
+  "largest": 451,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1475,8 +1475,8 @@
   "without a crash": "right",
   "updates": 13,
   "saves": 13,
-  "bytes": 4822,
-  "largest": 435,
+  "bytes": 5030,
+  "largest": 451,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1607,8 +1607,8 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 12,
-  "bytes": 4506,
-  "largest": 435,
+  "bytes": 4698,
+  "largest": 451,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1650,8 +1650,8 @@
   "without a crash": "right",
   "updates": 12,
   "saves": 12,
-  "bytes": 4506,
-  "largest": 435,
+  "bytes": 4698,
+  "largest": 451,
   "crashes": 10,
   "wrong after update": [],
   "errors": [],
@@ -1774,8 +1774,8 @@
   "without a crash": "right",
   "updates": 4,
   "saves": 4,
-  "bytes": 444,
-  "largest": 111,
+  "bytes": 516,
+  "largest": 129,
   "crashes": 4,
   "wrong after update": [],
   "errors": [],
@@ -1814,8 +1814,8 @@
   "without a crash": "right",
   "updates": 4,
   "saves": 3,
-  "bytes": 333,
-  "largest": 111,
+  "bytes": 387,
+  "largest": 129,
   "crashes": 4,
   "wrong after update": [],
   "errors": [],
@@ -3585,8 +3585,8 @@
   "without a crash": "right",
   "updates": 4,
   "saves": 4,
-  "bytes": 412,
-  "largest": 103,
+  "bytes": 484,
+  "largest": 121,
   "crashes": 4,
   "wrong after update": [],
   "errors": [],
@@ -3619,12 +3619,895 @@
   "without a crash": "right",
   "updates": 4,
   "saves": 3,
-  "bytes": 309,
-  "largest": 103,
+  "bytes": 363,
+  "largest": 121,
   "crashes": 4,
   "wrong after update": [],
   "errors": [],
   "continued from a save": 4
+ },
+ {
+  "program": "swap_in_nested_loop",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 911,
+  "largest": 78,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "swap_in_nested_loop",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "c",
+   "d",
+   "e",
+   "i",
+   "rows",
+   "total"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: 'NoneType' object is not subscriptable",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "swap_in_nested_loop",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 911,
+  "largest": 78,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "swap_in_nested_loop",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 9,
+  "bytes": 682,
+  "largest": 78,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "swap_in_nested_loop",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "total",
+   "c",
+   "d",
+   "rows"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 2291,
+  "largest": 193,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "swap_in_nested_loop",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 911,
+  "largest": 78,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "swap_in_nested_loop",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "total",
+   "c",
+   "d",
+   "rows"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 9,
+  "bytes": 1717,
+  "largest": 193,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "swap_in_nested_loop",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "total",
+   "c",
+   "d",
+   "rows"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 9,
+  "bytes": 1717,
+  "largest": 193,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 10
+ },
+ {
+  "program": "swap_in_branch",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "rows",
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 3,
+  "saves": 3,
+  "bytes": 268,
+  "largest": 90,
+  "crashes": 3,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 3
+ },
+ {
+  "program": "swap_in_branch",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "c",
+   "d",
+   "i",
+   "rows",
+   "total"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: 'NoneType' object is not subscriptable",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "swap_in_branch",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "rows",
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 3,
+  "saves": 3,
+  "bytes": 268,
+  "largest": 90,
+  "crashes": 3,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 3
+ },
+ {
+  "program": "swap_in_branch",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "rows",
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 3,
+  "saves": 2,
+  "bytes": 178,
+  "largest": 89,
+  "crashes": 3,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 3
+ },
+ {
+  "program": "swap_in_branch",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "rows",
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 3,
+  "saves": 3,
+  "bytes": 268,
+  "largest": 90,
+  "crashes": 3,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 3
+ },
+ {
+  "program": "swap_in_branch",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "rows",
+   "total",
+   "c",
+   "d"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 3,
+  "saves": 3,
+  "bytes": 541,
+  "largest": 181,
+  "crashes": 3,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 3
+ },
+ {
+  "program": "swap_in_branch",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "rows",
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 3,
+  "saves": 2,
+  "bytes": 178,
+  "largest": 89,
+  "crashes": 3,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 3
+ },
+ {
+  "program": "swap_in_branch",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "rows",
+   "total",
+   "c",
+   "d"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 3,
+  "saves": 2,
+  "bytes": 360,
+  "largest": 180,
+  "crashes": 3,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 3
+ },
+ {
+  "program": "every_second_row_input",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "score"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 2124,
+  "largest": 177,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "every_second_row_input",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "part",
+   "r",
+   "s",
+   "score"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "every_second_row_input",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "score"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 2124,
+  "largest": 177,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "every_second_row_input",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "score"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 9,
+  "bytes": 1593,
+  "largest": 177,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "every_second_row_input",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "score",
+   "part"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 3612,
+  "largest": 301,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "every_second_row_input",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "score"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 12,
+  "bytes": 2124,
+  "largest": 177,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "every_second_row_input",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "score",
+   "part"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 9,
+  "bytes": 2709,
+  "largest": 301,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "every_second_row_input",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "score",
+   "part"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 12,
+  "saves": 9,
+  "bytes": 2709,
+  "largest": 301,
+  "crashes": 10,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "dict_keys_in_nested_loop",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 9,
+  "bytes": 675,
+  "largest": 75,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "dict_keys_in_nested_loop",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "d",
+   "e",
+   "i",
+   "k",
+   "ks",
+   "total"
+  ],
+  "same code as the original": false,
+  "without a crash": "AttributeError: 'NoneType' object has no attribute 'keys'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "dict_keys_in_nested_loop",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 9,
+  "bytes": 675,
+  "largest": 75,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "dict_keys_in_nested_loop",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 6,
+  "bytes": 450,
+  "largest": 75,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "dict_keys_in_nested_loop",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "total",
+   "ks"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 9,
+  "bytes": 1494,
+  "largest": 166,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "dict_keys_in_nested_loop",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 9,
+  "bytes": 675,
+  "largest": 75,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "dict_keys_in_nested_loop",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "total",
+   "ks"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 6,
+  "bytes": 996,
+  "largest": 166,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "dict_keys_in_nested_loop",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "total",
+   "ks"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 6,
+  "bytes": 996,
+  "largest": 166,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "dict_keys_in_branch",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 6,
+  "bytes": 450,
+  "largest": 75,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "dict_keys_in_branch",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "d",
+   "i",
+   "k",
+   "ks",
+   "total"
+  ],
+  "same code as the original": false,
+  "without a crash": "AttributeError: 'NoneType' object has no attribute 'keys'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "dict_keys_in_branch",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 6,
+  "bytes": 450,
+  "largest": 75,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "dict_keys_in_branch",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 5,
+  "bytes": 375,
+  "largest": 75,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "dict_keys_in_branch",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 6,
+  "bytes": 450,
+  "largest": 75,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "dict_keys_in_branch",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "total",
+   "ks"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 6,
+  "bytes": 996,
+  "largest": 166,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "dict_keys_in_branch",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "total"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 5,
+  "bytes": 375,
+  "largest": 75,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "dict_keys_in_branch",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "total",
+   "ks"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 6,
+  "saves": 5,
+  "bytes": 830,
+  "largest": 166,
+  "crashes": 6,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "object_slice",
+  "group": "care",
+  "version": "original",
+  "names": [
+   "t"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 9,
+  "bytes": 738,
+  "largest": 82,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 7
+ },
+ {
+  "program": "object_slice",
+  "group": "care",
+  "version": "locals",
+  "names": [
+   "b",
+   "i",
+   "k",
+   "t"
+  ],
+  "same code as the original": false,
+  "without a crash": "TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'",
+  "crashes": 0,
+  "wrong after update": []
+ },
+ {
+  "program": "object_slice",
+  "group": "care",
+  "version": "fixes off",
+  "names": [
+   "t"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 9,
+  "bytes": 738,
+  "largest": 82,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "object_slice",
+  "group": "care",
+  "version": "fix 1",
+  "names": [
+   "t"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 6,
+  "bytes": 492,
+  "largest": 82,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
+ },
+ {
+  "program": "object_slice",
+  "group": "care",
+  "version": "fix 2",
+  "names": [
+   "t",
+   "b"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 9,
+  "bytes": 1782,
+  "largest": 198,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 9
+ },
+ {
+  "program": "object_slice",
+  "group": "care",
+  "version": "fix 3",
+  "names": [
+   "t"
+  ],
+  "same code as the original": true,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 9,
+  "bytes": 738,
+  "largest": 82,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "object_slice",
+  "group": "care",
+  "version": "fixes 1+2",
+  "names": [
+   "t",
+   "b"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 6,
+  "bytes": 1188,
+  "largest": 198,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 6
+ },
+ {
+  "program": "object_slice",
+  "group": "care",
+  "version": "fixed",
+  "names": [
+   "t",
+   "b"
+  ],
+  "same code as the original": false,
+  "without a crash": "right",
+  "updates": 9,
+  "saves": 6,
+  "bytes": 1188,
+  "largest": 198,
+  "crashes": 9,
+  "wrong after update": [],
+  "errors": [],
+  "continued from a save": 8
  },
  {
   "program": "nested_param",
@@ -3664,11 +4547,10 @@
   "wrong after update": [
    1,
    2,
-   4,
    5
   ],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 4
  },
  {
   "program": "nested_param",
@@ -3704,7 +4586,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 5
  },
  {
   "program": "nested_param",
@@ -3718,12 +4600,12 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 6,
-  "bytes": 1248,
-  "largest": 208,
+  "bytes": 1356,
+  "largest": 226,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 5
  },
  {
   "program": "nested_param",
@@ -3741,7 +4623,7 @@
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 5
+  "continued from a save": 6
  },
  {
   "program": "nested_param",
@@ -3755,8 +4637,8 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 4,
-  "bytes": 832,
-  "largest": 208,
+  "bytes": 904,
+  "largest": 226,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
@@ -3774,12 +4656,12 @@
   "without a crash": "right",
   "updates": 6,
   "saves": 4,
-  "bytes": 832,
-  "largest": 208,
+  "bytes": 904,
+  "largest": 226,
   "crashes": 6,
   "wrong after update": [],
   "errors": [],
-  "continued from a save": 6
+  "continued from a save": 5
  },
  {
   "program": "K-means, stops by itself",

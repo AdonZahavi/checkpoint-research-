@@ -1,0 +1,98 @@
+[
+ {
+  "kind": "columns",
+  "seed": 25,
+  "accepted": 100,
+  "right with the original": 27,
+  "fixes 1+2": {
+   "add a variable": 12,
+   "became wrong": [],
+   "became right": 28
+  },
+  "fixes 1+2+3": {
+   "add a variable": 17,
+   "became wrong": [],
+   "became right": 36
+  }
+ },
+ {
+  "kind": "dicts",
+  "seed": 22,
+  "accepted": 100,
+  "right with the original": 32,
+  "fixes 1+2": {
+   "add a variable": 7,
+   "became wrong": [],
+   "became right": 31
+  },
+  "fixes 1+2+3": {
+   "add a variable": 10,
+   "became wrong": [],
+   "became right": 42
+  }
+ },
+ {
+  "kind": "lists",
+  "seed": 21,
+  "accepted": 130,
+  "right with the original": 106,
+  "fixes 1+2": {
+   "add a variable": 58,
+   "became wrong": [],
+   "became right": 11
+  },
+  "fixes 1+2+3": {
+   "add a variable": 68,
+   "became wrong": [],
+   "became right": 22
+  }
+ },
+ {
+  "kind": "objects",
+  "seed": 26,
+  "accepted": 100,
+  "right with the original": 20,
+  "fixes 1+2": {
+   "add a variable": 10,
+   "became wrong": [],
+   "became right": 29
+  },
+  "fixes 1+2+3": {
+   "add a variable": 13,
+   "became wrong": [],
+   "became right": 38
+  }
+ },
+ {
+  "kind": "reversed",
+  "seed": 24,
+  "accepted": 100,
+  "right with the original": 21,
+  "fixes 1+2": {
+   "add a variable": 9,
+   "became wrong": [],
+   "became right": 31
+  },
+  "fixes 1+2+3": {
+   "add a variable": 14,
+   "became wrong": [],
+   "became right": 42
+  }
+ },
+ {
+  "kind": "steps",
+  "seed": 23,
+  "accepted": 100,
+  "right with the original": 13,
+  "fixes 1+2": {
+   "add a variable": 9,
+   "became wrong": [],
+   "became right": 28
+  },
+  "fixes 1+2+3": {
+   "add a variable": 10,
+   "became wrong": [],
+   "became right": 38
+  }
+ }
+]
