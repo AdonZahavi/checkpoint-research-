@@ -3,7 +3,7 @@
     python verification/repair-rounds/check.py [ROUND ...] [--only NAME ...] [--parts N --part K]
 
 Every function of the round_*.py files that takes `x, y, steps, rate, batch, seed` is one program. The loop with the
-checkpoints is the first one with `for step in`, or else the first one that is not inside another statement. `make_NAME`
+checkpoints is the first one with the comment `# saved here`, or else the first one with `for step in`, or else the first one that is not inside another statement. `make_NAME`
 makes the other arguments. A program is written as "refused" if Pythia 1.5 stops it with an error, which is not a wrong result.
 """
 import argparse
@@ -48,6 +48,7 @@ def programs(module):
                 lines, first = inspect.getsourcelines(function)
                 loops = [k for k, line in enumerate(lines) if line.startswith("    " * place.count(".") + "    for ")]
                 steps = [k for k in loops if lines[k].lstrip().startswith("for step in")]
+                steps = [k for k, line in enumerate(lines) if "# saved here" in line] or steps
                 if loops:
                     found[name] = place, first + (steps or loops)[0]
     return found

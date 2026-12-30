@@ -179,7 +179,7 @@ round_06  bound_method_name            right    2845 bytes per save
 round_06  broadcast_alias              refused  ValueError: Pythia 1.5 cannot save this loop: an array shares memory with b
 round_06  conditional_alias            right    349 bytes per save
 round_06  context_local                refused  Unsupported: Yield at line 429
-round_06  cumulative_dict_view         refused  TypeError: cannot pickle 'dict_values' object
+round_06  cumulative_dict_view         right    218 bytes per save
 round_06  exponential_schedule         refused  Unsupported: Yield at line 334
 round_06  filter_design                right    409 bytes per save
 round_06  float_history                right    2976 bytes per save
@@ -420,3 +420,25 @@ round_12  list_input                   right    191 bytes per save
 round_12  list_item                    right    191 bytes per save
 round_12  local_array                  right    290 bytes per save
 round_12  local_view                   right    315 bytes per save
+round_13  counter_keys                 right    186 bytes per save
+round_13  dict_keys_in_branch          right    2821 bytes per save
+round_13  dict_keys_in_nested_loop     right    2821 bytes per save
+round_13  every_second_row_input       right    544 bytes per save
+round_13  items_of_input               right    534 bytes per save
+round_13  keys_after_change            right    228 bytes per save
+round_13  nested_swap_named            right    450 bytes per save
+round_13  ordered_values               right    3215 bytes per save
+round_13  parameters                   right    465 bytes per save
+round_13  rotate_three                 right    369 bytes per save
+round_13  swap_attributes              right    376 bytes per save
+round_13  swap_dict_values             right    369 bytes per save
+round_13  swap_in_branch               right    145 bytes per save
+round_13  swap_in_nested_loop          right    141 bytes per save
+round_13  swap_input_items             right    375 bytes per save
+round_13  swap_inputs                  right    2944 bytes per save
+round_13  swap_names                   right    444 bytes per save
+round_13  swap_names_in_list           right    504 bytes per save
+round_13  swap_rows_of_array           right    392 bytes per save
+round_13  values_of_two                right    2841 bytes per save
+round_13  view_is_input                right    359 bytes per save
+round_13  views_in_object              right    285 bytes per save

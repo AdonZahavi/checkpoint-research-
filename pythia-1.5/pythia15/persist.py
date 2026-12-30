@@ -16,6 +16,7 @@ What is different:
 import collections
 import dis
 import functools
+import gc
 import hashlib
 import importlib
 import inspect
@@ -52,11 +53,21 @@ LIBRARIES = ("builtins", "numpy", "scipy", "pandas")      # reading an object of
 ATOMS = (int, float, complex, str, bytes, bool, type(None), type, types.ModuleType, _Unbound, np.generic, np.dtype)
 
 
+DICT_VIEWS = {type(getattr(kind(), name)()): (kind, name) for kind in (dict, collections.OrderedDict) for name in ("keys", "values", "items")}
 LOCKS = type(threading.Lock()), type(threading.RLock())
 
 
 def digest(data):
     return hashlib.sha256(data).digest()
+
+
+def viewed(view):
+    """The dict that `d.keys()`, `d.values()` or `d.items()` looks at."""
+    return gc.get_referents(view)[0]
+
+
+def dict_view(kind, name, value):
+    return getattr(kind, name)(value)
 
 
 def is_function(value):
@@ -336,6 +347,8 @@ class Existing:
             inside = value.__func__, value.__self__
         elif isinstance(value, functools.partial):
             inside = value.func, value.args, value.keywords
+        elif type(value) in DICT_VIEWS:
+            inside = viewed(value)
         elif is_function(value):
             inside = getattr(value, "__name__", "")
         else:
@@ -423,7 +436,7 @@ class Existing:
         return tuple(contents(self.objects[key]) for key in self.written)
 
 
-FIXED = (tuple, frozenset, range, slice, functools.partial, types.MethodType, types.BuiltinFunctionType, re.Pattern)
+FIXED = (tuple, frozenset, range, slice, functools.partial, types.MethodType, types.BuiltinFunctionType, re.Pattern, *DICT_VIEWS)
 
 
 def cell_contents(cell):
@@ -485,6 +498,8 @@ class Pickler(pickle.Pickler):
         return reference
 
     def reducer_override(self, item):
+        if type(item) in DICT_VIEWS:          # pickle refuses them; written as the dict and the name of the method
+            return dict_view, (*DICT_VIEWS[type(item)], viewed(item))
         if type(item) is np.ndarray and id(owner(item)) in self.shared and item is not owner(item):
             place = place_in(owner(item), item)
             if place is None:
@@ -598,6 +613,8 @@ def everything_inside(value):
             todo += [value.func, *value.args, *value.keywords.values()]
         elif isinstance(value, types.MethodType):
             todo.append(value.__self__)
+        elif type(value) in DICT_VIEWS:
+            todo.append(viewed(value))
         elif isinstance(value, types.FunctionType):
             todo += [*(value.__defaults__ or ()), *(value.__kwdefaults__ or {}).values()]
             todo += [cell_contents(cell) for cell in value.__closure__ or ()]
