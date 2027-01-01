@@ -196,6 +196,16 @@ def structured(x, y, steps, rate, batch, seed):
     return w, table["n"]
 
 
+def file_in_memory(x, y, steps, rate, batch, seed, m):
+    part = m[1:3]
+    for step in range(steps):
+        part[step % 2] += step
+        part = m[1:3]
+        total = m * 0.5
+    m[1] = 7
+    return np.asarray(part), np.asarray(m), np.asarray(total), type(part).__name__
+
+
 def float32_training(x, y, steps, rate, batch, seed):
     m = np.ma.masked_invalid(np.where(x > 2, np.nan, x).astype(np.float32))
     w = np.zeros(12, np.float32)
@@ -227,3 +237,9 @@ make_matrix_transposed = make_matrix_part
 
 def make_own_class_input(x, y, seed):
     return (np.arange(12.0).reshape(4, 3).view(Named),)
+
+
+def make_file_in_memory(x, y, seed):
+    import tempfile
+    file = tempfile.TemporaryFile()
+    return (np.memmap(file, dtype=float, mode="w+", shape=(4, 3)),)

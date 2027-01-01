@@ -75,22 +75,22 @@ A process is killed with SIGKILL right after a save. A new process runs the same
 
 | # | Method | Pythia 1.5 | Earlier, comparing version | Without the scikit-learn table | Locals | Locals and arguments | Manual |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | Affinity propagation | 378,366 | 378,371 | 378,366 | 565,204 | 748,017 | 378,524 |
-| 2 | Bistochastic scaling | 19,430 | 19,432 | 19,430 | 19,830 | 39,069 | – |
-| 3 | K-means, Elkan | 124,935 | 122,370 | 233,020 | 122,476 | 230,567 | 121,531 |
-| 4 | K-means, Lloyd | 13,634 | 13,648 | 124,311 | 13,749 | 121,849 | – |
-| 5 | Graphical lasso | 9,650 | 9,664 | 11,492 | 7,487 | 9,369 | 5,246 |
-| 6 | PLS, power method | 1,187 | 1,189 | 1,187 | 2,262 | 16,733 | – |
-| 7 | Dictionary learning | 19,660 | 9,410 | 19,660 | 6,715 | 17,198 | – |
-| 8 | Factor rotation | 5,908 | 5,910 | 5,908 | 12,503 | 17,351 | 1,081 |
-| 9 | FastICA, parallel | 3,188 | 602 | 3,188 | 616 | 29,505 | – |
-| 10 | NMF, coordinate descent | 12,549 | 8,019 | 15,098 | **wrong recovery** | 51,118 | 7,949 |
-| 11 | NMF, multiplicative update | 8,055 | 8,062 | 8,055 | **wrong recovery** | 46,546 | 7,992 |
-| 12 | Bagging | 36,651 | 18,813 | 36,651 | 31,861 | 47,045 | – |
-| 13 | Spatial median | 303 | 305 | 303 | 269 | 20,313 | 269 |
-| 14 | SMACOF | 78,402 | 44,332 | 78,402 | 130,962 | 133,714 | – |
-| 15 | t-SNE | 32,037 | 1,977 | 32,037 | 2,636 | 30,831 | – |
-| 16 | Randomized range finder | 15,613 | 13,031 | 143,871 | 16,485 | 147,271 | 13,029 |
+| 1 | Affinity propagation | 378,250 | 378,371 | 378,250 | 565,189 | 748,002 | 378,509 |
+| 2 | Bistochastic scaling | 19,348 | 19,432 | 19,348 | 19,824 | 39,063 | – |
+| 3 | K-means, Elkan | 124,735 | 122,370 | 232,805 | 122,461 | 230,552 | 121,516 |
+| 4 | K-means, Lloyd | 13,487 | 13,648 | 124,108 | 13,743 | 121,834 | – |
+| 5 | Graphical lasso | 9,838 | 9,664 | 11,690 | 7,768 | 9,650 | 5,527 |
+| 6 | PLS, power method | 1,107 | 1,189 | 1,107 | 2,256 | 16,727 | – |
+| 7 | Dictionary learning | 19,571 | 9,410 | 19,571 | 6,709 | 17,192 | – |
+| 8 | Factor rotation | 5,881 | 5,910 | 5,881 | 12,497 | 17,345 | 1,075 |
+| 9 | FastICA, parallel | 3,075 | 602 | 3,075 | 610 | 29,499 | – |
+| 10 | NMF, coordinate descent | 12,412 | 8,019 | 14,963 | **wrong recovery** | 51,112 | 7,943 |
+| 11 | NMF, multiplicative update | 8,006 | 8,062 | 8,006 | **wrong recovery** | 46,540 | 7,986 |
+| 12 | Bagging | 36,566 | 18,813 | 36,566 | 31,855 | 47,039 | – |
+| 13 | Spatial median | 220 | 305 | 220 | 266 | 20,307 | 266 |
+| 14 | SMACOF | 78,303 | 44,332 | 78,303 | 130,947 | 133,699 | – |
+| 15 | t-SNE | 31,848 | 1,977 | 31,848 | 2,630 | 30,825 | – |
+| 16 | Randomized range finder | 15,500 | 13,031 | 143,711 | 16,477 | 147,254 | 13,023 |
 
 - **Correctness:** Pythia 1.5 recovered in 128 of 128 crashes and Locals in 112 of 128. In both NMF loops Locals silently gives a wrong model, because the matrix W is an argument. Locals and arguments recovered in all 128.
 - **The scikit-learn table is not needed for correctness, but it matters for size.** Without it Pythia 1.5 still recovered in
@@ -143,22 +143,22 @@ of the 15 loops where Locals is correct, the earlier one was for all 15:
 
 | # | Function | Frozen version | Earlier, comparing version | Pythia 1.5 now | Locals | Locals and arguments |
 |---:|---|---:|---:|---:|---:|---:|
-| 1 | `barycenter_unbalanced_sinkhorn` (POT) | 10,653 | 9,735 | 20,541 | 14,250 | 22,553 |
-| 2 | `sampled_gromov_wasserstein` (POT) | 12,849 | 6,090 | 15,320 | 16,112 | 22,808 |
-| 3 | `_barycenter_sinkhorn_log` (POT) | 11,640 | 3,246 | 14,050 | 3,788 | 12,083 |
-| 4 | `semirelaxed_fgw_barycenters` (POT) | 8,765 | 4,037 | 11,591 | 8,522 | 9,402 |
-| 5 | `_LR_Dysktra` (POT) | 3,142 | 1,262 | 5,864 | 1,425 | 3,441 |
-| 6 | `_convolutional_barycenter2d_log` (POT) | 31,117 | 22,975 | 31,726 | 37,624 | 43,879 |
-| 7 | `_fit_tau_iterative` (statsmodels) | 178 | 216 | 214 | 706 | 1,089 |
-| 8 | `_convolutional_barycenter2d_debiased_log` (POT) | 33,193 | 25,050 | 33,801 | 39,702 | 45,957 |
-| 9 | `gls` (statsmodels) | 18,932 | 15,951 | 21,881 | 33,623 | 33,684 |
-| 10 | `_iterate_gray_func` (scikit-image) | **wrong** | 13,249 | 15,902 | **wrong** | **wrong** |
-| 11 | `nearest_matrix_margins` (statsmodels) | 461 | 471 | 770 | 652 | 930 |
-| 12 | `averaged_sgd_entropic_transport` (POT) | 5,613 | 3,089 | 5,544 | 3,379 | 6,201 |
-| 13 | `unmix` (POT) | 4,548 | 3,691 | 10,606 | 4,287 | 8,620 |
-| 14 | `_spg_optim` (statsmodels) | **cannot save** | 3,056 | 6,095 | 3,899 | **cannot save** |
-| 15 | `_convolutional_barycenter2d` (POT) | 24,944 | 12,680 | 21,437 | 35,543 | 41,798 |
-| 16 | `sgd_entropic_regularization` (POT) | 5,658 | 3,183 | 5,608 | 3,801 | 6,582 |
+| 1 | `barycenter_unbalanced_sinkhorn` (POT) | 10,653 | 9,735 | 20,470 | 14,244 | 22,547 |
+| 2 | `sampled_gromov_wasserstein` (POT) | 12,849 | 6,090 | 15,169 | 16,106 | 22,802 |
+| 3 | `_barycenter_sinkhorn_log` (POT) | 11,640 | 3,246 | 13,911 | 3,782 | 12,077 |
+| 4 | `semirelaxed_fgw_barycenters` (POT) | 8,765 | 4,037 | 15,205 | 8,516 | 9,396 |
+| 5 | `_LR_Dysktra` (POT) | 3,142 | 1,262 | 5,763 | 1,419 | 3,435 |
+| 6 | `_convolutional_barycenter2d_log` (POT) | 31,117 | 22,975 | 31,583 | 37,618 | 43,873 |
+| 7 | `_fit_tau_iterative` (statsmodels) | 178 | 216 | 221 | 700 | 1,083 |
+| 8 | `_convolutional_barycenter2d_debiased_log` (POT) | 33,193 | 25,050 | 33,660 | 39,696 | 45,951 |
+| 9 | `gls` (statsmodels) | 18,932 | 15,951 | 26,911 | 33,598 | 33,659 |
+| 10 | `_iterate_gray_func` (scikit-image) | **wrong** | 13,249 | 13,195 | **wrong** | **wrong** |
+| 11 | `nearest_matrix_margins` (statsmodels) | 461 | 471 | 656 | 646 | 924 |
+| 12 | `averaged_sgd_entropic_transport` (POT) | 5,613 | 3,089 | 5,400 | 3,373 | 6,195 |
+| 13 | `unmix` (POT) | 4,548 | 3,691 | 10,462 | 4,281 | 8,614 |
+| 14 | `_spg_optim` (statsmodels) | **cannot save** | 3,056 | 5,984 | 3,893 | **cannot save** |
+| 15 | `_convolutional_barycenter2d` (POT) | 24,944 | 12,680 | 21,304 | 35,537 | 41,792 |
+| 16 | `sgd_entropic_regularization` (POT) | 5,658 | 3,183 | 5,452 | 3,795 | 6,576 |
 
 ```
 pip install POT==0.9.5 scikit-image==0.24.0 statsmodels==0.14.6

@@ -28,22 +28,22 @@ Mean bytes per save over three seeds, for training that stops by itself.
 
 | # | Method | Original | Locals | Pythia 1.5 | Pythia 1.5 on unchanged scikit-learn |
 |---:|---|---:|---:|---:|---:|
-| 1 | Affinity propagation | 378,261 | 564,740 | 378,366 | 378,366 |
-| 2 | Bistochastic scaling | 19,390 | 20,301 | 19,430 | 19,430 |
-| 3 | K-means, Elkan | 122,197 | 122,275 | 122,314 | 124,935 |
-| 4 | K-means, Lloyd | 13,506 | 13,577 | 13,614 | 13,634 |
-| 5 | Graphical lasso | 5,138 | 5,151 | 7,811 | 9,650 |
-| 6 | PLS, power method | 1,109 | 16,640 | 1,187 | 1,187 |
-| 7 | Dictionary learning | 9,096 | 9,125 | 9,175 | 19,660 |
-| 8 | Factor rotation | 5,868 | 12,509 | 5,908 | 5,908 |
-| 9 | FastICA, parallel | 477 | 29,450 | 550 | 3,188 |
-| 10 | NMF, coordinate descent | 7,906 | **wrong** | 8,015 | 12,549 |
-| 11 | NMF, multiplicative update | 7,953 | **wrong** | 8,055 | 8,055 |
-| 12 | Bagging | 18,919 | 18,930 | 18,969 | 36,835 |
-| 13 | Spatial median | 228 | 232 | 303 | 303 |
-| 14 | SMACOF | 1,202 | **wrong** | 1,278 | 78,402 |
-| 15 | t-SNE | 1,689 | 2,729 | 1,764 | 32,037 |
-| 16 | Randomized range finder | 12,989 | 16,222 | 13,029 | 15,613 |
+| 1 | Affinity propagation | 378,261 | 564,740 | 378,250 | 378,250 |
+| 2 | Bistochastic scaling | 19,390 | 20,301 | 19,348 | 19,348 |
+| 3 | K-means, Elkan | 122,197 | 122,275 | 122,182 | 124,735 |
+| 4 | K-means, Lloyd | 13,506 | 13,577 | 13,491 | 13,487 |
+| 5 | Graphical lasso | 5,410 | 5,424 | 8,020 | 9,838 |
+| 6 | PLS, power method | 1,109 | 16,640 | 1,107 | 1,107 |
+| 7 | Dictionary learning | 9,096 | 9,125 | 9,126 | 19,571 |
+| 8 | Factor rotation | 5,868 | 12,509 | 5,881 | 5,881 |
+| 9 | FastICA, parallel | 477 | 29,450 | 468 | 3,075 |
+| 10 | NMF, coordinate descent | 7,906 | **wrong** | 7,920 | 12,412 |
+| 11 | NMF, multiplicative update | 7,953 | **wrong** | 8,006 | 8,006 |
+| 12 | Bagging | 18,919 | 18,930 | 18,967 | 36,751 |
+| 13 | Spatial median | 228 | 232 | 220 | 220 |
+| 14 | SMACOF | 1,202 | **wrong** | 1,248 | 78,303 |
+| 15 | t-SNE | 1,689 | 2,729 | 1,687 | 31,848 |
+| 16 | Randomized range finder | 12,989 | 16,222 | 12,947 | 15,500 |
 
 **On the same files Pythia 1.5 writes about as much as the original:** 40 to 117 bytes more for 15 of the 16 loops. For graphical
 lasso it writes 2,673 more, because it also saves NumPy's global random generator.

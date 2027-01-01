@@ -605,7 +605,8 @@ class Pickler(pickle.Pickler):
 
     def reducer_override(self, item):
         if not self.compare and subclass(item):
-            return with_class, (np.asarray(item), type(item), dict(getattr(item, "__dict__", None) or {}))
+            attributes = dict(vars(item)) if isinstance(item, np.ma.MaskedArray) else None      # others are lost in pickle too
+            return with_class, (np.asarray(item), type(item), attributes)
         if type(item) in DICT_VIEWS:          # pickle refuses them; written as the dict and the name of the method
             return dict_view, (*DICT_VIEWS[type(item)], viewed(item))
         if type(item) is np.ndarray and item is not (memory := self.shared.get(id(owner(item)), item)):
