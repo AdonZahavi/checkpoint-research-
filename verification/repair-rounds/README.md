@@ -23,7 +23,7 @@ is compared bit by bit with a run without checkpoints.
 | 11 | the loop inside a method of a trainer, an agent or an own scikit-learn model | 21 | 0 |
 | 12 | a second name for an input or another array, which is changed after the loop | 19 | 5 |
 | 13 | the loop swaps the items of a list, or keeps `d.keys()` or `d.values()` | 22 | 0 (10 stopped with an error) |
-| 14 | masked arrays, matrices and own classes of arrays, with parts that share their memory | 21 | 15 |
+| 14 | masked arrays, matrices and own classes of arrays, with parts that share their memory | 22 | 16 |
 | 15 | arrays of every kind of number, order and shape | 17 | 1 |
 
     python verification/repair-rounds/check.py            # all rounds, about 6 minutes (faster with --parts 4 --part 0 to 3)
@@ -31,7 +31,7 @@ is compared bit by bit with a run without checkpoints.
 
 It needs Python 3.12, `pip install numpy==1.26.4 scipy==1.17.1 scikit-learn==1.5.0 pandas==3.0.6`, and Linux or macOS. `results.txt` is the output with the repaired version.
 
-**With the repaired version, 460 of the 482 programs of rounds 2 to 15 are right after every kill, 15 are refused with an error, and 7 are wrong.** Of Alon's 25
+**With the repaired version, 461 of the 483 programs of rounds 2 to 15 are right after every kill, 15 are refused with an error, and 7 are wrong.** Of Alon's 25
 programs 22 are right and 3 are wrong. All ten wrong ones are of the two kinds below.
 
 ## What is still wrong
@@ -69,10 +69,10 @@ kinds of objects that Python can't write to a file.
 
 ## What the repairs changed elsewhere
 
-- **On the 16 [rebuilt loops](../../sklearn-rebuilt/README.md), which the original accepts, and on the paper's four programs, the checkpoints have exactly the same size as
-  before the repairs.** The time per save (2.3 times the original in the same measurement) and the extra memory (1.3 times) are also the same. The start of
-  a loop takes about 0.005 seconds longer, once. With 20 times more rows (4 loops) the time per save did not change by more than the measurements differ among themselves.
-- The 16 scikit-learn loops recover after 128 of 128 crashes, the 16 loops of other libraries after 124 of 124, and in the
+- **On the 16 [rebuilt loops](../../sklearn-rebuilt/README.md), which the original accepts, and on the paper's four programs, the repairs of rounds 1 to 13 left the size, the time and the extra memory of a save as they were.** After that we made
+  saving cheaper: a save now takes 1.7 times as long as in the original (median) instead of 2.2, and needs less memory than the original. The
+  sizes are within 53 bytes of the original's, except for graphical lasso.
+- The 16 scikit-learn loops recover after 128 of 128 crashes, the 16 loops of other libraries after 123 of 123, and in the
   [test across scikit-learn](../../sklearn-wide/README.md) 352 loops are right, all as before. The three wrong ones there were wrong before too.
 - Some checkpoints of library code are larger, most of them by 2,600 bytes for a random generator that is now saved. In the test across
   scikit-learn 47 of 355 loops grew by more than 10%.

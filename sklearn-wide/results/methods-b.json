@@ -33,8 +33,8 @@
    }
   ],
   "bytes": [
-   3938,
-   3938
+   3786,
+   3786
   ],
   "verdict": "correct"
  },
@@ -89,8 +89,8 @@
    }
   ],
   "bytes": [
-   10098,
-   10098
+   9910,
+   9910
   ],
   "verdict": "correct"
  },
@@ -132,8 +132,8 @@
    }
   ],
   "bytes": [
-   9646,
-   12766
+   9457,
+   12477
   ],
   "verdict": "correct"
  },
@@ -168,7 +168,7 @@
    }
   ],
   "bytes": [
-   4088
+   4012
   ],
   "verdict": "correct"
  },
@@ -207,8 +207,8 @@
    }
   ],
   "bytes": [
-   542028,
-   542028
+   541864,
+   541864
   ],
   "verdict": "correct"
  },
@@ -243,7 +243,7 @@
    }
   ],
   "bytes": [
-   10617
+   10507
   ],
   "verdict": "correct"
  },
@@ -307,8 +307,8 @@
    }
   ],
   "bytes": [
-   1160,
-   1160
+   974,
+   974
   ],
   "verdict": "correct"
  },
@@ -316,7 +316,13 @@
   "loop": "sklearn.feature_extraction.text:CountVectorizer.fit_transform:1364",
   "kind": "for",
   "recorded_calls": 16,
-  "save": [],
+  "save": [
+   "max_df",
+   "max_features",
+   "min_df",
+   "raw_documents",
+   "self"
+  ],
   "not_used": {},
   "verdict": "loop not reached"
  },
@@ -368,8 +374,8 @@
    }
   ],
   "bytes": [
-   3457,
-   3366
+   3375,
+   3284
   ],
   "verdict": "correct"
  },
@@ -420,8 +426,8 @@
    }
   ],
   "bytes": [
-   1866,
-   666
+   1751,
+   551
   ],
   "verdict": "correct"
  },
@@ -503,8 +509,8 @@
    }
   ],
   "bytes": [
-   122293,
-   56056
+   122219,
+   55997
   ],
   "verdict": "correct"
  },
@@ -516,26 +522,36 @@
    "params",
    "self"
   ],
-  "not_used": {
-   "original gives different results: [result].key: str 'degree' / str 'coef0'": 1
-  },
+  "not_used": {},
   "crashes": [
    {
-    "call": "sklearn.kernel_approximation:Nystroem._get_kernel_params-29348-1.pickle",
-    "saves": 1,
+    "call": "sklearn.kernel_approximation:Nystroem._get_kernel_params-29348-3.pickle",
+    "saves": 3,
     "after_save": 1,
     "result": "correct"
    },
    {
-    "call": "sklearn.kernel_approximation:Nystroem._get_kernel_params-19933-0.pickle",
+    "call": "sklearn.kernel_approximation:Nystroem._get_kernel_params-29348-3.pickle",
+    "saves": 3,
+    "after_save": 2,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:Nystroem._get_kernel_params-29348-3.pickle",
+    "saves": 3,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.kernel_approximation:Nystroem._get_kernel_params-29348-1.pickle",
     "saves": 1,
     "after_save": 1,
     "result": "correct"
    }
   ],
   "bytes": [
-   264,
-   293
+   2876,
+   2822
   ],
   "verdict": "correct"
  },
@@ -574,8 +590,8 @@
    }
   ],
   "bytes": [
-   4390,
-   4606
+   4308,
+   4524
   ],
   "verdict": "correct"
  },
@@ -614,8 +630,8 @@
    }
   ],
   "bytes": [
-   43555,
-   47547
+   43114,
+   47106
   ],
   "verdict": "correct"
  },
@@ -669,8 +685,8 @@
    }
   ],
   "bytes": [
-   32788,
-   40510
+   32489,
+   40180
   ],
   "verdict": "correct"
  },
@@ -713,8 +729,8 @@
    }
   ],
   "bytes": [
-   3896,
-   3895
+   3633,
+   3632
   ],
   "verdict": "correct"
  },
@@ -753,8 +769,8 @@
    }
   ],
   "bytes": [
-   4760,
-   4740
+   4678,
+   4658
   ],
   "verdict": "correct"
  },
@@ -781,8 +797,8 @@
    }
   ],
   "bytes": [
-   262,
-   314
+   149,
+   198
   ],
   "verdict": "correct"
  },
@@ -841,8 +857,8 @@
    }
   ],
   "bytes": [
-   855,
-   527
+   8691,
+   5676
   ],
   "verdict": "correct"
  },
@@ -893,8 +909,8 @@
    }
   ],
   "bytes": [
-   285,
-   285
+   172,
+   172
   ],
   "verdict": "correct"
  },
@@ -918,8 +934,8 @@
    "x_squared_norms"
   ],
   "not_used": {
-   "original gives different results: [arguments][self][_bisecting_tree][right][score]: float64 2.8220184640374564 / float64 2.822018464037457": 1,
-   "original gives different results: [arguments][self][_bisecting_tree][left][score]: float64 28.100210189819336 / float64 28.10021209716797": 1
+   "original gives different results: [arguments][self][_bisecting_tree][right][score]: float64 2.822018464037457 / float64 2.8220184640374564": 1,
+   "original gives different results: [arguments][self][_bisecting_tree][left][score]: float64 28.100208282470703 / float64 28.10021209716797": 1
   },
   "crashes": [
    {
@@ -948,8 +964,8 @@
    }
   ],
   "bytes": [
-   6845,
-   6845
+   6627,
+   6627
   ],
   "verdict": "correct"
  },
@@ -976,8 +992,8 @@
    }
   ],
   "bytes": [
-   992,
-   992
+   877,
+   877
   ],
   "verdict": "correct"
  },
@@ -991,20 +1007,10 @@
    "self",
    "transformer_to_input_indices"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 3
+  },
   "crashes": [
-   {
-    "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_column_callables-3411-4.pickle",
-    "saves": 2,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_column_callables-3411-4.pickle",
-    "saves": 2,
-    "after_save": 2,
-    "result": "correct"
-   },
    {
     "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_column_callables-4813-0.pickle",
     "saves": 2,
@@ -1019,8 +1025,7 @@
    }
   ],
   "bytes": [
-   3218,
-   44416
+   44262
   ],
   "verdict": "correct"
  },
@@ -1061,8 +1066,8 @@
    }
   ],
   "bytes": [
-   4160,
-   3484
+   4002,
+   3408
   ],
   "verdict": "correct"
  },
@@ -1141,8 +1146,8 @@
    }
   ],
   "bytes": [
-   3870,
-   3698
+   3794,
+   3622
   ],
   "verdict": "correct"
  },
@@ -1170,7 +1175,7 @@
    }
   ],
   "bytes": [
-   14543
+   14396
   ],
   "verdict": "correct"
  },
@@ -1179,7 +1184,9 @@
   "kind": "range",
   "recorded_calls": 46,
   "save": [
-   "k"
+   "constant",
+   "k",
+   "self"
   ],
   "not_used": {},
   "verdict": "loop not reached"
@@ -1237,8 +1244,8 @@
    }
   ],
   "bytes": [
-   23395,
-   23395
+   23323,
+   23323
   ],
   "verdict": "correct"
  },
@@ -1290,8 +1297,8 @@
    }
   ],
   "bytes": [
-   935,
-   891
+   3313,
+   3269
   ],
   "verdict": "correct"
  },
@@ -1335,8 +1342,8 @@
    }
   ],
   "bytes": [
-   28923,
-   12807
+   28680,
+   12655
   ],
   "verdict": "correct"
  },
@@ -1384,8 +1391,8 @@
    }
   ],
   "bytes": [
-   7640,
-   7676
+   7466,
+   7502
   ],
   "verdict": "correct"
  },
@@ -1436,8 +1443,8 @@
    }
   ],
   "bytes": [
-   1509,
-   242
+   1427,
+   162
   ],
   "verdict": "correct"
  },
@@ -1461,7 +1468,7 @@
    }
   ],
   "bytes": [
-   7727
+   7589
   ],
   "verdict": "correct"
  },
@@ -1497,7 +1504,7 @@
    }
   ],
   "bytes": [
-   1093
+   974
   ],
   "verdict": "correct"
  },
@@ -1506,7 +1513,9 @@
   "kind": "for",
   "recorded_calls": 12,
   "save": [],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
     "call": "sklearn.compose._column_transformer:ColumnTransformer._validate_transformers-14319-0.pickle",
@@ -1534,8 +1543,8 @@
    }
   ],
   "bytes": [
-   651,
-   754
+   3145,
+   758
   ],
   "verdict": "correct"
  },
@@ -1576,8 +1585,8 @@
    }
   ],
   "bytes": [
-   252978,
-   77311
+   250267,
+   74529
   ],
   "verdict": "correct"
  },
@@ -1660,8 +1669,8 @@
    }
   ],
   "bytes": [
-   243376,
-   243369
+   243213,
+   243206
   ],
   "verdict": "correct"
  },
@@ -1737,8 +1746,8 @@
    }
   ],
   "bytes": [
-   1356,
-   3509
+   1203,
+   3358
   ],
   "verdict": "correct"
  },
@@ -1773,7 +1782,7 @@
    }
   ],
   "bytes": [
-   11063
+   8327
   ],
   "verdict": "correct"
  },
@@ -1800,8 +1809,8 @@
    }
   ],
   "bytes": [
-   4084,
-   3669
+   4002,
+   3587
   ],
   "verdict": "correct"
  },
@@ -1856,8 +1865,8 @@
    }
   ],
   "bytes": [
-   32927,
-   58789
+   32741,
+   58601
   ],
   "verdict": "correct"
  },
@@ -1870,7 +1879,7 @@
   ],
   "verdict": "refused",
   "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
-  "call": "sklearn.pipeline:Pipeline.get_feature_names_out-29749-0.pickle"
+  "call": "sklearn.pipeline:Pipeline.get_feature_names_out-29749-3.pickle"
  },
  {
   "loop": "sklearn.preprocessing._encoders:_BaseEncoder._map_infrequent_categories:442",
@@ -1942,8 +1951,8 @@
    }
   ],
   "bytes": [
-   131772,
-   131772
+   131666,
+   131666
   ],
   "verdict": "correct"
  },
@@ -1972,27 +1981,11 @@
   "save": [
    "self"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 2
+  },
   "crashes": [
    {
-    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-3411-3.pickle",
-    "saves": 3,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-3411-3.pickle",
-    "saves": 3,
-    "after_save": 2,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-3411-3.pickle",
-    "saves": 3,
-    "after_save": 3,
-    "result": "correct"
-   },
-   {
     "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-14319-0.pickle",
     "saves": 3,
     "after_save": 1,
@@ -2008,12 +2001,24 @@
     "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-14319-0.pickle",
     "saves": 3,
     "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-31002-0.pickle",
+    "saves": 2,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.compose._column_transformer:ColumnTransformer._record_output_indices-31002-0.pickle",
+    "saves": 2,
+    "after_save": 2,
     "result": "correct"
    }
   ],
   "bytes": [
-   739,
-   2055
+   4528,
+   985
   ],
   "verdict": "correct"
  },
@@ -2072,8 +2077,8 @@
    }
   ],
   "bytes": [
-   1011,
-   404
+   3440,
+   408
   ],
   "verdict": "correct"
  },
@@ -2085,7 +2090,9 @@
    "self",
    "valid_params"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "verdict": "loop not reached"
  },
  {
@@ -2162,8 +2169,8 @@
    }
   ],
   "bytes": [
-   1200288,
-   1200288
+   1200157,
+   1200157
   ],
   "verdict": "correct"
  },
@@ -2208,7 +2215,7 @@
    "y"
   ],
   "verdict": "refused",
-  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "detail": "with checkpoints raises str 'ValueError' str 'Pythia 1.5 cannot restore batches: the loop may change an object of type cycle'",
   "call": "sklearn.decomposition._dict_learning:MiniBatchDictionaryLearning.fit-4658-5.pickle"
  },
  {
@@ -2246,8 +2253,8 @@
    }
   ],
   "bytes": [
-   512,
-   712
+   3104,
+   3208
   ],
   "verdict": "correct"
  },
@@ -2315,8 +2322,8 @@
    }
   ],
   "bytes": [
-   5044,
-   4751
+   4830,
+   4536
   ],
   "verdict": "correct"
  },
@@ -2324,7 +2331,9 @@
   "loop": "sklearn.ensemble._hist_gradient_boosting.gradient_boosting:BaseHistGradientBoosting._check_interaction_cst:516",
   "kind": "for",
   "recorded_calls": 30,
-  "save": [],
+  "save": [
+   "constraints"
+  ],
   "not_used": {},
   "verdict": "loop not reached"
  },
@@ -2343,7 +2352,7 @@
    "update_H"
   ],
   "verdict": "refused",
-  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "detail": "with checkpoints raises str 'ValueError' str 'Pythia 1.5 cannot restore batches: the loop may change an object of type cycle'",
   "call": "sklearn.decomposition._nmf:MiniBatchNMF._fit_transform-4626-0.pickle"
  },
  {
@@ -2357,7 +2366,7 @@
   ],
   "verdict": "refused",
   "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
-  "call": "sklearn.compose._column_transformer:ColumnTransformer._update_fitted_transformers-3411-5.pickle"
+  "call": "sklearn.compose._column_transformer:ColumnTransformer._update_fitted_transformers-6318-0.pickle"
  },
  {
   "loop": "sklearn.semi_supervised._label_propagation:BaseLabelPropagation.fit:283",
@@ -2397,8 +2406,8 @@
    }
   ],
   "bytes": [
-   1358,
-   1389
+   1111,
+   1142
   ],
   "verdict": "correct"
  },
@@ -2444,8 +2453,8 @@
    }
   ],
   "bytes": [
-   462,
-   648
+   3109,
+   3306
   ],
   "verdict": "correct"
  },
@@ -2473,8 +2482,8 @@
    }
   ],
   "bytes": [
-   4191,
-   4096
+   4111,
+   4014
   ],
   "verdict": "correct"
  },
@@ -2512,7 +2521,9 @@
    "feature_names_outs",
    "names_idx"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 3
+  },
   "verdict": "loop not reached"
  },
  {
@@ -2539,8 +2550,8 @@
    }
   ],
   "bytes": [
-   914,
-   915
+   836,
+   837
   ],
   "verdict": "correct"
  },
@@ -2611,8 +2622,8 @@
    }
   ],
   "bytes": [
-   4769,
-   9153
+   4621,
+   9005
   ],
   "verdict": "correct"
  },
@@ -2686,8 +2697,8 @@
    }
   ],
   "bytes": [
-   12300,
-   8846
+   12045,
+   8643
   ],
   "verdict": "correct"
  },
@@ -2720,8 +2731,8 @@
    }
   ],
   "bytes": [
-   480404,
-   2488
+   480260,
+   2378
   ],
   "verdict": "correct"
  },
@@ -2760,8 +2771,8 @@
    }
   ],
   "bytes": [
-   6997,
-   4314
+   6890,
+   4206
   ],
   "verdict": "correct"
  },
@@ -2815,8 +2826,8 @@
    }
   ],
   "bytes": [
-   494,
-   470
+   396,
+   372
   ],
   "verdict": "correct"
  },
@@ -2830,7 +2841,7 @@
    "self"
   ],
   "verdict": "refused",
-  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "detail": "with checkpoints raises str 'ValueError' str 'Pythia 1.5 cannot restore slices: the loop may change an object of type generator'",
   "call": "sklearn.ensemble._iforest:IsolationForest._compute_chunked_score_samples-32225-1.pickle"
  },
  {
@@ -2872,7 +2883,9 @@
    "rs",
    "self"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
     "call": "sklearn.dummy:DummyClassifier.predict_proba-6988-1.pickle",
@@ -2888,8 +2901,8 @@
    }
   ],
   "bytes": [
-   3452,
-   5211
+   3232,
+   4948
   ],
   "verdict": "correct"
  },
@@ -2900,7 +2913,9 @@
   "save": [
    "fit_params_steps"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 2
+  },
   "verdict": "loop not reached"
  },
  {
@@ -2932,8 +2947,8 @@
    }
   ],
   "bytes": [
-   390,
-   309
+   3137,
+   2933
   ],
   "verdict": "correct"
  },
@@ -2965,8 +2980,8 @@
    }
   ],
   "bytes": [
-   102938,
-   102938
+   105289,
+   105289
   ],
   "verdict": "correct"
  },
@@ -2975,7 +2990,8 @@
   "kind": "for",
   "recorded_calls": 39,
   "save": [
-   "n_features_out_no_drop"
+   "n_features_out_no_drop",
+   "self"
   ],
   "not_used": {},
   "verdict": "loop not reached"
@@ -3078,8 +3094,8 @@
    }
   ],
   "bytes": [
-   6572,
-   13656
+   6436,
+   13480
   ],
   "verdict": "correct"
  },
@@ -3136,8 +3152,8 @@
    }
   ],
   "bytes": [
-   2803,
-   7724
+   2699,
+   7615
   ],
   "verdict": "correct"
  },
@@ -3150,27 +3166,9 @@
    "routed_params"
   ],
   "not_used": {
-   "original gives different results: original raises str 'ValueError' str \"Passing extra keyword arguments to Pipeline.inverse_transform is only supported if": 1
+   "original: ModuleNotFoundError: No module named 'pytest'": 2
   },
   "crashes": [
-   {
-    "call": "sklearn.pipeline:Pipeline.inverse_transform-29749-2.pickle",
-    "saves": 3,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.pipeline:Pipeline.inverse_transform-29749-2.pickle",
-    "saves": 3,
-    "after_save": 2,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.pipeline:Pipeline.inverse_transform-29749-2.pickle",
-    "saves": 3,
-    "after_save": 3,
-    "result": "correct"
-   },
    {
     "call": "sklearn.pipeline:Pipeline.inverse_transform-29749-0.pickle",
     "saves": 1,
@@ -3179,8 +3177,7 @@
    }
   ],
   "bytes": [
-   3006,
-   10949
+   10805
   ],
   "verdict": "correct"
  },
@@ -3216,8 +3213,8 @@
    }
   ],
   "bytes": [
-   39319,
-   3714
+   39153,
+   3488
   ],
   "verdict": "correct"
  },
@@ -3272,8 +3269,8 @@
    }
   ],
   "bytes": [
-   4155,
-   4221
+   4043,
+   4104
   ],
   "verdict": "correct"
  },
@@ -3306,7 +3303,7 @@
    }
   ],
   "bytes": [
-   2831
+   2752
   ],
   "verdict": "correct"
  },
@@ -3318,7 +3315,9 @@
    "X",
    "self"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
     "call": "sklearn.utils._mocking:CheckingClassifier.fit-23519-2.pickle",
@@ -3334,7 +3333,7 @@
    }
   ],
   "bytes": [
-   24556
+   24385
   ],
   "verdict": "correct"
  },
@@ -3431,8 +3430,8 @@
    }
   ],
   "bytes": [
-   4059,
-   4059
+   3917,
+   3917
   ],
   "verdict": "correct"
  },
@@ -3476,8 +3475,8 @@
    }
   ],
   "bytes": [
-   30202,
-   12421
+   30006,
+   12225
   ],
   "verdict": "correct"
  },
@@ -3539,8 +3538,8 @@
    }
   ],
   "bytes": [
-   134,
-   128
+   141,
+   135
   ],
   "verdict": "correct"
  },
@@ -3586,8 +3585,8 @@
    }
   ],
   "bytes": [
-   11972,
-   11972
+   11727,
+   11727
   ],
   "verdict": "correct"
  },
@@ -3600,7 +3599,9 @@
    "self",
    "valid_params"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
     "call": "sklearn.base:BaseEstimator.set_params-13641-0.pickle",
@@ -3616,8 +3617,8 @@
    }
   ],
   "bytes": [
-   3448,
-   54853
+   3366,
+   54678
   ],
   "verdict": "correct"
  },
@@ -3674,8 +3675,8 @@
    }
   ],
   "bytes": [
-   6889,
-   6831
+   6650,
+   6682
   ],
   "verdict": "correct"
  },
@@ -3734,8 +3735,8 @@
    }
   ],
   "bytes": [
-   109,
-   109
+   116,
+   116
   ],
   "verdict": "correct"
  },
@@ -3774,8 +3775,8 @@
    }
   ],
   "bytes": [
-   114,
-   94
+   2760,
+   2758
   ],
   "verdict": "correct"
  },
@@ -3839,8 +3840,8 @@
    }
   ],
   "bytes": [
-   4261,
-   4301
+   6626,
+   6666
   ],
   "verdict": "correct"
  },
@@ -3879,8 +3880,8 @@
    }
   ],
   "bytes": [
-   2763,
-   2763
+   2681,
+   2681
   ],
   "verdict": "correct"
  },
@@ -3913,7 +3914,7 @@
    }
   ],
   "bytes": [
-   482
+   400
   ],
   "verdict": "correct"
  },
@@ -3951,7 +3952,10 @@
   "loop": "sklearn.model_selection._search:ParameterSampler.__init__:285",
   "kind": "for",
   "recorded_calls": 21,
-  "save": [],
+  "save": [
+   "param_distributions",
+   "self"
+  ],
   "not_used": {},
   "crashes": [
    {
@@ -3968,8 +3972,8 @@
    }
   ],
   "bytes": [
-   181,
-   431
+   2701,
+   2813
   ],
   "verdict": "correct"
  },
@@ -4000,8 +4004,8 @@
    }
   ],
   "bytes": [
-   3598,
-   3228
+   3551,
+   3083
   ],
   "verdict": "correct"
  },
@@ -4012,6 +4016,7 @@
   "save": [
    "args",
    "res",
+   "self",
    "unrequested"
   ],
   "not_used": {},
@@ -4042,8 +4047,8 @@
    }
   ],
   "bytes": [
-   1132,
-   204
+   3659,
+   2856
   ],
   "verdict": "correct"
  },
@@ -4102,8 +4107,8 @@
    }
   ],
   "bytes": [
-   1168,
-   1112
+   1022,
+   966
   ],
   "verdict": "correct"
  },
@@ -4156,8 +4161,8 @@
    }
   ],
   "bytes": [
-   63125,
-   63125
+   61591,
+   61591
   ],
   "verdict": "correct"
  },
@@ -4205,8 +4210,8 @@
    }
   ],
   "bytes": [
-   9380,
-   3376
+   10324,
+   3233
   ],
   "verdict": "correct"
  },
@@ -4253,8 +4258,8 @@
    }
   ],
   "bytes": [
-   134076,
-   159725
+   133800,
+   159449
   ],
   "verdict": "correct"
  },
@@ -4309,8 +4314,8 @@
    }
   ],
   "bytes": [
-   6252,
-   9331
+   6133,
+   9181
   ],
   "verdict": "correct"
  },
@@ -4319,7 +4324,8 @@
   "kind": "for",
   "recorded_calls": 6,
   "save": [
-   "output"
+   "output",
+   "self"
   ],
   "verdict": "refused",
   "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
@@ -4374,8 +4380,8 @@
    }
   ],
   "bytes": [
-   3300,
-   2921
+   3154,
+   2774
   ],
   "verdict": "correct"
  },
@@ -4428,8 +4434,8 @@
    }
   ],
   "bytes": [
-   14324,
-   13065
+   13866,
+   12750
   ],
   "verdict": "correct"
  },
@@ -4469,8 +4475,8 @@
    }
   ],
   "bytes": [
-   4781,
-   11455
+   4576,
+   11307
   ],
   "verdict": "correct"
  },
@@ -4506,8 +4512,8 @@
    }
   ],
   "bytes": [
-   6553,
-   6665
+   6474,
+   6586
   ],
   "verdict": "correct"
  },
@@ -4519,7 +4525,9 @@
    "duplicated_feature_names",
    "err_msg"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 3
+  },
   "verdict": "loop not reached"
  },
  {
@@ -4576,8 +4584,8 @@
    }
   ],
   "bytes": [
-   3876,
-   5725
+   3730,
+   5786
   ],
   "verdict": "correct"
  },
@@ -4616,8 +4624,8 @@
    }
   ],
   "bytes": [
-   189,
-   189
+   196,
+   196
   ],
   "verdict": "correct"
  },
@@ -4679,8 +4687,8 @@
    }
   ],
   "bytes": [
-   1005,
-   673
+   1009,
+   677
   ],
   "verdict": "correct"
  },
@@ -4730,8 +4738,8 @@
    }
   ],
   "bytes": [
-   3262,
-   3363
+   3121,
+   3188
   ],
   "verdict": "correct"
  },
@@ -4748,20 +4756,10 @@
    "transformers",
    "y"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 3
+  },
   "crashes": [
-   {
-    "call": "sklearn.compose._column_transformer:ColumnTransformer._call_func_on_transformers-3411-1.pickle",
-    "saves": 2,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.compose._column_transformer:ColumnTransformer._call_func_on_transformers-3411-1.pickle",
-    "saves": 2,
-    "after_save": 2,
-    "result": "correct"
-   },
    {
     "call": "sklearn.compose._column_transformer:ColumnTransformer._call_func_on_transformers-30082-0.pickle",
     "saves": 1,
@@ -4770,8 +4768,7 @@
    }
   ],
   "bytes": [
-   4562,
-   10383
+   10199
   ],
   "verdict": "correct"
  }

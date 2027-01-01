@@ -15,11 +15,11 @@ has to add one rule: a call that it can't read may change everything it receives
 | 16 scikit-learn loops: accepted | 0 | 15 | 16 | 16 | 16 | 16 |
 | … correct after a crash | – | 45 of 120 | 128 of 128 | 128 of 128 | 128 of 128 | 112 of 128 |
 | 16 loops of three other libraries: accepted | not run | 14 | 16 | 16 | 16 | 16 |
-| … correct after a crash | – | 15 of 109 | 124 of 124 | 124 of 124 | 124 of 124 | 116 of 124 |
+| … correct after a crash | – | 15 of 109 | 123 of 123 | 123 of 123 | 124 of 124 | 115 of 123 |
 | 400 scikit-learn loops, all crashes correct | not run | 124 | 352 | 352 | 353 | not run |
-| Library loops with smaller checkpoints than Locals | – | 19 of 26 | 13 of 29 | 18 of 29 | 26 of 29 | – |
-| Time per save on the rebuilt loops, original = 1 | 1 | 1.0 | 2.2 | 2.2 | 4.5 | 1.1 |
-| Extra memory per save, original = 1 | 1 | 1.0 | 1.3 | 1.3 | 1.6 | 1.0 |
+| Library loops with smaller checkpoints than Locals | – | 19 of 26 | 14 of 29 | 18 of 29 | 26 of 29 | – |
+| Time per save on the rebuilt loops, original = 1 | 1 | 1.0 | 1.7 | 1.7 | 4.5 | 1.1 |
+| Extra memory per save, original = 1 | 1 | 1.0 | 0.8 | 0.8 | 1.6 | 1.0 |
 
 "Smaller than Locals" counts the loops where Locals recovers correctly and the version accepts the loop.
 
@@ -65,6 +65,6 @@ Don't claim that Pythia saves less than Locals on libraries in general. It does 
 - The strict version had 2 GB of memory for each run in the wide test. A few loops used more than the machine has.
 - Data sets are small. The random generator alone takes 2,600 bytes, which matters here and would not for a large model.
 - Time and memory were measured on the rebuilt loops, where the versions make the same choice. With 20 times more rows (4 loops) the static version
-  takes 1.4 times as long as the original, reads its inputs 1.4, comparing 2.5.
+  takes 1.4 times as long as the original (median), reads its inputs 1.5, comparing 2.5. It needs less than a third of the original's extra memory.
 
 Results: `../outside-loops/results/`, `../sklearn-wide/results/`, `../sklearn-rebuilt/results.json` and `cost.json`, `tests/paper-programs.json`.

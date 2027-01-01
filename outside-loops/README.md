@@ -95,7 +95,7 @@ A process is killed with SIGKILL right after a save. A new process runs the same
 - **Correctness:** Pythia 1.5 recovered in 128 of 128 crashes and Locals in 112 of 128. In both NMF loops Locals silently gives a wrong model, because the matrix W is an argument. Locals and arguments recovered in all 128.
 - **The scikit-learn table is not needed for correctness, but it matters for size.** Without it Pythia 1.5 still recovered in
   128 of 128 crashes. K-means and the range finder then write their input data too and grow up to 9 times.
-- **Size:** where Locals is correct, Pythia 1.5 is smaller for 7 of 14 loops (1 to 53% smaller) and larger for 7. t-SNE is the
+- **Size:** where Locals is correct, Pythia 1.5 is smaller for 8 of 14 loops (2 to 53% smaller) and larger for 6. t-SNE is the
   worst, 12 times as large: the function that computes the gradient is an argument, so Pythia 1.5 can't read it before the
   loop and assumes that it changes everything it receives.
 - **The earlier version was smaller but not static.** Up to commit 928e5dd, Pythia 1.5 chose the names before the loop, and then
@@ -135,7 +135,8 @@ statsmodels. A fixed random order chose 16, listed in `cases_unseen.py` before P
   new array, so the caller's array was not updated. The paper's Locals has the same problem.
 - **Loop 14, stopped at the first save:** one argument is a `lambda`, which Python cannot write to a file.
 
-**After repairing both, Pythia 1.5 recovered in 124 of 124 crashes on all 16.** That second result is not on unseen
+**After repairing both, Pythia 1.5 recovered in 124 of 124 crashes on all 16.** With the present version it is 123 of 123: on the computer of the newest run
+loop 4 stops by itself after two updates instead of four. That second result is not on unseen
 code any more. The [test across scikit-learn](../sklearn-wide/README.md) is a newer one on code that was kept aside. The first result is kept in `results/crash-test-unseen-first.json`.
 
 Bytes per save, averaged over three seeds, for training that stops by itself. The present version is smaller than Locals for 6

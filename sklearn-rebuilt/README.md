@@ -45,8 +45,8 @@ Mean bytes per save over three seeds, for training that stops by itself.
 | 15 | t-SNE | 1,689 | 2,729 | 1,687 | 31,848 |
 | 16 | Randomized range finder | 12,989 | 16,222 | 12,947 | 15,500 |
 
-**On the same files Pythia 1.5 writes about as much as the original:** 40 to 117 bytes more for 15 of the 16 loops. For graphical
-lasso it writes 2,673 more, because it also saves NumPy's global random generator.
+**On the same files Pythia 1.5 writes about as much as the original:** from 42 bytes less to 53 bytes more for 15 of the 16 loops, and less for 9 of them. For graphical
+lasso it writes 2,610 more, because it also saves NumPy's global random generator.
 
 The last column is a different program: scikit-learn's own code, without type notes or `@new` helpers. For 8 of the 16 loops the size is
 within 1% of the rebuilt loop. The others grow, most of all SMACOF and t-SNE. There the loop calls something that Pythia 1.5
@@ -61,18 +61,22 @@ the original on the same loop, and the table gives the median and the range over
 
 | Compared with the original Pythia | Time per save | Extra memory per save |
 |---|---:|---:|
-| Pythia 1.5, strict version | 1.0 times (0.9 to 1.0) | 1.0 times (1.0 to 1.0) |
-| Pythia 1.5, and the version that reads its inputs | 2.2 times (1.7 to 3.4) | 1.3 times (1.1 to 1.8) |
+| Pythia 1.5, strict version | 1.0 times (0.9 to 1.1) | 1.0 times (1.0 to 1.0) |
+| Pythia 1.5, and the version that reads its inputs | 1.7 times (1.3 to 3.2) | 0.8 times (0.02 to 1.5) |
+| Before January 2027 | 2.2 times (1.7 to 3.4) | 1.3 times (1.1 to 1.8) |
 | Earlier Pythia 1.5, which compared arguments while running | 4.5 times (2.8 to 7.6) | 1.6 times (1.4 to 2.6) |
 | Locals | 1.1 times (0.9 to 1.5) | 1.0 times (0.5 to 18) |
 
-- **Deciding before the loop halved the time.** On these small loops a save takes 0.03 to 0.24 ms with the original and 0.08 to 0.78 ms with
-  Pythia 1.5.
-- **With 20 times more rows** (loops 3, 4, 7 and 14) Pythia 1.5 takes 1.3 to 1.8 times as long as the original, and the comparing version 1.8 to 3.8 times.
-- **The rest of the difference is not the choice of what to save.** Pythia 1.5 copies arrays once more while writing, and it
-  checks which arrays share memory. Both could be made cheaper.
+- On these small loops a save takes 0.04 to 0.29 ms with the original and 0.07 to 0.87 ms with Pythia 1.5. The slowest is bagging, which
+  saves many Python objects.
+- **With 20 times more rows** (loops 3, 4, 7 and 14) Pythia 1.5 takes 0.75 to 1.5 times as long as the original. It is faster for K-means (Elkan), which
+  saves 2.4 MB, and there it needs 15 KB of extra memory instead of 3.2 MB.
+- **Arrays are not copied any more.** The original copies them into one block of bytes and then writes it. Pythia 1.5 writes them from
+  where they are. What is left of the difference is a fixed cost per object, for example for checking which arrays share memory.
 - **Before the first update** Pythia 1.5 reads all inputs once, to recognise the same call after a crash. With large inputs this takes longer
-  than in the original: 11 against 2 ms for K-means with 30,000 rows.
+  than in the original: up to 21 ms against 1 ms, in SMACOF with 20 times more rows. An input with 50,000 small lists takes about 0.3 seconds.
+- The two rows with earlier versions were measured in December 2026 (`cost-earlier.json`), the others with the present version (`cost.json`).
+
 ## How the loops were rebuilt
 
 The algorithm and the order of the calculations stay the same. What changed is what the original Pythia can't

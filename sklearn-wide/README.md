@@ -8,10 +8,10 @@ other 17 with an error message.
 
 | Loops | Tested | Correct | Refused with an error | Started again | Wrong | Crashes |
 |---|---:|---:|---:|---:|---:|---:|
-| In classes, kept aside | 109 | **92** | 17 | 0 | 0 | 372 |
-| In classes, used while repairing | 121 | 105 | 16 | 0 | 0 | 473 |
-| In functions, used while repairing | 170 | 155 | 12 | 0 | 3 | 726 |
-| Together | 400 | 352 | 45 | 0 | 3 | 1,571 |
+| In classes, kept aside | 109 | **92** | 17 | 0 | 0 | 366 |
+| In classes, used while repairing | 121 | 105 | 16 | 0 | 0 | 469 |
+| In functions, used while repairing | 170 | 155 | 12 | 0 | 3 | 711 |
+| Together | 400 | 352 | 45 | 0 | 3 | 1,546 |
 
 The correct loops include the training loops of gradient boosting, AdaBoost, multilayer perceptrons, Gaussian mixtures,
 mini-batch K-means, Bayesian ridge, factor analysis, the restricted Boltzmann machine and BIRCH.

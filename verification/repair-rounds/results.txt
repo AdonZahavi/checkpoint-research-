@@ -442,6 +442,7 @@ round_13  swap_rows_of_array           right    404 bytes per save
 round_13  values_of_two                right    2759 bytes per save
 round_13  view_is_input                right    239 bytes per save
 round_13  views_in_object              right    291 bytes per save
+round_14  file_in_memory               right    362 bytes per save
 round_14  fill_value_changes           right    3444 bytes per save
 round_14  float32_training             right    5840 bytes per save
 round_14  hard_mask                    right    3317 bytes per save
@@ -455,11 +456,11 @@ round_14  masked_input_only_read       right    3450 bytes per save
 round_14  masked_local_shares          right    1020 bytes per save
 round_14  masked_nested                right    966 bytes per save
 round_14  masked_part                  right    1024 bytes per save
-round_14  matrix_local                 right    311 bytes per save
-round_14  matrix_part                  right    415 bytes per save
-round_14  matrix_transposed            right    415 bytes per save
-round_14  own_class                    right    381 bytes per save
-round_14  own_class_input              right    336 bytes per save
+round_14  matrix_local                 right    297 bytes per save
+round_14  matrix_part                  right    401 bytes per save
+round_14  matrix_transposed            right    401 bytes per save
+round_14  own_class                    right    379 bytes per save
+round_14  own_class_input              right    335 bytes per save
 round_14  plain_data_of_masked         right    809 bytes per save
 round_14  records                      right    455 bytes per save
 round_14  structured                   right    448 bytes per save

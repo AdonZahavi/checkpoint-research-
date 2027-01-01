@@ -57,13 +57,14 @@ We killed the paper's four programs after up to 11 different saves (`tests/paper
 
 | Program | Original: mean bytes, correct | Locals | Pythia 1.5 |
 |---|---:|---:|---:|
-| K-means, stops by itself | 270, 10 of 10 | 1,036, 10 of 10 | 343, 10 of 10 |
-| K-means, uses all updates | 269, **5 of 6** | 1,035, 6 of 6 | 448, 6 of 6 |
-| OMP | 756, 6 of 6 | 3,809, 6 of 6 | 796, 6 of 6 |
-| Pivoter | 173, 11 of 11 | 198, 11 of 11 | 285, 11 of 11 |
-| Noploop | 72, 11 of 11 | 75, 11 of 11 | 109, 11 of 11 |
+| K-means, stops by itself | 270, 10 of 10 | 1,036, 10 of 10 | 260, 10 of 10 |
+| K-means, uses all updates | 269, **5 of 6** | 1,035, 6 of 6 | 365, 6 of 6 |
+| OMP | 756, 6 of 6 | 3,809, 6 of 6 | 682, 6 of 6 |
+| Pivoter | 173, 11 of 11 | 198, 11 of 11 | 292, 11 of 11 |
+| Noploop | 72, 11 of 11 | 75, 11 of 11 | 116, 11 of 11 |
 
-Pythia 1.5 writes 37 to 112 bytes more per save, apart from the last save of K-means, for its own bookkeeping. The five early
+Pythia 1.5 writes 44 to 119 bytes more for its own bookkeeping in Pivoter and Noploop. For programs with arrays it writes less than the original, because
+it notes the kind and shape of each array in one short line. The last save of K-means also holds `clusters`. The five early
 drafts are not stored in this repository.
 
 ## What is different
@@ -94,7 +95,7 @@ it is: `x[k]`, `x + y`, `x.rate`, `for a in x`. That is true for arrays, lists a
 anything there, for example shuffle its data. The source code of the loop doesn't say of which class an object is, so Pythia 1.5 notes the question while it
 reads the code, and answers it once, when the loop starts, by reading the code of the class. If the class may change itself, its
 objects are saved too, with the random generators that it may use. On the programs that we compared with the original,
-the answer never changes what is saved. The alternative is to assume the worst for every object. That made Pivoter's checkpoint grow from 285 to 2,926 bytes.
+the answer never changes what is saved. The alternative is to assume the worst for every object. That made Pivoter's checkpoint grow from 285 to 2,926 bytes when we tried it.
 
 Two things still happen during the run, and neither chooses what may be saved. The names needed only after the loop are chosen before it, but
 they are written at the last update, so the program asks the loop's `range` whether updates are left. And a save is refused if the
@@ -104,8 +105,8 @@ The price is size. On programs with type notes the checkpoints are as small as b
 loop calls something that can't be read, such as a function given as an argument
 ([sizes](../outside-loops/README.md#crash-tests-with-pythia-15)).
 
-After [Alon's second check](../verification/second-check/README.md) we wrote about 400 more small programs in
-[eleven rounds](../verification/repair-rounds/README.md), and repaired every silent wrong result that is not under Limits below.
+After [Alon's second check](../verification/second-check/README.md) we wrote 483 more small programs in
+[fourteen rounds](../verification/repair-rounds/README.md), and repaired every silent wrong result that is not under Limits below.
 
 It also repairs problems we found in Pythia: loop bodies that end in `if/else`, arguments changed in
 place, two names for one object, names without a value yet, and restarts that were not recognised
@@ -140,6 +141,7 @@ because of a start time or a random generator object.
   mini-batch training loops work this way.
 - A function given as an argument is not saved, the restarted run uses its own. Lists and arrays that it holds are saved.
   If it changes a number that it holds, this is refused.
+- Parts of masked arrays, matrices and arrays in files keep their link to the whole, as ordinary arrays do.
 - Saved arrays that share memory keep sharing it. The rare cases where this can't be done are refused.
 - A restored number or string is an equal copy. Code that compares them with `is` can notice.
 - If the values before the loop differ after a restart, for example because they contain memory addresses, the save is
