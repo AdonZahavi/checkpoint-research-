@@ -29,7 +29,7 @@
    }
   ],
   "bytes": [
-   3007
+   2925
   ],
   "verdict": "correct"
  },
@@ -88,8 +88,8 @@
    }
   ],
   "bytes": [
-   3359,
-   3243
+   7019,
+   6911
   ],
   "verdict": "correct"
  },
@@ -138,8 +138,8 @@
    }
   ],
   "bytes": [
-   160,
-   144
+   167,
+   150
   ],
   "verdict": "correct"
  },
@@ -170,8 +170,8 @@
    }
   ],
   "bytes": [
-   3476,
-   4257
+   3335,
+   4118
   ],
   "verdict": "correct"
  },
@@ -222,8 +222,8 @@
    }
   ],
   "bytes": [
-   3470,
-   3470
+   3358,
+   3358
   ],
   "verdict": "correct"
  },
@@ -262,7 +262,7 @@
    }
   ],
   "bytes": [
-   40829
+   47041
   ],
   "verdict": "correct"
  },
@@ -304,7 +304,7 @@
    }
   ],
   "bytes": [
-   146937
+   146719
   ],
   "verdict": "correct"
  },
@@ -360,8 +360,8 @@
    }
   ],
   "bytes": [
-   57707,
-   57707
+   57565,
+   57565
   ],
   "verdict": "correct"
  },
@@ -420,8 +420,8 @@
    }
   ],
   "bytes": [
-   63927,
-   63927
+   63457,
+   63457
   ],
   "verdict": "correct"
  },
@@ -472,8 +472,8 @@
    }
   ],
   "bytes": [
-   3797,
-   2942
+   3733,
+   2878
   ],
   "verdict": "correct"
  },
@@ -526,8 +526,8 @@
    }
   ],
   "bytes": [
-   4674,
-   2964
+   4591,
+   2881
   ],
   "verdict": "correct"
  },
@@ -581,8 +581,8 @@
    }
   ],
   "bytes": [
-   14835,
-   19180
+   14380,
+   18746
   ],
   "verdict": "correct"
  },
@@ -634,8 +634,8 @@
    }
   ],
   "bytes": [
-   11409,
-   11354
+   11408,
+   11353
   ],
   "verdict": "correct"
  },
@@ -683,8 +683,8 @@
    }
   ],
   "bytes": [
-   11641,
-   11654
+   11634,
+   11647
   ],
   "verdict": "correct"
  },
@@ -723,8 +723,8 @@
    }
   ],
   "bytes": [
-   7112,
-   10447
+   6893,
+   10228
   ],
   "verdict": "correct"
  },
@@ -771,7 +771,7 @@
    }
   ],
   "bytes": [
-   375
+   296
   ],
   "verdict": "correct"
  },
@@ -786,7 +786,7 @@
    "neighbors"
   ],
   "verdict": "refused",
-  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "detail": "with checkpoints raises str 'ValueError' str 'Pythia 1.5 cannot restore slices: the loop may change an object of type generator'",
   "call": "sklearn.cluster._optics:_compute_core_distances_-3328-2.pickle"
  },
  {
@@ -845,8 +845,8 @@
    }
   ],
   "bytes": [
-   8641,
-   8641
+   8301,
+   8301
   ],
   "verdict": "correct"
  },
@@ -912,8 +912,8 @@
    }
   ],
   "bytes": [
-   3503,
-   3881
+   3410,
+   3788
   ],
   "verdict": "correct"
  },
@@ -965,8 +965,8 @@
    }
   ],
   "bytes": [
-   489,
-   270
+   373,
+   157
   ],
   "verdict": "correct"
  },
@@ -1005,8 +1005,8 @@
    }
   ],
   "bytes": [
-   378,
-   586
+   271,
+   471
   ],
   "verdict": "correct"
  },
@@ -1074,8 +1074,8 @@
    }
   ],
   "bytes": [
-   8869,
-   5504
+   8746,
+   5380
   ],
   "verdict": "correct"
  },
@@ -1130,8 +1130,8 @@
    }
   ],
   "bytes": [
-   13849,
-   29127
+   13824,
+   29117
   ],
   "verdict": "correct"
  },
@@ -1219,7 +1219,7 @@
    }
   ],
   "bytes": [
-   21104
+   23660
   ],
   "verdict": "correct"
  },
@@ -1252,7 +1252,7 @@
    }
   ],
   "bytes": [
-   15023
+   17460
   ],
   "verdict": "correct"
  },
@@ -1268,48 +1268,31 @@
    "read_csv_kwargs",
    "single_quote_pattern"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 3
+  },
   "crashes": [
    {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 156,
+    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-3571-0.pickle",
+    "saves": 6,
     "after_save": 1,
     "result": "correct"
    },
    {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 156,
-    "after_save": 78,
+    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-3571-0.pickle",
+    "saves": 6,
+    "after_save": 3,
     "result": "correct"
    },
    {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 156,
-    "after_save": 156,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-5.pickle",
-    "saves": 93,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-5.pickle",
-    "saves": 93,
-    "after_save": 47,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-5.pickle",
-    "saves": 93,
-    "after_save": 93,
+    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-3571-0.pickle",
+    "saves": 6,
+    "after_save": 6,
     "result": "correct"
    }
   ],
   "bytes": [
-   12825,
-   14073
+   3097
   ],
   "verdict": "correct"
  },
@@ -1326,48 +1309,31 @@
    "read_csv_kwargs",
    "single_quote_pattern"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 3
+  },
   "crashes": [
    {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 39,
+    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-3571-0.pickle",
+    "saves": 4,
     "after_save": 1,
     "result": "correct"
    },
    {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 39,
-    "after_save": 20,
+    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-3571-0.pickle",
+    "saves": 4,
+    "after_save": 2,
     "result": "correct"
    },
    {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 39,
-    "after_save": 39,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-5.pickle",
-    "saves": 8,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-5.pickle",
-    "saves": 8,
+    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-3571-0.pickle",
+    "saves": 4,
     "after_save": 4,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-5.pickle",
-    "saves": 8,
-    "after_save": 8,
     "result": "correct"
    }
   ],
   "bytes": [
-   11050,
-   11681
+   690
   ],
   "verdict": "correct"
  },
@@ -1380,26 +1346,10 @@
    "name",
    "single_quote_pattern"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 3
+  },
   "crashes": [
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 33,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 33,
-    "after_save": 17,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-4022-2.pickle",
-    "saves": 33,
-    "after_save": 33,
-    "result": "correct"
-   },
    {
     "call": "sklearn.datasets._arff_parser:_pandas_arff_parser-3571-0.pickle",
     "saves": 1,
@@ -1408,8 +1358,7 @@
    }
   ],
   "bytes": [
-   20481,
-   4466
+   4494
   ],
   "verdict": "correct"
  },
@@ -1450,7 +1399,7 @@
    "target"
   ],
   "verdict": "refused",
-  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle '_csv.reader' object\"",
+  "detail": "with checkpoints raises str 'ValueError' str 'Pythia 1.5 cannot restore data_file: the loop may change an object of type reader'",
   "call": "sklearn.datasets._base:load_csv_data-30926-5.pickle"
  },
  {
@@ -1490,8 +1439,8 @@
    }
   ],
   "bytes": [
-   1232879,
-   1232879
+   1232769,
+   1232769
   ],
   "verdict": "correct"
  },
@@ -1499,7 +1448,9 @@
   "loop": "sklearn.datasets._base:load_sample_image:1392",
   "kind": "for",
   "recorded_calls": 1,
-  "save": [],
+  "save": [
+   "index"
+  ],
   "not_used": {},
   "verdict": "loop not reached"
  },
@@ -1610,8 +1561,8 @@
    }
   ],
   "bytes": [
-   113,
-   113
+   120,
+   120
   ],
   "verdict": "correct"
  },
@@ -1638,8 +1589,8 @@
    }
   ],
   "bytes": [
-   116,
-   116
+   123,
+   123
   ],
   "verdict": "correct"
  },
@@ -1690,8 +1641,8 @@
    }
   ],
   "bytes": [
-   306,
-   306
+   312,
+   312
   ],
   "verdict": "correct"
  },
@@ -1767,8 +1718,8 @@
    }
   ],
   "bytes": [
-   128,
-   128
+   135,
+   135
   ],
   "verdict": "correct"
  },
@@ -1824,8 +1775,8 @@
    }
   ],
   "bytes": [
-   3234,
-   843056
+   3066,
+   842874
   ],
   "verdict": "correct"
  },
@@ -1887,8 +1838,8 @@
    }
   ],
   "bytes": [
-   18909,
-   12869
+   18745,
+   12715
   ],
   "verdict": "correct"
  },
@@ -1951,8 +1902,8 @@
    }
   ],
   "bytes": [
-   6701,
-   5476
+   6507,
+   5282
   ],
   "verdict": "correct"
  },
@@ -1989,7 +1940,7 @@
    }
   ],
   "bytes": [
-   3866
+   3733
   ],
   "verdict": "correct"
  },
@@ -2044,8 +1995,8 @@
    }
   ],
   "bytes": [
-   80307,
-   361
+   80193,
+   262
   ],
   "verdict": "correct"
  },
@@ -2100,8 +2051,8 @@
    }
   ],
   "bytes": [
-   82890,
-   10072
+   82745,
+   9943
   ],
   "verdict": "correct"
  },
@@ -2146,8 +2097,8 @@
    }
   ],
   "bytes": [
-   1166,
-   565
+   1016,
+   476
   ],
   "verdict": "correct"
  },
@@ -2181,8 +2132,8 @@
    }
   ],
   "bytes": [
-   4078,
-   3409
+   3965,
+   3326
   ],
   "verdict": "correct"
  },
@@ -2269,8 +2220,8 @@
    }
   ],
   "bytes": [
-   4301,
-   3393
+   4158,
+   3249
   ],
   "verdict": "correct"
  },
@@ -2313,8 +2264,8 @@
    }
   ],
   "bytes": [
-   330,
-   330
+   2783,
+   2782
   ],
   "verdict": "correct"
  },
@@ -2365,8 +2316,8 @@
    }
   ],
   "bytes": [
-   287,
-   291
+   174,
+   178
   ],
   "verdict": "correct"
  },
@@ -2382,7 +2333,7 @@
    "suff_stats"
   ],
   "verdict": "refused",
-  "detail": "with checkpoints raises str 'PicklingError' str \"Can't pickle <cyfunction _dirichlet_expectation_1d at 0x7fb788a9e880>: it's not the same object as sklearn.decomposition._online_lda_fast._dirichlet_expectation_1d\"",
+  "detail": "with checkpoints raises str 'PicklingError' str \"Can't pickle <cyfunction _dirichlet_expectation_1d at 0x7f9c42d66880>: it's not the same object as sklearn.decomposition._online_lda_fast._dirichlet_expectation_1d\"",
   "call": "sklearn.decomposition._lda:_update_doc_distribution-4647-0.pickle"
  },
  {
@@ -2442,8 +2393,8 @@
    }
   ],
   "bytes": [
-   1064,
-   1064
+   949,
+   949
   ],
   "verdict": "correct"
  },
@@ -2483,8 +2434,8 @@
    }
   ],
   "bytes": [
-   1904,
-   368
+   1793,
+   255
   ],
   "verdict": "correct"
  },
@@ -2534,8 +2485,8 @@
    }
   ],
   "bytes": [
-   214,
-   214
+   221,
+   221
   ],
   "verdict": "correct"
  },
@@ -2562,8 +2513,8 @@
    }
   ],
   "bytes": [
-   119,
-   119
+   126,
+   126
   ],
   "verdict": "correct"
  },
@@ -2615,8 +2566,8 @@
    }
   ],
   "bytes": [
-   2945,
-   2945
+   2793,
+   2793
   ],
   "verdict": "correct"
  },
@@ -2673,8 +2624,8 @@
    }
   ],
   "bytes": [
-   1443064,
-   1443056
+   1442853,
+   1442845
   ],
   "verdict": "correct"
  },
@@ -2726,8 +2677,8 @@
    }
   ],
   "bytes": [
-   7277,
-   8005
+   7049,
+   7777
   ],
   "verdict": "correct"
  },
@@ -2739,27 +2690,11 @@
    "X",
    "log_proba"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
-    "call": "sklearn.ensemble._bagging:_parallel_predict_log_proba-6797-1.pickle",
-    "saves": 10,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.ensemble._bagging:_parallel_predict_log_proba-6797-1.pickle",
-    "saves": 10,
-    "after_save": 5,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.ensemble._bagging:_parallel_predict_log_proba-6797-1.pickle",
-    "saves": 10,
-    "after_save": 10,
-    "result": "correct"
-   },
-   {
     "call": "sklearn.ensemble._bagging:_parallel_predict_log_proba-6797-0.pickle",
     "saves": 10,
     "after_save": 1,
@@ -2775,12 +2710,30 @@
     "call": "sklearn.ensemble._bagging:_parallel_predict_log_proba-6797-0.pickle",
     "saves": 10,
     "after_save": 10,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._bagging:_parallel_predict_log_proba-28460-0.pickle",
+    "saves": 5,
+    "after_save": 1,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._bagging:_parallel_predict_log_proba-28460-0.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.ensemble._bagging:_parallel_predict_log_proba-28460-0.pickle",
+    "saves": 5,
+    "after_save": 5,
     "result": "correct"
    }
   ],
   "bytes": [
-   10735,
-   19152
+   18838,
+   16463
   ],
   "verdict": "correct"
  },
@@ -2832,8 +2785,8 @@
    }
   ],
   "bytes": [
-   2954,
-   2954
+   2872,
+   2872
   ],
   "verdict": "correct"
  },
@@ -2926,8 +2879,8 @@
    }
   ],
   "bytes": [
-   3452,
-   7966
+   3280,
+   7821
   ],
   "verdict": "correct"
  },
@@ -2978,8 +2931,8 @@
    }
   ],
   "bytes": [
-   262,
-   262
+   182,
+   182
   ],
   "verdict": "correct"
  },
@@ -3013,8 +2966,8 @@
    }
   ],
   "bytes": [
-   3368,
-   3368
+   3189,
+   3189
   ],
   "verdict": "correct"
  },
@@ -3069,8 +3022,8 @@
    }
   ],
   "bytes": [
-   47834,
-   52379
+   47679,
+   52252
   ],
   "verdict": "correct"
  },
@@ -3128,8 +3081,8 @@
    }
   ],
   "bytes": [
-   319040,
-   340226
+   318826,
+   340016
   ],
   "verdict": "correct"
  },
@@ -3170,8 +3123,8 @@
    }
   ],
   "bytes": [
-   3478,
-   3321
+   3254,
+   3148
   ],
   "verdict": "correct"
  },
@@ -3235,8 +3188,8 @@
    }
   ],
   "bytes": [
-   24154,
-   8026
+   24005,
+   7872
   ],
   "verdict": "correct"
  },
@@ -3281,8 +3234,8 @@
    }
   ],
   "bytes": [
-   9519,
-   11230
+   9265,
+   10922
   ],
   "verdict": "correct"
  },
@@ -3344,8 +3297,8 @@
    }
   ],
   "bytes": [
-   13299,
-   15441
+   13101,
+   15149
   ],
   "verdict": "correct"
  },
@@ -3387,8 +3340,8 @@
    }
   ],
   "bytes": [
-   11402,
-   5090
+   11227,
+   4914
   ],
   "verdict": "correct"
  },
@@ -3443,8 +3396,8 @@
    }
   ],
   "bytes": [
-   99067,
-   14409
+   98905,
+   14268
   ],
   "verdict": "correct"
  },
@@ -3457,6 +3410,7 @@
    "X1",
    "alpha",
    "coefs",
+   "max_iter",
    "tol",
    "y"
   ],
@@ -3476,8 +3430,8 @@
    }
   ],
   "bytes": [
-   307,
-   315
+   9541,
+   4285
   ],
   "verdict": "correct"
  },
@@ -3505,8 +3459,8 @@
    }
   ],
   "bytes": [
-   418,
-   426
+   264,
+   272
   ],
   "verdict": "correct"
  },
@@ -3565,8 +3519,8 @@
    }
   ],
   "bytes": [
-   8460,
-   1430
+   43042,
+   20809
   ],
   "verdict": "correct"
  },
@@ -3641,8 +3595,8 @@
    }
   ],
   "bytes": [
-   22581,
-   27029
+   22425,
+   26873
   ],
   "verdict": "correct"
  },
@@ -3693,8 +3647,8 @@
    }
   ],
   "bytes": [
-   15826,
-   15826
+   15711,
+   15711
   ],
   "verdict": "correct"
  },
@@ -3730,7 +3684,7 @@
    }
   ],
   "bytes": [
-   863952
+   866376
   ],
   "verdict": "correct"
  },
@@ -3764,7 +3718,7 @@
    }
   ],
   "bytes": [
-   101413
+   101279
   ],
   "verdict": "correct"
  },
@@ -3808,7 +3762,7 @@
    }
   ],
   "bytes": [
-   15820
+   15705
   ],
   "verdict": "correct"
  },
@@ -3841,7 +3795,7 @@
    }
   ],
   "bytes": [
-   2858
+   2743
   ],
   "verdict": "correct"
  },
@@ -3850,7 +3804,8 @@
   "kind": "range",
   "recorded_calls": 6,
   "save": [
-   "M"
+   "M",
+   "neighbors"
   ],
   "not_used": {},
   "crashes": [
@@ -3874,7 +3829,7 @@
    }
   ],
   "bytes": [
-   840095
+   858245
   ],
   "verdict": "correct"
  },
@@ -3948,8 +3903,8 @@
    }
   ],
   "bytes": [
-   5733,
-   5733
+   5624,
+   5624
   ],
   "verdict": "correct"
  },
@@ -4001,8 +3956,8 @@
    }
   ],
   "bytes": [
-   2897,
-   3486
+   2743,
+   3334
   ],
   "verdict": "correct"
  },
@@ -4053,8 +4008,8 @@
    }
   ],
   "bytes": [
-   666,
-   666
+   551,
+   551
   ],
   "verdict": "correct"
  },
@@ -4092,7 +4047,7 @@
    }
   ],
   "bytes": [
-   5048
+   4849
   ],
   "verdict": "correct"
  },
@@ -4146,8 +4101,8 @@
    }
   ],
   "bytes": [
-   3640,
-   3200
+   3485,
+   3049
   ],
   "verdict": "correct"
  },
@@ -4156,7 +4111,9 @@
   "kind": "for",
   "recorded_calls": 6,
   "save": [
-   "report_dict"
+   "report_dict",
+   "s",
+   "zero_division"
   ],
   "not_used": {},
   "crashes": [
@@ -4198,8 +4155,8 @@
    }
   ],
   "bytes": [
-   490,
-   490
+   3095,
+   3095
   ],
   "verdict": "correct"
  },
@@ -4208,7 +4165,10 @@
   "kind": "for",
   "recorded_calls": 6,
   "save": [
-   "report"
+   "report",
+   "report_dict",
+   "s",
+   "zero_division"
   ],
   "not_used": {},
   "verdict": "loop not reached"
@@ -4221,9 +4181,11 @@
    "labels",
    "report",
    "report_dict",
+   "s",
    "sample_weight",
    "y_pred",
-   "y_true"
+   "y_true",
+   "zero_division"
   ],
   "not_used": {},
   "crashes": [
@@ -4265,8 +4227,8 @@
    }
   ],
   "bytes": [
-   3473,
-   3473
+   3430,
+   3430
   ],
   "verdict": "correct"
  },
@@ -4275,7 +4237,8 @@
   "kind": "for",
   "recorded_calls": 12,
   "save": [
-   "out"
+   "out",
+   "y_true"
   ],
   "not_used": {},
   "crashes": [
@@ -4287,7 +4250,7 @@
    }
   ],
   "bytes": [
-   266
+   3050
   ],
   "verdict": "correct"
  },
@@ -4296,7 +4259,8 @@
   "kind": "for",
   "recorded_calls": 11,
   "save": [
-   "loss"
+   "loss",
+   "y_true"
   ],
   "not_used": {},
   "crashes": [
@@ -4314,7 +4278,7 @@
    }
   ],
   "bytes": [
-   376
+   2980
   ],
   "verdict": "correct"
  },
@@ -4375,8 +4339,8 @@
    }
   ],
   "bytes": [
-   3866,
-   3866
+   3751,
+   3751
   ],
   "verdict": "correct"
  },
@@ -4385,8 +4349,10 @@
   "kind": "range",
   "recorded_calls": 4,
   "save": [
+   "X",
    "extra_disp",
-   "intra_disp"
+   "intra_disp",
+   "labels"
   ],
   "not_used": {},
   "crashes": [
@@ -4416,8 +4382,8 @@
    }
   ],
   "bytes": [
-   233,
-   233
+   276,
+   276
   ],
   "verdict": "correct"
  },
@@ -4459,8 +4425,8 @@
    }
   ],
   "bytes": [
-   3903,
-   3815
+   3674,
+   3586
   ],
   "verdict": "correct"
  },
@@ -4475,7 +4441,7 @@
    "distances"
   ],
   "verdict": "refused",
-  "detail": "with checkpoints raises str 'TypeError' str \"cannot pickle 'generator' object\"",
+  "detail": "with checkpoints raises str 'ValueError' str 'Pythia 1.5 cannot restore x_batches: the loop may change an object of type generator'",
   "call": "sklearn.metrics.pairwise:_euclidean_distances_upcast-21510-4.pickle"
  },
  {
@@ -4502,7 +4468,9 @@
    "metric",
    "out"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
     "call": "sklearn.metrics.pairwise:_pairwise_callable-21510-0.pickle",
@@ -4521,17 +4489,10 @@
     "saves": 10,
     "after_save": 10,
     "result": "correct"
-   },
-   {
-    "call": "sklearn.metrics.pairwise:_pairwise_callable-29348-0.pickle",
-    "saves": 1,
-    "after_save": 1,
-    "result": "correct"
    }
   ],
   "bytes": [
-   659,
-   314
+   522
   ],
   "verdict": "correct"
  },
@@ -4545,7 +4506,9 @@
    "metric",
    "out"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
     "call": "sklearn.metrics.pairwise:_pairwise_callable-21510-0.pickle",
@@ -4564,23 +4527,10 @@
     "saves": 5,
     "after_save": 5,
     "result": "correct"
-   },
-   {
-    "call": "sklearn.metrics.pairwise:_pairwise_callable-29348-0.pickle",
-    "saves": 2,
-    "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.metrics.pairwise:_pairwise_callable-29348-0.pickle",
-    "saves": 2,
-    "after_save": 2,
-    "result": "correct"
    }
   ],
   "bytes": [
-   656,
-   319
+   519
   ],
   "verdict": "correct"
  },
@@ -4595,7 +4545,9 @@
    "metric",
    "out"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
     "call": "sklearn.metrics.pairwise:_pairwise_callable-21510-2.pickle",
@@ -4635,8 +4587,8 @@
    }
   ],
   "bytes": [
-   747,
-   747
+   605,
+   605
   ],
   "verdict": "correct"
  },
@@ -4673,8 +4625,8 @@
    }
   ],
   "bytes": [
-   318,
-   318
+   202,
+   202
   ],
   "verdict": "correct"
  },
@@ -4719,8 +4671,8 @@
    }
   ],
   "bytes": [
-   396,
-   332
+   280,
+   216
   ],
   "verdict": "correct"
  },
@@ -4747,8 +4699,8 @@
    }
   ],
   "bytes": [
-   306,
-   474
+   190,
+   358
   ],
   "verdict": "correct"
  },
@@ -4787,8 +4739,8 @@
    }
   ],
   "bytes": [
-   3498,
-   8299
+   3383,
+   8184
   ],
   "verdict": "correct"
  },
@@ -4851,8 +4803,8 @@
    }
   ],
   "bytes": [
-   244,
-   244
+   251,
+   251
   ],
   "verdict": "correct"
  },
@@ -4906,8 +4858,8 @@
    }
   ],
   "bytes": [
-   2914,
-   2957
+   2816,
+   2875
   ],
   "verdict": "correct"
  },
@@ -4930,8 +4882,9 @@
    "y"
   ],
   "not_used": {
-   "original gives different results: [result][fit_time]: float64 (2,) 9cf4aa5ee4d9a73e10dbf27dc32f11a5569ac116f5b0340f126d617a218c421d / float64 (2,) b46962a": 1,
-   "original gives different results: [result][fit_time]: float64 (2,) d11c5232f018454dda369ed73f4d4f74569f120bd87ad0e73931b5e0e7db22f1 / float64 (2,) 5b6adc8": 1
+   "original: ModuleNotFoundError: No module named 'pytest'": 1,
+   "original gives different results: [result][fit_time]: float64 (2,) b80564798b96cc474a199d3dc311f7a246957814533c831a1ce9694080085260 / float64 (2,) 232ff8b": 1,
+   "original gives different results: [result][fit_time]: float64 (2,) 6fe58afaacbdda928580f0a4862f5db3d6e5248a5fbb1fc939cb295bf1384de2 / float64 (2,) 109d70f": 1
   },
   "verdict": "loop not reached"
  },
@@ -4984,8 +4937,8 @@
    }
   ],
   "bytes": [
-   26723,
-   2093
+   26727,
+   2097
   ],
   "verdict": "correct"
  },
@@ -5005,10 +4958,10 @@
   "kind": "for",
   "recorded_calls": 83,
   "not_used": {
-   "original gives different results: [result][fit_time]: float 0.0024971961975097656 / float 0.0024175643920898438": 1,
-   "original gives different results: [result][fit_time]: float 0.00926661491394043 / float 0.00899648666381836": 1,
-   "original gives different results: [result][fit_time]: float 0.0020198822021484375 / float 0.008036375045776367": 1,
-   "original gives different results: [result][fit_time]: float 0.0007169246673583984 / float 0.0006964206695556641": 1
+   "original gives different results: [result][fit_time]: float 0.0026798248291015625 / float 0.002575397491455078": 1,
+   "original gives different results: [result][fit_time]: float 0.010374307632446289 / float 0.010154247283935547": 1,
+   "original gives different results: [result][fit_time]: float 0.0022995471954345703 / float 0.002164602279663086": 1,
+   "original gives different results: [result][fit_time]: float 0.0007116794586181641 / float 0.0007269382476806641": 1
   },
   "verdict": "no repeatable call"
  },
@@ -5041,7 +4994,7 @@
    }
   ],
   "bytes": [
-   8088
+   7946
   ],
   "verdict": "correct"
  },
@@ -5120,7 +5073,7 @@
    "y"
   ],
   "not_used": {
-   "original gives different results: [result][3]: float64 (10, 3) 4ac31e5a678dc4a269251e4756ad94e9e0cfb7013b453dae31f464713bdd205f / float64 (10, 3) 1ea9598f": 1
+   "original gives different results: [result][3]: float64 (10, 3) d96fcea2df95af973702a18efd144981289e2891bf6841975e17d0aa595ea58f / float64 (10, 3) de96a7b6": 1
   },
   "verdict": "loop not reached"
  },
@@ -5142,48 +5095,50 @@
    "train_scores",
    "y"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 2
+  },
   "crashes": [
    {
-    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-1.pickle",
-    "saves": 10,
+    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-5.pickle",
+    "saves": 5,
     "after_save": 1,
     "result": "correct"
    },
    {
-    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-1.pickle",
-    "saves": 10,
+    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-5.pickle",
+    "saves": 5,
+    "after_save": 3,
+    "result": "correct"
+   },
+   {
+    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-5.pickle",
+    "saves": 5,
     "after_save": 5,
     "result": "correct"
    },
    {
-    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-1.pickle",
-    "saves": 10,
-    "after_save": 10,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-0.pickle",
-    "saves": 10,
+    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-3.pickle",
+    "saves": 3,
     "after_save": 1,
     "result": "correct"
    },
    {
-    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-0.pickle",
-    "saves": 10,
-    "after_save": 5,
+    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-3.pickle",
+    "saves": 3,
+    "after_save": 2,
     "result": "correct"
    },
    {
-    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-0.pickle",
-    "saves": 10,
-    "after_save": 10,
+    "call": "sklearn.model_selection._validation:_incremental_fit_estimator-24245-3.pickle",
+    "saves": 3,
+    "after_save": 3,
     "result": "correct"
    }
   ],
   "bytes": [
-   4949,
-   5221
+   332125,
+   5448
   ],
   "verdict": "correct"
  },
@@ -5252,8 +5207,8 @@
    }
   ],
   "bytes": [
-   165,
-   165
+   172,
+   172
   ],
   "verdict": "correct"
  },
@@ -5264,7 +5219,9 @@
   "save": [
    "namecount"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 2
+  },
   "crashes": [
    {
     "call": "sklearn.pipeline:_name_estimators-7628-1.pickle",
@@ -5285,21 +5242,15 @@
     "result": "correct"
    },
    {
-    "call": "sklearn.pipeline:_name_estimators-29749-1.pickle",
-    "saves": 2,
+    "call": "sklearn.pipeline:_name_estimators-30039-3.pickle",
+    "saves": 1,
     "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.pipeline:_name_estimators-29749-1.pickle",
-    "saves": 2,
-    "after_save": 2,
     "result": "correct"
    }
   ],
   "bytes": [
-   196,
-   154
+   203,
+   148
   ],
   "verdict": "correct"
  },
@@ -5310,7 +5261,9 @@
   "save": [
    "namecount"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 2
+  },
   "crashes": [
    {
     "call": "sklearn.pipeline:_name_estimators-7628-1.pickle",
@@ -5331,21 +5284,15 @@
     "result": "correct"
    },
    {
-    "call": "sklearn.pipeline:_name_estimators-29749-1.pickle",
-    "saves": 2,
+    "call": "sklearn.pipeline:_name_estimators-30039-3.pickle",
+    "saves": 1,
     "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.pipeline:_name_estimators-29749-1.pickle",
-    "saves": 2,
-    "after_save": 2,
     "result": "correct"
    }
   ],
   "bytes": [
-   167,
-   120
+   174,
+   110
   ],
   "verdict": "correct"
  },
@@ -5354,10 +5301,13 @@
   "kind": "for",
   "recorded_calls": 86,
   "save": [
+   "estimators",
    "namecount",
    "names"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 2
+  },
   "crashes": [
    {
     "call": "sklearn.pipeline:_name_estimators-7628-1.pickle",
@@ -5378,21 +5328,15 @@
     "result": "correct"
    },
    {
-    "call": "sklearn.pipeline:_name_estimators-29749-1.pickle",
-    "saves": 2,
+    "call": "sklearn.pipeline:_name_estimators-30039-3.pickle",
+    "saves": 1,
     "after_save": 1,
-    "result": "correct"
-   },
-   {
-    "call": "sklearn.pipeline:_name_estimators-29749-1.pickle",
-    "saves": 2,
-    "after_save": 2,
     "result": "correct"
    }
   ],
   "bytes": [
-   187,
-   148
+   762,
+   493
   ],
   "verdict": "correct"
  },
@@ -5459,8 +5403,8 @@
    }
   ],
   "bytes": [
-   7109,
-   8601
+   6961,
+   8549
   ],
   "verdict": "correct"
  },
@@ -5511,8 +5455,8 @@
    }
   ],
   "bytes": [
-   4770,
-   706
+   4972,
+   597
   ],
   "verdict": "correct"
  },
@@ -5539,7 +5483,7 @@
    }
   ],
   "bytes": [
-   236
+   2708
   ],
   "verdict": "correct"
  },
@@ -5591,8 +5535,8 @@
    }
   ],
   "bytes": [
-   3894,
-   3175
+   7567,
+   6848
   ],
   "verdict": "correct"
  },
@@ -5632,8 +5576,8 @@
    }
   ],
   "bytes": [
-   543,
-   1245
+   3099,
+   3801
   ],
   "verdict": "correct"
  },
@@ -5680,8 +5624,8 @@
    }
   ],
   "bytes": [
-   3983,
-   3215
+   7642,
+   6908
   ],
   "verdict": "correct"
  },
@@ -5689,7 +5633,9 @@
   "loop": "sklearn.utils._array_api:device:150",
   "kind": "for",
   "recorded_calls": 436,
-  "save": [],
+  "save": [
+   "device_"
+  ],
   "not_used": {},
   "crashes": [
    {
@@ -5706,8 +5652,8 @@
    }
   ],
   "bytes": [
-   421,
-   1055
+   3230,
+   43540
   ],
   "verdict": "correct"
  },
@@ -5746,8 +5692,8 @@
    }
   ],
   "bytes": [
-   37355,
-   265
+   37274,
+   168
   ],
   "verdict": "correct"
  },
@@ -5824,8 +5770,8 @@
    }
   ],
   "bytes": [
-   2885,
-   2885
+   2738,
+   2738
   ],
   "verdict": "correct"
  },
@@ -5878,8 +5824,8 @@
    }
   ],
   "bytes": [
-   27379,
-   17302
+   31087,
+   20988
   ],
   "verdict": "wrong"
  },
@@ -5957,8 +5903,8 @@
    }
   ],
   "bytes": [
-   3533,
-   3738
+   3452,
+   3586
   ],
   "verdict": "correct"
  },
@@ -5984,7 +5930,9 @@
    "readable",
    "recursive"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "verdict": "loop not reached"
  },
  {
@@ -6001,7 +5949,9 @@
    "readable",
    "recursive"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "verdict": "loop not reached"
  },
  {
@@ -6018,36 +5968,38 @@
    "readable",
    "recursive"
   ],
-  "not_used": {},
+  "not_used": {
+   "original: ModuleNotFoundError: No module named 'pytest'": 1
+  },
   "crashes": [
    {
     "call": "sklearn.utils._pprint:_safe_repr-14409-0.pickle",
     "saves": 4,
     "after_save": 1,
-    "result": "wrong: with checkpoints raises str 'KeyError' str '140216558206512'"
+    "result": "wrong: with checkpoints raises str 'KeyError' str '139917373874080'"
    },
    {
     "call": "sklearn.utils._pprint:_safe_repr-14409-0.pickle",
     "saves": 4,
     "after_save": 2,
-    "result": "wrong: with checkpoints raises str 'KeyError' str '140216558206512'"
+    "result": "wrong: with checkpoints raises str 'KeyError' str '139917373874080'"
    },
    {
     "call": "sklearn.utils._pprint:_safe_repr-14409-0.pickle",
     "saves": 4,
     "after_save": 4,
-    "result": "wrong: with checkpoints raises str 'KeyError' str '140216558206512'"
+    "result": "wrong: with checkpoints raises str 'KeyError' str '139917373874080'"
    },
    {
     "call": "sklearn.utils._pprint:_safe_repr-30082-0.pickle",
     "saves": 1,
     "after_save": 1,
-    "result": "wrong: with checkpoints raises str 'KeyError' str '140216558206512'"
+    "result": "wrong: with checkpoints raises str 'KeyError' str '139917373874080'"
    }
   ],
   "bytes": [
-   3634,
-   3135
+   7222,
+   6836
   ],
   "verdict": "wrong"
  },
@@ -6098,8 +6050,8 @@
    }
   ],
   "bytes": [
-   2884,
-   2884
+   2816,
+   2816
   ],
   "verdict": "correct"
  },
@@ -6130,7 +6082,7 @@
    }
   ],
   "bytes": [
-   133
+   2692
   ],
   "verdict": "correct"
  },
@@ -6161,7 +6113,7 @@
    }
   ],
   "bytes": [
-   166
+   2732
   ],
   "verdict": "correct"
  },
@@ -6169,7 +6121,9 @@
   "loop": "sklearn.utils._show_versions:show_versions:110",
   "kind": "for",
   "recorded_calls": 1,
-  "save": [],
+  "save": [
+   "threadpool_results"
+  ],
   "not_used": {},
   "crashes": [
    {
@@ -6192,7 +6146,7 @@
    }
   ],
   "bytes": [
-   662
+   3281
   ],
   "verdict": "correct"
  },
@@ -6293,8 +6247,8 @@
    }
   ],
   "bytes": [
-   3114,
-   3028
+   2958,
+   2865
   ],
   "verdict": "correct"
  },
@@ -6371,8 +6325,8 @@
    }
   ],
   "bytes": [
-   3735,
-   3364
+   3591,
+   3218
   ],
   "verdict": "correct"
  },
@@ -6515,8 +6469,8 @@
    }
   ],
   "bytes": [
-   5862,
-   5585
+   5765,
+   5464
   ],
   "verdict": "correct"
  },
@@ -6568,8 +6522,8 @@
    }
   ],
   "bytes": [
-   5006,
-   4233
+   4900,
+   4114
   ],
   "verdict": "correct"
  },
@@ -6621,8 +6575,8 @@
    }
   ],
   "bytes": [
-   5756,
-   3583
+   5647,
+   3455
   ],
   "verdict": "correct"
  },
@@ -6674,8 +6628,8 @@
    }
   ],
   "bytes": [
-   3495,
-   7598
+   3349,
+   7481
   ],
   "verdict": "correct"
  },
@@ -6727,8 +6681,8 @@
    }
   ],
   "bytes": [
-   4417,
-   5772
+   4298,
+   5663
   ],
   "verdict": "correct"
  },
@@ -6789,8 +6743,8 @@
    }
   ],
   "bytes": [
-   11826,
-   4030
+   11657,
+   3845
   ],
   "verdict": "correct"
  },
@@ -6843,8 +6797,8 @@
    }
   ],
   "bytes": [
-   4027,
-   6430
+   3842,
+   6305
   ],
   "verdict": "correct"
  },
@@ -6898,8 +6852,8 @@
    }
   ],
   "bytes": [
-   4088,
-   4010
+   3909,
+   3831
   ],
   "verdict": "correct"
  },
@@ -6940,8 +6894,8 @@
    }
   ],
   "bytes": [
-   3788,
-   4014
+   3638,
+   3864
   ],
   "verdict": "correct"
  },
@@ -6995,8 +6949,8 @@
    }
   ],
   "bytes": [
-   11948,
-   3848
+   11785,
+   3737
   ],
   "verdict": "correct"
  },
@@ -7037,8 +6991,8 @@
    }
   ],
   "bytes": [
-   12138,
-   10954
+   11896,
+   10660
   ],
   "verdict": "correct"
  },
@@ -7087,8 +7041,8 @@
    }
   ],
   "bytes": [
-   109,
-   109
+   116,
+   116
   ],
   "verdict": "correct"
  },
@@ -7139,8 +7093,8 @@
    }
   ],
   "bytes": [
-   15644,
-   15749
+   15530,
+   15616
   ],
   "verdict": "correct"
  },
@@ -7177,8 +7131,8 @@
    }
   ],
   "bytes": [
-   5029,
-   5029
+   4950,
+   4950
   ],
   "verdict": "correct"
  },
@@ -7209,8 +7163,8 @@
    }
   ],
   "bytes": [
-   301,
-   212
+   2730,
+   2729
   ],
   "verdict": "correct"
  },
@@ -7259,8 +7213,8 @@
    }
   ],
   "bytes": [
-   2368,
-   2368
+   2372,
+   2372
   ],
   "verdict": "correct"
  },
@@ -7312,8 +7266,8 @@
    }
   ],
   "bytes": [
-   19369,
-   19377
+   19225,
+   19233
   ],
   "verdict": "correct"
  },
@@ -7354,8 +7308,8 @@
    }
   ],
   "bytes": [
-   15045,
-   5459
+   14905,
+   5319
   ],
   "verdict": "correct"
  },
@@ -7404,8 +7358,8 @@
    }
   ],
   "bytes": [
-   141,
-   141
+   9866,
+   5024
   ],
   "verdict": "correct"
  },
@@ -7444,8 +7398,8 @@
    }
   ],
   "bytes": [
-   3066,
-   3174
+   2984,
+   3094
   ],
   "verdict": "correct"
  },
@@ -7496,8 +7450,8 @@
    }
   ],
   "bytes": [
-   3373,
-   3060
+   3293,
+   2978
   ],
   "verdict": "correct"
  },
@@ -7510,7 +7464,9 @@
    "estimator_orig",
    "init_params",
    "invalid_attr",
-   "key"
+   "key",
+   "name",
+   "parents_init_params"
   ],
   "not_used": {},
   "verdict": "loop not reached"
@@ -7552,8 +7508,8 @@
    }
   ],
   "bytes": [
-   3291,
-   3621
+   3139,
+   3471
   ],
   "verdict": "correct"
  },
@@ -7594,8 +7550,8 @@
    }
   ],
   "bytes": [
-   20737,
-   20827
+   20587,
+   20677
   ],
   "verdict": "correct"
  },
@@ -7648,8 +7604,8 @@
    }
   ],
   "bytes": [
-   3799,
-   3761
+   3719,
+   3679
   ],
   "verdict": "correct"
  },
@@ -7665,7 +7621,11 @@
   "loop": "sklearn.utils.estimator_checks:check_set_params:3675",
   "kind": "for",
   "recorded_calls": 11,
-  "save": [],
+  "save": [
+   "curr_params",
+   "estimator",
+   "orig_params"
+  ],
   "not_used": {},
   "crashes": [
    {
@@ -7706,8 +7666,8 @@
    }
   ],
   "bytes": [
-   207,
-   176
+   3555,
+   3381
   ],
   "verdict": "wrong"
  },
@@ -7762,8 +7722,8 @@
    }
   ],
   "bytes": [
-   3706,
-   3532
+   3626,
+   3450
   ],
   "verdict": "correct"
  },
@@ -7816,8 +7776,8 @@
    }
   ],
   "bytes": [
-   4247,
-   3430
+   4123,
+   3302
   ],
   "verdict": "correct"
  },
@@ -7944,8 +7904,8 @@
    }
   ],
   "bytes": [
-   1945,
-   9411
+   1837,
+   9303
   ],
   "verdict": "correct"
  },
@@ -7972,8 +7932,8 @@
    }
   ],
   "bytes": [
-   312,
-   312
+   196,
+   196
   ],
   "verdict": "correct"
  },
@@ -8022,8 +7982,8 @@
    }
   ],
   "bytes": [
-   242,
-   381
+   164,
+   300
   ],
   "verdict": "correct"
  },
@@ -8077,8 +8037,8 @@
    }
   ],
   "bytes": [
-   10216,
-   3610
+   9988,
+   3399
   ],
   "verdict": "correct"
  },
@@ -8119,8 +8079,8 @@
    }
   ],
   "bytes": [
-   345,
-   345
+   230,
+   230
   ],
   "verdict": "correct"
  },
@@ -8173,8 +8133,8 @@
    }
   ],
   "bytes": [
-   4464,
-   496
+   4346,
+   376
   ],
   "verdict": "correct"
  },
@@ -8219,8 +8179,8 @@
    }
   ],
   "bytes": [
-   3112,
-   8028
+   2978,
+   7849
   ],
   "verdict": "correct"
  },
@@ -8257,8 +8217,8 @@
    }
   ],
   "bytes": [
-   92,
-   89
+   99,
+   96
   ],
   "verdict": "correct"
  },
@@ -8295,8 +8255,8 @@
    }
   ],
   "bytes": [
-   89,
-   92
+   96,
+   99
   ],
   "verdict": "correct"
  },
@@ -8305,6 +8265,7 @@
   "kind": "for",
   "recorded_calls": 6,
   "save": [
+   "X",
    "median"
   ],
   "not_used": {},
@@ -8347,8 +8308,8 @@
    }
   ],
   "bytes": [
-   3363,
-   3363
+   63546,
+   63546
   ],
   "verdict": "correct"
  },
@@ -8385,8 +8346,8 @@
    }
   ],
   "bytes": [
-   104,
-   104
+   111,
+   111
   ],
   "verdict": "correct"
  },
@@ -8409,7 +8370,7 @@
    }
   ],
   "bytes": [
-   6909
+   6776
   ],
   "verdict": "correct"
  },
